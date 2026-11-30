@@ -1,0 +1,161 @@
+{
+  "title": "Schnellverschlusskupplungen: Steckzyklen, O-Ring-Verschleiß und Dichtheitsprüfung",
+  "seoTitle": "Schnellverschlusskupplungen: Lebensdauer und Dichtheitsprüfung",
+  "description": "Wie Steckzyklen den O-Ring abnutzen und wie sich Restflüssigkeit, Druckabfall, Lufteintritt und Leckagen unterscheiden lassen.",
+  "coverAlt": "Drei FOREACH Schnellverschlusskupplungen in verschiedenen Größen und Formen",
+  "deck": "Die Lebensdauer einer Schnellverschlusskupplung lässt sich an der Zahl der Steckzyklen messen, in denen das vollständige Kupplungspaar das Leckagekriterium unter definierten Bedingungen erfüllt. Erfassen Sie Restflüssigkeit beim Trennen, temperaturbedingten Druckabfall und Lufteintritt auf der Saugseite getrennt. Prüfen Sie den gewählten O-Ring nach Kontakt mit den tatsächlichen Medien und nach Reinigungs- und Steckzyklen erneut.",
+  "sections": {
+    "leak-signs": {
+      "title": "Wie erkennt man eine Leckage an einer Schnellverschlusskupplung?",
+      "tocLabel": "Leckagen erkennen",
+      "paragraphs": [
+        "Beim Trennen schließt jede Hälfte mit Ventil ihren eigenen Durchgang. Zwischen den Hälften eingeschlossene Flüssigkeit kann auch bei beidseitiger Absperrung austreten. Erfassen Sie diese Menge und beobachten Sie, ob am Ventil oder am Übergang weiter Flüssigkeit austritt.",
+        "Abkühlung, Verformung weicher Schläuche und austretendes gelöstes Gas können den Druckverlauf einer abgesperrten Strecke verändern. Auf der Saugseite kann bei Unterdruck Luft durch die Verbindung eintreten. Blasen und Dosierabweichungen sind auch nach bestandener Prüfung auf äußere Leckage bei Überdruck möglich.",
+        "Machen Sie die Leitung drucklos und kontrollieren Sie den O-Ring auf Kratzer, Schnitte, Abflachung, klebrige Stellen oder Verhärtung. Suchen Sie nach Ablagerungen und Verschleiß an den Kontaktflächen sowie nach Partikeln am Ventilsitz. Eine geänderte Steckkraft ist ein Anlass zur Inspektion."
+      ]
+    },
+    "cycle-wear": {
+      "title": "Wie verschleißt der O-Ring einer Schnellverschlusskupplung beim Stecken?",
+      "tocLabel": "Verschleiß bei Steckzyklen",
+      "paragraphs": [
+        "Der O-Ring am Stecknippel wird beim Einführen in die Kupplungsmuffe zusammengedrückt und gleitet über die Kontaktfläche. In Endstellung dichtet er durch Anpressdruck. Beim Trennen gleitet er zurück und nimmt wieder seine Form an. Der Reibverschleiß hängt von Passung, Medium und Einsatzbedingungen ab.",
+        "Partikel, Schlauchspäne und Salzkristalle können Riefen verursachen. Schräges Stecken, Fluchtfehler und Schlauchzug belasten den Ring einseitig. Medien und Reiniger können ihn quellen oder verhärten lassen. Wärme und dauerhafte Kompression können den Druckverformungsrest erhöhen. Schwitzen oder Lufteintritt können vor sichtbaren Tropfen auftreten.",
+        "Prüfen Sie Temperatur, Reiniger, Druckspitzen und Seitenkräfte. Der Arbeitsdruck gilt für die gesteckte Baugruppe unter definierten Bedingungen. Sperren Sie die Leitung ab und bauen Sie Restdruck ab, sofern für die konkrete Ausführung und den Betriebszustand keine ausdrückliche Freigabe zum Stecken unter Druck vorliegt."
+      ]
+    },
+    "seal-materials": {
+      "title": "Welcher O-Ring passt zur Schnellverschlusskupplung: NBR, EPDM oder FKM?",
+      "tocLabel": "O-Ring-Werkstoff auswählen",
+      "paragraphs": [
+        "Prüfen Sie zuerst das Medium einschließlich Konzentration, Temperatur und Kontaktzeit. Prüfen Sie dann die Temperaturgrenzen der Baugruppe und das Reinigungs- oder Sterilisationsverfahren. Vergleichen Sie anschließend Wechselintervalle, Kosten und Lieferzeit. Berücksichtigen Sie die tatsächlichen Zyklen mit Chlor, Alkohol, Dampf und Heißwasser.",
+        "Q20 und Q40 verwenden in der Standardausführung NBR mit POM-Gehäuse und EPDM mit PP-Gehäuse. Prüfen Sie die Verfügbarkeit von FKM für die konkrete Ausführung. VMQ, PTFE-ummantelte oder modifizierte Dichtungen und FFKM gehören nicht zu den Standardkonfigurationen. Prüfen Sie bei FKM die Temperatur- und Druckgrenzen des vollständigen Paars erneut.",
+        "Druckverformungsrest, Verschleiß und Rückstellung hängen von Mischung, Härte, Medium, Temperatur und Dauer ab. Wählen Sie nach Werkstoffgruppe vor und prüfen Sie Beständigkeit und Steckzyklen an der realen Baugruppe."
+      ]
+    },
+    "leak-testing": {
+      "title": "Wie legt man das Abnahmekriterium für die Dichtheitsprüfung einer Schnellkupplung fest?",
+      "tocLabel": "Prüfung und Abnahmekriterien",
+      "paragraphs": [
+        "Legen Sie Zustand (gesteckt, getrennt oder unter Saugdruck), Medium, Druck oder Unterdruck, Temperatur, Stabilisierungs- und Beobachtungszeit sowie zulässige Leckage fest. Höchstens 0,05 bar Druckabfall in 1 Stunde nach Stabilisierung ist ein Beispiel. Der Grenzwert richtet sich nach dem Projekt.",
+        "Zeichnen Sie beim Druckabfalltest die Temperatur auf. Prüfen Sie die Vakuumhaltung oder beobachten Sie fortgesetzten Lufteintritt bei repräsentativem Saugdruck. Messen Sie zuerst ein neues Paar. Stecken und Trennen zählen zusammen als ein Zyklus. Prüfen Sie in geplanten Abständen erneut die Verbindung und die geschlossenen Ventile. Dokumentieren Sie Restflüssigkeit und Steckkraft separat. Bewerten Sie das Paar anhand der Zyklenzahl, bei der die vereinbarten Kriterien eingehalten werden."
+      ]
+    },
+    "maintenance": {
+      "title": "Was ist nach Montage und Reinigung einer Schnellkupplung zu prüfen?",
+      "tocLabel": "Montage und Reinigung",
+      "paragraphs": [
+        "Prüfen Sie vor der Montage die O-Ringe auf Vollständigkeit und Schäden. Reinigen Sie die Kontaktflächen und prüfen Sie den rechtwinkligen Schlauchschnitt und die Einbaulage. Kontrollieren Sie Ventilöffnungen auf Partikel. Prüfen Sie Sitz und Verriegelung durch Sichtkontrolle und führen Sie auch nach hörbarem Einrasten eine Dichtheitsprüfung durch.",
+        "Nach Reinigung oder Sterilisation auf Quellung, Verhärtung und langsame Rückstellung prüfen und nach demselben Kriterium erneut testen. Für Q20 und Q40 liegen die Obergrenzen bei 71 °C für PP + EPDM und bei 82 °C für POM + NBR. Eine Drucksenkung erlaubt keine Reinigung oberhalb der Temperaturgrenze."
+      ]
+    },
+    "series-selection": {
+      "title": "Wie wählt man zwischen den Schnellverschlusskupplungen Q20, Q40 und Q60?",
+      "tocLabel": "Vorauswahl Q20, Q40 und Q60",
+      "paragraphs": [
+        "Wählen Sie nach Nennweite, Schlauchinnendurchmesser und Wartungsaufgabe vor. Prüfen Sie Kupplungspaar, Ventile, Montage und medienberührte Werkstoffe. Die Arbeitsdrücke in der Tabelle sind Referenzobergrenzen der genannten Standardkonfigurationen. Prüfen Sie den zulässigen Druck bei tatsächlicher Temperatur sowie die Grenzen von Schlauch und Endanschlüssen.",
+        "Erfassen Sie beide Modellnummern, Flüssigkeiten und Reiniger, Druckspitzen, erwartete Steckhäufigkeit und zulässige Leckage. Prüfen Sie ein neues Paar und wiederholen Sie den Test nach den Steckzyklen, bevor Sie das Wartungsintervall festlegen."
+      ]
+    }
+  },
+  "materialTable": {
+    "headers": [
+      "Dichtungswerkstoff",
+      "Vorauswahl nach Medium",
+      "Baugruppe und Prüfung"
+    ],
+    "rows": [
+      [
+        "NBR (Nitrilkautschuk)",
+        "Für Mineralöle und Fette vorauswählen. Ketone, Ester, Aromaten und starke Oxidationsmittel prüfen.",
+        "Q20/Q40 mit POM: −40 bis 82 °C. Rückstellung und Verschleiß nach der Reinigung prüfen."
+      ],
+      [
+        "EPDM",
+        "Für Wasser und einige wässrige Säuren und Laugen vorauswählen. Mineralöle, Fette und Chlorreiniger separat prüfen.",
+        "Q20/Q40 mit PP: −20 bis 71 °C. Wasser- oder Dampfbeständigkeit des Elastomers legt die Baugruppengrenze nicht fest."
+      ],
+      [
+        "FKM (Fluorkautschuk)",
+        "Einige Öle, Säuren und Lösungsmittel kommen infrage. Ketone, Ester, Amine, Laugen, Heißwasser und Dampf je nach Mischung prüfen.",
+        "Für ausgewählte Modelle auf Anfrage. Druck, Temperatur und Verschleiß beim trockenen Stecken prüfen."
+      ],
+      [
+        "VMQ (Silikonkautschuk)",
+        "Breiter Temperaturbereich. Öl- und Lösungsmittelbeständigkeit sowie Festigkeit je nach Mischung prüfen.",
+        "Keine Standardausführung. Bei weichen Mischungen auf Schnitte und Risse achten."
+      ],
+      [
+        "PTFE-ummantelte oder modifizierte Dichtung",
+        "Korrosive Medien prüfen und Ummantelung oder modifizierten Werkstoff bestätigen.",
+        "Keine Standardausführung. Kaltfluss, Rückstellung und Dichtheit nach wiederholtem Gleiten prüfen."
+      ],
+      [
+        "FFKM (Perfluorelastomer)",
+        "Für aggressive Medien vorauswählen und die Beständigkeit der konkreten Mischung prüfen.",
+        "Keine Standardausführung. Temperatur, Druck, Verschleiß und Wartungskosten prüfen."
+      ]
+    ]
+  },
+  "testTable": {
+    "headers": [
+      "Verfahren",
+      "Anwendung und Kriterium",
+      "Mögliche Störeinflüsse"
+    ],
+    "rows": [
+      [
+        "Druckabfalltest",
+        "Strecke absperren und Druckabfall nach Stabilisierung über die vorgegebene Dauer messen.",
+        "Temperatur, Schlauchverformung, Gasfreisetzung und Systemvolumen."
+      ],
+      [
+        "Blasen- oder Tauchprüfung",
+        "Kontinuierliche Blasenbildung zeigt die Stelle eines Gasaustritts an.",
+        "Eingeschlossene Blasen stören. Lufteintritt auf der Saugseite separat prüfen."
+      ],
+      [
+        "Durchfluss, Füllstand oder Wägung",
+        "Für Geräte und Kreisläufe ohne Druckhalteprüfung. Grenzwerte etwa in mL/h oder g/h anwenden.",
+        "Verdunstung, Kondensation, Pumpenrückfluss und Ablesefehler."
+      ],
+      [
+        "Helium-Massenspektrometrie",
+        "Kleine Lecks anhand der zulässigen Prüfgas-Leckrate in Pa·m³/s bewerten.",
+        "Ausgasung, Sacklöcher und eingeschlossene Volumina zwischen Dichtungen."
+      ]
+    ]
+  },
+  "seriesTable": {
+    "headers": [
+      "Baureihe",
+      "Nennweite",
+      "Schlauchinnendurchmesser",
+      "Standardgehäuse und Dichtung",
+      "Arbeitsdruck",
+      "Typische Vorauswahl"
+    ],
+    "uses": [
+      "Reagenzien und Spülung bei geringem Durchfluss, häufige Flaschenwechsel",
+      "Versorgung, Abfall und herausnehmbare Module",
+      "Umlauf oder Ablauf. Grenze von 4,2 bar prüfen"
+    ]
+  },
+  "cta": {
+    "title": "Kupplungspaar und Prüfbedingungen prüfen",
+    "description": "Nennen Sie beide Modellnummern, Medien und Reiniger, Temperatur, Druck und Zielzyklen für die Auswahl von Mustern und Prüfbedingungen.",
+    "contactLabel": "Technik kontaktieren",
+    "productsLabel": "Schnellverschlusskupplungen ansehen"
+  },
+  "links": {
+    "overview": "Kupplungshälften und Absperrvarianten",
+    "pressure": "Arbeitsdruck und Restdruckabbau (Chinesisch)",
+    "compatibility": "Werkstoffbeständigkeit prüfen",
+    "leaks": "Ursachen und Diagnose virtueller Lecks",
+    "assembly": "Schlauchbaugruppen konfigurieren und 2D-Zeichnungen erstellen",
+    "replacement": "Kompatible Q20-Modelle",
+    "q20": "Q2002-PNV-SACN mit POM + NBR",
+    "q40": "Q4006-PNV-SPPE mit PP + EPDM",
+    "q60": "Q6008-PNV-SPPE mit PP + EPDM",
+    "handbook": "Parker O-Ring-Handbuch (Englisch)"
+  }
+}

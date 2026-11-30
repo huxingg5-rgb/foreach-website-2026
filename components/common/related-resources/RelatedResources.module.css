@@ -431,6 +431,37 @@
   transition: color 0.18s ease;
 }
 
+.singleArticleSection {
+  padding-top: 36px;
+  background: transparent;
+}
+
+.singleArticle {
+  max-width: 480px;
+}
+
+.articleTrack.singleArticle :global(.technicalArticleCard--related) {
+  height: auto;
+  min-height: 0;
+}
+
+.articleTrack.singleArticle :global(.technicalArticleCard__title) {
+  display: block;
+  min-height: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.articleTrack.singleArticle :global(.technicalArticleCard__relatedSummary) {
+  min-height: 0;
+}
+
+.articleTrack.singleArticle :global(.technicalArticleCard__relatedFooter) {
+  margin-top: 16px;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
 .relatedProductCard:hover .relatedProductBody h3,
 .relatedProductCard:focus-visible .relatedProductBody h3 {
   color: var(--related-cyan);
@@ -554,6 +585,10 @@
 
   .articleTrack :global(.technicalArticleCard__relatedFooter) {
     font-size: 13px;
+  }
+
+  .singleArticleSection {
+    padding-top: 24px;
   }
 
   .relatedProductBody {

@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 
 import { notFound } from "next/navigation";
 
@@ -44,6 +44,7 @@ const details = probeDetailData as ProbeDetailRecord[];
 
 const ProductDetailView = ProductDetailClient as unknown as ComponentType<{
   data: any;
+  afterContent?: ReactNode;
   germanDetail?: GermanProductDetailContent;
   localizedDetail?: { locale: "it" | "hi"; copy: GermanProductDetailContent };
 }>;
@@ -286,12 +287,20 @@ export default async function ProbeDetailPage({ params, renderLocale = "zh-CN", 
           `,
         }}
       />
-      <ProductDetailView data={language === "hi" || language === "it" ? { ...clientData, __locale: language } : clientData}
+      <ProductDetailView
+        data={language === "hi" || language === "it" ? { ...clientData, __locale: language } : clientData}
         germanDetail={germanDraft ? localizedCopy : undefined}
-        localizedDetail={(language === "it" || language === "hi") && localizedCopy ? { locale: language, copy: localizedCopy } : undefined} />
-      {(slug === "sampling-probes" || slug === "piercing-probes") && (
-        <SamplingProbeProductReading product={slug} locale={renderLocale} germanDraft={germanDraft} italianDraft={italianDraft} hindiDraft={hindiDraft} />
-      )}
+        localizedDetail={(language === "it" || language === "hi") && localizedCopy ? { locale: language, copy: localizedCopy } : undefined}
+        afterContent={slug === "sampling-probes" || slug === "piercing-probes" ? (
+          <SamplingProbeProductReading
+            product={slug}
+            locale={renderLocale}
+            germanDraft={germanDraft}
+            italianDraft={italianDraft}
+            hindiDraft={hindiDraft}
+          />
+        ) : undefined}
+      />
     </div>
   );
 }

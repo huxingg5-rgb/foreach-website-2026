@@ -1,3 +1,5 @@
+import { getCouplingSealLifeCopy, couplingSealLifeAnchors, couplingSealLifeModels } from "./instrument-fluidics/coupling-seal-life-locales";
+import { couplingSealLifeSlug } from "./technical-article-availability";
 import { flowTranslations } from "./instrument-fluidics/flow-locales";
 import { isTechnicalArticleLocaleAvailable, samplingProbeSectionIds, samplingProbeSelectionSlug, tubingAssemblyConfiguratorSlug } from "./technical-article-availability";
 import { probeIntrosZh } from "@/data/products/selection/probe-selection.zh";
@@ -17,7 +19,7 @@ import { FITTING_PUBLISHED_PRODUCTS } from "@/data/products/selection/fitting-pu
 import { diaphragmPumpSelectionProducts } from "@/data/products/selection/diaphragm-pump-selection.generated";
 import { getDiaphragmPumpCardPhoto, getDiaphragmPumpReferenceByProductId } from "@/data/products/detail/diaphragm-pump-reference-models";
 import { getDiaphragmPumpPath } from "@/data/products/detail/diaphragm-pump-routes";
-import type { EngineeringArticleBlock } from "./diaphragm-pump-engineering-article.types";
+import type { DiaphragmPumpEngineeringArticleCopy, EngineeringArticleBlock } from "./diaphragm-pump-engineering-article.types";
 import type { TechnicalArticleItem, TechnicalArticleLocale } from "./technical-articles.types";
 import { copy as noise } from "./instrument-fluidics/noise-test.zh";
 import { copy as application } from "./instrument-fluidics/chemiluminescence.zh";
@@ -29,6 +31,8 @@ import { getHardTubeGuideProducts } from "./hard-tube-fittings-related-products"
 
 // Model cards are configuration examples, not the unidentified catalogue test samples.
 const definitions = [
+  { slug: couplingSealLifeSlug, copy: getCouplingSealLifeCopy("zh-CN"), category: "fittings-tubing", series: "q20,q40,q60", date: "2026-11-30",
+    models: couplingSealLifeModels, pumpIds: [], anchors: couplingSealLifeAnchors },
   {
     slug: samplingProbeSelectionSlug,
     copy: samplingProbeSelectionCopy,
@@ -106,8 +110,9 @@ const translatedArticles = {
 function definitionsForLocale(locale: TechnicalArticleLocale) {
   return definitions
     .filter(item => isTechnicalArticleLocaleAvailable(item.slug, locale))
-    .filter(item => locale === "zh-CN" || item.slug in translatedArticles)
+    .filter(item => locale === "zh-CN" || item.slug === couplingSealLifeSlug || item.slug in translatedArticles)
     .map(item => ({ ...item, copy: locale === "zh-CN" ? item.copy
+      : item.slug === couplingSealLifeSlug ? getCouplingSealLifeCopy(locale)
       : translatedArticles[item.slug as keyof typeof translatedArticles]?.[locale] ?? item.copy }));
 }
 
@@ -117,7 +122,7 @@ export function getInstrumentFluidicsArticles(locale: TechnicalArticleLocale): T
     ...item.copy.metadata, summary: item.copy.deck, date: item.date,
     // Detail pages add this guide explicitly. Sampling-probe filters also use the category relation.
     relationKeys: item.slug === samplingProbeSelectionSlug && locale !== "zh-CN" ? [] : [...new Set(relationKeys(item))],
-    relationPriority: 150,
+    relationPriority: item.slug === couplingSealLifeSlug ? 160 : 150,
     content: [
       { title: "", content: item.copy.leadBlocks.map(blockText).join("\n\n") },
       ...item.copy.sections.map(section => ({ title: section.title, content: section.blocks.map(blockText).join("\n\n") })),
@@ -188,7 +193,7 @@ export function getInstrumentFluidicsArticle(slug: string, locale: TechnicalArti
       : [...fittings, ...pumps, ...probes];
   const sidebarProducts = isVirtualLeaksArticle
     ? products.filter((_, index) => index === 0 || index === 2).map(product => ({ ...product, imageFill: true }))
-    : products.slice(0, 2);
+    : products.slice(0, 2).map(product => article.slug === couplingSealLifeSlug ? { ...product, imageFill: true } : product);
   if (article.slug === tubingAssemblyConfiguratorSlug) {
     const card = getTubingAssemblySelectionContent(locale).cards.find(
       product => product.productId === "tubing-assembly-retaining-ring-black-ptfe",
@@ -204,12 +209,13 @@ export function getInstrumentFluidicsArticle(slug: string, locale: TechnicalArti
       };
     }
   }
+  const copy: DiaphragmPumpEngineeringArticleCopy = article.copy;
   return { ...article, products, sidebarProducts, footerProducts: products,
     subject: { about: [article.copy.metadata.title], mentions: isVirtualLeaksArticle
       ? virtualLeaksMentions[locale]
       : "assemblyMaterials" in article ? ["FEP", assemblyText("管组件", locale), assemblyText("选型图纸", locale)]
         : "probeIds" in article ? samplingProbeMentions[locale]
         : article.series ? article.series.toUpperCase().split(",") : pumpMentions[locale] },
-    navigation: article.copy.sections.map((section, index) => ({ id: article.anchors[index], label: section.title })),
+    navigation: copy.sections.map((section, index) => ({ id: article.anchors[index], label: article.slug === couplingSealLifeSlug ? section.tocLabel ?? section.title : section.title })),
   };
 }

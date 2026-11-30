@@ -1,0 +1,161 @@
+{
+  "title": "Quick Disconnect Coupling Cycle Life and Sealing: O-Ring Materials, Wear and Leak Testing",
+  "seoTitle": "Quick Disconnect Coupling Cycle Life and Leak Testing",
+  "description": "See how repeated connections wear O-rings, select seal materials for the operating fluid, and distinguish residual spillage, pressure decay, air ingress and leakage.",
+  "coverAlt": "Three FOREACH quick disconnect couplings in different sizes and shapes",
+  "deck": "Evaluate quick disconnect coupling cycle life by counting how many connection and disconnection cycles a complete mating pair can undergo while meeting a defined leakage criterion under specified conditions. Distinguish residual spillage on disconnect, temperature-related pressure decay and air ingress on the suction side. After selecting the O-ring material, expose the assembly to the actual fluids, cleaning process and connection cycles, then retest the seal.",
+  "sections": {
+    "leak-signs": {
+      "title": "How can you tell whether a quick disconnect coupling is leaking?",
+      "tocLabel": "Recognizing leakage",
+      "paragraphs": [
+        "On disconnection, each valved half closes its own passage. Liquid trapped between the halves can still drip out, even with shutoff valves on both sides. Measure the immediate spillage separately and check for continuing leakage at the valve or connection.",
+        "Cooling, deformation of soft tubing and dissolved gas coming out of solution can all change the pressure trace in an isolated line. A pump suction line can draw air through a mating interface under vacuum. Bubbles and dispensing errors can therefore occur even if a positive-pressure test shows no external leak.",
+        "For persistent seepage or air ingress, depressurize and inspect the O-ring for scratches, cuts, flattening, tackiness or hardening. Look for wear, deposits or debris on the mating surfaces and particles on the valve seat. A change in connection force is a reason to inspect."
+      ]
+    },
+    "cycle-wear": {
+      "title": "How do repeated connections wear a coupling O-ring?",
+      "tocLabel": "Cycle wear",
+      "paragraphs": [
+        "The O-ring on the male insert compresses as it enters the female body and slides along the mating surface. Once seated, contact pressure provides the seal. On disconnection the ring slides back out and recovers. Each cycle causes friction, with wear depending on fit, fluid and service conditions.",
+        "Particles, tubing cuttings and salt crystals can score the sealing surfaces. Angled insertion, misalignment or hose tension loads the ring unevenly. Process fluid and cleaning agents can cause swelling or hardening. Heat and sustained compression can increase compression set. Scoring and poor recovery reduce the sealing margin, so seepage or air ingress may precede visible drops.",
+        "Check actual temperature, cleaning agents, pressure spikes and side load from tubing. The working pressure rating of a valved coupling applies to the connected assembly under specified conditions. Isolate the line and release trapped pressure before connecting or disconnecting unless the exact model and conditions explicitly permit operation under pressure."
+      ]
+    },
+    "seal-materials": {
+      "title": "How do you choose NBR, EPDM or FKM for a coupling O-ring?",
+      "tocLabel": "O-ring selection",
+      "paragraphs": [
+        "Start with fluid compatibility, recording concentration, temperature and contact time. Next check the assembly temperature rating and how the line will be cleaned or sterilized. Then compare replacement intervals, maintenance costs and lead time. Verify the actual chlorine, alcohol, steam and hot-water cycles.",
+        "Standard Q20 and Q40 POM bodies use NBR, and standard PP bodies use EPDM. Confirm FKM availability for the exact model. VMQ, PTFE-encapsulated or modified seals and FFKM are comparison options outside the current standard configurations. If switching to FKM, recheck the pressure and temperature for the complete mating pair.",
+        "Compression set, wear and recovery depend on the compound, hardness, fluid, temperature and exposure time. Screen by material family and verify chemical compatibility and cycling on the actual assembly."
+      ]
+    },
+    "leak-testing": {
+      "title": "How do you set a pass criterion for a quick disconnect leak test?",
+      "tocLabel": "Leak tests and criteria",
+      "paragraphs": [
+        "Define the test state (connected, disconnected or under suction), fluid, pressure or vacuum, temperature, stabilization time, observation period and allowable leakage before choosing a method. A pressure drop of no more than 0.05 bar in 1 hour after stabilization is an example. Use the project’s specified limit.",
+        "Log temperature during pressure decay testing and allow the assembly to stabilize. For the suction side, run a vacuum hold or monitor ongoing air ingress at a representative vacuum. For cycle life, test a new pair as a baseline, count one connection plus one disconnection as one cycle and retest joint and shutoff sealing at scheduled intervals. Record spillage and changes in connection force separately. Use the cycle count at which the pair meets the agreed criteria to evaluate the assembly."
+      ]
+    },
+    "maintenance": {
+      "title": "What should you reinspect after coupling assembly or cleaning?",
+      "tocLabel": "Assembly and cleaning checks",
+      "paragraphs": [
+        "Before assembly, check for missing or damaged O-rings, remove debris from mating surfaces and verify that tubing is cut square and seated to the specified position. Check valved halves for particles at the port. After mating, visually confirm the seating line and lock, then run a leak test even if the latch clicks.",
+        "After cleaning or sterilization, look for swelling, hardening or slow recovery and repeat the original leak test. The Q20 and Q40 PP + EPDM assemblies have an upper temperature limit of 71 °C. The POM + NBR assemblies have a limit of 82 °C. Lowering pressure does not make cleaning above the assembly’s temperature limit acceptable."
+      ]
+    },
+    "series-selection": {
+      "title": "How do you shortlist Q20, Q40 and Q60 quick disconnect couplings?",
+      "tocLabel": "Q20, Q40 and Q60 selection",
+      "paragraphs": [
+        "Screen by nominal flow size, tubing ID and maintenance task. Then check mating halves, valve configuration, mounting and wetted materials. The working pressures in the table are reference upper limits for the listed standard assemblies. Check the permitted pressure at the actual temperature and the limits of the tubing and end fittings.",
+        "Record both part numbers, process fluid and cleaner, pressure spikes, expected connection frequency and allowable leakage. Test a new pair and retest it after cycling before setting a maintenance interval."
+      ]
+    }
+  },
+  "materialTable": {
+    "headers": [
+      "Seal material",
+      "Initial fluid screening",
+      "Assembly and validation"
+    ],
+    "rows": [
+      [
+        "NBR (nitrile rubber)",
+        "Screen for mineral oils and greases. Verify ketones, esters, aromatics and strong oxidizers.",
+        "Standard Q20/Q40 POM assembly: −40 to 82 °C. Inspect recovery and wear after cleaning."
+      ],
+      [
+        "EPDM",
+        "Screen for water and some aqueous acids and bases. Check mineral oils, greases and chlorinated cleaners separately.",
+        "Standard Q20/Q40 PP assembly: −20 to 71 °C. Water or steam compatibility of the elastomer does not establish the assembly rating."
+      ],
+      [
+        "FKM (fluoroelastomer)",
+        "Screen for certain oils, acids and solvents. Verify ketones, esters, amines, alkalis, hot water and steam by compound.",
+        "Custom on selected models. Verify pair pressure, temperature and wear during dry cycling."
+      ],
+      [
+        "VMQ (silicone rubber)",
+        "Broad temperature range. Verify oils, solvents and mechanical strength by formulation.",
+        "No standard configuration. Check soft compounds for cuts and tearing."
+      ],
+      [
+        "PTFE-encapsulated or modified seal",
+        "Screen for corrosive fluids and verify the jacket or modified material.",
+        "No standard configuration. Check cold flow, recovery and sealing after repeated sliding."
+      ],
+      [
+        "FFKM (perfluoroelastomer)",
+        "Screen for aggressive fluids and verify compatibility by compound.",
+        "No standard configuration. Check assembly pressure and temperature, wear and maintenance cost."
+      ]
+    ]
+  },
+  "testTable": {
+    "headers": [
+      "Method",
+      "Application and criterion",
+      "Potential interference"
+    ],
+    "rows": [
+      [
+        "Pressure decay",
+        "Isolate the line and compare pressure loss over the specified period after stabilization.",
+        "Temperature, tubing deformation, gas release and system volume."
+      ],
+      [
+        "Bubble or immersion test",
+        "Locate outward gas leaks by observing continuous bubble formation over a defined period.",
+        "Trapped bubbles can affect readings. Test suction-side air ingress separately."
+      ],
+      [
+        "Flow, liquid level or weighing",
+        "For assemblies or circuits that cannot hold pressure. Use limits such as mL/h or g/h.",
+        "Evaporation, condensation, pump backflow and reading errors."
+      ],
+      [
+        "Helium mass spectrometry",
+        "Check small leaks against the specified tracer gas leak rate in Pa·m³/s.",
+        "Outgassing, blind cavities and trapped volumes between seals."
+      ]
+    ]
+  },
+  "seriesTable": {
+    "headers": [
+      "Series",
+      "Nominal flow size",
+      "Tubing ID",
+      "Standard body + seal",
+      "Working pressure",
+      "Initial application"
+    ],
+    "uses": [
+      "Low-flow reagent and wash lines with frequent bottle changes",
+      "Liquid supply, waste and removable modules",
+      "Recirculation or waste. Check the 4.2 bar limit"
+    ]
+  },
+  "cta": {
+    "title": "Review the coupling pair and test conditions",
+    "description": "Share both part numbers, process fluid and cleaner, temperature, pressure and target duty cycles so we can review samples and leak test conditions.",
+    "contactLabel": "Contact engineering",
+    "productsLabel": "Browse quick disconnect couplings"
+  },
+  "links": {
+    "overview": "Coupling mating and shutoff configurations",
+    "pressure": "Coupling working pressure and pressure release (in Chinese)",
+    "compatibility": "Material compatibility lookup",
+    "leaks": "Virtual leak causes and diagnosis",
+    "assembly": "Tubing assembly configuration and 2D drawings",
+    "replacement": "Q20 compatible model lookup",
+    "q20": "Q2002-PNV-SACN coupling with POM + NBR",
+    "q40": "Q4006-PNV-SPPE coupling with PP + EPDM",
+    "q60": "Q6008-PNV-SPPE coupling with PP + EPDM",
+    "handbook": "Parker O-Ring Handbook"
+  }
+}

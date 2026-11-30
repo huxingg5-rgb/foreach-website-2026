@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getBarbedFittingRelatedProducts } from "@/data/resources/technical-articles/what-is-a-barbed-fitting.zh";
 import { getFittingAssemblyLinks, withFittingArticleLinks } from "@/data/resources/technical-articles/fitting-article-relations";
 import { getTubingAssemblySelectionContent } from "@/data/products/tubing-assemblies/localized";
+import { couplingSealLifeSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getInstrumentFluidicsArticle } from "@/data/resources/technical-articles/instrument-fluidics-articles.article";
 import { getPumpDiagnosticsArticleCopy } from "@/data/resources/technical-articles/pump-diagnostics-articles.article";
 import { getPumpApplicationChildArticles, isPumpApplicationArticleSlug } from "@/data/resources/technical-articles/pump-application-articles.article";
@@ -89,7 +90,12 @@ export default function HindiEngineeringArticleDetail({
   let assemblyContent: ReturnType<typeof getTubingAssemblySelectionContent> | undefined;
   const getAssemblies = () => (assemblyContent ??= getTubingAssemblySelectionContent("hi"));
   const localizeCard = (item: Parameters<typeof localizeProduct>[0]) =>
-    localizeProduct(item, item.href.includes("/products/tubing-assemblies/") ? getAssemblies() : undefined);
+    localizeProduct(
+      article.slug === couplingSealLifeSlug
+        ? { ...item, imageAlt: `FOREACH ${item.title} क्विक-डिस्कनेक्ट कपलिंग` }
+        : item,
+      item.href.includes("/products/tubing-assemblies/") ? getAssemblies() : undefined,
+    );
   const barbed = article.slug === "what-is-a-barbed-fitting";
   const luer = article.slug === "what-is-a-luer-fitting";
   const sidebarSource = selection?.sidebarProducts ?? (selection?.family === "instrument" ? getInstrumentFluidicsArticle(article.slug, "en")?.sidebarProducts : undefined)

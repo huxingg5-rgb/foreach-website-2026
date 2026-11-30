@@ -1346,6 +1346,7 @@ export const hindiLocalizedDraftPaths = new Set<string>([
   "/resources/technical-articles/pvc-tubing-cleaning-fluid-compatibility/",
   "/resources/technical-articles/pvc-tubing-pressure-rating-pull-off-force/",
   "/resources/technical-articles/quick-disconnect-coupling-flow-pressure-drop/",
+  "/resources/technical-articles/quick-disconnect-coupling-seal-life/",
   "/resources/technical-articles/rotary-valve-selection-guide/",
   "/resources/technical-articles/rotary-valve-wetted-materials-selection/",
   "/resources/technical-articles/rpl-valveless-metering-pump-selection-guide/",

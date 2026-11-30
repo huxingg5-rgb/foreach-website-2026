@@ -1,0 +1,161 @@
+{
+  "title": "Vida útil y estanqueidad de los acoplamientos rápidos: juntas tóricas, desgaste y pruebas de fugas",
+  "seoTitle": "Acoplamientos rápidos: ciclos de conexión y pruebas de fugas",
+  "description": "Cómo elegir la junta tórica, reconocer el desgaste por conexión y desconexión y distinguir el derrame residual, la caída de presión y la entrada de aire.",
+  "coverAlt": "Tres acoplamientos rápidos FOREACH de diferentes tamaños y geometrías",
+  "deck": "La vida útil de un acoplamiento rápido se evalúa contando los ciclos durante los que la pareja completa cumple el criterio de fuga en las condiciones especificadas. Distinga el líquido residual al desconectar, la caída de presión por temperatura y la entrada de aire en aspiración. Una vez elegido el material de la junta, valide el conjunto con los fluidos, la limpieza y los ciclos reales.",
+  "sections": {
+    "leak-signs": {
+      "title": "¿Cómo saber si un acoplamiento rápido tiene una fuga?",
+      "tocLabel": "Cómo reconocer una fuga",
+      "paragraphs": [
+        "Al separar el acoplamiento, cada mitad con válvula obtura su propio paso. Puede salir líquido atrapado entre las mitades aunque las dos lleven válvula. Mida ese derrame inmediato y observe si continúa saliendo líquido por la válvula o la unión.",
+        "El enfriamiento, la deformación del tubo flexible y la liberación de gas disuelto pueden modificar la curva de presión de un tramo aislado. En aspiración puede entrar aire por la unión bajo vacío. Es posible observar burbujas o errores de dosificación aunque la prueba de fugas al exterior con presión positiva sea satisfactoria.",
+        "Ante rezume persistente o entrada de aire, despresurice y revise si la junta presenta arañazos, cortes, aplanamiento, pegajosidad o endurecimiento. Examine las superficies de contacto y el asiento de la válvula para detectar desgaste, depósitos o partículas. Un cambio en la fuerza de conexión justifica inspeccionar la unión."
+      ]
+    },
+    "cycle-wear": {
+      "title": "¿Cómo se desgasta la junta tórica al conectar y desconectar un acoplamiento rápido?",
+      "tocLabel": "Desgaste por ciclos",
+      "paragraphs": [
+        "La junta de la mitad macho se comprime al entrar en el cuerpo hembra y se desliza por la superficie de contacto. Al quedar asentada, la presión de contacto mantiene la estanqueidad. Al separar las mitades, la junta vuelve a deslizarse y recupera su forma. El desgaste por fricción depende del ajuste, el fluido y las condiciones de servicio.",
+        "Las partículas, los restos de corte del tubo y los cristales de sal pueden rayar la superficie. La inserción oblicua, la desalineación y la tracción de la manguera cargan la junta de forma desigual. Los fluidos y los limpiadores pueden hincharla o endurecerla. El calor y la compresión prolongada pueden aumentar la deformación permanente por compresión. El rezume o la entrada de aire pueden aparecer antes de que se vean gotas.",
+        "Revise la temperatura, los limpiadores, los picos de presión y las cargas laterales. La presión de trabajo se refiere al conjunto acoplado en las condiciones especificadas. Aísle el circuito y descargue la presión residual antes de conectar o desconectar, salvo autorización expresa para el modelo y las condiciones concretas."
+      ]
+    },
+    "seal-materials": {
+      "title": "¿Cómo elegir una junta tórica NBR, EPDM o FKM para un acoplamiento rápido?",
+      "tocLabel": "Selección de la junta",
+      "paragraphs": [
+        "Compruebe primero la compatibilidad con los fluidos, su concentración, temperatura y tiempo de contacto. Revise luego los límites térmicos del conjunto y el procedimiento de limpieza o esterilización. Compare por último los intervalos de recambio, el coste de mantenimiento y el plazo de entrega. Verifique las condiciones reales de los ciclos con cloro, alcohol, vapor o agua caliente.",
+        "En las versiones estándar Q20 y Q40, el cuerpo de POM utiliza NBR y el de PP utiliza EPDM. Confirme si el modelo admite FKM. VMQ, las juntas encapsuladas en PTFE o modificadas y FFKM quedan fuera de las configuraciones estándar. Si se cambia a FKM, vuelva a comprobar la presión y la temperatura admisibles de la pareja.",
+        "La deformación permanente, el desgaste y la recuperación elástica dependen del compuesto, la dureza, el fluido, la temperatura y el tiempo. Utilice la familia del material para la selección inicial y valide la compatibilidad y los ciclos con el conjunto real."
+      ]
+    },
+    "leak-testing": {
+      "title": "¿Qué criterio debe cumplir una prueba de fugas de un acoplamiento rápido?",
+      "tocLabel": "Ensayos y criterios de fuga",
+      "paragraphs": [
+        "Defina el estado (conectado, desconectado o en aspiración), el fluido, la presión o el vacío, la temperatura, el tiempo de estabilización, el intervalo de observación y la fuga admisible. Una pérdida de presión de hasta 0,05 bar en 1 hora tras la estabilización es un ejemplo. Aplique el límite del proyecto.",
+        "Registre la temperatura durante el ensayo por caída de presión. En aspiración, pruebe el mantenimiento del vacío u observe la entrada continua de aire con un vacío representativo. Ensaye una pareja nueva como referencia. Cuente una conexión y una desconexión como un ciclo y vuelva a comprobar la unión y el cierre de las válvulas en los intervalos previstos. Registre por separado el derrame y los cambios de fuerza. Evalúe la pareja por el número de ciclos en que cumple los criterios acordados."
+      ]
+    },
+    "maintenance": {
+      "title": "¿Qué comprobar después de montar o limpiar un acoplamiento rápido?",
+      "tocLabel": "Montaje y limpieza",
+      "paragraphs": [
+        "Antes del montaje, compruebe que las juntas estén presentes e intactas. Limpie las superficies de contacto y confirme que el tubo esté cortado a escuadra y montado hasta la posición indicada. Revise si hay partículas en las válvulas. Verifique visualmente el asiento y el bloqueo y realice una prueba de fugas aunque se oiga el clic.",
+        "Después de limpiar o esterilizar, busque hinchamiento, endurecimiento o recuperación lenta y repita la prueba inicial. El límite superior de Q20 y Q40 es de 71 °C para PP + EPDM y de 82 °C para POM + NBR. Reducir la presión no permite superar el límite térmico del conjunto durante la limpieza."
+      ]
+    },
+    "series-selection": {
+      "title": "¿Cómo hacer una primera selección entre los acoplamientos rápidos Q20, Q40 y Q60?",
+      "tocLabel": "Selección de Q20, Q40 y Q60",
+      "paragraphs": [
+        "Seleccione por paso nominal, diámetro interior del tubo y tarea de mantenimiento. Compruebe la pareja de conexión, las válvulas, el montaje y los materiales en contacto con el fluido. Las presiones son límites de referencia de las configuraciones de la tabla. Compruebe la presión admisible a la temperatura real y los límites del tubo y de las terminaciones.",
+        "Anote las dos referencias, los fluidos y limpiadores, los picos de presión, la frecuencia de conexión y la fuga admisible. Pruebe el conjunto nuevo y después de los ciclos antes de fijar el intervalo de mantenimiento."
+      ]
+    }
+  },
+  "materialTable": {
+    "headers": [
+      "Material de la junta",
+      "Compatibilidad inicial",
+      "Conjunto y validación"
+    ],
+    "rows": [
+      [
+        "NBR (caucho nitrílico)",
+        "Considere aceites minerales y grasas. Verifique cetonas, ésteres, aromáticos y oxidantes fuertes.",
+        "POM estándar Q20/Q40: de −40 a 82 °C. Compruebe recuperación y desgaste tras la limpieza."
+      ],
+      [
+        "EPDM",
+        "Considere agua y algunos ácidos y bases acuosos. Verifique aceites minerales, grasas y limpiadores clorados.",
+        "PP estándar Q20/Q40: de −20 a 71 °C. La compatibilidad del elastómero con agua o vapor no determina el límite del conjunto."
+      ],
+      [
+        "FKM (fluoroelastómero)",
+        "Considere ciertos aceites, ácidos y disolventes. Verifique cetonas, ésteres, aminas, álcalis, agua caliente y vapor según el compuesto.",
+        "Opcional en algunos modelos. Compruebe presión, temperatura y desgaste en ciclos en seco."
+      ],
+      [
+        "VMQ (caucho de silicona)",
+        "Amplio intervalo térmico. Verifique aceites, disolventes y resistencia mecánica según la formulación.",
+        "Sin configuración estándar. Busque cortes y desgarros en compuestos blandos."
+      ],
+      [
+        "Junta encapsulada en PTFE o modificada",
+        "Considere fluidos corrosivos y compruebe la cubierta o el material modificado.",
+        "Sin configuración estándar. Valide la fluencia en frío, la recuperación y la estanqueidad tras deslizamientos repetidos."
+      ],
+      [
+        "FFKM (perfluoroelastómero)",
+        "Considere fluidos agresivos y compruebe la compatibilidad del compuesto.",
+        "Sin configuración estándar. Revise temperatura, presión, desgaste y coste de mantenimiento."
+      ]
+    ]
+  },
+  "testTable": {
+    "headers": [
+      "Método",
+      "Aplicación y criterio",
+      "Factores que afectan al resultado"
+    ],
+    "rows": [
+      [
+        "Caída de presión",
+        "Aísle el tramo y compare la pérdida de presión tras estabilizarlo, durante el tiempo especificado.",
+        "Temperatura, deformación del tubo, desgasificación y volumen del circuito."
+      ],
+      [
+        "Burbujas o inmersión",
+        "Localice fugas de gas al exterior observando si se forman burbujas de forma continua.",
+        "Las burbujas atrapadas pueden interferir. Compruebe por separado la entrada de aire en aspiración."
+      ],
+      [
+        "Caudal, nivel o pesaje",
+        "Para equipos o circuitos que no puedan mantener presión. Use límites en mL/h o g/h.",
+        "Evaporación, condensación, retorno por la bomba y error de lectura."
+      ],
+      [
+        "Espectrometría de masas con helio",
+        "Compare fugas pequeñas con la tasa permitida de gas trazador en Pa·m³/s.",
+        "Desgasificación de materiales, cavidades ciegas y volúmenes entre juntas."
+      ]
+    ]
+  },
+  "seriesTable": {
+    "headers": [
+      "Serie",
+      "Paso nominal",
+      "Diámetro interior del tubo",
+      "Cuerpo y junta estándar",
+      "Presión de trabajo",
+      "Aplicación inicial"
+    ],
+    "uses": [
+      "Reactivos y lavado a bajo caudal, con cambios frecuentes de botella",
+      "Alimentación, residuos y módulos desmontables",
+      "Recirculación o residuos. Compruebe el límite de 4,2 bar"
+    ]
+  },
+  "cta": {
+    "title": "Revise la pareja y las condiciones de ensayo",
+    "description": "Envíe las dos referencias, los fluidos y limpiadores, la temperatura, la presión y los ciclos previstos para revisar las muestras y la prueba de estanqueidad.",
+    "contactLabel": "Contactar con ingeniería",
+    "productsLabel": "Ver acoplamientos rápidos"
+  },
+  "links": {
+    "overview": "Emparejamiento y válvulas de cierre",
+    "pressure": "Presión de trabajo y descarga de presión (en chino)",
+    "compatibility": "Consulta de compatibilidad de materiales",
+    "leaks": "Causas y diagnóstico de fugas virtuales",
+    "assembly": "Configuración de tubos y planos 2D",
+    "replacement": "Consulta de modelos compatibles Q20",
+    "q20": "Q2002-PNV-SACN de POM + NBR",
+    "q40": "Q4006-PNV-SPPE de PP + EPDM",
+    "q60": "Q6008-PNV-SPPE de PP + EPDM",
+    "handbook": "Manual de juntas tóricas de Parker (en inglés)"
+  }
+}

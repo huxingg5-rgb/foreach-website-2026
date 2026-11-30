@@ -1,3 +1,5 @@
+import { getCouplingSealLifeCopy } from "@/data/resources/technical-articles/instrument-fluidics/coupling-seal-life-locales";
+import { couplingSealLifeSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getHindiDraftLink } from "@/lib/i18n/draft-languages";
 import { hindiHardTubeRelatedArticles } from "@/data/products/detail/hard-tube-related-articles.hi";
 import { hindiProductDetailText } from "@/data/products/detail/product-detail.hi";
@@ -34,7 +36,10 @@ export default function FittingRelatedResources({
     const data = getRelatedResourcesData({ sourceType: "product", sourceSlug: model?.toLowerCase() ?? productTypeId, relationKeys, locale });
     const articles = data.articles.map(article => {
       const link = getHindiDraftLink(article.href ?? "/en/resources/technical-articles/" + article.slug + "/");
-      const copy = hindiHardTubeRelatedArticles[article.slug];
+      const sealLife = article.slug === couplingSealLifeSlug ? getCouplingSealLifeCopy("hi") : null;
+      const copy = sealLife
+        ? { title: sealLife.metadata.title, summary: sealLife.deck }
+        : hindiHardTubeRelatedArticles[article.slug];
       return { ...article, ...copy, href: link.href, contentLanguage: copy ? "hi" as const : "en" as const, destinationLanguage: link.hrefLang };
     });
     const products = data.products.map(product => {

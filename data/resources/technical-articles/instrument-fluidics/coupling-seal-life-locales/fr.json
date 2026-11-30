@@ -1,0 +1,161 @@
+{
+  "title": "Durée de vie et étanchéité des raccords rapides : joints toriques, usure et essais de fuite",
+  "seoTitle": "Raccords rapides : cycles de connexion et essais d’étanchéité",
+  "description": "Choisir un joint torique, reconnaître son usure et distinguer liquide résiduel, chute de pression, entrée d’air et fuite réelle sur un raccord rapide.",
+  "coverAlt": "Trois raccords rapides FOREACH de tailles et de formes différentes",
+  "deck": "La durée de vie d’un raccord rapide s’évalue par le nombre de cycles pendant lesquels les deux demi-raccords satisfont au critère de fuite dans les conditions définies. Distinguez le liquide résiduel au débranchement, la chute de pression liée à la température et l’entrée d’air à l’aspiration. Validez le joint choisi avec les fluides, les cycles de nettoyage et les manœuvres réelles.",
+  "sections": {
+    "leak-signs": {
+      "title": "Comment savoir si un raccord rapide fuit ?",
+      "tocLabel": "Reconnaître une fuite",
+      "paragraphs": [
+        "Au débranchement, chaque demi-raccord muni d’une valve ferme son propre passage. Du liquide piégé entre les deux parties peut s’écouler même en présence de deux valves. Mesurez cet écoulement immédiat et vérifiez si la fuite au niveau de la valve ou du raccord persiste.",
+        "Le refroidissement, la déformation du tuyau souple et le dégagement de gaz dissous peuvent modifier la courbe de pression d’un tronçon isolé. En dépression, le raccord à l’aspiration de la pompe peut laisser entrer de l’air. Des bulles ou des écarts de dosage peuvent ainsi survenir malgré un essai sans fuite externe en pression positive.",
+        "En cas de suintement persistant ou d’entrée d’air, dépressurisez et recherchez rayures, entailles, aplatissement, durcissement ou surface collante du joint. Vérifiez l’état des surfaces d’accouplement et la présence de dépôts ou de particules au siège de la valve. Un changement d’effort d’accouplement justifie une inspection."
+      ]
+    },
+    "cycle-wear": {
+      "title": "Comment les connexions répétées usent-elles le joint torique d’un raccord rapide ?",
+      "tocLabel": "Usure au fil des cycles",
+      "paragraphs": [
+        "Le joint de l’embout mâle se comprime à l’entrée dans le corps femelle et glisse sur la surface d’accouplement. Une fois en place, la pression de contact assure l’étanchéité. Au débranchement il glisse en sens inverse et reprend sa forme. L’usure par frottement dépend de l’ajustement, du fluide et des conditions de service.",
+        "Particules, copeaux de tuyau et cristaux de sel peuvent rayer les surfaces. Une insertion oblique, un défaut d’alignement ou une traction sur le tuyau sollicite le joint de façon inégale. Fluides et produits de nettoyage peuvent le faire gonfler ou durcir. La chaleur et une compression prolongée peuvent accroître la déformation rémanente après compression. Suintement ou entrée d’air peuvent précéder les gouttes visibles.",
+        "Vérifiez la température, les nettoyants, les pointes de pression et les efforts latéraux. La pression de service concerne le raccord assemblé dans les conditions spécifiées. Isolez le circuit et évacuez la pression résiduelle avant la manœuvre, sauf autorisation explicite pour le modèle et les conditions concernés."
+      ]
+    },
+    "seal-materials": {
+      "title": "Comment choisir un joint torique NBR, EPDM ou FKM pour un raccord rapide ?",
+      "tocLabel": "Choix du joint torique",
+      "paragraphs": [
+        "Vérifiez d’abord la compatibilité avec les fluides, leur concentration, leur température et la durée de contact. Contrôlez ensuite les limites thermiques de l’ensemble et le mode de nettoyage ou de stérilisation. Comparez enfin fréquence de remplacement, coût de maintenance et délai. Vérifiez les cycles réels au chlore, à l’alcool, à la vapeur et à l’eau chaude.",
+        "Les Q20 et Q40 standard associent le corps POM au NBR et le corps PP à l’EPDM. Vérifiez la disponibilité du FKM selon la référence. Le VMQ, les joints encapsulés en PTFE ou modifiés et le FFKM sont hors des configurations standard. Avec du FKM, vérifiez à nouveau la température et la pression admissibles pour la paire complète.",
+        "Déformation rémanente, usure et récupération élastique varient selon le mélange, la dureté, le fluide, la température et le temps. Utilisez la famille de matériau pour présélectionner, puis validez la compatibilité et l’endurance sur l’assemblage réel."
+      ]
+    },
+    "leak-testing": {
+      "title": "Comment définir le critère d’acceptation d’un essai d’étanchéité de raccord rapide ?",
+      "tocLabel": "Essais et critères",
+      "paragraphs": [
+        "Avant de choisir une méthode, définissez l’état (connecté, déconnecté ou en aspiration), le fluide, la pression ou la dépression, la température, le temps de stabilisation, la durée d’observation et la fuite admise. Une chute de 0,05 bar au maximum en 1 heure après stabilisation est un exemple. Appliquez la limite du projet.",
+        "Enregistrez la température lors de l’essai par chute de pression. Côté aspiration, testez la tenue au vide ou surveillez l’entrée continue d’air sous une dépression représentative. Testez une paire neuve en référence. Comptez un branchement suivi d’un débranchement comme un cycle, puis vérifiez périodiquement l’étanchéité de l’accouplement et l’obturation des valves. Consignez séparément le liquide libéré et l’évolution de l’effort. Retenez le nombre de cycles pour lequel la paire respecte les critères convenus."
+      ]
+    },
+    "maintenance": {
+      "title": "Quels contrôles effectuer après montage ou nettoyage d’un raccord rapide ?",
+      "tocLabel": "Montage et nettoyage",
+      "paragraphs": [
+        "Avant le montage, vérifiez la présence et l’intégrité des joints. Nettoyez les surfaces d’accouplement et assurez-vous que le tuyau est coupé d’équerre et inséré jusqu’à la position prescrite. Recherchez des particules dans les valves. Après raccordement, contrôlez visuellement l’emboîtement et le verrouillage, puis effectuez l’essai de fuite même si le verrou émet un clic.",
+        "Après nettoyage ou stérilisation, vérifiez l’absence de gonflement, de durcissement ou de récupération lente et répétez le même essai. Pour Q20 et Q40, la limite supérieure est de 71 °C en PP + EPDM et de 82 °C en POM + NBR. Une pression plus basse n’autorise pas un nettoyage au-delà de cette limite thermique."
+      ]
+    },
+    "series-selection": {
+      "title": "Comment présélectionner un raccord rapide Q20, Q40 ou Q60 ?",
+      "tocLabel": "Sélection Q20, Q40 et Q60",
+      "paragraphs": [
+        "Présélectionnez par passage nominal, diamètre intérieur du tuyau et opération de maintenance. Vérifiez les deux demi-raccords, les valves, le montage et les matériaux en contact avec le fluide. Les pressions indiquées sont des limites de référence pour les assemblages standard du tableau. Vérifiez la pression admissible à la température réelle ainsi que les limites des tuyaux et des embouts.",
+        "Relevez les deux références, les fluides et nettoyants, les pointes de pression, la fréquence de connexion et la fuite admissible. Testez la paire neuve puis après cyclage avant de fixer l’intervalle de maintenance."
+      ]
+    }
+  },
+  "materialTable": {
+    "headers": [
+      "Matériau du joint",
+      "Présélection selon le fluide",
+      "Assemblage et validation"
+    ],
+    "rows": [
+      [
+        "NBR (caoutchouc nitrile)",
+        "Envisagez les huiles minérales et graisses. Vérifiez cétones, esters, aromatiques et oxydants forts.",
+        "Q20/Q40 standard POM : −40 à 82 °C. Contrôlez récupération et usure après nettoyage."
+      ],
+      [
+        "EPDM",
+        "Envisagez l’eau et certains acides ou bases en solution aqueuse. Vérifiez huiles minérales, graisses et nettoyants chlorés.",
+        "Q20/Q40 standard PP : −20 à 71 °C. La compatibilité du joint avec l’eau ou la vapeur ne fixe pas la limite de l’assemblage."
+      ],
+      [
+        "FKM (fluoroélastomère)",
+        "Envisagez certaines huiles, certains acides et solvants. Vérifiez cétones, esters, amines, alcalis, eau chaude et vapeur selon la formulation.",
+        "Sur demande pour certaines références. Vérifiez pression, température et usure lors de manœuvres à sec."
+      ],
+      [
+        "VMQ (silicone)",
+        "Large plage thermique. Vérifiez huiles, solvants et résistance mécanique selon le mélange.",
+        "Hors standard. Recherchez coupures et déchirures pour les mélanges souples."
+      ],
+      [
+        "Joint encapsulé en PTFE ou modifié",
+        "Envisagez les fluides corrosifs et vérifiez l’enveloppe ou la formulation.",
+        "Hors standard. Vérifiez le fluage à froid, la récupération et l’étanchéité après glissements répétés."
+      ],
+      [
+        "FFKM (perfluoroélastomère)",
+        "Présélection pour fluides agressifs. Vérifiez la compatibilité selon le mélange.",
+        "Hors standard. Vérifiez pression, température, usure et coût de maintenance."
+      ]
+    ]
+  },
+  "testTable": {
+    "headers": [
+      "Méthode",
+      "Usage et critère",
+      "Perturbations possibles"
+    ],
+    "rows": [
+      [
+        "Chute de pression",
+        "Isolez le tronçon et comparez la chute de pression dans le temps après stabilisation.",
+        "Température, déformation des tuyaux, dégazage et volume du circuit."
+      ],
+      [
+        "Bulles ou immersion",
+        "Localisez les fuites de gaz vers l’extérieur par l’observation de bulles continues.",
+        "Les bulles piégées peuvent interférer. Testez séparément l’entrée d’air à l’aspiration."
+      ],
+      [
+        "Débit, niveau ou pesée",
+        "Pour équipements ou circuits ne pouvant pas maintenir la pression. Appliquez des seuils en mL/h ou g/h.",
+        "Évaporation, condensation, reflux par la pompe et erreurs de lecture."
+      ],
+      [
+        "Spectrométrie de masse à l’hélium",
+        "Comparez les microfuites au débit admissible de gaz traceur en Pa·m³/s.",
+        "Dégazage, cavités borgnes et volumes piégés entre joints."
+      ]
+    ]
+  },
+  "seriesTable": {
+    "headers": [
+      "Série",
+      "Passage nominal",
+      "Ø intérieur du tuyau",
+      "Corps et joint standard",
+      "Pression de service",
+      "Usage indicatif"
+    ],
+    "uses": [
+      "Réactif et lavage à faible débit, changements fréquents de flacon",
+      "Alimentation, évacuation et modules démontables",
+      "Recirculation ou évacuation. Vérifiez la limite de 4,2 bar"
+    ]
+  },
+  "cta": {
+    "title": "Vérifiez l’accouplement et les conditions d’essai",
+    "description": "Indiquez les deux références, les fluides et nettoyants, la température, la pression et les cycles visés pour définir les échantillons et les essais.",
+    "contactLabel": "Contacter l’équipe technique",
+    "productsLabel": "Voir les raccords rapides"
+  },
+  "links": {
+    "overview": "Accouplement et configurations d’obturation",
+    "pressure": "Pression de service et dépressurisation (en chinois)",
+    "compatibility": "Compatibilité des matériaux",
+    "leaks": "Causes et diagnostic des fuites virtuelles",
+    "assembly": "Configuration de tuyaux et plans 2D",
+    "replacement": "Références compatibles Q20",
+    "q20": "Raccord Q2002-PNV-SACN en POM + NBR",
+    "q40": "Raccord Q4006-PNV-SPPE en PP + EPDM",
+    "q60": "Raccord Q6008-PNV-SPPE en PP + EPDM",
+    "handbook": "Manuel Parker des joints toriques (en anglais)"
+  }
+}

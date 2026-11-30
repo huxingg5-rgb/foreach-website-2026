@@ -9,6 +9,8 @@ import { FITTING_PUBLISHED_PRODUCTS } from "@/data/products/selection/fitting-pu
 import { controlModuleSelectionProducts } from "@/data/products/selection/control-module-selection.generated";
 import { getControlModulePath } from "@/data/products/selection/control-module-routes";
 import { getTubingAssemblySelectionContent } from "@/data/products/tubing-assemblies/localized";
+import { couplingSealLifeSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { couplingSealLifeVideoId } from "@/data/resources/technical-articles/instrument-fluidics/coupling-seal-life-locales";
 import { getInstrumentFluidicsArticle } from "@/data/resources/technical-articles/instrument-fluidics-articles.article";
 import { getConnectorSelectionArticle } from "@/data/resources/technical-articles/connector-selection-articles.article";
 import { getHardTubeGuideProducts } from "@/data/resources/technical-articles/hard-tube-fittings-related-products";
@@ -143,6 +145,9 @@ export function getArticleFooterResources(article: TechnicalArticleItem, locale:
       isFittingOverviewVideo(video.id));
     data.videos = [...data.videos, ...fittingVideos.filter(video =>
       !data.videos.some(existing => existing.id === video.id))];
+  }
+  if (article.slug === couplingSealLifeSlug) {
+    data.videos = data.videos.filter(video => video.id === couplingSealLifeVideoId);
   }
   return selectArticleResources(data);
 }

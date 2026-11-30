@@ -6,7 +6,7 @@ import { virtualLeaksArticleSlug } from "@/data/resources/technical-articles/ins
 import type { TechnicalArticleItem } from "@/data/resources/technical-articles/technical-articles.types";
 import { getGermanArticleDestination } from "@/lib/i18n/german-article-link";
 import { samplingProbeProductNames } from "@/data/resources/technical-articles/sampling-probe-selection-locales";
-import { samplingProbeSelectionSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { couplingSealLifeSlug, samplingProbeSelectionSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getInstallationGuidePageData } from "@/services/resources/installation-guide/getInstallationGuidePageData";
 import { getArticleFooterResources } from "./getArticleFooterResources";
 import { getArticleRelatedProducts, type ArticleRelatedProduct } from "./getArticleRelatedProducts";
@@ -54,11 +54,14 @@ export function getGermanArticleRelatedResources(article: TechnicalArticleItem):
 } {
   const baseline = getArticleFooterResources(article, "en");
   const translatedVideos = new Map(getInstallationGuidePageData("de").guides.map((guide) => [guide.id, guide]));
-  const virtualLeaks = article.slug === virtualLeaksArticleSlug ? getInstrumentFluidicsArticle(article.slug, "en") : null;
-  const sidebar = virtualLeaks?.sidebarProducts
+  const fittingArticle = article.slug === virtualLeaksArticleSlug || article.slug === couplingSealLifeSlug
+    ? getInstrumentFluidicsArticle(article.slug, "en") : null;
+  const sidebar = fittingArticle?.sidebarProducts
     ?? (article.slug === samplingProbeSelectionSlug ? baseline.products : getArticleRelatedProducts(article, "en"));
   const labels = germanBatchTechnicalArticleDictionaries[article.slug];
-  const localizeProduct = (product: ArticleRelatedProduct) => germanProductCard(product, labels);
+  const localizeProduct = (product: ArticleRelatedProduct) => germanProductCard(
+    article.slug === couplingSealLifeSlug ? { ...product, imageAlt: `FOREACH Schnellverschlusskupplung ${product.title}` } : product, labels,
+  );
   return {
     sidebar: sidebar.map(localizeProduct),
     footer: {

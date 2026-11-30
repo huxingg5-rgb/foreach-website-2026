@@ -1,0 +1,161 @@
+{
+  "title": "Durata e tenuta degli innesti rapidi: materiali degli O-ring, usura e prove di perdita",
+  "seoTitle": "Innesti rapidi: cicli di innesto e prove di tenuta",
+  "description": "Come scegliere l’O-ring e distinguere il liquido residuo, il calo di pressione, l’ingresso d’aria e le perdite negli innesti rapidi.",
+  "coverAlt": "Tre innesti rapidi FOREACH di forme e misure diverse",
+  "deck": "La durata di un innesto rapido si valuta con il numero di cicli durante i quali la coppia di raccordi soddisfa il criterio di perdita nelle condizioni definite. Valutate separatamente il liquido residuo allo sgancio, il calo di pressione dovuto alla temperatura e l’ingresso d’aria in aspirazione. Verificate l’O-ring scelto con i fluidi, i cicli di pulizia e le manovre effettive.",
+  "sections": {
+    "leak-signs": {
+      "title": "Come riconoscere una perdita in un innesto rapido?",
+      "tocLabel": "Riconoscere le perdite",
+      "paragraphs": [
+        "Allo sgancio, la valvola chiude il passaggio della propria metà. Anche con due valvole può fuoriuscire il liquido rimasto tra le metà. Misurate la fuoriuscita iniziale e verificate se dalla valvola o dal raccordo continua a uscire liquido.",
+        "Raffreddamento, deformazione del tubo flessibile e rilascio di gas disciolto possono alterare la curva di pressione del tratto isolato. In aspirazione, la depressione può far entrare aria dal raccordo. Bolle ed errori di dosaggio possono quindi comparire anche dopo una prova senza perdite esterne in pressione positiva.",
+        "In caso di trafilamento persistente o ingresso d’aria, scaricate la pressione. Cercate graffi, tagli, appiattimento, appiccicosità o indurimento dell’O-ring. Controllate usura e depositi sulle superfici e particelle nella sede della valvola. Una variazione della forza di innesto indica che occorre un controllo."
+      ]
+    },
+    "cycle-wear": {
+      "title": "Come si usura l’O-ring di un innesto rapido nei cicli ripetuti?",
+      "tocLabel": "Usura durante i cicli",
+      "paragraphs": [
+        "L’O-ring sul maschio si comprime entrando nel corpo femmina e scorre sulla superficie di accoppiamento. Una volta in sede, la pressione di contatto garantisce la tenuta. Allo sgancio scorre all’indietro e recupera forma. L’usura per attrito dipende da accoppiamento, fluido e condizioni di servizio.",
+        "Particelle, residui di taglio e cristalli di sale possono rigare le superfici. Inserimento obliquo, disallineamento e trazione del tubo caricano l’O-ring in modo disuniforme. Fluidi e detergenti possono provocare rigonfiamento o indurimento. Calore e compressione prolungata possono aumentare la deformazione permanente a compressione. Trafilamenti e ingresso d’aria possono precedere le gocce visibili.",
+        "Controllate temperature, detergenti, picchi di pressione e carichi laterali. La pressione di esercizio riguarda l’innesto collegato nelle condizioni specificate. Isolate il circuito e scaricate la pressione residua prima della manovra, salvo autorizzazione esplicita per il modello e le condizioni specifiche."
+      ]
+    },
+    "seal-materials": {
+      "title": "Come scegliere un O-ring NBR, EPDM o FKM per un innesto rapido?",
+      "tocLabel": "Scelta dell’O-ring",
+      "paragraphs": [
+        "Verificate prima i fluidi, le concentrazioni, la temperatura e il tempo di contatto. Poi controllate i limiti termici del gruppo e il metodo di pulizia o sterilizzazione. Confrontate intervalli di ricambio, costi e tempi di consegna. Verificate i cicli effettivi con cloro, alcol, vapore e acqua calda.",
+        "Nei modelli standard Q20 e Q40 il corpo in POM usa NBR e quello in PP usa EPDM. Verificate la disponibilità di FKM per la referenza specifica. VMQ, guarnizioni incapsulate in PTFE o modificate e FFKM non rientrano nelle configurazioni standard. In caso di passaggio a FKM, ricontrollate pressione e temperatura ammesse per la coppia.",
+        "Deformazione permanente, usura e recupero dipendono da mescola, durezza, fluido, temperatura e durata. Selezionate i candidati per famiglia di materiali e verificate compatibilità e cicli su un gruppo reale."
+      ]
+    },
+    "leak-testing": {
+      "title": "Come si definisce il criterio di accettazione per una prova di tenuta di un innesto rapido?",
+      "tocLabel": "Prove e criteri",
+      "paragraphs": [
+        "Definite lo stato (collegato, scollegato o in aspirazione), il fluido, la pressione o il vuoto, la temperatura, il tempo di stabilizzazione, la durata di osservazione e la perdita ammissibile. Un calo massimo di 0,05 bar in 1 ora dopo la stabilizzazione è un esempio. Applicate il limite del progetto.",
+        "Registrate la temperatura durante la prova per calo di pressione. In aspirazione controllate il mantenimento del vuoto o l’ingresso continuo di aria a una depressione rappresentativa. Provate una coppia nuova come riferimento. Contate un innesto e uno sgancio come un ciclo. Agli intervalli stabiliti, ricontrollate la tenuta del raccordo e delle valvole, registrando separatamente il liquido rilasciato e la forza di innesto. Valutate quanti cicli rispettano i criteri concordati."
+      ]
+    },
+    "maintenance": {
+      "title": "Cosa controllare dopo il montaggio o la pulizia di un innesto rapido?",
+      "tocLabel": "Montaggio e pulizia",
+      "paragraphs": [
+        "Prima dell’assemblaggio verificate che gli O-ring siano presenti e integri. Pulite le superfici e controllate che il tubo sia tagliato perpendicolarmente e inserito fino alla posizione prescritta. Cercate particelle nelle valvole. Dopo l’innesto, verificate visivamente sede e bloccaggio e provate la tenuta anche se si sente lo scatto.",
+        "Dopo pulizia o sterilizzazione controllate rigonfiamento, indurimento e recupero lento, poi ripetete la prova iniziale. Il limite di Q20 e Q40 è di 71 °C con PP + EPDM e di 82 °C con POM + NBR. Una pressione inferiore non compensa il superamento del limite termico del gruppo durante la pulizia."
+      ]
+    },
+    "series-selection": {
+      "title": "Come preselezionare un innesto rapido Q20, Q40 o Q60?",
+      "tocLabel": "Selezione Q20, Q40 e Q60",
+      "paragraphs": [
+        "Partite dal passaggio nominale, dal diametro interno del tubo e dalla manutenzione. Verificate coppia, valvole, montaggio e materiali a contatto con il fluido. Le pressioni in tabella sono limiti di riferimento per le configurazioni standard indicate. Controllate la pressione ammissibile alla temperatura reale e i limiti del tubo e dei terminali.",
+        "Registrate entrambi i codici, fluidi e detergenti, picchi di pressione, frequenza di innesto e perdita ammissibile. Provate la coppia nuova e ripetete il test dopo i cicli prima di fissare l’intervallo di manutenzione."
+      ]
+    }
+  },
+  "materialTable": {
+    "headers": [
+      "Materiale",
+      "Preselezione per fluido",
+      "Gruppo e verifiche"
+    ],
+    "rows": [
+      [
+        "NBR (gomma nitrilica)",
+        "Considerate oli minerali e grassi. Verificate chetoni, esteri, aromatici e forti ossidanti.",
+        "Q20/Q40 standard con POM: da −40 a 82 °C. Controllate recupero e usura dopo la pulizia."
+      ],
+      [
+        "EPDM",
+        "Considerate acqua e alcuni acidi e basi in soluzione acquosa. Verificate a parte oli minerali, grassi e detergenti clorati.",
+        "Q20/Q40 standard con PP: da −20 a 71 °C. La compatibilità con acqua o vapore non fissa il limite del gruppo."
+      ],
+      [
+        "FKM (fluoroelastomero)",
+        "Considerate alcuni oli, acidi e solventi. Verificate chetoni, esteri, ammine, alcali, acqua calda e vapore per mescola.",
+        "Su richiesta per alcuni modelli. Controllate pressione, temperatura e usura durante i cicli a secco."
+      ],
+      [
+        "VMQ (gomma siliconica)",
+        "Ampio intervallo termico. Verificate oli, solventi e resistenza meccanica per mescola.",
+        "Nessuna configurazione standard. Controllate tagli e lacerazioni nelle mescole morbide."
+      ],
+      [
+        "Guarnizione incapsulata in PTFE o modificata",
+        "Considerate i fluidi corrosivi e verificate involucro o materiale modificato.",
+        "Nessuna configurazione standard. Verificate scorrimento a freddo, recupero e tenuta dopo scorrimenti ripetuti."
+      ],
+      [
+        "FFKM (perfluoroelastomero)",
+        "Considerate i fluidi aggressivi e verificate la compatibilità della mescola.",
+        "Nessuna configurazione standard. Controllate pressione, temperatura, usura e costi di manutenzione."
+      ]
+    ]
+  },
+  "testTable": {
+    "headers": [
+      "Metodo",
+      "Applicazione e criterio",
+      "Possibili interferenze"
+    ],
+    "rows": [
+      [
+        "Calo di pressione",
+        "Isolate il tratto e confrontate il calo di pressione nel tempo dopo la stabilizzazione.",
+        "Temperatura, deformazione del tubo, rilascio di gas e volume del circuito."
+      ],
+      [
+        "Bolle o immersione",
+        "Individuate la perdita di gas verso l’esterno osservando la formazione continua di bolle.",
+        "Le bolle intrappolate possono interferire. Provate separatamente l’ingresso d’aria in aspirazione."
+      ],
+      [
+        "Portata, livello o pesata",
+        "Per apparecchi o circuiti che non possono mantenere la pressione. Usate limiti come mL/h o g/h.",
+        "Evaporazione, condensa, riflusso nella pompa ed errori di lettura."
+      ],
+      [
+        "Spettrometria di massa a elio",
+        "Confrontate le microperdite con il tasso di perdita del gas tracciante in Pa·m³/s.",
+        "Degassamento, cavità cieche e volumi intrappolati tra guarnizioni."
+      ]
+    ]
+  },
+  "seriesTable": {
+    "headers": [
+      "Serie",
+      "Passaggio nominale",
+      "Diametro interno del tubo",
+      "Corpo e tenuta standard",
+      "Pressione di esercizio",
+      "Applicazione indicativa"
+    ],
+    "uses": [
+      "Reagenti e lavaggio a bassa portata, cambi frequenti di flacone",
+      "Alimentazione, scarico e moduli smontabili",
+      "Ricircolo o scarico. Verificate il limite di 4,2 bar"
+    ]
+  },
+  "cta": {
+    "title": "Verificate gli innesti e le condizioni di prova",
+    "description": "Indicate i due codici, fluidi e detergenti, temperatura, pressione e cicli previsti per valutare campioni e prova di tenuta.",
+    "contactLabel": "Contattare il team tecnico",
+    "productsLabel": "Vedere gli innesti rapidi"
+  },
+  "links": {
+    "overview": "Accoppiamento e configurazioni delle valvole",
+    "pressure": "Pressione d’esercizio e scarico della pressione (in cinese)",
+    "compatibility": "Compatibilità dei materiali",
+    "leaks": "Cause e diagnosi delle perdite virtuali",
+    "assembly": "Configurazione di gruppi tubo e disegni 2D",
+    "replacement": "Modelli Q20 compatibili",
+    "q20": "Q2002-PNV-SACN in POM + NBR",
+    "q40": "Q4006-PNV-SPPE in PP + EPDM",
+    "q60": "Q6008-PNV-SPPE in PP + EPDM",
+    "handbook": "Manuale Parker degli O-ring (in inglese)"
+  }
+}

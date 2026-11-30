@@ -4,7 +4,7 @@ import { germanGeneralArticleCards } from "@/data/resources/technical-articles/t
 import { germanPumpArticleCards } from "@/data/resources/technical-articles/technical-article-cards.de.pumps";
 import { germanTechnicalArticleSlugs } from "@/data/resources/technical-articles/technical-article-slugs.de";
 import { getGermanTechnicalArticleCopy } from "./getGermanTechnicalArticleCopy";
-import { samplingProbeSelectionSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { couplingSealLifeSlug, samplingProbeSelectionSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import type { EngineeringArticleBlock } from "@/data/resources/technical-articles/diaphragm-pump-engineering-article.types";
 import { pistonPumpCopyToArticle } from "@/data/resources/technical-articles/piston-pump-articles.types";
 import type {
@@ -29,6 +29,10 @@ const cardCopy: Record<string, readonly [title: string, summary: string]> = {
 };
 
 export function getGermanTechnicalArticleCardText(slug: string) {
+  if (slug === couplingSealLifeSlug) {
+    const edition = getGermanTechnicalArticleCopy(slug);
+    if (edition?.kind === "selection") return { title: edition.copy.metadata.title, summary: edition.copy.deck };
+  }
   const copy = cardCopy[slug];
   return copy ? { title: copy[0], summary: copy[1] } : undefined;
 }
@@ -242,7 +246,7 @@ export function getGermanTechnicalArticlesPageData(): GermanTechnicalArticlesPag
         summary: detailedCopy?.summary ?? card?.summary ?? article.summary,
         coverImage: detailedCopy?.coverImage ?? article.coverImage,
         coverAlt: detailedCopy?.coverAlt ?? card?.title ?? article.coverAlt,
-        ...((article.slug === samplingProbeSelectionSlug && edition?.kind === "engineering") || edition?.kind === "cv-kv" || edition?.kind === "dpl30h" || edition?.kind === "dpgl800" || edition?.kind === "standard-diaphragm" ? {
+        ...((article.slug === couplingSealLifeSlug && edition?.kind === "selection") || (article.slug === samplingProbeSelectionSlug && edition?.kind === "engineering") || edition?.kind === "cv-kv" || edition?.kind === "dpl30h" || edition?.kind === "dpgl800" || edition?.kind === "standard-diaphragm" ? {
           seoTitle: edition.copy.metadata.seoTitle,
           seoDescription: edition.copy.metadata.seoDescription,
         } : {}),

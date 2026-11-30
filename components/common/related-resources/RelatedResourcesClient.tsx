@@ -180,6 +180,7 @@ export default function RelatedResourcesClient({
   const showVideos = allRelatedVideos.length > 0;
   const showProducts = featuredProducts.length > 0;
   const showArticles = allRelatedArticles.length > 0;
+  const singleArticle = allRelatedArticles.length === 1;
   const articleHeading = uiLocale !== "it" && uiLocale !== "hi" && allRelatedArticles.some(article => article.destinationLanguage)
     ? germanRelatedArticleText.heading : ui.relatedArticles;
   const translatedCards = uiLocale === "it" || uiLocale === "hi";
@@ -190,6 +191,24 @@ export default function RelatedResourcesClient({
     showProducts ? ui.relatedProducts : null,
     showArticles ? articleHeading : null,
   ].filter((label): label is string => Boolean(label)).join(", ");
+
+  const articleCards = allRelatedArticles.map((article) => (
+    <div key={article.id} className={styles.trackItem} data-related-track-item>
+      <TechnicalArticleCard
+        article={article}
+        href={article.href ?? `${localePrefix}/resources/technical-articles/${article.slug}`}
+        locale={locale}
+        detailText={article.destinationLanguage === "de" ? germanRelatedArticleText.action : ui.viewDetails + (translatedCards && article.destinationLanguage === "en" ? fallbackLabel : "")}
+        detailLang={uiLocale === "de" || translatedCards ? uiLocale : undefined}
+        contentLanguage={article.contentLanguage}
+        destinationLanguage={article.destinationLanguage}
+        showSummary
+        showDate
+        showTags={false}
+        variant="related"
+      />
+    </div>
+  ));
 
   function handleVideoSelect(guide: InstallationGuideCard) {
     setSelectedVideo(guide);
@@ -318,40 +337,24 @@ export default function RelatedResourcesClient({
       ) : null}
 
       {showArticles ? (
-        <section className={styles.section}>
+        <section className={singleArticle ? `${styles.section} ${styles.singleArticleSection}` : styles.section}>
           <div className={styles.headingRow}>
             <h2>{articleHeading}</h2>
           </div>
 
-          <ResourceTrack
-            previousLabel={ui.previous}
-            nextLabel={ui.next}
-            ariaLabel={articleHeading}
-            itemCount={allRelatedArticles.length}
-            trackClassName={styles.articleTrack}
-          >
-            {allRelatedArticles.map((article) => (
-              <div
-                key={article.id}
-                className={styles.trackItem}
-                data-related-track-item
-              >
-                <TechnicalArticleCard
-                  article={article}
-                  href={article.href ?? `${localePrefix}/resources/technical-articles/${article.slug}`}
-                  locale={locale}
-                  detailText={article.destinationLanguage === "de" ? germanRelatedArticleText.action : ui.viewDetails + (translatedCards && article.destinationLanguage === "en" ? fallbackLabel : "")}
-                  detailLang={uiLocale === "de" || translatedCards ? uiLocale : undefined}
-                  contentLanguage={article.contentLanguage}
-                  destinationLanguage={article.destinationLanguage}
-                  showSummary
-                  showDate
-                  showTags={false}
-                  variant="related"
-                />
-              </div>
-            ))}
-          </ResourceTrack>
+          {singleArticle ? (
+            <div className={`${styles.articleTrack} ${styles.singleArticle}`}>{articleCards}</div>
+          ) : (
+            <ResourceTrack
+              previousLabel={ui.previous}
+              nextLabel={ui.next}
+              ariaLabel={articleHeading}
+              itemCount={allRelatedArticles.length}
+              trackClassName={styles.articleTrack}
+            >
+              {articleCards}
+            </ResourceTrack>
+          )}
         </section>
       ) : null}
 
