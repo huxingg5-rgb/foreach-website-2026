@@ -163,6 +163,11 @@ function isVerificationRoute(route) {
   );
 }
 
+function isRedirectedTubingSelectionRoute(route) {
+  // Pages Functions redirects the exported Chinese and English material selection aliases.
+  return /^\/(?:en\/)?products\/tubing\/selection\/(?:pvc|tpu|fep|ptfe|peek|pfa)-tubing\/$/.test(route);
+}
+
 function extractAttributes(tag) {
   const attributes = {};
 
@@ -319,7 +324,8 @@ async function main() {
       !route ||
       isSearchRoute(route) ||
       isSystemRoute(route) ||
-      isVerificationRoute(route)
+      isVerificationRoute(route) ||
+      isRedirectedTubingSelectionRoute(route)
     ) {
       if (route) {
         excludedRoutes.push(route);
