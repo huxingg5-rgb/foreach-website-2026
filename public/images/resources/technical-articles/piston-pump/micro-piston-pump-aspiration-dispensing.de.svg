@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" role="img" aria-labelledby="title desc" lang="de">
+<title id="title">Mikro-Kolbenpumpe: Ansaugen und Dosieren</title><desc id="desc">Durchgezogene Pfeile zeigen den aktiven Flüssigkeitsweg, gestrichelte Linien den abgesperrten Zweig.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#222"/></marker></defs>
+<rect width="960" height="680" fill="#fff"/>
+<g font-family="Arial, Nirmala UI, Noto Sans Devanagari, Malgun Gothic, Noto Sans CJK SC, sans-serif" fill="#222" text-anchor="middle">
+<g fill="none" stroke="#bbb"><rect x="20" y="20" width="920" height="300" rx="4"/><rect x="20" y="340" width="920" height="320" rx="4"/></g>
+<g font-size="30" font-weight="600" text-anchor="start"><text x="48" y="70">01 Ansaugen</text><text x="48" y="390">02 Dosieren</text></g>
+<g fill="#fafafa" stroke="#222" stroke-width="2"><rect x="48" y="128" width="172" height="80"/><rect x="332" y="128" width="164" height="80"/><rect x="620" y="128" width="280" height="80"/><rect x="48" y="448" width="172" height="80"/><rect x="332" y="448" width="164" height="80"/><rect x="620" y="448" width="280" height="80"/><rect x="620" y="562" width="280" height="66"/></g>
+<g font-size="22"><text x="134" y="178" font-size="19">Reagenzquelle</text><text x="414" y="178">Ventile</text><text x="760" y="178">Kolbenpumpe</text><text x="134" y="498" font-size="19">Reagenzquelle</text><text x="414" y="498">Ventile</text><text x="760" y="498">Kolbenpumpe</text><text x="760" y="603">Auffanggefäß</text></g>
+<g fill="none" stroke="#222" stroke-width="3" marker-end="url(#arrow)"><path d="M220 168H320"/><path d="M496 168H608"/><path d="M620 488H508"/><path d="M414 528V595H608"/></g>
+<g font-size="20"><text x="760" y="108">Kolben zurück · Kammer größer</text><text x="760" y="428">Kolben vor · Kammer kleiner</text></g>
+<g fill="none" stroke="#888" stroke-width="2" stroke-dasharray="7 6"><path d="M414 208V270H600"/><path d="M220 488H332"/></g>
+<g stroke="#222" stroke-width="3"><path d="M402 236l24 24m0-24-24 24"/><path d="M264 476l24 24m0-24-24 24"/></g>
+<g font-size="22" fill="#555"><text x="755" y="278">Auslasszweig abgesperrt</text><text x="210" y="575">Reagenzquelle abgesperrt</text></g>
+</g></svg>

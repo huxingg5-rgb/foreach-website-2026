@@ -1,0 +1,572 @@
+{
+  "slug": "micro-plunger-pump-selection",
+  "title": "Micropompa a pistone: principio di funzionamento, accuratezza e scelta",
+  "summary": "Come una micropompa a pistone aspira ed eroga volumi definiti, come scegliere la capacità e distinguere accuratezza e ripetibilità, e come confrontare le configurazioni EA, SM e TM e validare l’intero circuito fluidico.",
+  "seoTitle": "Micropompa a pistone: principio, accuratezza e scelta | FOREACH",
+  "seoDescription": "Scelta di una micropompa a pistone per il dosaggio: funzionamento, calcolo di dose e corsa, accuratezza, materiali a contatto con il liquido, EA/SM/TM, ingombri e validazione.",
+  "date": "2026-06-19",
+  "coverImage": "/images/products/pumps/plunger-pump/ea/selection/ea-pump-materials-configurations-cropped.webp",
+  "coverAlt": "Cinque pompe a pistone FOREACH EA con diverse configurazioni della testata",
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "Una micropompa a pistone modifica il volume della camera mediante il movimento alternativo del pistone e, insieme alle valvole, aspira ed eroga un volume definito. I comandi del motore determinano lo spostamento teorico del pistone. Il volume che raggiunge effettivamente la cuvetta di reazione o il recipiente ricevente dipende anche dal riempimento completo, dalla temporizzazione delle valvole, dalla resistenza al flusso e dal distacco della goccia all’uscita. La scelta richiede quindi di valutare la dose di lavoro reale, l’accuratezza, la ripetibilità e il tempo dell’intero ciclo."
+    },
+    {
+      "type": "paragraph",
+      "text": "Negli strumenti per chimica clinica, immunodosaggi, scienze della vita e automazione di laboratorio, queste pompe possono aggiungere reagenti, trasferire quantità definite di campione, eseguire diluizioni ed erogare soluzioni standard. Partendo da un’attività di dosaggio di reagenti, questo articolo illustra funzionamento, capacità e indicatori prestazionali, per poi spiegare come valutare le configurazioni FOREACH EA, SM e TM e validare il sistema installato."
+    },
+    {
+      "type": "figures",
+      "items": [
+        {
+          "src": "/images/products/pumps/product-types/plunger-pumps/foreach-plunger-pumps-product-type-intro.webp",
+          "alt": "Pompe a pistone delle serie FOREACH EA, SM e TM mostrate insieme",
+          "caption": "Pompe a pistone FOREACH EA, SM e TM. Verificare capacità, raccordi e dimensioni di installazione del modello scelto.",
+          "width": 1200,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "L’articolo riguarda le micropompe a pistone integrate negli strumenti per dosare liquidi. Le pompe a pistone per potenza idraulica, quelle per gas e le pompe principali ad alta pressione per cromatografia liquida hanno strutture e compiti diversi: i relativi criteri di scelta non sono direttamente trasferibili."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Come aspira ed eroga un volume definito una micropompa a pistone?",
+      "tocLabel": "Funzionamento",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Una tipica pompa a pistone azionata da motore comprende motore, trasmissione, pistone, camera di pompaggio e attacchi fluidici. La trasmissione trasforma la rotazione del motore nel moto lineare del pistone. L’arretramento aumenta il volume della camera e crea una differenza di pressione che richiama il liquido; l’avanzamento riduce il volume e lo espelle. Le valvole collegate determinano il percorso di ingresso e quello di mandata."
+        },
+        {
+          "type": "paragraph",
+          "text": "La testata contiene la camera del liquido e gli attacchi, il pistone produce una variazione controllata di volume e la tenuta limita le perdite lungo l’accoppiamento mobile del pistone. Attrito della tenuta, gioco della trasmissione e deformazioni meccaniche possono influire sulla risposta ai piccoli movimenti: occorre quindi verificare sia i materiali a contatto con il liquido sia il comportamento dopo l’inversione. Un sensore di riferimento stabilisce lo zero della corsa. Se serve una retroazione di posizione, confermare l’encoder opzionale adeguato: né il segnale di zero né il completamento del comando motore dimostrano che il volume erogato sia conforme."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "label": "Aspirazione",
+              "text": "Collegare la sorgente del reagente alla camera e isolare il ramo di uscita. Arretrare il pistone per richiamare il reagente nella camera."
+            },
+            {
+              "label": "Commutazione del percorso",
+              "text": "Arrestare il movimento di dosaggio secondo le istruzioni del gruppo pompa-valvole scelto, commutare verso l’uscita prevista e attendere il completamento della manovra della valvola."
+            },
+            {
+              "label": "Erogazione",
+              "text": "Collegare la camera all’ago di dosaggio e isolare la sorgente del reagente. Far avanzare il pistone per erogare il volume impostato nel recipiente ricevente."
+            },
+            {
+              "label": "Riempimento e lavaggio",
+              "text": "Aspirare nuovamente quando la capacità utile residua non è sufficiente. Durante il cambio di reagente o il lavaggio, indirizzare il liquido di risciacquo verso lo scarico previsto."
+            }
+          ]
+        },
+        {
+          "type": "figures",
+          "items": [
+            {
+              "src": "/images/resources/technical-articles/piston-pump/micro-piston-pump-aspiration-dispensing.it.svg",
+              "alt": "In aspirazione le valvole collegano la sorgente del reagente alla camera; in erogazione collegano la camera al recipiente, isolando in ogni fase l’altro ramo",
+              "caption": "Schema funzionale dei percorsi di aspirazione ed erogazione. Non identifica un modello specifico, il tipo di valvola, la numerazione degli attacchi o la struttura interna.",
+              "width": 960,
+              "height": 680
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Con riempimento completo, assenza di perdite e area efficace del pistone costante, il volume teoricamente spostato è il prodotto dell’area efficace per la corsa. Commutazione delle valvole, comprimibilità del liquido, bolle e deformazione dei tubi possono modificare il volume erogato. Il completamento di un comando di movimento non sostituisce la misura del liquido effettivamente dosato."
+        },
+        {
+          "type": "formula",
+          "expression": "V_theoretical = A_effective × Δx",
+          "note": "A_effective è l’area efficace del pistone e Δx lo spostamento di questo movimento. Usando mm² e mm si ottengono mm³, numericamente equivalenti a μL. Area efficace e corsa devono provenire dalla documentazione del modello scelto."
+        },
+        {
+          "type": "paragraph",
+          "text": "Il dosaggio a pistone permette di organizzare aspirazione, erogazione di aliquote e riempimento in un programma ripetibile. Per eseguire il compito completo nello strumento, la pompa deve comunque operare insieme a valvole, tubi, ago di dosaggio e sistema di controllo."
+        }
+      ]
+    },
+    {
+      "title": "Qual è la differenza tra capacità nominale della pompa e volume della singola erogazione?",
+      "tocLabel": "Scelta della capacità",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "La capacità nominale indica normalmente il volume spostato con una corsa completa definita. Il volume della singola erogazione è invece la quantità che deve raggiungere la destinazione in un’operazione. Occorre prima elencare le dosi minima, abituale e massima, poi stabilire quante aliquote siano necessarie dopo una sola aspirazione e il tempo disponibile per riempire nuovamente la pompa. Scegliere la capacità soltanto in base alla dose singola maggiore trascura le prestazioni alle piccole dosi e i tempi dello strumento."
+        },
+        {
+          "type": "notice",
+          "label": "Esempio di frazione di corsa: ",
+          "text": "Supponendo che il volume spostato sia proporzionale alla corsa, un comando di 20 μL utilizza il 20% della corsa completa di una pompa da 100 μL e il 4% di una pompa da 500 μL. Sono frazioni teoriche di corsa, non risultati di errore misurato, e non dimostrano quale modello sia più accurato."
+        },
+        {
+          "type": "paragraph",
+          "text": "Se una piccola dose richiede solo una breve corsa, gioco d’inversione, movimento delle valvole e gocce residue all’uscita possono assumere un peso relativo maggiore. Una capacità più grande può ridurre la frequenza delle aspirazioni, ma la dose minima critica deve comunque essere verificata. L’erogazione di aliquote richiede anche una riserva per adescamento, eliminazione dell’aria ed esigenze del metodo. Dividere la capacità nominale per il volume dell’aliquota non garantisce quindi il numero di aliquote effettivamente disponibili."
+        },
+        {
+          "type": "paragraph",
+          "text": "La pompa a pistone ha una corsa finita; aspirazione, commutazione delle valvole e riempimento richiedono tempo. Per trasferimento continuo, lavaggio rapido o ricircolo può essere necessaria anche una pompa di trasferimento adeguata. Nel dosaggio occorre sommare aspirazione, commutazione, attesa, erogazione e riempimento nel tempo di ciclo complessivo."
+        },
+        {
+          "type": "heading",
+          "text": "Come preselezionare la capacità per otto aliquote consecutive da 20 μL?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Il seguente esempio è un calcolo basato su un compito ipotetico, non una prova di prodotto. Si supponga che un ciclo debba erogare 8 aliquote da 20 μL, per un totale di 160 μL. Si ipotizzi inoltre una riserva di 20 μL dopo ogni riempimento, non disponibile per il dosaggio utile. Tale riserva serve solo a illustrare il calcolo: il valore reale viene definito mediante adescamento, eliminazione dell’aria e validazione del metodo."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Fase di scelta",
+            "Calcolo o verifica nell’esempio",
+            "Valutazione risultante"
+          ],
+          "rows": [
+            [
+              "Calcolare la capacità utile",
+              "Configurazione da 100 μL: 100 − 20 = 80 μL; configurazione da 500 μL: 500 − 20 = 480 μL",
+              "La configurazione da 100 μL fornisce teoricamente 4 aliquote per riempimento; quella da 500 μL copre le 8 aliquote richieste"
+            ],
+            [
+              "Verificare il ciclo completo",
+              "La configurazione da 100 μL richiede almeno 2 riempimenti; quella da 500 μL copre teoricamente il ciclo con 1",
+              "Sommare ogni aspirazione, commutazione, erogazione e attesa per verificare se è ammesso riempire durante la sequenza"
+            ],
+            [
+              "Validare il punto di lavoro critico",
+              "Provare le configurazioni da 100 μL e 500 μL alla dose effettiva di 20 μL",
+              "Confrontare scostamento medio, ripetibilità e aliquote iniziale, intermedia e finale; la frazione di corsa non determina da sola la scelta migliore"
+            ],
+            [
+              "Definire le configurazioni candidate",
+              "Verificare reagente, liquido di lavaggio, attacchi, spazio di montaggio e requisiti dell’azionamento",
+              "Dopo la capacità, confermare materiali e condizioni di integrazione prima di scegliere modello e configurazione"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Per lo stesso compito possono quindi restare candidate sia configurazioni da 100 μL sia da 500 μL: per le prime occorre valutare il tempo di riempimento, per le seconde validare la corsa di dosaggio più breve. Solo una prova alla stessa dose e nello stesso circuito fluidico può stabilire se soddisfino il compito."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/resources/technical-articles/clinical-chemistry-piston-pump-100-250-500-ul-selection/",
+              "prefix": "Per confrontare le capacità: ",
+              "label": "Come scegliere una pompa a pistone da 100, 250 o 500 μL per la chimica clinica",
+              "suffix": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Come distinguere accuratezza, ripetibilità e risoluzione di una pompa a pistone?",
+      "tocLabel": "Indicatori prestazionali",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Le esigenze di precisione devono essere espresse come grandezze misurabili. Lo scostamento del volume medio erogato dal valore obiettivo e la dispersione delle erogazioni ripetute sono aspetti distinti. Il più piccolo spostamento comandabile costituisce un terzo aspetto. I tre indicatori vanno verificati separatamente alla stessa dose di lavoro e nelle stesse condizioni di prova."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Indicatore",
+            "Che cosa descrive",
+            "Uso nella scelta"
+          ],
+          "rows": [
+            [
+              "Accuratezza",
+              "Vicinanza del volume erogato al volume obiettivo",
+              "Verificare scostamento medio, definizione dell’errore e volume impiegato nella prova"
+            ],
+            [
+              "Ripetibilità",
+              "Concordanza delle erogazioni ripetute nelle stesse condizioni",
+              "Valutare deviazione standard o coefficiente di variazione secondo il metodo concordato e registrare il numero di ripetizioni"
+            ],
+            [
+              "Risoluzione",
+              "Incremento teorico di spostamento o volume per comando di controllo",
+              "Calcolare da capacità, corsa utile e modalità di azionamento; non sostituisce le prove con liquido"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Se la corsa completa è comandata a incrementi uguali, dividere la capacità nominale per il numero di comandi corrispondenti permette di stimare l’incremento teorico di volume. Aumentare il microstepping non elimina automaticamente gioco, attrito delle tenute o ritardo del circuito. Inoltre, i risultati a corsa completa non sono estrapolabili a qualsiasi piccola dose: quando sono critici i bassi volumi, occorrono prove al punto di lavoro reale."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/resources/technical-articles/piston-pump-accuracy-repeatability-resolution/",
+              "prefix": "Per definizioni e condizioni di prova: ",
+              "label": "Accuratezza, ripetibilità e risoluzione delle pompe a pistone",
+              "suffix": "."
+            },
+            {
+              "href": "/resources/technical-articles/precision-piston-pump-backlash-compensation/",
+              "prefix": "Per l’inversione del moto: ",
+              "label": "Compensazione del gioco nelle pompe a pistone",
+              "suffix": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Come influiscono reagente, contropressione e tubi sul dosaggio a pistone?",
+      "tocLabel": "Circuito fluidico",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "La stessa corsa del pistone può produrre risultati diversi in circuiti differenti. Un reagente viscoso che attraversa un tubo di aspirazione stretto o lungo può non riempire la camera alla velocità del movimento comandato. Le bolle si comprimono prima, mentre i tubi flessibili possono immagazzinare e rilasciare parte del volume al variare della pressione. Si possono osservare aspirazione incompleta, erogazione ritardata o gocciolamento dopo l’arresto."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Condizione del circuito",
+            "Possibile effetto",
+            "Verifiche e validazione"
+          ],
+          "rows": [
+            [
+              "Viscosità e temperatura",
+              "Variazione dei tempi di riempimento, flusso ed equilibrio della pressione",
+              "Usare il reagente reale per verificare velocità di aspirazione ed erogazione, attese e intervallo di temperatura"
+            ],
+            [
+              "Bolle e tenuta all’ingresso",
+              "Lo spostamento comprime inizialmente il gas oppure l’aria aspirata interrompe la colonna liquida",
+              "Verificare livello, raccordi e condizioni di aspirazione; completare adescamento ed eliminazione dell’aria"
+            ],
+            [
+              "Contropressione e deformabilità dei tubi",
+              "Parte dello spostamento deforma i tubi, modificando risposta all’uscita e gocciolamento",
+              "Misurare con valvole, filtri, lunghezze, diametri interni e ago di dosaggio reali"
+            ],
+            [
+              "Reagente e liquido di lavaggio",
+              "I componenti bagnati possono rigonfiarsi, usurarsi, rilasciare sostanze o accumulare cristalli",
+              "Verificare insieme materiali di testata, pistone, tenute, valvole, raccordi e tubi"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La valutazione dei materiali deve includere concentrazione, temperatura, durata del contatto, lavaggio e conservazione durante l’arresto. Il solo nome del materiale della testata non dimostra la compatibilità dell’intero circuito; un’esposizione breve e cicli prolungati possono avere effetti diversi. Occorre inoltre distinguere contropressione normale, carico in aspirazione e picchi transitori, confrontandoli con i limiti della configurazione scelta."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/resources/technical-articles/piston-pump-head-material-selection/",
+              "prefix": "Approfondimento: ",
+              "label": "Scelta del materiale della testata di una pompa a pistone",
+              "suffix": "."
+            },
+            {
+              "href": "/resources/technical-articles/piston-pump-air-bubbles-dispensing-error/",
+              "prefix": "Vedere anche ",
+              "label": "Bolle d’aria ed errori di dosaggio delle pompe a pistone",
+              "suffix": "."
+            },
+            {
+              "href": "/resources/technical-articles/piston-pump-viscous-liquid-aspiration-speed/",
+              "prefix": "Per i reagenti viscosi: ",
+              "label": "Velocità di aspirazione e tempo di attesa",
+              "suffix": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Come scegliere le micropompe a pistone EA, SM e TM in base al compito?",
+      "tocLabel": "Scelta della serie",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Le serie FOREACH EA, SM e TM offrono capacità e soluzioni meccaniche differenti. Preselezionare in base a dose reale e tempo di ciclo, poi verificare spazio, attacchi, materiali a contatto con il liquido e controllo. Le denominazioni di precisione, micro e ultracompatta non stabiliscono una graduatoria delle prestazioni."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Serie",
+            "Compiti da valutare prioritariamente",
+            "Verifiche principali"
+          ],
+          "rows": [
+            [
+              "EA pompa a pistone di precisione",
+              "Dosaggio e distribuzione di reagenti con scelta tra diverse capacità",
+              "Corsa di lavoro, materiali, disposizione delle valvole e dimensioni alla capacità scelta"
+            ],
+            [
+              "SM micropompa a pistone",
+              "Circuiti strumentali che richiedono piccole dosi e installazione compatta",
+              "Prestazioni con liquido alla piccola dose critica, attacchi, azionamento e spazio di montaggio"
+            ],
+            [
+              "TM pompa a pistone ultracompatta",
+              "Moduli strumentali con spazio limitato e dosaggio di piccoli volumi",
+              "Dimensioni, capacità, attacchi e requisiti di controllo del modello specifico"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Come confrontare capacità, attacchi e montaggio di tre modelli specifici?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Le seguenti tre configurazioni con testata in PMMA compaiono nelle attuali pagine prodotto in cinese e costituiscono esempi per la preselezione. Non rappresentano l’intera gamma di capacità di ciascuna serie né ne confrontano l’accuratezza. Gli interassi di fissaggio sono in mm: verificare posizione dei fori, profondità delle filettature e ingombri per il modello e la revisione della staffa scelti."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Modello candidato",
+            "Capacità nominale",
+            "Testata e pistone / tenuta",
+            "Attacchi fluidici",
+            "Montaggio"
+          ],
+          "rows": [
+            [
+              "EA-500-PMMA",
+              "500 μL",
+              "Testata in PMMA; ceramica / UHMWPE",
+              "2 × 1/4-28 UNF a sede piana; M6 opzionale",
+              "2 × M3; interasse standard 31.8 mm, staffa larga 42.8 mm"
+            ],
+            [
+              "SM-100-PMMA",
+              "100 μL",
+              "Testata in PMMA; ceramica / UHMWPE",
+              "2 × 1/4-28 UNF a sede piana; M6 opzionale",
+              "4 × M3; interasse 15 × 35 mm"
+            ],
+            [
+              "TM-100-PMMA",
+              "100 μL",
+              "Testata in PMMA; pistone ceramico",
+              "Attacchi 6-40 UNF",
+              "2 × M3; interasse 15 mm, profondità filettatura 3.5 mm"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "I materiali delle tenute delle configurazioni EA e SM seguono le rispettive specifiche. Per TM sono qui riportati solo i materiali confermati di testata e pistone; il materiale della tenuta richiede una verifica separata. La sola pompa richiede anche un driver passo-passo adeguato. Valvole integrate, interfacce di comunicazione e retroazione di posizione dipendono dalla configurazione reale e non si deducono dal nome del modello."
+        },
+        {
+          "type": "heading",
+          "id": "piston-pump-dimension-drawing",
+          "text": "Quali spazi di installazione verificare nel disegno quotato di una pompa a pistone?"
+        },
+        {
+          "type": "paragraph",
+          "text": "L’esempio seguente è il disegno 2D già presente nella pagina prodotto EA-500. Oltre a lunghezza, larghezza e altezza, controllare interassi e forma dei fori, fissaggio, orientamento degli attacchi e spazio per montare i raccordi e far uscire i cavi. Il telaio può contenere il corpo pompa senza lasciare spazio sufficiente per serrare i raccordi, curvare i tubi o sostituire i componenti. Le quote valgono per la configurazione raffigurata; altre capacità, staffe o serie richiedono i rispettivi disegni."
+        },
+        {
+          "type": "figures",
+          "items": [
+            {
+              "src": "/images/resources/technical-articles/piston-pump/ea-500-product-dimension-drawing.webp",
+              "alt": "Disegno quotato della pompa a pistone EA-500 con tre viste, ingombri e quote dei fori di fissaggio, identificato come EA-0500UL",
+              "caption": "Disegno EA-500 già presente nella pagina prodotto, identificativo EA-0500UL, revisione 001. Quote in mm. Il disegno tecnico originale conserva le diciture in cinese.",
+              "width": 2200,
+              "height": 1556
+            }
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/images/resources/technical-articles/piston-pump/ea-500-product-dimension-drawing.webp",
+              "label": "Ingrandisci il disegno quotato"
+            },
+            {
+              "href": "/assets/products/ea/2d-drawings/EA-0500UL.pdf",
+              "label": "Apri il PDF tecnico originale (diciture in cinese)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Per esempio, consultare le pagine EA-500-PMMA, SM-100-PMMA e TM-100-PMMA per verificare struttura e configurazione. La capacità indicata nel modello aiuta a individuare i candidati, ma non consente di confrontare l’accuratezza con liquidi diversi né di estendere materiali, pressione, durata o funzioni di retroazione da una serie all’altra."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/products/pumps/piston-pump/ea-500-pmma/",
+              "label": "EA-500-PMMA"
+            },
+            {
+              "href": "/products/pumps/piston-pump/sm-100-pmma/",
+              "label": "SM-100-PMMA"
+            },
+            {
+              "href": "/products/pumps/piston-pump/tm-100-pmma/",
+              "label": "TM-100-PMMA"
+            },
+            {
+              "href": "/products/pumps/piston-pump/",
+              "label": "Confronta altre configurazioni di pompe a pistone"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Come validare le prestazioni di dosaggio della micropompa a pistone nello strumento?",
+      "tocLabel": "Validazione del sistema",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Validare l’intero circuito formato da pompa, valvole, tubi e uscita. Fissare prima liquido, velocità di aspirazione ed erogazione e sequenza dei movimenti, quindi misurare separatamente le dosi minima, abituale e massima. Se nello strumento cambiano livello, temperatura o contropressione, coprire anche le condizioni limite rilevanti."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "label": "Definire i criteri di accettazione",
+              "text": "Concordare limiti dello scostamento medio, ripetibilità, numero di ripetizioni e metodo di valutazione per ogni dose critica."
+            },
+            {
+              "label": "Stabilire uno stato iniziale uniforme",
+              "text": "Verificare la tenuta all’ingresso, completare adescamento ed eliminazione dell’aria, e registrare livello del reagente, temperatura, tubi e stato dell’ago."
+            },
+            {
+              "label": "Misurare il volume erogato",
+              "text": "Usare un metodo adeguato alla dose e al liquido. La misura gravimetrica richiede di considerare conversione mediante densità, evaporazione e condizioni ambientali."
+            },
+            {
+              "label": "Validare la sequenza completa",
+              "text": "Verificare prima erogazione dopo l’avvio, funzionamento stabile e aliquote iniziale, intermedia e finale dopo una sola aspirazione. Misurare anche il ripristino dopo il riempimento."
+            },
+            {
+              "label": "Ricontrollare il funzionamento prolungato",
+              "text": "Ripetere le misure dopo lavaggi, cambi di liquido e cicli di funzionamento rappresentativi, verificando variazioni di perdite, residui e scostamento di dosaggio."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Come registrare scostamento e ripetibilità alla dose di lavoro?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Per ogni serie di misure annotare modello e configurazione, liquido e temperatura, contropressione o punti di misura della pressione, valvole, tubi e ago, velocità di aspirazione ed erogazione, tempi di commutazione e attesa, numero di ripetizioni e metodo di misura. Usare lo stesso volume obiettivo nelle fasi confrontate e conservare ogni risultato grezzo. Per la gravimetria registrare anche densità e condizioni di conversione."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Fase di prova",
+            "Volume obiettivo / μL",
+            "Singoli volumi erogati / μL",
+            "Scostamento medio / %",
+            "CV / %"
+          ],
+          "rows": [
+            [
+              "Prima erogazione dopo l’avvio",
+              "Inserire il valore richiesto",
+              "Conservare i risultati della prima erogazione di più avvii indipendenti",
+              "Calcolare dopo la misura",
+              "Calcolare dopo la misura"
+            ],
+            [
+              "Dosaggio stabile",
+              "Inserire il valore richiesto",
+              "V1, V2…Vn",
+              "Calcolare dopo la misura",
+              "Calcolare dopo la misura"
+            ],
+            [
+              "Ultima aliquota dopo un riempimento",
+              "Inserire il valore richiesto",
+              "Conservare i risultati dell’ultima aliquota di più cicli",
+              "Calcolare dopo la misura",
+              "Calcolare dopo la misura"
+            ],
+            [
+              "Prima erogazione dopo il riempimento",
+              "Inserire il valore richiesto",
+              "Conservare i risultati della prima erogazione dopo più riempimenti",
+              "Calcolare dopo la misura",
+              "Calcolare dopo la misura"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La tabella è un modello di registrazione, non contiene risultati di prove del prodotto. Lo scostamento medio si calcola come (volume medio erogato − volume obiettivo) ÷ volume obiettivo × 100%, mantenendo il segno. Il coefficiente di variazione CV si calcola come deviazione standard ÷ volume medio erogato × 100%. Numero di ripetizioni, metodo di calcolo della deviazione standard e limiti di accettazione devono essere concordati prima delle prove. Non riunire in un’unica serie risultati relativi a dosi o fasi differenti."
+        },
+        {
+          "type": "paragraph",
+          "text": "Modificare una variabile principale alla volta e conservare i dati grezzi prima e dopo la regolazione. Se compare uno scostamento, distinguere prima uno spostamento del volume medio da un peggioramento della ripetibilità, poi verificare bolle, temporizzazione delle valvole, tubi e condizioni meccaniche. Le specifiche servono per preselezionare i candidati; le prove sul sistema installato stabiliscono se l’intero circuito soddisfa il compito reale."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/resources/technical-articles/piston-pump-dispensing-drift-diagnosis/",
+              "prefix": "Se il volume varia gradualmente durante il funzionamento: ",
+              "label": "Diagnosi della deriva di dosaggio delle pompe a pistone",
+              "suffix": "."
+            },
+            {
+              "href": "/resources/technical-articles/piston-pump-acceleration-deceleration-curves/",
+              "prefix": "Se aumentando la velocità compaiono perdite di passi, vibrazioni o instabilità: ",
+              "label": "Curve di accelerazione e decelerazione degli azionamenti per pompe a pistone",
+              "suffix": "."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "I dati per la scelta devono comprendere intervallo delle dosi di lavoro, sequenza delle aliquote dopo una sola aspirazione, tempo di ciclo, reagente e liquido di lavaggio, condizioni di pressione, tubi, attacchi e dimensioni di installazione. Confrontarli con specifiche, disegni e documentazione di controllo del modello scelto permette di definire una configurazione pronta per la validazione del prototipo."
+        }
+      ]
+    }
+  ],
+  "faq": [],
+  "cta": {
+    "title": "Occorre confermare capacità, materiali o controllo della pompa a pistone?",
+    "description": "Indicare dosi singole minima, abituale e massima, liquido, scostamento ammesso, ripetibilità, contropressione, circuito, tempo di ciclo e spazio di montaggio per valutare le serie EA, SM e TM e la configurazione adeguata.",
+    "contactLabel": "Contatta un tecnico",
+    "productsLabel": "Vedi le pompe a pistone"
+  },
+  "subject": {
+    "about": [
+      "micropompa a pistone",
+      "principio di funzionamento delle pompe a pistone",
+      "scelta della pompa a pistone",
+      "accuratezza del dosaggio di liquidi"
+    ],
+    "mentions": [
+      "FOREACH EA",
+      "FOREACH SM",
+      "FOREACH TM",
+      "capacità nominale",
+      "ripetibilità",
+      "gioco d’inversione",
+      "validazione dell’intero circuito fluidico"
+    ]
+  }
+}

@@ -1,0 +1,572 @@
+{
+  "slug": "micro-plunger-pump-selection",
+  "title": "Microbomba de pistón: principio de funcionamiento, exactitud de dosificación y selección",
+  "summary": "Cómo aspira y dispensa un volumen definido una microbomba de pistón, cómo elegir la capacidad y distinguir la exactitud de la repetibilidad, y cómo comparar las configuraciones EA, SM y TM y validar el circuito completo.",
+  "seoTitle": "Microbomba de pistón: principio, exactitud y selección | FOREACH",
+  "seoDescription": "Seleccione una microbomba de pistón para dosificar líquidos: principio de funcionamiento, cálculos de dosis y carrera, exactitud, materiales en contacto con el líquido, configuraciones EA/SM/TM, dimensiones y validación.",
+  "date": "2026-06-19",
+  "coverImage": "/images/products/pumps/plunger-pump/ea/selection/ea-pump-materials-configurations-cropped.webp",
+  "coverAlt": "Cinco bombas de pistón FOREACH EA con diferentes configuraciones de cabezal",
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "Una microbomba de pistón modifica el volumen de la cámara mediante el movimiento alternativo del pistón y trabaja con válvulas para aspirar y dispensar un volumen definido. Las órdenes del motor determinan el desplazamiento teórico del pistón. El volumen que realmente llega al recipiente de reacción o de recogida también depende del llenado completo, la secuencia de las válvulas, la resistencia al flujo y el desprendimiento de la gota en la salida. Por tanto, la selección exige considerar la dosis de trabajo real, la exactitud, la repetibilidad y el tiempo del ciclo completo."
+    },
+    {
+      "type": "paragraph",
+      "text": "Los instrumentos de bioquímica clínica, inmunoensayo, ciencias de la vida y automatización de laboratorio pueden utilizar estas bombas para añadir reactivos, transferir muestras de forma dosificada, diluir y dispensar soluciones patrón. A partir de una tarea de dosificación de reactivos, este artículo explica el principio de funcionamiento, la capacidad y los indicadores de rendimiento, y después muestra cómo evaluar las configuraciones FOREACH EA, SM y TM y validar el sistema instalado."
+    },
+    {
+      "type": "figures",
+      "items": [
+        {
+          "src": "/images/products/pumps/product-types/plunger-pumps/foreach-plunger-pumps-product-type-intro.webp",
+          "alt": "Bombas de pistón de las series FOREACH EA, SM y TM mostradas juntas",
+          "caption": "Bombas de pistón FOREACH EA, SM y TM. Compruebe la capacidad, los puertos y las dimensiones de instalación del modelo elegido.",
+          "width": 1200,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Este artículo trata las microbombas de pistón integradas en instrumentos para dosificar líquidos. Las bombas de pistón para potencia hidráulica, las bombas de pistón para gases y las bombas principales de alta presión para cromatografía líquida tienen diseños y tareas diferentes; sus criterios de selección no se pueden aplicar directamente."
+    }
+  ],
+  "sections": [
+    {
+      "title": "¿Cómo aspira y dispensa un volumen definido una microbomba de pistón?",
+      "tocLabel": "Funcionamiento",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Una bomba de pistón accionada por motor suele incluir un motor, una transmisión, un pistón, una cámara y puertos para el líquido. La transmisión convierte la rotación del motor en movimiento lineal del pistón. Al retroceder, aumenta el volumen de la cámara y se crea una diferencia de presión que aspira el líquido; al avanzar, se reduce el volumen de la cámara y se expulsa el líquido. Las válvulas conectadas determinan por dónde entra y sale."
+        },
+        {
+          "type": "paragraph",
+          "text": "El cabezal proporciona la cámara para el líquido y los puertos; el pistón produce una variación controlada del volumen y la junta limita las fugas en la zona de contacto con el pistón móvil. La fricción de la junta, la holgura de inversión de la transmisión y la deformación mecánica pueden afectar a la respuesta a movimientos pequeños, por lo que deben comprobarse tanto los materiales en contacto con el líquido como el movimiento después de invertir el sentido. Un sensor de origen establece la referencia de carrera. Si se necesita realimentación de posición, confirme el codificador opcional adecuado; ni una señal de origen ni una orden de motor completada demuestran que el volumen entregado cumpla el requisito."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "label": "Aspiración",
+              "text": "Conecte la fuente de reactivo a la cámara y aísle el ramal de salida. Haga retroceder el pistón para aspirar reactivo a la cámara."
+            },
+            {
+              "label": "Cambio de circuito",
+              "text": "Detenga el movimiento de dosificación según los requisitos del conjunto de bomba y válvulas elegido, cambie a la salida prevista y deje tiempo para que la válvula termine su movimiento."
+            },
+            {
+              "label": "Dosificación",
+              "text": "Conecte la cámara a la aguja dosificadora y aísle la fuente de reactivo. Haga avanzar el pistón para entregar el volumen indicado al recipiente de recogida."
+            },
+            {
+              "label": "Recarga y limpieza",
+              "text": "Vuelva a aspirar cuando la capacidad útil restante sea insuficiente. Al cambiar de reactivo o limpiar, dirija el líquido de enjuague hacia el circuito de residuos especificado."
+            }
+          ]
+        },
+        {
+          "type": "figures",
+          "items": [
+            {
+              "src": "/images/resources/technical-articles/piston-pump/micro-piston-pump-aspiration-dispensing.es.svg",
+              "alt": "Durante la aspiración, la fuente de reactivo se conecta mediante las válvulas a la cámara de la bomba; durante la dosificación, la cámara se conecta al recipiente de recogida y el otro ramal permanece aislado en cada fase",
+              "caption": "Circuitos funcionales de aspiración y dosificación. El esquema no especifica un modelo concreto, un tipo de válvula, la numeración de los puertos ni la estructura interna.",
+              "width": 960,
+              "height": 680
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Con un llenado completo, sin fugas y con un área efectiva del pistón constante, el desplazamiento volumétrico teórico equivale al área efectiva multiplicada por el recorrido. El cambio de válvulas, la compresibilidad del líquido, las burbujas y la deformación de los tubos pueden modificar el volumen entregado. Completar una orden de movimiento no sustituye la medición del líquido dosificado."
+        },
+        {
+          "type": "formula",
+          "expression": "V_theoretical = A_effective × Δx",
+          "note": "A_effective es el área efectiva del pistón y Δx es el recorrido de este movimiento. Con mm² y mm, el resultado es mm³, numéricamente igual a μL. Obtenga el área efectiva y el recorrido de la documentación del modelo elegido."
+        },
+        {
+          "type": "paragraph",
+          "text": "La dosificación por pistón permite organizar la aspiración, la distribución en alícuotas y la recarga en un programa repetible. La bomba debe seguir trabajando con válvulas, tubos, una aguja dosificadora y el sistema de control para realizar la tarea completa de dosificación en el instrumento."
+        }
+      ]
+    },
+    {
+      "title": "¿Qué diferencia hay entre la capacidad nominal de la bomba y el volumen de una dosificación?",
+      "tocLabel": "Capacidad",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "La capacidad nominal suele describir el volumen desplazado durante una carrera completa especificada. El volumen de una dosificación es la cantidad que debe llegar al destino en una operación. Enumere primero las dosis mínima, habitual y máxima y, después, determine cuántas alícuotas se necesitan tras una aspiración y cuánto tiempo se permite para recargar. Elegir la capacidad solo para cubrir la dosis individual más grande deja fuera el rendimiento con dosis pequeñas y los tiempos del instrumento."
+        },
+        {
+          "type": "notice",
+          "label": "Ejemplo de proporción de carrera: ",
+          "text": "Suponiendo que el volumen desplazado sea proporcional a la carrera, una orden de 20 μL utiliza el 20% de la carrera completa de una bomba de 100 μL y el 4% de una de 500 μL. Son fracciones teóricas de carrera, no resultados de error medidos, y no determinan qué modelo es más exacto."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cuando una dosis pequeña utiliza una carrera corta, la holgura de inversión, el movimiento de las válvulas y las gotas residuales en la salida pueden tener un efecto relativo mayor. Una capacidad más grande puede reducir la frecuencia de aspiración, pero hay que seguir comprobando la dosis crítica más pequeña. La distribución en alícuotas también necesita reservar capacidad para el cebado, la purga y los requisitos del método; dividir la capacidad nominal por el volumen de la alícuota no garantiza el número de alícuotas utilizables."
+        },
+        {
+          "type": "paragraph",
+          "text": "Una bomba de pistón tiene una carrera finita, y la aspiración, el cambio de válvulas y la recarga requieren tiempo. La transferencia continua, el lavado rápido o la circulación también pueden requerir una bomba de transferencia adecuada. Para una dosificación volumétrica, incluya la aspiración, el cambio de válvulas, la espera, la descarga y la recarga en el ciclo completo."
+        },
+        {
+          "type": "heading",
+          "text": "¿Cómo preseleccionar la capacidad para ocho alícuotas consecutivas de 20 μL?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Lo siguiente es una tarea supuesta para realizar cálculos, no una prueba de producto. Suponga que un ciclo debe entregar 8 alícuotas de 20 μL, un total de 160 μL. Suponga también que deben quedar reservados 20 μL después de cada llenado y que ese volumen no está disponible para una dosificación efectiva. Esa reserva es ilustrativa; la cantidad real se establece mediante el cebado, la purga y la validación del método."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Paso de selección",
+            "Cálculo o comprobación en este ejemplo",
+            "Decisión resultante"
+          ],
+          "rows": [
+            [
+              "Calcular la capacidad útil",
+              "Configuración de 100 μL: 100 − 20 = 80 μL; configuración de 500 μL: 500 − 20 = 480 μL",
+              "La configuración de 100 μL proporciona teóricamente 4 alícuotas por llenado; la de 500 μL puede cubrir las 8 alícuotas necesarias"
+            ],
+            [
+              "Comprobar el ciclo completo",
+              "La configuración de 100 μL requiere al menos 2 llenados; la de 500 μL puede cubrir teóricamente este ciclo con 1",
+              "Sume todas las aspiraciones, cambios de válvula, dosificaciones y esperas para determinar si se permite recargar durante la secuencia"
+            ],
+            [
+              "Validar el punto de trabajo crítico",
+              "Pruebe las configuraciones de 100 μL y 500 μL con la dosis real de 20 μL",
+              "Compare el sesgo medio, la repetibilidad y las alícuotas iniciales, intermedias y finales; la fracción de carrera por sí sola no determina la mejor elección"
+            ],
+            [
+              "Definir las configuraciones candidatas",
+              "Compruebe el reactivo, el líquido de limpieza, los puertos, el espacio de montaje y los requisitos del accionamiento",
+              "Después de comprobar la capacidad, confirme los materiales y las condiciones de integración antes de elegir el modelo y la configuración"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Por tanto, para una misma tarea pueden mantenerse como candidatas las capacidades de 100 μL y 500 μL: la primera requiere evaluar el tiempo de recarga y la segunda exige validar la carrera de dosificación más corta. Compárelas con la misma dosis y en el mismo circuito para determinar si cumplen la tarea."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "prefix": "Para una comparación más detallada de capacidades, lea ",
+              "label": "Cómo elegir una bomba de pistón de 100, 250 o 500 μL para dosificación en bioquímica clínica",
+              "href": "/resources/technical-articles/clinical-chemistry-piston-pump-100-250-500-ul-selection/",
+              "suffix": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "¿En qué se diferencian la exactitud, la repetibilidad y la resolución de una bomba de pistón?",
+      "tocLabel": "Indicadores",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Los requisitos de precisión deben expresarse mediante magnitudes medibles. Cuánto se desvía el volumen medio entregado del objetivo y cuánto se dispersan los resultados repetidos son dos cuestiones diferentes. El desplazamiento mínimo ordenado es una tercera cuestión. Compruebe las tres con la misma dosis de trabajo y bajo las mismas condiciones de ensayo."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Indicador",
+            "Qué describe",
+            "Cómo utilizarlo para la selección"
+          ],
+          "rows": [
+            [
+              "Exactitud",
+              "Proximidad del volumen entregado al objetivo",
+              "Compruebe el sesgo medio, la definición del error y el volumen utilizado en el ensayo"
+            ],
+            [
+              "Repetibilidad",
+              "Uniformidad de las dosificaciones repetidas en las mismas condiciones",
+              "Revise la desviación estándar o el coeficiente de variación según el método acordado y registre el número de repeticiones"
+            ],
+            [
+              "Resolución",
+              "Incremento teórico de desplazamiento o volumen por orden de control",
+              "Calcúlelo a partir de la capacidad, la carrera efectiva y el modo de accionamiento; no sustituye las pruebas con líquido"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Si la carrera completa se controla mediante incrementos iguales, dividir la capacidad nominal por el número de órdenes correspondiente permite estimar el incremento teórico de volumen. Aumentar los micropasos no elimina automáticamente la holgura de inversión, la fricción de las juntas ni el retardo del circuito. Los resultados de carrera completa no pueden extrapolarse a todas las dosis pequeñas; solicite datos del punto de trabajo real cuando la dosificación de bajo volumen sea crítica."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "prefix": "Para las definiciones y las condiciones de ensayo, consulte ",
+              "label": "Exactitud, repetibilidad y resolución de las bombas de pistón",
+              "href": "/resources/technical-articles/piston-pump-accuracy-repeatability-resolution/",
+              "suffix": "."
+            },
+            {
+              "prefix": "Para la inversión del sentido, consulte ",
+              "label": "Compensación de la holgura de inversión de las bombas de pistón",
+              "href": "/resources/technical-articles/precision-piston-pump-backlash-compensation/",
+              "suffix": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "¿Cómo afectan las propiedades del reactivo, la contrapresión y los tubos a la dosificación por pistón?",
+      "tocLabel": "Circuito",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Un mismo recorrido del pistón puede producir resultados distintos de dosificación en circuitos diferentes. Un reactivo viscoso que pasa por un tubo de entrada estrecho o largo puede no llenar la cámara a la velocidad del movimiento ordenado. Las burbujas se comprimen primero y los tubos flexibles pueden almacenar y liberar parte del volumen al cambiar la presión. Los síntomas pueden incluir una aspiración incompleta, una entrega retardada o goteo después de detener el movimiento."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Condición del circuito",
+            "Posible efecto",
+            "Comprobaciones y validación"
+          ],
+          "rows": [
+            [
+              "Viscosidad y temperatura",
+              "Cambios en el tiempo de llenado, flujo y equilibrio de presión",
+              "Utilice el reactivo real para comprobar las velocidades de aspiración y dosificación, la espera y el rango de temperatura"
+            ],
+            [
+              "Burbujas y estanqueidad de entrada",
+              "El desplazamiento comprime primero el gas o el aire entrante interrumpe la columna de líquido",
+              "Compruebe el nivel, los racores y las condiciones de aspiración; complete el cebado y la purga"
+            ],
+            [
+              "Contrapresión y elasticidad de los tubos",
+              "Parte del desplazamiento deforma los tubos y modifica la respuesta de salida y el goteo",
+              "Mida con las válvulas, filtros, longitud y diámetro interior de tubo y aguja dosificadora reales"
+            ],
+            [
+              "Reactivo y líquido de limpieza",
+              "Las piezas en contacto con el líquido pueden hincharse, desgastarse, liberar material o acumular cristales",
+              "Compruebe conjuntamente los materiales del cabezal, pistón, juntas, válvulas, racores y tubos"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La evaluación de materiales debe incluir la concentración, la temperatura, la duración del contacto, la limpieza y la conservación durante las paradas. El nombre del material del cabezal no basta para establecer la compatibilidad de todo el circuito en contacto con el líquido; una exposición breve y los ciclos prolongados pueden tener efectos diferentes. Distinga también la contrapresión normal, la carga de aspiración y los picos transitorios de presión, y compruebe los límites de la configuración elegida."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "prefix": "Continúe con ",
+              "label": "Selección del material del cabezal de una bomba de pistón",
+              "href": "/resources/technical-articles/piston-pump-head-material-selection/",
+              "suffix": "."
+            },
+            {
+              "prefix": "Revise ",
+              "label": "Burbujas de aire y error de dosificación de las bombas de pistón",
+              "href": "/resources/technical-articles/piston-pump-air-bubbles-dispensing-error/",
+              "suffix": "."
+            },
+            {
+              "prefix": "Para reactivos viscosos, consulte ",
+              "label": "Velocidad de aspiración y tiempo de espera",
+              "href": "/resources/technical-articles/piston-pump-viscous-liquid-aspiration-speed/",
+              "suffix": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "¿Cómo elegir las microbombas de pistón EA, SM y TM según la tarea de dosificación?",
+      "tocLabel": "Series",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Las series FOREACH EA, SM y TM ofrecen diferentes capacidades y disposiciones mecánicas. Preseleccione según la dosis real y el tiempo de ciclo, y después compruebe el espacio de montaje, los puertos, los materiales en contacto con el líquido y el control. Los nombres de precisión, micro y ultracompacta no establecen una clasificación del rendimiento."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Serie",
+            "Tareas que conviene evaluar primero",
+            "Principales comprobaciones de selección"
+          ],
+          "rows": [
+            [
+              "Bomba de pistón de precisión EA",
+              "Dosificación y distribución de reactivos que requieren elegir entre distintas capacidades",
+              "Carrera de trabajo, materiales, disposición de válvulas y dimensiones para la capacidad elegida"
+            ],
+            [
+              "Microbomba de pistón SM",
+              "Circuitos de instrumentos que necesitan dosis pequeñas y una instalación compacta",
+              "Rendimiento con líquido en la dosis crítica pequeña, puertos, accionamiento y espacio de montaje"
+            ],
+            [
+              "Bomba de pistón ultracompacta TM",
+              "Módulos de instrumentos con espacio limitado y dosificación de pequeños volúmenes",
+              "Dimensiones, capacidad, puertos y requisitos de control del modelo concreto"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "¿Cómo comparar tres modelos concretos en capacidad, puertos y montaje?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Las tres configuraciones con cabezal de PMMA siguientes figuran en las páginas de producto actuales en chino y sirven como ejemplos de selección. No describen todo el rango de capacidades de cada serie ni comparan su exactitud. Las distancias de montaje están en mm; compruebe las posiciones de los taladros, la profundidad de rosca y las dimensiones exteriores del modelo y la revisión del soporte elegidos."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Modelo candidato",
+            "Capacidad nominal",
+            "Cabezal y pistón / junta",
+            "Puertos para líquido",
+            "Montaje"
+          ],
+          "rows": [
+            [
+              "EA-500-PMMA",
+              "500 μL",
+              "Cabezal de PMMA; cerámica / UHMWPE",
+              "2 × puertos de fondo plano 1/4-28 UNF; M6 opcional",
+              "2 × M3; distancia estándar 31.8 mm, soporte ancho 42.8 mm"
+            ],
+            [
+              "SM-100-PMMA",
+              "100 μL",
+              "Cabezal de PMMA; cerámica / UHMWPE",
+              "2 × puertos de fondo plano 1/4-28 UNF; M6 opcional",
+              "4 × M3; distancia 15 × 35 mm"
+            ],
+            [
+              "TM-100-PMMA",
+              "100 μL",
+              "Cabezal de PMMA; pistón cerámico",
+              "Puertos 6-40 UNF",
+              "2 × M3; distancia 15 mm, profundidad de rosca 3.5 mm"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Los materiales de las juntas de las configuraciones EA y SM corresponden a sus especificaciones respectivas. Para TM solo se indican aquí los materiales confirmados del cabezal y el pistón; el material de su junta requiere confirmación por separado. Una bomba sin electrónica de control también necesita un controlador de motor paso a paso compatible. Las válvulas integradas, las interfaces de comunicación y la realimentación de posición dependen de la configuración real y no pueden deducirse del nombre del modelo."
+        },
+        {
+          "type": "heading",
+          "id": "piston-pump-dimension-drawing",
+          "text": "¿Qué espacios de instalación deben comprobarse en el plano dimensional de una bomba de pistón?"
+        },
+        {
+          "type": "paragraph",
+          "text": "El ejemplo siguiente es el plano 2D existente de la página de producto EA-500. Además de la longitud, anchura y altura exteriores, compruebe las distancias entre taladros de montaje, su forma, el método de fijación, la orientación de los puertos y el espacio para montar racores y pasar cables. Un bastidor puede alojar el cuerpo de la bomba, pero dejar poco espacio para apretar racores, curvar tubos o sustituir piezas. Estas dimensiones corresponden a la configuración ilustrada; otras capacidades, soportes y series requieren sus propios planos."
+        },
+        {
+          "type": "figures",
+          "items": [
+            {
+              "src": "/images/resources/technical-articles/piston-pump/ea-500-product-dimension-drawing.webp",
+              "alt": "Plano dimensional de la bomba de pistón EA-500 con tres vistas, dimensiones exteriores y cotas de los taladros de montaje, identificado como EA-0500UL",
+              "caption": "Plano de producto EA-500 existente, identificado como EA-0500UL, revisión 001. Las dimensiones están en mm. El plano de ingeniería conserva sus rótulos originales en chino.",
+              "width": 2200,
+              "height": 1556
+            }
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "Ampliar el plano dimensional",
+              "href": "/images/resources/technical-articles/piston-pump/ea-500-product-dimension-drawing.webp"
+            },
+            {
+              "label": "Ver el PDF de ingeniería original (rótulos en chino)",
+              "href": "/assets/products/ea/2d-drawings/EA-0500UL.pdf"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Por ejemplo, utilice las páginas de producto EA-500-PMMA, SM-100-PMMA y TM-100-PMMA para comprobar la disposición mecánica y la configuración. La capacidad incluida en la designación del modelo ayuda a identificar candidatos, pero no permite comparar la exactitud con líquidos diferentes ni trasladar los materiales, la presión, la vida útil o las funciones de realimentación de una serie a otra."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "EA-500-PMMA",
+              "href": "/products/pumps/piston-pump/ea-500-pmma/"
+            },
+            {
+              "label": "SM-100-PMMA",
+              "href": "/products/pumps/piston-pump/sm-100-pmma/"
+            },
+            {
+              "label": "TM-100-PMMA",
+              "href": "/products/pumps/piston-pump/tm-100-pmma/"
+            },
+            {
+              "label": "Comparar otras configuraciones de bombas de pistón",
+              "href": "/products/pumps/piston-pump/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "¿Cómo validar el rendimiento de dosificación de una bomba de pistón en un instrumento?",
+      "tocLabel": "Validación",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Valide el circuito completo formado por la bomba, las válvulas, los tubos y la salida. Fije primero el líquido, las velocidades de aspiración y dosificación y la secuencia de movimiento; después mida por separado las dosis mínima, habitual y máxima. Incluya las condiciones límite pertinentes cuando el nivel, la temperatura o la contrapresión varíen en el instrumento."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "label": "Definir los criterios de aceptación",
+              "text": "Acuerde los límites de sesgo medio, repetibilidad, número de repeticiones y método de evaluación para cada dosis crítica."
+            },
+            {
+              "label": "Establecer un estado inicial uniforme",
+              "text": "Compruebe la estanqueidad de entrada, complete el cebado y la purga y registre el nivel de reactivo, la temperatura y el estado de los tubos y la aguja dosificadora."
+            },
+            {
+              "label": "Medir el volumen entregado",
+              "text": "Utilice un método de medición adecuado a la dosis y al líquido. La medición gravimétrica exige considerar la conversión de densidad, la evaporación y las condiciones ambientales."
+            },
+            {
+              "label": "Validar la secuencia completa",
+              "text": "Compruebe la primera dosificación tras el arranque, el funcionamiento estable y las alícuotas iniciales, intermedias y finales después de una aspiración. Mida también la recuperación después de recargar."
+            },
+            {
+              "label": "Volver a comprobar el funcionamiento prolongado",
+              "text": "Repita las mediciones después de limpiezas, cambios de líquido y ciclos de trabajo representativos, comprobando los cambios en fugas, residuos y sesgo de dosificación."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "¿Cómo registrar el sesgo y la repetibilidad de la dosis de trabajo?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Para cada grupo, registre el modelo y la configuración, el líquido y la temperatura, la contrapresión o los puntos de medición de presión, las válvulas, los tubos y la aguja, las velocidades de aspiración y dosificación, los tiempos de válvula y espera, el número de repeticiones y el método de medición. Utilice la misma dosis objetivo en las fases comparadas y conserve cada resultado original. En medición gravimétrica, registre también la densidad y las condiciones de conversión."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Fase del ensayo",
+            "Volumen objetivo / μL",
+            "Volúmenes individuales entregados / μL",
+            "Sesgo medio / %",
+            "CV / %"
+          ],
+          "rows": [
+            [
+              "Primera dosificación tras el arranque",
+              "Introducir el valor de la tarea",
+              "Conservar los resultados de la primera dosificación de varios arranques independientes",
+              "Calcular después de medir",
+              "Calcular después de medir"
+            ],
+            [
+              "Dosificación estable",
+              "Introducir el valor de la tarea",
+              "V1, V2…Vn",
+              "Calcular después de medir",
+              "Calcular después de medir"
+            ],
+            [
+              "Última alícuota después de un llenado",
+              "Introducir el valor de la tarea",
+              "Conservar los resultados de la última alícuota de varios ciclos",
+              "Calcular después de medir",
+              "Calcular después de medir"
+            ],
+            [
+              "Primera dosificación después de recargar",
+              "Introducir el valor de la tarea",
+              "Conservar los resultados de la primera dosificación tras varias recargas",
+              "Calcular después de medir",
+              "Calcular después de medir"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Esta es una plantilla de registro, no datos de ensayos de producto. Calcule el sesgo medio como (volumen medio entregado − volumen objetivo) ÷ volumen objetivo × 100%, conservando el signo. Calcule el coeficiente de variación, CV, como desviación estándar ÷ volumen medio entregado × 100%. Acuerde el número de repeticiones, el método de cálculo de la desviación estándar y los límites de aceptación antes del ensayo. No agrupe resultados de dosis o fases diferentes."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cambie una variable principal cada vez y conserve los datos originales anteriores y posteriores al ajuste. Si aparece un error, distinga primero entre un desplazamiento del volumen medio y una menor repetibilidad; después compruebe las burbujas, los tiempos de válvula, los tubos y el estado mecánico. Las especificaciones sirven para preseleccionar candidatos; los ensayos en el sistema instalado determinan si el circuito completo cumple la tarea real."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "prefix": "Si el volumen se desvía progresivamente durante el funcionamiento, consulte ",
+              "label": "Diagnóstico de la deriva de dosificación de una bomba de pistón",
+              "href": "/resources/technical-articles/piston-pump-dispensing-drift-diagnosis/",
+              "suffix": "."
+            },
+            {
+              "prefix": "Si una velocidad mayor provoca pérdida de pasos, vibraciones o inestabilidad, revise ",
+              "label": "Curvas de aceleración y desaceleración del accionamiento de una bomba de pistón",
+              "href": "/resources/technical-articles/piston-pump-acceleration-deceleration-curves/",
+              "suffix": "."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "La información de selección debe incluir el rango de dosis de trabajo, la secuencia de alícuotas después de una aspiración, el tiempo de ciclo, el reactivo y el líquido de limpieza, las condiciones de presión, los tubos, los puertos y las dimensiones de instalación. Compárelos con las especificaciones, los planos y la documentación de control del modelo elegido para definir una configuración preparada para la validación del prototipo."
+        }
+      ]
+    }
+  ],
+  "faq": [],
+  "cta": {
+    "title": "¿Necesita confirmar la capacidad, los materiales o el control de la bomba de pistón?",
+    "description": "Indique las dosis individuales mínima, habitual y máxima, el líquido, el sesgo admisible, la repetibilidad, la contrapresión, el circuito, el tiempo de ciclo y el espacio de montaje para evaluar las series EA, SM y TM y la configuración correspondiente.",
+    "contactLabel": "Contactar con un ingeniero",
+    "productsLabel": "Ver bombas de pistón"
+  },
+  "subject": {
+    "about": [
+      "microbomba de pistón",
+      "principio de funcionamiento de una bomba de pistón",
+      "selección de una bomba de pistón",
+      "exactitud de dosificación de líquidos"
+    ],
+    "mentions": [
+      "FOREACH EA",
+      "FOREACH SM",
+      "FOREACH TM",
+      "capacidad nominal",
+      "repetibilidad",
+      "holgura de inversión",
+      "validación del circuito completo"
+    ]
+  }
+}

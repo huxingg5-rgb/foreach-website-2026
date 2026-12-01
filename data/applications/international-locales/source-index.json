@@ -7212,5 +7212,7 @@
   "Fluid delivery for strain screening, culture feeding, process sampling and line flushing.": "s07210",
   "Synthetic biology research and culture processes": "s07211",
   "Continuous Feeding": "s07212",
-  "Online Sampling": "s07213"
+  "Online Sampling": "s07213",
+  "Micro Piston Pump: Working Principle, Dispensing Accuracy and Selection": "s07214",
+  "How a micro piston pump aspirates and dispenses a set volume, how to select capacity and distinguish accuracy from repeatability, and how to compare EA, SM and TM configurations and validate the complete fluid path.": "s07215"
 }

@@ -1,0 +1,572 @@
+{
+  "slug": "micro-plunger-pump-selection",
+  "title": "Micropompe à piston : principe, exactitude du dosage et choix",
+  "summary": "Comment une micropompe à piston aspire et distribue un volume défini, comment choisir sa capacité et distinguer l’exactitude de la répétabilité, et comment comparer les configurations EA, SM et TM et valider le circuit complet.",
+  "seoTitle": "Micropompe à piston : principe, exactitude et choix | FOREACH",
+  "seoDescription": "Choisir une micropompe à piston pour doser des liquides : principe, calculs de dose et de course, exactitude, matériaux en contact, configurations EA/SM/TM, dimensions et validation.",
+  "date": "2026-06-19",
+  "coverImage": "/images/products/pumps/plunger-pump/ea/selection/ea-pump-materials-configurations-cropped.webp",
+  "coverAlt": "Cinq pompes à piston FOREACH EA avec différentes configurations de tête",
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "Une micropompe à piston fait varier le volume de la chambre par le mouvement alternatif du piston et fonctionne avec des vannes pour aspirer et distribuer un volume défini. Les commandes du moteur déterminent la course théorique du piston. Le volume qui atteint réellement le récipient de réaction ou de réception dépend aussi du remplissage complet, de la séquence des vannes, de la résistance à l’écoulement et du détachement de la goutte en sortie. Le choix doit donc tenir compte de la dose de travail réelle, de l’exactitude, de la répétabilité et de la durée du cycle complet."
+    },
+    {
+      "type": "paragraph",
+      "text": "Les instruments de biochimie clinique, d’immunoanalyse, de sciences de la vie et d’automatisation de laboratoire peuvent utiliser ces pompes pour ajouter des réactifs, transférer des échantillons de manière dosée, diluer et distribuer des solutions étalons. À partir d’une tâche de dosage de réactif, cet article explique le principe, la capacité et les indicateurs de performance, puis montre comment évaluer les configurations FOREACH EA, SM et TM et valider le système installé."
+    },
+    {
+      "type": "figures",
+      "items": [
+        {
+          "src": "/images/products/pumps/product-types/plunger-pumps/foreach-plunger-pumps-product-type-intro.webp",
+          "alt": "Pompes à piston des séries FOREACH EA, SM et TM présentées ensemble",
+          "caption": "Pompes à piston FOREACH EA, SM et TM. Vérifier la capacité, les raccordements et les dimensions d’installation du modèle choisi.",
+          "width": 1200,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Cet article concerne les micropompes à piston intégrées aux instruments pour le dosage de liquides. Les pompes à piston de puissance hydraulique, les pompes à piston pour gaz et les pompes principales haute pression de chromatographie liquide ont des conceptions et des fonctions différentes ; leurs critères de choix ne sont pas directement transposables."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Comment une micropompe à piston aspire-t-elle et distribue-t-elle un volume défini ?",
+      "tocLabel": "Principe",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Une pompe à piston entraînée par moteur comporte généralement un moteur, une transmission, un piston, une chambre et des orifices de raccordement du liquide. La transmission transforme la rotation du moteur en mouvement linéaire du piston. Le recul augmente le volume de la chambre et crée une différence de pression qui aspire le liquide ; l’avance réduit le volume de la chambre et refoule le liquide. Les vannes raccordées déterminent le point d’entrée et la destination du liquide."
+        },
+        {
+          "type": "paragraph",
+          "text": "La tête de pompe fournit la chambre de liquide et les raccordements, le piston produit une variation contrôlée du volume et le joint limite les fuites le long de l’interface mobile du piston. Le frottement du joint, le jeu à l’inversion de la transmission et la déformation mécanique peuvent modifier la réponse aux petits déplacements : il faut donc examiner les matériaux en contact et le mouvement après inversion du sens. Un capteur d’origine établit une référence de course. Si un retour de position est nécessaire, confirmer le codeur optionnel adapté ; ni un signal d’origine ni une commande moteur terminée ne prouvent que le volume délivré respecte l’exigence."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "label": "Aspiration",
+              "text": "Relier la source de réactif à la chambre et isoler la branche de sortie. Faire reculer le piston pour aspirer le réactif dans la chambre."
+            },
+            {
+              "label": "Commutation du circuit",
+              "text": "Arrêter le mouvement de dosage selon les exigences de l’ensemble pompe-vannes choisi, commuter vers la sortie prévue et laisser à la vanne le temps de terminer son mouvement."
+            },
+            {
+              "label": "Distribution",
+              "text": "Relier la chambre à l’aiguille de distribution et isoler la source de réactif. Faire avancer le piston pour délivrer le volume commandé dans le récipient de réception."
+            },
+            {
+              "label": "Remplissage et nettoyage",
+              "text": "Aspirer à nouveau lorsque la capacité utile restante est insuffisante. Lors d’un changement de réactif ou du nettoyage, diriger le liquide de rinçage vers le circuit de déchets prévu."
+            }
+          ]
+        },
+        {
+          "type": "figures",
+          "items": [
+            {
+              "src": "/images/resources/technical-articles/piston-pump/micro-piston-pump-aspiration-dispensing.fr.svg",
+              "alt": "Pendant l’aspiration, la source de réactif est reliée à la chambre par les vannes ; pendant la distribution, la chambre est reliée au récipient de réception, l’autre branche étant isolée à chaque phase",
+              "caption": "Circuits fonctionnels d’aspiration et de distribution. Ce schéma ne définit ni modèle particulier, ni type de vanne, ni numérotation des orifices, ni structure interne.",
+              "width": 960,
+              "height": 680
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Lorsque le remplissage est complet, qu’il n’y a pas de fuite et que la section effective du piston est constante, le volume théorique déplacé est égal à cette section multipliée par la course. La commutation des vannes, la compressibilité du liquide, les bulles et la déformation des tubes peuvent modifier le volume délivré. Une commande de mouvement terminée ne remplace pas la mesure du liquide distribué."
+        },
+        {
+          "type": "formula",
+          "expression": "V_theoretical = A_effective × Δx",
+          "note": "A_effective représente la section effective du piston et Δx la course de ce mouvement. Avec des mm² et des mm, le résultat est en mm³, numériquement égal à des μL. Utiliser la section effective et la course indiquées dans la documentation du modèle choisi."
+        },
+        {
+          "type": "paragraph",
+          "text": "Le dosage par piston permet d’organiser l’aspiration, la distribution d’aliquotes et le remplissage dans un programme répétable. La pompe doit néanmoins fonctionner avec les vannes, les tubes, l’aiguille de distribution et le système de commande pour réaliser la tâche complète de dosage dans l’instrument."
+        }
+      ]
+    },
+    {
+      "title": "Quelle différence entre la capacité nominale de la pompe et le volume d’une distribution ?",
+      "tocLabel": "Capacité",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "La capacité nominale décrit généralement le volume déplacé pour une course complète spécifiée. Le volume d’une distribution est la quantité qui doit atteindre la destination en une opération. Définir d’abord les doses minimale, habituelle et maximale, puis le nombre d’aliquotes à délivrer après une aspiration et le temps disponible pour le remplissage. Choisir une capacité qui couvre uniquement la plus grande dose individuelle néglige les performances aux petites doses et les contraintes de temps de l’instrument."
+        },
+        {
+          "type": "notice",
+          "label": "Exemple de fraction de course : ",
+          "text": "En supposant que le volume déplacé soit proportionnel à la course, une commande de 20 μL utilise 20% de la course complète d’une pompe de 100 μL et 4% de celle d’une pompe de 500 μL. Ce sont des fractions de course théoriques, et non des erreurs mesurées ; elles ne permettent pas de déterminer quel modèle est le plus exact."
+        },
+        {
+          "type": "paragraph",
+          "text": "Lorsqu’une petite dose n’utilise qu’une course courte, le jeu à l’inversion, le mouvement des vannes et les gouttes résiduelles en sortie peuvent avoir un effet relatif plus important. Une capacité supérieure peut réduire la fréquence d’aspiration, mais la plus petite dose critique doit toujours être vérifiée. La distribution d’aliquotes exige aussi de réserver une capacité pour l’amorçage, la purge et les besoins de la méthode ; diviser la capacité nominale par le volume d’une aliquote ne garantit pas le nombre d’aliquotes utilisables."
+        },
+        {
+          "type": "paragraph",
+          "text": "Une pompe à piston possède une course finie, et l’aspiration, la commutation des vannes et le remplissage prennent du temps. Le transfert continu, le lavage rapide ou la circulation peuvent également nécessiter une pompe de transfert adaptée. Pour une distribution dosée, inclure l’aspiration, la commutation, les temps d’attente, le refoulement et le remplissage dans le cycle complet."
+        },
+        {
+          "type": "heading",
+          "text": "Comment présélectionner la capacité pour huit aliquotes consécutives de 20 μL ?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Le cas suivant est une tâche hypothétique destinée au calcul, et non un essai produit. Supposons qu’un cycle doive délivrer 8 aliquotes de 20 μL, soit 160 μL au total. Supposons également que 20 μL doivent rester en réserve après chaque remplissage et ne soient pas disponibles pour la distribution effective. Cette réserve est illustrative ; la valeur réelle se détermine par l’amorçage, la purge et la validation de la méthode."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Étape de sélection",
+            "Calcul ou vérification dans cet exemple",
+            "Décision obtenue"
+          ],
+          "rows": [
+            [
+              "Calculer la capacité utile",
+              "Configuration de 100 μL : 100 − 20 = 80 μL ; configuration de 500 μL : 500 − 20 = 480 μL",
+              "La configuration de 100 μL fournit théoriquement 4 aliquotes par remplissage ; celle de 500 μL peut couvrir les 8 aliquotes requises"
+            ],
+            [
+              "Vérifier le cycle complet",
+              "La configuration de 100 μL exige au moins 2 remplissages ; celle de 500 μL peut théoriquement couvrir ce cycle avec 1",
+              "Additionner chaque aspiration, commutation de vanne, distribution et attente pour déterminer si un remplissage est acceptable pendant la séquence"
+            ],
+            [
+              "Valider le point de travail critique",
+              "Tester les configurations de 100 μL et de 500 μL à la dose réelle de 20 μL",
+              "Comparer le biais moyen, la répétabilité et les premières, intermédiaires et dernières aliquotes ; la fraction de course ne suffit pas à choisir"
+            ],
+            [
+              "Définir les configurations candidates",
+              "Vérifier le réactif, le liquide de nettoyage, les raccordements, l’espace de montage et les exigences d’entraînement",
+              "Après la capacité, confirmer les matériaux et les conditions d’intégration avant de choisir le modèle et la configuration"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Une même tâche peut donc conserver des candidats de 100 μL et de 500 μL : les premiers exigent d’évaluer le temps de remplissage, tandis que les seconds nécessitent une validation à la course de dosage plus courte. Les comparer à la même dose et dans le même circuit pour déterminer s’ils répondent à la tâche."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "prefix": "Pour comparer plus précisément les capacités, lire ",
+              "label": "Choisir une pompe à piston de 100, 250 ou 500 μL pour le dosage en biochimie clinique",
+              "href": "/resources/technical-articles/clinical-chemistry-piston-pump-100-250-500-ul-selection/",
+              "suffix": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comment distinguer l’exactitude, la répétabilité et la résolution d’une pompe à piston ?",
+      "tocLabel": "Performances",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Les exigences de précision doivent être exprimées par des grandeurs mesurables. L’écart entre le volume moyen délivré et la cible et la dispersion des résultats répétés sont deux questions distinctes. Le plus petit déplacement commandé en constitue une troisième. Vérifier les trois à la même dose de travail et dans les mêmes conditions d’essai."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Indicateur",
+            "Ce qu’il décrit",
+            "Utilisation pour le choix"
+          ],
+          "rows": [
+            [
+              "Exactitude",
+              "Proximité du volume délivré par rapport à la cible",
+              "Vérifier le biais moyen, la définition de l’erreur et le volume utilisé pour l’essai"
+            ],
+            [
+              "Répétabilité",
+              "Constance des distributions répétées dans les mêmes conditions",
+              "Examiner l’écart-type ou le coefficient de variation selon la méthode convenue et consigner le nombre de répétitions"
+            ],
+            [
+              "Résolution",
+              "Incrément théorique de déplacement ou de volume par commande",
+              "Calculer à partir de la capacité, de la course effective et du mode d’entraînement ; cela ne remplace pas les essais avec liquide"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Si la course complète est commandée par incréments égaux, diviser la capacité nominale par le nombre de commandes correspondant permet d’estimer l’incrément théorique de volume. Augmenter le nombre de micropas ne supprime pas automatiquement le jeu à l’inversion, le frottement du joint ou le retard du circuit. Les résultats à pleine course ne sont pas transposables à toutes les petites doses ; demander des données au point de travail réel lorsque la distribution à faible volume est critique."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "prefix": "Pour les définitions et les conditions d’essai, consulter ",
+              "label": "Exactitude, répétabilité et résolution des pompes à piston",
+              "href": "/resources/technical-articles/piston-pump-accuracy-repeatability-resolution/",
+              "suffix": "."
+            },
+            {
+              "prefix": "Pour l’inversion du sens, consulter ",
+              "label": "Compensation du jeu à l’inversion d’une pompe à piston",
+              "href": "/resources/technical-articles/precision-piston-pump-backlash-compensation/",
+              "suffix": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comment les propriétés du réactif, la contre-pression et les tubes influencent-ils la distribution ?",
+      "tocLabel": "Circuit fluidique",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Une même course du piston peut produire des résultats de distribution différents selon le circuit. Un réactif visqueux traversant un tube d’entrée étroit ou long peut remplir la chambre moins vite que le mouvement commandé. Les bulles se compriment d’abord, et les tubes souples peuvent stocker puis restituer une partie du volume lorsque la pression varie. Les symptômes possibles comprennent une aspiration incomplète, une distribution retardée ou un égouttement après l’arrêt du mouvement."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Condition du circuit",
+            "Effet possible",
+            "Vérifications et validation"
+          ],
+          "rows": [
+            [
+              "Viscosité et température",
+              "Modification des temps de remplissage, d’écoulement et d’équilibrage de pression",
+              "Utiliser le réactif réel pour vérifier les vitesses d’aspiration et de distribution, l’attente et la plage de température"
+            ],
+            [
+              "Bulles et étanchéité à l’entrée",
+              "Le déplacement comprime d’abord du gaz, ou l’entrée d’air interrompt la colonne liquide",
+              "Vérifier le niveau, les raccords et les conditions d’aspiration ; terminer l’amorçage et la purge"
+            ],
+            [
+              "Contre-pression et élasticité des tubes",
+              "Une partie du déplacement déforme les tubes et modifie la réponse en sortie et l’égouttement",
+              "Mesurer avec les vannes, filtres, longueur et diamètre intérieur de tubes et aiguille de distribution réellement utilisés"
+            ],
+            [
+              "Réactif et liquide de nettoyage",
+              "Les pièces en contact peuvent gonfler, s’user, relarguer des matériaux ou accumuler des cristaux",
+              "Vérifier ensemble les matériaux de la tête, du piston, des joints, des vannes, des raccords et des tubes"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "L’évaluation des matériaux doit couvrir la concentration, la température, la durée de contact, le nettoyage et la conservation pendant les arrêts. Le nom du matériau de la tête ne suffit pas à établir la compatibilité de tout le circuit en contact avec le liquide ; une courte exposition et des cycles prolongés peuvent avoir des effets différents. Distinguer aussi la contre-pression normale, la charge à l’aspiration et les pics de pression transitoires, puis vérifier les limites de la configuration choisie."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "prefix": "Poursuivre avec ",
+              "label": "Choix du matériau de la tête d’une pompe à piston",
+              "href": "/resources/technical-articles/piston-pump-head-material-selection/",
+              "suffix": "."
+            },
+            {
+              "prefix": "Consulter ",
+              "label": "Bulles d’air et erreur de distribution d’une pompe à piston",
+              "href": "/resources/technical-articles/piston-pump-air-bubbles-dispensing-error/",
+              "suffix": "."
+            },
+            {
+              "prefix": "Pour les réactifs visqueux, voir ",
+              "label": "Vitesse d’aspiration et temps d’attente",
+              "href": "/resources/technical-articles/piston-pump-viscous-liquid-aspiration-speed/",
+              "suffix": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comment choisir les micropompes à piston EA, SM et TM selon la tâche de dosage ?",
+      "tocLabel": "Séries",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Les séries FOREACH EA, SM et TM proposent différentes capacités et conceptions mécaniques. Présélectionner selon la dose réelle et la durée du cycle, puis vérifier l’espace de montage, les raccordements, les matériaux en contact et la commande. Les appellations de précision, miniature et ultracompacte ne constituent pas un classement des performances."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Série",
+            "Tâches à évaluer en priorité",
+            "Principales vérifications de sélection"
+          ],
+          "rows": [
+            [
+              "Pompe à piston de précision EA",
+              "Dosage et distribution de réactifs exigeant un choix de capacités",
+              "Course de travail, matériaux, disposition des vannes et dimensions pour la capacité choisie"
+            ],
+            [
+              "Micropompe à piston SM",
+              "Circuits d’instruments nécessitant de petites doses et une installation compacte",
+              "Résultats avec liquide à la petite dose critique, raccordements, entraînement et espace de montage"
+            ],
+            [
+              "Pompe à piston ultracompacte TM",
+              "Modules d’instruments à espace limité et dosage de faibles volumes",
+              "Dimensions, capacité, raccordements et exigences de commande du modèle précis"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Comment comparer trois modèles précis en capacité, raccordements et montage ?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Les trois configurations à tête en PMMA ci-dessous figurent sur les pages produits actuelles en chinois et servent d’exemples de sélection. Elles ne décrivent pas toute la plage de capacités de chaque série et ne comparent pas leur exactitude. Les entraxes de montage sont en mm ; vérifier la position des trous, la profondeur des taraudages et les dimensions hors tout du modèle et de la révision de support choisis."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Modèle candidat",
+            "Capacité nominale",
+            "Tête et piston / joint",
+            "Raccordements fluidiques",
+            "Montage"
+          ],
+          "rows": [
+            [
+              "EA-500-PMMA",
+              "500 μL",
+              "Tête en PMMA ; céramique / UHMWPE",
+              "2 × orifices à fond plat 1/4-28 UNF ; M6 en option",
+              "2 × M3 ; entraxe standard 31.8 mm, support large 42.8 mm"
+            ],
+            [
+              "SM-100-PMMA",
+              "100 μL",
+              "Tête en PMMA ; céramique / UHMWPE",
+              "2 × orifices à fond plat 1/4-28 UNF ; M6 en option",
+              "4 × M3 ; entraxes 15 × 35 mm"
+            ],
+            [
+              "TM-100-PMMA",
+              "100 μL",
+              "Tête en PMMA ; piston céramique",
+              "Orifices 6-40 UNF",
+              "2 × M3 ; entraxe 15 mm, profondeur de taraudage 3.5 mm"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Les matériaux des joints des configurations EA et SM sont repris de leurs spécifications respectives. Pour TM, seuls les matériaux confirmés de la tête et du piston sont indiqués ici ; le matériau du joint doit être confirmé séparément. Une pompe nue nécessite aussi un pilote de moteur pas à pas adapté. Les vannes intégrées, les interfaces de communication et le retour de position dépendent de la configuration réelle et ne peuvent pas être déduits du nom du modèle."
+        },
+        {
+          "type": "heading",
+          "id": "piston-pump-dimension-drawing",
+          "text": "Quels dégagements d’installation faut-il vérifier sur le plan dimensionnel d’une pompe à piston ?"
+        },
+        {
+          "type": "paragraph",
+          "text": "L’exemple ci-dessous est le plan 2D existant de la page produit EA-500. Outre la longueur, la largeur et la hauteur hors tout, vérifier les entraxes et la forme des trous de montage, le mode de fixation, l’orientation des raccordements et l’espace nécessaire au montage des raccords et au passage des câbles. Un châssis peut loger le corps de la pompe tout en laissant trop peu de place pour serrer les raccords, courber les tubes ou remplacer des pièces. Ces dimensions s’appliquent à la configuration illustrée ; les autres capacités, supports et séries nécessitent leurs propres plans."
+        },
+        {
+          "type": "figures",
+          "items": [
+            {
+              "src": "/images/resources/technical-articles/piston-pump/ea-500-product-dimension-drawing.webp",
+              "alt": "Plan dimensionnel de la pompe à piston EA-500 avec trois vues, dimensions hors tout et cotes des trous de montage, identifié EA-0500UL",
+              "caption": "Plan produit EA-500 existant, identifié EA-0500UL, révision 001. Les dimensions sont en mm. Le plan technique conserve ses annotations chinoises d’origine.",
+              "width": 2200,
+              "height": 1556
+            }
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "Agrandir le plan dimensionnel",
+              "href": "/images/resources/technical-articles/piston-pump/ea-500-product-dimension-drawing.webp"
+            },
+            {
+              "label": "Voir le PDF technique original (annotations en chinois)",
+              "href": "/assets/products/ea/2d-drawings/EA-0500UL.pdf"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Utiliser par exemple les pages produits EA-500-PMMA, SM-100-PMMA et TM-100-PMMA pour vérifier la conception mécanique et la configuration. La capacité contenue dans la désignation aide à repérer des candidats, mais ne permet ni de comparer l’exactitude avec des liquides différents ni de transposer les matériaux, la pression, la durée de vie ou les fonctions de retour de position d’une série à l’autre."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "EA-500-PMMA",
+              "href": "/products/pumps/piston-pump/ea-500-pmma/"
+            },
+            {
+              "label": "SM-100-PMMA",
+              "href": "/products/pumps/piston-pump/sm-100-pmma/"
+            },
+            {
+              "label": "TM-100-PMMA",
+              "href": "/products/pumps/piston-pump/tm-100-pmma/"
+            },
+            {
+              "label": "Comparer d’autres configurations de pompes à piston",
+              "href": "/products/pumps/piston-pump/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comment valider les performances de distribution d’une pompe à piston dans un instrument ?",
+      "tocLabel": "Validation",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Valider le circuit complet constitué de la pompe, des vannes, des tubes et de la sortie. Fixer d’abord le liquide, les vitesses d’aspiration et de distribution ainsi que la séquence de mouvement, puis mesurer séparément les doses minimale, habituelle et maximale. Couvrir les conditions limites pertinentes lorsque le niveau, la température ou la contre-pression varie dans l’instrument."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "label": "Définir les critères d’acceptation",
+              "text": "Convenir des limites de biais moyen, de la répétabilité, du nombre de répétitions et de la méthode d’évaluation pour chaque dose critique."
+            },
+            {
+              "label": "Établir un état initial constant",
+              "text": "Vérifier l’étanchéité à l’entrée, terminer l’amorçage et la purge, puis consigner le niveau du réactif, la température et l’état des tubes et de l’aiguille de distribution."
+            },
+            {
+              "label": "Mesurer le volume délivré",
+              "text": "Employer une méthode de mesure adaptée à la dose et au liquide. La mesure gravimétrique exige de tenir compte de la conversion par la masse volumique, de l’évaporation et des conditions ambiantes."
+            },
+            {
+              "label": "Valider la séquence complète",
+              "text": "Vérifier la première distribution après le démarrage, le fonctionnement stable et les premières, intermédiaires et dernières aliquotes après une aspiration. Mesurer aussi la récupération après remplissage."
+            },
+            {
+              "label": "Revérifier le fonctionnement prolongé",
+              "text": "Répéter les mesures après des nettoyages, changements de liquide et cycles de fonctionnement représentatifs, en recherchant les variations de fuite, de résidus et de biais de distribution."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Comment consigner le biais et la répétabilité à la dose de travail ?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pour chaque groupe, consigner le modèle et sa configuration, le liquide et la température, la contre-pression ou les points de mesure de pression, les vannes, les tubes et l’aiguille, les vitesses d’aspiration et de distribution, les temps de commutation et d’attente, le nombre de répétitions et la méthode de mesure. Utiliser la même dose cible entre les phases comparées et conserver chaque résultat brut. Pour les mesures gravimétriques, consigner aussi la masse volumique et les conditions de conversion."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Phase d’essai",
+            "Volume cible / μL",
+            "Volumes individuels délivrés / μL",
+            "Biais moyen / %",
+            "CV / %"
+          ],
+          "rows": [
+            [
+              "Première distribution après démarrage",
+              "Saisir la valeur de la tâche",
+              "Conserver les premières distributions de plusieurs démarrages indépendants",
+              "Calculer après mesure",
+              "Calculer après mesure"
+            ],
+            [
+              "Distribution stable",
+              "Saisir la valeur de la tâche",
+              "V1, V2…Vn",
+              "Calculer après mesure",
+              "Calculer après mesure"
+            ],
+            [
+              "Dernière aliquote après un remplissage",
+              "Saisir la valeur de la tâche",
+              "Conserver les dernières aliquotes de plusieurs cycles",
+              "Calculer après mesure",
+              "Calculer après mesure"
+            ],
+            [
+              "Première distribution après remplissage",
+              "Saisir la valeur de la tâche",
+              "Conserver les premières distributions après plusieurs remplissages",
+              "Calculer après mesure",
+              "Calculer après mesure"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Ce tableau est un modèle de relevé, et non des données d’essai produit. Calculer le biais moyen comme suit : (volume moyen délivré − volume cible) ÷ volume cible × 100%, en conservant le signe. Calculer le coefficient de variation, CV, par l’écart-type ÷ volume moyen délivré × 100%. Convenir du nombre de répétitions, de la méthode de calcul de l’écart-type et des limites d’acceptation avant l’essai. Ne pas regrouper les résultats de doses ou de phases différentes."
+        },
+        {
+          "type": "paragraph",
+          "text": "Ne modifier qu’une variable principale à la fois et conserver les données brutes avant et après réglage. Lorsqu’une erreur apparaît, distinguer d’abord un décalage du volume moyen d’une dégradation de la répétabilité, puis vérifier les bulles, les temps de commutation, les tubes et l’état mécanique. Les spécifications servent à présélectionner les candidats ; les essais du système installé déterminent si le circuit complet répond à la tâche réelle."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "prefix": "Si le volume dérive progressivement pendant le fonctionnement, consulter ",
+              "label": "Diagnostic de la dérive de distribution d’une pompe à piston",
+              "href": "/resources/technical-articles/piston-pump-dispensing-drift-diagnosis/",
+              "suffix": "."
+            },
+            {
+              "prefix": "Si l’augmentation de la vitesse provoque des pertes de pas, des vibrations ou une instabilité, consulter ",
+              "label": "Courbes d’accélération et de décélération de l’entraînement d’une pompe à piston",
+              "href": "/resources/technical-articles/piston-pump-acceleration-deceleration-curves/",
+              "suffix": "."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Les informations de sélection doivent comprendre la plage des doses de travail, la séquence d’aliquotes après une aspiration, la durée du cycle, le réactif et le liquide de nettoyage, les conditions de pression, les tubes, les raccordements et les dimensions d’installation. Les confronter aux spécifications, aux plans et à la documentation de commande du modèle choisi pour définir une configuration prête à être validée sur prototype."
+        }
+      ]
+    }
+  ],
+  "faq": [],
+  "cta": {
+    "title": "Besoin de confirmer la capacité, les matériaux ou la commande d’une pompe à piston ?",
+    "description": "Indiquer les doses individuelles minimale, habituelle et maximale, le liquide, le biais admissible, la répétabilité, la contre-pression, le circuit, la durée du cycle et l’espace de montage pour évaluer les séries EA, SM et TM et la configuration adaptée.",
+    "contactLabel": "Contacter un ingénieur",
+    "productsLabel": "Voir les pompes à piston"
+  },
+  "subject": {
+    "about": [
+      "micropompe à piston",
+      "principe de fonctionnement d’une pompe à piston",
+      "choix d’une pompe à piston",
+      "exactitude du dosage de liquides"
+    ],
+    "mentions": [
+      "FOREACH EA",
+      "FOREACH SM",
+      "FOREACH TM",
+      "capacité nominale",
+      "répétabilité",
+      "jeu à l’inversion",
+      "validation du circuit fluidique complet"
+    ]
+  }
+}

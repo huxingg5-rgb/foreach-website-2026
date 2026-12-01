@@ -17,6 +17,7 @@ export type PistonPumpArticleLink = {
 
 export type PistonPumpArticlePart =
   | { type: "paragraph"; text: string }
+  | { type: "heading"; text: string; id?: string }
   | { type: "notice"; label?: string; text: string }
   | { type: "formula"; expression: string; note: string }
   | { type: "bullets"; items: readonly string[] }
@@ -50,6 +51,7 @@ export type PistonPumpArticlePart =
 
 export type PistonPumpArticleSection = {
   title: string;
+  tocLabel?: string;
   parts: readonly PistonPumpArticlePart[];
 };
 
@@ -86,6 +88,7 @@ export type PistonPumpArticleCopy = {
 
 function partToSearchText(part: PistonPumpArticlePart) {
   if (part.type === "paragraph") return part.text;
+  if (part.type === "heading") return part.text;
   if (part.type === "notice") return `${part.label ?? ""} ${part.text}`.trim();
   if (part.type === "formula") return `${part.expression} ${part.note}`;
   if (part.type === "bullets") return part.items.join("\n");

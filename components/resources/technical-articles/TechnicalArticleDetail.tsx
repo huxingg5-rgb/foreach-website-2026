@@ -557,7 +557,7 @@ export function GermanTechnicalArticleDetail({ pageData, article, edition, previ
           title: article.title,
           date: article.date,
           summary: (edition.kind === "engineering" && edition.showSummary) || edition.kind === "brushless-wiring" ? edition.copy.deck : undefined,
-          coverImage: edition.kind === "dpl30h" || edition.kind === "dpgl800" || edition.kind === "standard-diaphragm" ? article.coverImage : applicationCoverImage,
+          coverImage: article.slug === precisionPistonPumpArticleSlug || edition.kind === "dpl30h" || edition.kind === "dpgl800" || edition.kind === "standard-diaphragm" ? article.coverImage : applicationCoverImage,
           coverAlt: article.coverAlt,
         }}
         pageData={{
@@ -759,7 +759,7 @@ export function ItalianTechnicalArticleDetail({
         article={{ title: article.title, date: article.date,
           summary: edition.kind === "cv-kv" || edition.kind === "brushless-wiring" ||
             (edition.kind === "engineering" && !usesApplicationLayout) ? article.summary : undefined,
-          coverImage: dedicatedPump || samplingProbeGuide ? article.coverImage : undefined,
+          coverImage: article.slug === precisionPistonPumpArticleSlug || dedicatedPump || samplingProbeGuide ? article.coverImage : undefined,
           coverAlt: dedicatedPump || samplingProbeGuide ? article.coverAlt ?? article.title : undefined }}
         pageData={{
           listHref,
@@ -1151,6 +1151,7 @@ export default function TechnicalArticleDetail({
     // the 2-wire photo for list cards and structured data without repeating it
     // as an oversized detail-page cover.
     coverImage:
+      article.slug === precisionPistonPumpArticleSlug ? article.coverImage :
       pumpDiagnosticsCopy !== null ||
       isLegacyMotionArticle ||
       isPistonPumpHeadMaterialArticle ||

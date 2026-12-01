@@ -80,5 +80,7 @@
   "Bubble and Pressure Monitoring for Automated Pipetting": "स्वचालित पिपेटिंग के लिए बुलबुले और दाब की निगरानी",
   "Tubing and fittings in automated pipetting": "स्वचालित पिपेटिंग में ट्यूबिंग और फिटिंग",
   "Automated pipetting fluidics overview": "स्वचालित पिपेटिंग के द्रव सर्किट की रूपरेखा",
-  "Automated pipetting application guide": "स्वचालित पिपेटिंग की अनुप्रयोग गाइड"
+  "Automated pipetting application guide": "स्वचालित पिपेटिंग की अनुप्रयोग गाइड",
+  "Micro Piston Pump: Working Principle, Dispensing Accuracy and Selection": "माइक्रो पिस्टन पंप: कार्य सिद्धांत, डिस्पेंसिंग की सटीकता और चयन",
+  "How a micro piston pump aspirates and dispenses a set volume, how to select capacity and distinguish accuracy from repeatability, and how to compare EA, SM and TM configurations and validate the complete fluid path.": "माइक्रो पिस्टन पंप द्रव कैसे खींचता और तय मात्रा कैसे देता है, क्षमता कैसे चुनें, सटीकता और पुनरावृत्तता में क्या अंतर है, और EA, SM तथा TM विन्यासों की तुलना व पूरे द्रव पथ का सत्यापन कैसे करें।"
 }

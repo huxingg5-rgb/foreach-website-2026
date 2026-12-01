@@ -149,5 +149,7 @@
   "Connections join pumps, valves and receivers into a complete path. Their volume, resistance, materials and maintenance arrangement affect delivery and response. Matching threads alone is insufficient for selection.": "कनेक्शन पंप, वाल्व और प्राप्ति बिंदुओं को जोड़कर पूरा मार्ग बनाते हैं। उनका आयतन, प्रतिरोध, सामग्री और रखरखाव की व्यवस्था आपूर्ति और प्रतिक्रिया पर असर डालती है। चयन के लिए केवल थ्रेड का मेल पर्याप्त नहीं है।",
   "Tubing materials and dimensions": "ट्यूबिंग की सामग्री और आयाम",
   "Low-retention connections": "कम अवशेष वाले कनेक्शन",
-  "Filtration and backflow protection": "फ़िल्ट्रेशन और प्रतिप्रवाह से सुरक्षा"
+  "Filtration and backflow protection": "फ़िल्ट्रेशन और प्रतिप्रवाह से सुरक्षा",
+  "Micro Piston Pump: Working Principle, Dispensing Accuracy and Selection": "माइक्रो पिस्टन पंप: कार्य सिद्धांत, डिस्पेंसिंग की सटीकता और चयन",
+  "How a micro piston pump aspirates and dispenses a set volume, how to select capacity and distinguish accuracy from repeatability, and how to compare EA, SM and TM configurations and validate the complete fluid path.": "माइक्रो पिस्टन पंप द्रव कैसे खींचता और तय मात्रा कैसे देता है, क्षमता कैसे चुनें, सटीकता और पुनरावृत्तता में क्या अंतर है, और EA, SM तथा TM विन्यासों की तुलना व पूरे द्रव पथ का सत्यापन कैसे करें।"
 }

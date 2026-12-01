@@ -19,6 +19,7 @@ import { germanDiaphragmPressureTermsArticle } from "@/data/resources/technical-
 import { germanPistonTutorialArticles } from "@/data/resources/technical-articles/technical-article-video-companion-content.de";
 import type { DiaphragmPumpEngineeringArticleCopy } from "@/data/resources/technical-articles/diaphragm-pump-engineering-article.types";
 import type { PistonPumpArticleCopy } from "@/data/resources/technical-articles/piston-pump-articles.types";
+import precisionPistonPumpArticleDe from "@/data/resources/technical-articles/precision-piston-pump-locales/de.json";
 import { germanSamplingProbeSelectionCopy } from "@/data/resources/technical-articles/sampling-probe-selection-locales";
 import { samplingProbeSelectionSlug } from "@/data/resources/technical-articles/technical-article-availability";
 
@@ -40,6 +41,7 @@ export type GermanTechnicalArticleEdition =
   | { kind: "standard-diaphragm"; series: "dpl60"; copy: typeof dpl60ArticleDeCopy & { deck: string }; faq: Dpl30FaqCopy };
 
 export function getGermanTechnicalArticleCopy(slug: string): GermanTechnicalArticleEdition | null {
+  if (slug === "micro-plunger-pump-selection") return { kind: "piston", copy: precisionPistonPumpArticleDe as PistonPumpArticleCopy };
   if (slug === dpgl800ArticleSlug) {
     return {
       kind: "dpgl800",

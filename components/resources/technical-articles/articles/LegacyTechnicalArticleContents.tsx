@@ -16,7 +16,8 @@ export default function LegacyTechnicalArticleContents({ articleId, locale }: { 
   useEffect(() => {
     const root = document.getElementById(`${articleId}-article`);
     if (!root) return;
-    const headings = [...root.querySelectorAll<HTMLHeadingElement>("[data-article-body] h2")];
+    const headings = [...root.querySelectorAll<HTMLHeadingElement>("[data-article-body] h2")]
+      .filter((heading) => articleId !== "micro-plunger-pump-selection" || Boolean(heading.dataset.tocLabel));
     const next = headings.map((heading, index) => {
       const headingText = heading.textContent?.trim() ?? "";
       const label = heading.dataset.tocLabel?.trim() || headingText;

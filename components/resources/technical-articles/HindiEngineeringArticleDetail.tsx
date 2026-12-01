@@ -168,7 +168,7 @@ export default function HindiEngineeringArticleDetail({
         locale="hi"
         article={{ title: article.title, date: article.date,
           summary: showSummary ? article.summary : undefined,
-          coverImage: dedicatedPump || isPumpApplicationGuide || edition.kind === "cv-kv" ? article.coverImage : undefined,
+          coverImage: dedicatedPump || isPumpApplicationGuide || edition.kind === "cv-kv" || article.slug === "micro-plunger-pump-selection" ? article.coverImage : undefined,
           coverAlt: article.coverAlt,
         }}
         pageData={{

@@ -31,15 +31,18 @@ function ArticleLinks({
   return (
     <div className={styles.linkList}>
       {items.map((item) => {
+        const isResourceLink = /^\/(?:images|assets|downloads|documents|models|resources\/drawings)\//.test(item.href);
         const englishHref = getLocalizedInternalHref(item.href, "en");
         const draftLink = locale === "it" ? getItalianDraftLink(englishHref) : locale === "hi" ? getHindiDraftLink(englishHref) : undefined;
-        const destination = locale === "de"
+        const destination = isResourceLink ? { href: item.href, destinationLanguage: undefined } : locale === "de"
           ? getGermanArticleDestination(englishHref)
           : { href: draftLink?.href ?? getLocalizedHref(item.href, locale === "it" || locale === "hi" ? "en" : locale), destinationLanguage: draftLink?.hrefLang };
         return (
           <p key={`${item.href}-${item.label}`}>
             {item.prefix}
-            {item.href.startsWith("/") ? (
+            {isResourceLink ? (
+              <a href={item.href} rel="noopener noreferrer" target="_blank">{item.label}</a>
+            ) : item.href.startsWith("/") ? (
               <Link href={destination.href} hrefLang={destination.destinationLanguage}>
                 {item.label}{destination.destinationLanguage === "en" && locale === "hi" ? hindiEnglishFallbackSuffix : destination.destinationLanguage === "en" && locale === "it" ? italianEnglishFallbackSuffix : destination.destinationLanguage === "en" && !item.label.endsWith("(Englisch)") ? " (Englisch)" : null}
               </Link>
@@ -64,6 +67,8 @@ function ArticlePart({
   locale: PistonArticleLocale;
 }) {
   if (part.type === "paragraph") return <p>{part.text}</p>;
+
+  if (part.type === "heading") return <h3 id={part.id} className={styles.sectionSubtitle}>{part.text}</h3>;
 
   if (part.type === "notice") {
     return (
@@ -206,7 +211,7 @@ export default function PistonPumpLocalizedArticle({
 
       {copy.sections.map((section, sectionIndex) => (
         <section className={newsStyles.contentBlock} key={section.title}>
-          <h2>
+          <h2 data-toc-label={section.tocLabel}>
             {sectionIndex + 1}. {section.title}
           </h2>
           <ArticleParts locale={locale} parts={section.parts} />

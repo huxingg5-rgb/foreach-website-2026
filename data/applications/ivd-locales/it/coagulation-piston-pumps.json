@@ -66,5 +66,7 @@
   "Are piston pumps of equal capacity directly interchangeable?": "Pompe a pistone con la stessa capacità sono direttamente intercambiabili?",
   "Also check wetted materials, interfaces, mounting, drive and pressure conditions. After replacement, recheck delivery, cleaning and first-dose recovery with the original sequence and actual liquids. Capacity is only one comparison criterion.": "Verifica anche materiali a contatto, interfacce, montaggio, azionamento e condizioni di pressione. Dopo la sostituzione, ricontrolla erogazione, lavaggio e recupero della prima dose con sequenza originale e liquidi effettivi. La capacità è uno dei criteri di confronto.",
   "Pump or valve response time is not the reagent-contact or instrument measurement-start time.": "Il tempo di risposta di pompe o valvole è distinto dal momento del contatto con il reagente o dall’avvio della misurazione nello strumento.",
-  "Back to the coagulation analyzer fluidics overview": "Torna alla panoramica sulla fluidica degli analizzatori della coagulazione"
+  "Back to the coagulation analyzer fluidics overview": "Torna alla panoramica sulla fluidica degli analizzatori della coagulazione",
+  "Micro Piston Pump: Working Principle, Dispensing Accuracy and Selection": "Micropompa a pistone: principio di funzionamento, accuratezza e scelta",
+  "How a micro piston pump aspirates and dispenses a set volume, how to select capacity and distinguish accuracy from repeatability, and how to compare EA, SM and TM configurations and validate the complete fluid path.": "Come una micropompa a pistone aspira ed eroga volumi definiti, come scegliere la capacità e distinguere accuratezza e ripetibilità, e come confrontare le configurazioni EA, SM e TM e validare l’intero circuito fluidico."
 }

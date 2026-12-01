@@ -61,6 +61,7 @@ export const italianIvdExtraLabels: Readonly<Record<string, string>> = {
 };
 
 export const italianIvdArticleDescriptions: Readonly<Record<string, string>> = {
+  "How a micro piston pump aspirates and dispenses a set volume, how to select capacity and distinguish accuracy from repeatability, and how to compare EA, SM and TM configurations and validate the complete fluid path.": "Come una micropompa a pistone aspira ed eroga volumi definiti, come scegliere la capacità e distinguere accuratezza e ripetibilità, e come confrontare le configurazioni EA, SM e TM e validare l’intero circuito fluidico.",
   "Follow the fluid path after energization to understand how 2-way and 3-way solenoid valves handle reagent dispensing and washing, and how they work with pumps and control programs.": "Segui il percorso del fluido dopo l’eccitazione della bobina per capire come le elettrovalvole a 2 e 3 vie gestiscono la dispensazione dei reagenti e il lavaggio, e come interagiscono con pompe e programmi di controllo.",
   "Calculate demand from the volume and timing of each wash nozzle, separate insufficient pump output from unequal distribution, and verify each branch with collection and pressure measurements.": "Calcola la richiesta dal volume e dai tempi di ogni ugello. Distingui una mandata insufficiente della pompa da una distribuzione non uniforme e verifica ogni ramo tramite misure di raccolta e pressione.",
   "Learn how precision piston pumps work, where they are used and how to select capacity, performance, materials, valves and controls for an OEM fluidic system.": "Scopri come funzionano le pompe a pistone di precisione, dove si usano e come scegliere capacità, prestazioni, materiali, valvole e controlli per un circuito fluidico OEM.",
@@ -85,6 +86,7 @@ export const italianIvdArticleDescriptions: Readonly<Record<string, string>> = {
 };
 
 export const italianIvdRelatedTitles: Readonly<Record<string, string>> = {
+  "Micro Piston Pump: Working Principle, Dispensing Accuracy and Selection": "Micropompa a pistone: principio di funzionamento, accuratezza e scelta",
   'What Is a Quick Disconnect Fitting? Male/Female Connections, Valves and Selection': 'Raccordi a innesto rapido: connessioni maschio e femmina, valvole e criteri di selezione',
   'What Are Female Thread Unions? Selecting Straight, Tee, Y and Bulkhead Connections': 'Raccordi con filettatura femmina: come scegliere giunzioni diritte, a T, a Y e passaparete',
   'What Is a Bulkhead Barbed Fitting? Panel Mounting, Tubing Fit and Model Selection': 'Raccordi portagomma passaparete: montaggio a pannello, compatibilità con i tubi e scelta del modello',

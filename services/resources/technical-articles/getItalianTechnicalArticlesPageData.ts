@@ -47,7 +47,7 @@ import itEngineeringIvdWaste from "@/data/resources/technical-articles/engineeri
 import itEngineeringThreeHundredVsSixHundred from "@/data/resources/technical-articles/engineering-locales/it/300-vs-600-ml-min-diaphragm-pump-selection.json";
 import itEngineeringFlowMargin from "@/data/resources/technical-articles/engineering-locales/it/300-ml-min-diaphragm-pump-flow-margin.json";
 import copyWaterVsReagent from "@/data/resources/technical-articles/engineering-locales/it/300-ml-min-micro-liquid-diaphragm-pump-water-vs-reagent.json";
-import pistonArticle0 from "@/data/resources/technical-articles/piston-locales/it/micro-plunger-pump-selection.json";
+import pistonArticle0 from "@/data/resources/technical-articles/precision-piston-pump-locales/it.json";
 import pistonArticle1 from "@/data/resources/technical-articles/piston-locales/it/modbus-protocol-fluid-control.json";
 import pistonArticle2 from "@/data/resources/technical-articles/piston-locales/it/piston-pump-acceleration-deceleration-curves.json";
 import pistonArticle3 from "@/data/resources/technical-articles/piston-locales/it/precision-piston-pump-backlash-compensation.json";

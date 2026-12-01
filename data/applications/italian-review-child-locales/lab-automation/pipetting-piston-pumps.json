@@ -80,5 +80,7 @@
   "Bubble and Pressure Monitoring for Automated Pipetting": "Monitoraggio di bolle e pressione per il pipettaggio automatizzato",
   "Tubing and fittings in automated pipetting": "Tubi e raccordi nel pipettaggio automatizzato",
   "Automated pipetting fluidics overview": "Panoramica della fluidica per il pipettaggio automatizzato",
-  "Automated pipetting application guide": "Guida applicativa al pipettaggio automatizzato"
+  "Automated pipetting application guide": "Guida applicativa al pipettaggio automatizzato",
+  "Micro Piston Pump: Working Principle, Dispensing Accuracy and Selection": "Micropompa a pistone: principio di funzionamento, accuratezza e scelta",
+  "How a micro piston pump aspirates and dispenses a set volume, how to select capacity and distinguish accuracy from repeatability, and how to compare EA, SM and TM configurations and validate the complete fluid path.": "Come una micropompa a pistone aspira ed eroga volumi definiti, come scegliere la capacità e distinguere accuratezza e ripetibilità, e come confrontare le configurazioni EA, SM e TM e validare l’intero circuito fluidico."
 }

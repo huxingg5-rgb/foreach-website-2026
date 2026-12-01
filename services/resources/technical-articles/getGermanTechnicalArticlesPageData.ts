@@ -246,6 +246,10 @@ export function getGermanTechnicalArticlesPageData(): GermanTechnicalArticlesPag
         summary: detailedCopy?.summary ?? card?.summary ?? article.summary,
         coverImage: detailedCopy?.coverImage ?? article.coverImage,
         coverAlt: detailedCopy?.coverAlt ?? card?.title ?? article.coverAlt,
+        ...(article.slug === "micro-plunger-pump-selection" && edition?.kind === "piston" ? {
+          seoTitle: edition.copy.seoTitle,
+          seoDescription: edition.copy.seoDescription,
+        } : {}),
         ...((article.slug === couplingSealLifeSlug && edition?.kind === "selection") || (article.slug === samplingProbeSelectionSlug && edition?.kind === "engineering") || edition?.kind === "cv-kv" || edition?.kind === "dpl30h" || edition?.kind === "dpgl800" || edition?.kind === "standard-diaphragm" ? {
           seoTitle: edition.copy.metadata.seoTitle,
           seoDescription: edition.copy.metadata.seoDescription,

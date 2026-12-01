@@ -24,7 +24,7 @@ import { pistonPumpCopyToArticle, type PistonPumpArticleCopy } from "@/data/reso
 import hindiPistonBacklash from "@/data/resources/technical-articles/piston-locales/hi/precision-piston-pump-backlash-compensation.json";
 import hindiStepperMotor from "@/data/resources/technical-articles/piston-locales/hi/stepper-motor-calculation-selection.json";
 import hindiModbusProtocol from "@/data/resources/technical-articles/piston-locales/hi/modbus-protocol-fluid-control.json";
-import hindiPistonSelection from "@/data/resources/technical-articles/piston-locales/hi/micro-plunger-pump-selection.json";
+import hindiPistonSelection from "@/data/resources/technical-articles/precision-piston-pump-locales/hi.json";
 import hindiPistonAccuracy from "@/data/resources/technical-articles/piston-locales/hi/piston-pump-accuracy-repeatability-resolution.json";
 import hindiPistonHeadMaterials from "@/data/resources/technical-articles/piston-locales/hi/piston-pump-head-material-selection.json";
 import hindiPistonMotion from "@/data/resources/technical-articles/piston-locales/hi/piston-pump-acceleration-deceleration-curves.json";

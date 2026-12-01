@@ -99,5 +99,7 @@
   "Learn how precision piston pumps work, where they are used and how to select capacity, performance, materials, valves and controls for an OEM fluidic system.": "जानें कि परिशुद्ध पिस्टन पंप कैसे काम करते हैं, कहाँ इस्तेमाल होते हैं और OEM द्रव सर्किट के लिए क्षमता, प्रदर्शन, सामग्री, वाल्व और नियंत्रण कैसे चुनें।",
   "Learn why theoretical volume per step is not the minimum reliable dose, and how accuracy, repeatability, valves, bubbles and working stroke affect dispensing results.": "समझें कि प्रति स्टेप सैद्धांतिक आयतन से न्यूनतम विश्वसनीय डोज़ तय क्यों नहीं होती। देखें कि सटीकता, पुनरावृत्तता, वाल्व, बुलबुले और काम के दौरान इस्तेमाल होने वाला स्ट्रोक डिस्पेंसिंग के नतीजों पर कैसे असर डालते हैं।",
   "Compare dose volume, stroke utilization, dispensing count and refill timing, then assess Foreach EA, SM and TM configurations using the actual clinical chemistry fluid path.": "डोज़ आयतन, स्ट्रोक का उपयोग, डिस्पेंसिंग की संख्या और फिर भरने के समय की तुलना करें। फिर वास्तविक क्लिनिकल केमिस्ट्री द्रव मार्ग में Foreach के EA, SM और TM विन्यासों का आकलन करें।",
-  "Sampling probes": "सैंपलिंग प्रोब"
+  "Sampling probes": "सैंपलिंग प्रोब",
+  "Micro Piston Pump: Working Principle, Dispensing Accuracy and Selection": "माइक्रो पिस्टन पंप: कार्य सिद्धांत, डिस्पेंसिंग की सटीकता और चयन",
+  "How a micro piston pump aspirates and dispenses a set volume, how to select capacity and distinguish accuracy from repeatability, and how to compare EA, SM and TM configurations and validate the complete fluid path.": "माइक्रो पिस्टन पंप द्रव कैसे खींचता और तय मात्रा कैसे देता है, क्षमता कैसे चुनें, सटीकता और पुनरावृत्तता में क्या अंतर है, और EA, SM तथा TM विन्यासों की तुलना व पूरे द्रव पथ का सत्यापन कैसे करें।"
 }

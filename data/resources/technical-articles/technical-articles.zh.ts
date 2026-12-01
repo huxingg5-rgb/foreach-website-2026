@@ -311,28 +311,48 @@ export const technicalArticlesZhData: TechnicalArticlesSourcePageData = {
       id: "micro-plunger-pump-selection",
       slug: "micro-plunger-pump-selection",
       category: "pumps-valves",
-      title: "精密柱塞泵是什么？工作原理、优势与应用介绍",
+      title: "微型柱塞泵如何实现定量加液？工作原理、精度与选型",
       summary:
-        "了解精密柱塞泵的工作原理、主要优势、应用场景及基础选型方法，并认识Foreach EA、SM和TM柱塞泵系列。",
+        "从仪器试剂加液出发，说明微型柱塞泵的吸排原理、容量与工作剂量、准确性与重复性、液路匹配、EA/SM/TM 系列选择及装机验证方法。",
       date: "2026-06-19",
       coverImage:
-        "/images/resources/technical-articles/piston-pump/micro-plunger-pump-selection-cover.webp",
-      coverAlt: "Foreach TM系列超微型精密柱塞泵实物图",
+        "/images/products/pumps/plunger-pump/ea/selection/ea-pump-materials-configurations-cropped.webp",
+      coverAlt: "恒永达 EA 柱塞泵五种泵头与配置的实物合照",
       content: [
         {
-          title: "精密柱塞泵如何工作",
+          title: "微型柱塞泵如何完成吸液与定量加液？",
           content:
-            "精密柱塞泵利用柱塞往复运动完成液体吸取、计量和分配。完整正文由精密柱塞泵技术文章组件渲染。",
+            "微型柱塞泵通过柱塞往复运动改变泵腔容积，配合阀路完成吸液、换路与定量加液。电机指令决定理论位移，实际交付液量还需在完整液路中测量。",
         },
         {
-          title: "Foreach柱塞泵系列与选型",
+          title: "微型柱塞泵的标称容量与单次加液量有什么区别？",
           content:
-            "文章介绍EA、SM、TM系列，并从工作液量、准确性、重复性、介质、压力、接口、安装和控制等方面说明基础选型方法。",
+            "先列出最小、常用和最大工作剂量，再核对行程占比、一次吸液后的分配序列、预留液量和补液节拍，不能只按最大液量覆盖容量。",
+        },
+        {
+          title: "微型柱塞泵的精度、重复性和分辨率怎样区分？",
+          content:
+            "准确性评价实际体积与目标体积的接近程度，重复性评价多次结果的一致性，分辨率描述理论位移或体积增量。满行程性能不能直接外推到任意小剂量。",
+        },
+        {
+          title: "试剂、背压和管路怎样影响柱塞泵加液？",
+          content:
+            "结合黏度、温度、气泡、管路弹性和压力解释吸液不足与出液延迟，并把泵头、柱塞、密封、阀、接头和管路一起纳入材料兼容性评估。",
+        },
+        {
+          title: "EA、SM、TM 微型柱塞泵怎样按任务选择？",
+          content:
+            "按实际工作剂量、节拍、安装空间、接口、接液材料和配套控制选择 EA、SM、TM 系列，具体型号的压力、寿命和反馈功能分别核对。",
+        },
+        {
+          title: "如何验证微型柱塞泵在仪器中的加液性能？",
+          content:
+            "在实际液体和完整液路中分别验证最小、常用及最大工作剂量，记录平均偏差与重复性，并覆盖首份、分次排液、补液和清洗后的运行状态。",
         },
       ],
-      seoTitle: "精密柱塞泵是什么？工作原理、应用与选型 | Foreach Technology",
+      seoTitle: "微型柱塞泵：定量加液原理、精度与选型 | 恒永达",
       seoDescription:
-        "了解精密柱塞泵的工作原理、主要优势、应用场景及基础选型方法，并认识Foreach EA、SM和TM柱塞泵系列。",
+        "了解微型柱塞泵如何完成试剂定量加液，区分标称容量、工作剂量、准确性、重复性与分辨率，核对液路与 EA/SM/TM 系列配置，并掌握装机验证要点。",
     },
     {
       id: "solenoid-valves-in-microfluidic-systems",

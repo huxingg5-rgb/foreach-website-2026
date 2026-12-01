@@ -7212,5 +7212,7 @@
   "s07210": "Entrega de fluidos para cribado de cepas, alimentación de cultivos, muestreo y purga de líneas.",
   "s07211": "Investigación en biología sintética y procesos de cultivo",
   "s07212": "Alimentación continua",
-  "s07213": "Muestreo en línea"
+  "s07213": "Muestreo en línea",
+  "s07214": "Microbomba de pistón: principio de funcionamiento, exactitud de dosificación y selección",
+  "s07215": "Cómo aspira y dispensa un volumen definido una microbomba de pistón, cómo elegir la capacidad y distinguir la exactitud de la repetibilidad, y cómo comparar las configuraciones EA, SM y TM y validar el circuito completo."
 }

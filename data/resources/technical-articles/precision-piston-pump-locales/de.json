@@ -1,0 +1,572 @@
+{
+  "slug": "micro-plunger-pump-selection",
+  "title": "Mikro-Kolbenpumpe: Funktionsprinzip, Dosiergenauigkeit und Auswahl",
+  "summary": "Wie eine Mikro-Kolbenpumpe Flüssigkeit ansaugt und definierte Volumina dosiert, wie Nennvolumen, Genauigkeit und Wiederholbarkeit zu bewerten sind und wie sich EA-, SM- und TM-Konfigurationen vergleichen und im vollständigen Flüssigkeitspfad prüfen lassen.",
+  "seoTitle": "Mikro-Kolbenpumpe: Prinzip, Genauigkeit und Auswahl | FOREACH",
+  "seoDescription": "Mikro-Kolbenpumpen für die Flüssigkeitsdosierung auswählen: Funktionsprinzip, Dosis- und Hubberechnung, Genauigkeit, medienberührte Werkstoffe, EA/SM/TM, Einbaumaße und Prüfung.",
+  "date": "2026-06-19",
+  "coverImage": "/images/products/pumps/plunger-pump/ea/selection/ea-pump-materials-configurations-cropped.webp",
+  "coverAlt": "Fünf FOREACH EA-Kolbenpumpen mit unterschiedlichen Pumpenkopfkonfigurationen",
+  "intro": [
+    {
+      "type": "paragraph",
+      "text": "Eine Mikro-Kolbenpumpe verändert das Kammervolumen durch die Hin- und Herbewegung des Kolbens und saugt mit einer passenden Ventilschaltung Flüssigkeit an, um anschließend ein definiertes Volumen zu dosieren. Der Motorbefehl bestimmt den theoretischen Kolbenweg. Welches Volumen tatsächlich im Reaktionsgefäß oder Auffangbehälter ankommt, hängt außerdem von der vollständigen Befüllung, den Ventilschaltzeiten, dem Strömungswiderstand und der Ablösung des Tropfens am Auslass ab. Für die Auswahl sind deshalb die tatsächliche Arbeitsdosis, Genauigkeit, Wiederholbarkeit und gesamte Zykluszeit entscheidend."
+    },
+    {
+      "type": "paragraph",
+      "text": "In Geräten für klinische Chemie, Immunoassays, Biowissenschaften und Laborautomation können solche Pumpen Reagenzien zugeben, Proben definiert übertragen, Verdünnungen herstellen und Standardlösungen dosieren. Ausgehend von einer Reagenziendosierung erläutert dieser Beitrag Funktionsprinzip, Nennvolumen und Leistungskennwerte. Anschließend zeigt er, wie FOREACH EA-, SM- und TM-Konfigurationen ausgewählt und im eingebauten System geprüft werden."
+    },
+    {
+      "type": "figures",
+      "items": [
+        {
+          "src": "/images/products/pumps/product-types/plunger-pumps/foreach-plunger-pumps-product-type-intro.webp",
+          "alt": "Gemeinsame Produktaufnahme der FOREACH Kolbenpumpenserien EA, SM und TM",
+          "caption": "FOREACH Kolbenpumpen der Serien EA, SM und TM. Nennvolumen, Anschlüsse und Einbaumaße sind für das gewählte Modell zu prüfen.",
+          "width": 1200,
+          "height": 800
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Dieser Beitrag behandelt in Geräte integrierte Mikro-Kolbenpumpen zur Flüssigkeitsdosierung. Kolbenpumpen für hydraulische Antriebe, Gaskolbenpumpen und Hochdruck-Hauptförderpumpen für die Flüssigchromatographie haben andere Konstruktionen und Aufgaben. Ihre Auswahlkriterien lassen sich daher nicht unmittelbar übertragen."
+    }
+  ],
+  "sections": [
+    {
+      "title": "Wie saugt eine Mikro-Kolbenpumpe Flüssigkeit an und dosiert ein definiertes Volumen?",
+      "tocLabel": "Funktionsprinzip",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Eine typische motorgetriebene Kolbenpumpe besteht aus Motor, Übertragungseinheit, Kolben, Pumpenkammer und Flüssigkeitsanschlüssen. Die Übertragungseinheit setzt die Motordrehung in eine lineare Kolbenbewegung um. Beim Zurückziehen vergrößert sich das Kammervolumen; die entstehende Druckdifferenz saugt Flüssigkeit an. Beim Vorschieben verkleinert sich das Volumen und Flüssigkeit wird ausgestoßen. Die angeschlossenen Ventile bestimmen, wo die Flüssigkeit eintritt und wohin sie abgegeben wird."
+        },
+        {
+          "type": "paragraph",
+          "text": "Der Pumpenkopf stellt Flüssigkeitskammer und Anschlüsse bereit, der Kolben erzeugt die kontrollierte Volumenänderung und die Dichtung begrenzt Leckagen entlang der bewegten Kolbenführung. Dichtungsreibung, Umkehrspiel im Antrieb und mechanische Verformung können die Reaktion auf kleine Bewegungen beeinflussen. Neben den medienberührten Werkstoffen ist deshalb auch das Bewegungsverhalten nach einer Richtungsumkehr zu prüfen. Ein Referenzsensor legt den Bezugspunkt für den Hub fest. Wird eine Positionsrückmeldung benötigt, ist der passende optionale Encoder zu bestätigen. Weder ein Referenzsignal noch ein abgeschlossener Motorbefehl belegt, dass das abgegebene Volumen die Anforderungen erfüllt."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "label": "Ansaugen",
+              "text": "Reagenzienquelle mit der Pumpenkammer verbinden und den Auslasszweig absperren. Den Kolben zurückziehen, um Reagenz in die Kammer zu saugen."
+            },
+            {
+              "label": "Flüssigkeitsweg umschalten",
+              "text": "Die Dosierbewegung entsprechend den Anforderungen der gewählten Pumpen-Ventil-Baugruppe anhalten, zum vorgesehenen Auslass umschalten und die vollständige Ventilbetätigung abwarten."
+            },
+            {
+              "label": "Dosieren",
+              "text": "Pumpenkammer und Dosiernadel verbinden und die Reagenzienquelle absperren. Den Kolben vorschieben, um das vorgegebene Volumen in den Auffangbehälter abzugeben."
+            },
+            {
+              "label": "Nachfüllen und Reinigen",
+              "text": "Erneut ansaugen, sobald das verbleibende nutzbare Volumen nicht ausreicht. Bei Reagenzienwechsel oder Reinigung die Spülflüssigkeit in den vorgesehenen Abfallweg leiten."
+            }
+          ]
+        },
+        {
+          "type": "figures",
+          "items": [
+            {
+              "src": "/images/resources/technical-articles/piston-pump/micro-piston-pump-aspiration-dispensing.de.svg",
+              "alt": "Beim Ansaugen verbinden die Ventile Reagenzienquelle und Pumpenkammer; beim Dosieren verbinden sie die Kammer mit dem Auffangbehälter und sperren jeweils den anderen Zweig ab",
+              "caption": "Funktionsschema der Ansaug- und Dosierwege. Es legt weder ein bestimmtes Modell noch Ventiltyp, Anschlussnummern oder Innenaufbau fest.",
+              "width": 960,
+              "height": 680
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Bei vollständiger Befüllung, ohne Leckage und mit konstanter wirksamer Kolbenfläche entspricht das theoretische Verdrängungsvolumen dem Produkt aus wirksamer Fläche und Kolbenweg. Ventilumschaltung, Kompressibilität der Flüssigkeit, Luftblasen und Verformung der Leitungen können das tatsächlich abgegebene Volumen verändern. Ein abgeschlossener Bewegungsbefehl ersetzt daher keine Messung der dosierten Flüssigkeit."
+        },
+        {
+          "type": "formula",
+          "expression": "V_theoretical = A_effective × Δx",
+          "note": "A_effective bezeichnet die wirksame Kolbenfläche, Δx den Weg dieser Bewegung. Bei Verwendung von mm² und mm ergibt sich mm³; der Zahlenwert entspricht μL. Wirksame Fläche und Kolbenweg sind den Unterlagen des gewählten Modells zu entnehmen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mit der Kolbendosierung lassen sich Ansaugen, Abgabe mehrerer Teilmengen und Nachfüllen zu einem wiederholbaren Programm zusammenstellen. Für die vollständige Dosieraufgabe im Gerät muss die Pumpe weiterhin mit Ventilen, Leitungen, Dosiernadel und Steuerung zusammenarbeiten."
+        }
+      ]
+    },
+    {
+      "title": "Worin unterscheiden sich das Nennvolumen der Kolbenpumpe und die einzelne Dosiermenge?",
+      "tocLabel": "Nennvolumen",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Das Nennvolumen beschreibt üblicherweise das Verdrängungsvolumen eines festgelegten Vollhubs. Die einzelne Dosiermenge ist dagegen das Volumen, das bei einem Vorgang am Ziel ankommen soll. Zunächst sind minimale, übliche und maximale Dosis festzulegen. Danach ist zu klären, wie viele Teilmengen nach einmaligem Ansaugen benötigt werden und wie viel Zeit zum Nachfüllen verfügbar ist. Eine Auslegung allein anhand der größten Einzeldosis übersieht die Leistung bei kleinen Dosen und die Taktanforderungen des Geräts."
+        },
+        {
+          "type": "notice",
+          "label": "Beispiel zum Hubanteil: ",
+          "text": "Unter der Annahme eines proportionalen Zusammenhangs zwischen Verdrängungsvolumen und Hub beansprucht ein 20 μL-Befehl bei einer 100 μL-Pumpe 20% des Vollhubs und bei einer 500 μL-Pumpe 4%. Dies sind theoretische Hubanteile, keine gemessenen Fehlerwerte. Daraus lässt sich nicht ableiten, welches Modell genauer dosiert."
+        },
+        {
+          "type": "paragraph",
+          "text": "Nutzt eine kleine Dosis nur einen kurzen Hub, können Umkehrspiel, Ventilbewegung und am Auslass verbleibende Tropfen relativ stärker ins Gewicht fallen. Ein größeres Nennvolumen kann die Ansaughäufigkeit reduzieren, dennoch muss die kleinste kritische Dosis geprüft werden. Bei der Abgabe mehrerer Teilmengen ist außerdem Volumen für Vorbefüllung, Entlüftung und methodenspezifische Anforderungen zu reservieren. Nennvolumen geteilt durch Teilvolumen ist deshalb keine Zusage für die nutzbare Anzahl von Teilmengen."
+        },
+        {
+          "type": "paragraph",
+          "text": "Eine Kolbenpumpe hat einen begrenzten Hub; Ansaugen, Ventilumschaltung und Nachfüllen benötigen Zeit. Für kontinuierlichen Transfer, schnelles Spülen oder Umlaufbetrieb kann zusätzlich eine geeignete Förderpumpe erforderlich sein. Bei der definierten Dosierung müssen Ansaugen, Umschalten, Wartezeit, Abgabe und Nachfüllen gemeinsam in den vollständigen Zyklus eingehen."
+        },
+        {
+          "type": "heading",
+          "text": "Wie lässt sich das Nennvolumen für acht aufeinanderfolgende 20 μL-Teilmengen vorauswählen?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Die folgende Rechnung verwendet eine angenommene Aufgabe und ist kein Produkttest. Ein Zyklus soll 8 Teilmengen zu je 20 μL abgeben, insgesamt also 160 μL. Zusätzlich sollen nach jeder Befüllung 20 μL als Reserve verbleiben und nicht für die wirksame Dosierung zur Verfügung stehen. Dieser Reservewert veranschaulicht nur die Rechnung. Der tatsächliche Wert ergibt sich aus Vorbefüllung, Entlüftung und Methodenvalidierung."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Auswahlschritt",
+            "Berechnung oder Prüfung im Beispiel",
+            "Daraus folgende Bewertung"
+          ],
+          "rows": [
+            [
+              "Nutzbares Volumen berechnen",
+              "100 μL-Konfiguration: 100 − 20 = 80 μL; 500 μL-Konfiguration: 500 − 20 = 480 μL",
+              "Die 100 μL-Konfiguration liefert theoretisch 4 Teilmengen je Befüllung; die 500 μL-Konfiguration deckt die benötigten 8 Teilmengen ab"
+            ],
+            [
+              "Gesamten Zyklus prüfen",
+              "Die 100 μL-Konfiguration benötigt mindestens 2 Befüllungen; die 500 μL-Konfiguration deckt den Zyklus theoretisch mit 1 Befüllung ab",
+              "Alle Ansaug-, Umschalt-, Dosier- und Wartezeiten addieren und prüfen, ob während der Sequenz nachgefüllt werden darf"
+            ],
+            [
+              "Kritischen Arbeitspunkt validieren",
+              "100 μL- und 500 μL-Konfiguration bei der tatsächlichen Dosis von 20 μL prüfen",
+              "Mittlere Abweichung, Wiederholbarkeit sowie erste, mittlere und letzte Teilmenge vergleichen; der Hubanteil allein bestimmt keine bessere Wahl"
+            ],
+            [
+              "Kandidatenkonfigurationen festlegen",
+              "Reagenz, Reinigungsflüssigkeit, Anschlüsse, Einbauraum und Antriebsanforderungen prüfen",
+              "Nach dem Nennvolumen auch Werkstoffe und Einbaubedingungen bestätigen, bevor Modell und Konfiguration festgelegt werden"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Für dieselbe Aufgabe können somit sowohl 100 μL- als auch 500 μL-Konfigurationen in der Vorauswahl bleiben: Bei der ersten ist die Nachfüllzeit zu bewerten, bei der zweiten die Dosierung mit kürzerem Hub zu validieren. Ob die Anforderungen erfüllt werden, zeigt der Vergleich bei gleicher Dosis im gleichen Flüssigkeitspfad."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/resources/technical-articles/clinical-chemistry-piston-pump-100-250-500-ul-selection/",
+              "prefix": "Zum genaueren Volumenvergleich: ",
+              "label": "100, 250 oder 500 μL: Kolbenpumpen für die Dosierung in der klinischen Chemie auswählen",
+              "suffix": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Wie unterscheiden sich Genauigkeit, Wiederholbarkeit und Auflösung einer Kolbenpumpe?",
+      "tocLabel": "Leistungskennwerte",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Anforderungen an die Präzision müssen durch messbare Kennwerte beschrieben werden. Wie weit das mittlere abgegebene Volumen vom Sollwert abweicht und wie stark die Ergebnisse wiederholter Dosierungen streuen, sind unterschiedliche Fragen. Der kleinste ansteuerbare Weg ist eine dritte Frage. Alle drei sind bei derselben Arbeitsdosis und unter denselben Prüfbedingungen getrennt zu bewerten."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Kennwert",
+            "Was er beschreibt",
+            "Bedeutung für die Auswahl"
+          ],
+          "rows": [
+            [
+              "Genauigkeit",
+              "Nähe des tatsächlich abgegebenen Volumens zum Sollvolumen",
+              "Mittlere Abweichung, Fehlerdefinition und geprüfte Dosis kontrollieren"
+            ],
+            [
+              "Wiederholbarkeit",
+              "Übereinstimmung wiederholter Dosierungen unter gleichen Bedingungen",
+              "Standardabweichung oder Variationskoeffizienten nach vereinbarter Methode auswerten und Anzahl der Wiederholungen dokumentieren"
+            ],
+            [
+              "Auflösung",
+              "Theoretisches Weg- oder Volumeninkrement je Steuerbefehl",
+              "Aus Nennvolumen, nutzbarem Hub und Ansteuerung berechnen; ersetzt keine Prüfung mit Flüssigkeit"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Wird der Vollhub in gleich große Schritte unterteilt, lässt sich das theoretische Volumeninkrement durch Division des Nennvolumens durch die zugehörige Befehlsanzahl abschätzen. Mehr Mikroschritte beseitigen weder Umkehrspiel noch Dichtungsreibung oder Verzögerungen im Flüssigkeitspfad automatisch. Ergebnisse bei Vollhub lassen sich außerdem nicht auf beliebig kleine Dosen übertragen. Ist die Kleinstmengendosierung entscheidend, sind Prüfnachweise am tatsächlichen Arbeitspunkt erforderlich."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/resources/technical-articles/piston-pump-accuracy-repeatability-resolution/",
+              "prefix": "Definitionen und Prüfbedingungen: ",
+              "label": "Genauigkeit, Wiederholbarkeit und Auflösung von Kolbenpumpen",
+              "suffix": "."
+            },
+            {
+              "href": "/resources/technical-articles/precision-piston-pump-backlash-compensation/",
+              "prefix": "Zur Richtungsumkehr: ",
+              "label": "Umkehrspielkompensation bei Kolbenpumpen",
+              "suffix": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Wie beeinflussen Reagenz, Gegendruck und Leitungen die Dosierung einer Kolbenpumpe?",
+      "tocLabel": "Flüssigkeitspfad",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Derselbe Kolbenweg kann in unterschiedlichen Flüssigkeitspfaden zu unterschiedlichen Dosierergebnissen führen. Bei einem viskosen Reagenz und einer engen oder langen Ansaugleitung kann die Befüllung nicht mit der vorgegebenen Bewegung Schritt halten. Luftblasen werden zunächst komprimiert; flexible Leitungen können bei Druckänderungen einen Teil des Volumens aufnehmen und wieder abgeben. Mögliche Folgen sind unvollständiges Ansaugen, verzögerte Abgabe oder Nachtropfen nach Bewegungsende."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Bedingung im Flüssigkeitspfad",
+            "Mögliche Auswirkung",
+            "Prüf- und Validierungsschwerpunkt"
+          ],
+          "rows": [
+            [
+              "Viskosität und Temperatur",
+              "Veränderte Befüll-, Strömungs- und Druckausgleichszeiten",
+              "Mit dem tatsächlichen Reagenz Ansaug- und Dosiergeschwindigkeit, Wartezeit und Temperaturbereich prüfen"
+            ],
+            [
+              "Luftblasen und Dichtheit am Einlass",
+              "Der Kolbenweg komprimiert zunächst Gas oder eingezogene Luft unterbricht die Flüssigkeitssäule",
+              "Flüssigkeitsstand, Anschlüsse und Ansaugbedingungen prüfen; vollständig vorbefüllen und entlüften"
+            ],
+            [
+              "Gegendruck und Leitungsnachgiebigkeit",
+              "Ein Teil der Verdrängung verformt die Leitungen und verändert Auslassreaktion und Nachtropfen",
+              "Mit den tatsächlichen Ventilen, Filtern, Leitungslängen und Innendurchmessern sowie der Dosiernadel messen"
+            ],
+            [
+              "Reagenz und Reinigungsflüssigkeit",
+              "Medienberührte Bauteile können quellen, verschleißen, Stoffe abgeben oder Kristalle anlagern",
+              "Werkstoffe von Pumpenkopf, Kolben, Dichtungen, Ventilen, Anschlüssen und Leitungen gemeinsam prüfen"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Die Werkstoffbewertung muss Konzentration, Temperatur, Kontaktzeit, Reinigung und Lagerung bei Stillstand umfassen. Der Werkstoffname des Pumpenkopfs allein belegt keine Verträglichkeit des gesamten Flüssigkeitspfads. Auch Kurzzeitkontakt und langfristiger Zyklusbetrieb können unterschiedliche Auswirkungen haben. Beim Druck sind normaler Gegendruck, Ansaugbelastung und kurzzeitige Druckspitzen zu unterscheiden und mit den Grenzwerten der gewählten Konfiguration abzugleichen."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/resources/technical-articles/piston-pump-head-material-selection/",
+              "prefix": "Weitere Hinweise: ",
+              "label": "Werkstoffauswahl für Kolbenpumpenköpfe",
+              "suffix": "."
+            },
+            {
+              "href": "/resources/technical-articles/piston-pump-air-bubbles-dispensing-error/",
+              "prefix": "Außerdem: ",
+              "label": "Luftblasen und Dosierabweichungen bei Kolbenpumpen",
+              "suffix": "."
+            },
+            {
+              "href": "/resources/technical-articles/piston-pump-viscous-liquid-aspiration-speed/",
+              "prefix": "Für viskose Reagenzien: ",
+              "label": "Ansauggeschwindigkeit und Wartezeit",
+              "suffix": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Wie werden die Mikro-Kolbenpumpen EA, SM und TM passend zur Dosieraufgabe ausgewählt?",
+      "tocLabel": "Serienauswahl",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Die FOREACH Serien EA, SM und TM bieten unterschiedliche Nennvolumina und mechanische Ausführungen. Die Vorauswahl erfolgt nach tatsächlicher Dosis und Zykluszeit; anschließend sind Einbauraum, Anschlüsse, medienberührte Werkstoffe und Steuerung zu prüfen. Die Bezeichnungen Präzision, Miniatur und ultrakompakt begründen keine Rangfolge der Dosierleistung."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Serie",
+            "Vorrangig zu bewertende Aufgaben",
+            "Wichtige Auswahlprüfungen"
+          ],
+          "rows": [
+            [
+              "EA Präzisions-Kolbenpumpe",
+              "Reagenziendosierung und Verteilung mit Auswahl zwischen mehreren Nennvolumina",
+              "Arbeitshub, Werkstoffe, Ventilanordnung und Abmessungen für das gewählte Nennvolumen"
+            ],
+            [
+              "SM Mikro-Kolbenpumpe",
+              "Geräteflüssigkeitspfade mit kleinen Dosiermengen und kompaktem Einbau",
+              "Dosierverhalten mit Flüssigkeit bei der kritischen kleinen Dosis, Anschlüsse, Antrieb und Einbauraum"
+            ],
+            [
+              "TM ultrakompakte Kolbenpumpe",
+              "Gerätemodule mit begrenztem Platz und Kleinstmengendosierung",
+              "Abmessungen, Nennvolumen, Anschlüsse und Steuerungsanforderungen des konkreten Modells"
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Wie unterscheiden sich drei konkrete Modelle bei Nennvolumen, Anschlüssen und Befestigung?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Die folgenden drei Konfigurationen mit PMMA-Pumpenkopf sind auf den aktuellen chinesischen Produktseiten aufgeführt und dienen als Auswahlbeispiele. Sie bilden weder den gesamten Volumenbereich der Serien ab noch vergleichen sie deren Genauigkeit. Die Befestigungsabstände sind in mm angegeben. Lochpositionen, Gewindetiefen und Außenmaße sind für das gewählte Modell und die jeweilige Halterversion zu prüfen."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Kandidatenmodell",
+            "Nennvolumen",
+            "Pumpenkopf und Kolben / Dichtung",
+            "Flüssigkeitsanschlüsse",
+            "Befestigung"
+          ],
+          "rows": [
+            [
+              "EA-500-PMMA",
+              "500 μL",
+              "PMMA-Pumpenkopf; Keramik / UHMWPE",
+              "2 × 1/4-28 UNF-Anschlüsse mit flachem Dichtgrund; M6 optional",
+              "2 × M3; Standardabstand 31.8 mm, breite Halterung 42.8 mm"
+            ],
+            [
+              "SM-100-PMMA",
+              "100 μL",
+              "PMMA-Pumpenkopf; Keramik / UHMWPE",
+              "2 × 1/4-28 UNF-Anschlüsse mit flachem Dichtgrund; M6 optional",
+              "4 × M3; Abstand 15 × 35 mm"
+            ],
+            [
+              "TM-100-PMMA",
+              "100 μL",
+              "PMMA-Pumpenkopf; Keramikkolben",
+              "6-40 UNF-Anschlüsse",
+              "2 × M3; Abstand 15 mm, Gewindetiefe 3.5 mm"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Die Dichtungswerkstoffe der EA- und SM-Konfigurationen entsprechen den jeweils zugehörigen Spezifikationen. Für TM sind hier nur die bestätigten Pumpenkopf- und Kolbenwerkstoffe aufgeführt; der Dichtungswerkstoff ist gesondert zu bestätigen. Eine Pumpe ohne Ansteuerelektronik benötigt außerdem einen passenden Schrittmotortreiber. Integrierte Ventile, Kommunikationsschnittstellen und Positionsrückmeldung hängen von der tatsächlichen Konfiguration ab und lassen sich nicht aus dem Modellnamen ableiten."
+        },
+        {
+          "type": "heading",
+          "id": "piston-pump-dimension-drawing",
+          "text": "Welche Einbaufreiräume sind anhand der Maßzeichnung einer Kolbenpumpe zu prüfen?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Das folgende Beispiel ist die vorhandene 2D-Zeichnung der EA-500-Produktseite. Neben Länge, Breite und Höhe sind Lochabstände, Lochformen, Befestigung, Anschlussausrichtung sowie Platz für Anschlussmontage und Kabelführung zu prüfen. Auch wenn der Pumpenkörper in den Rahmen passt, kann der Raum zum Festziehen von Anschlüssen, Biegen von Leitungen oder Austauschen von Bauteilen fehlen. Die Maße gelten für die gezeigte Konfiguration. Andere Nennvolumina, Halterungen und Serien benötigen die jeweiligen Modellzeichnungen."
+        },
+        {
+          "type": "figures",
+          "items": [
+            {
+              "src": "/images/resources/technical-articles/piston-pump/ea-500-product-dimension-drawing.webp",
+              "alt": "Maßzeichnung der EA-500-Kolbenpumpe mit drei Ansichten, Außen- und Befestigungsmaßen sowie der Zeichnungskennung EA-0500UL",
+              "caption": "Vorhandene EA-500-Produktzeichnung, Kennung EA-0500UL, Revision 001. Maße in mm. Die ursprüngliche technische Zeichnung behält ihre chinesischen Beschriftungen.",
+              "width": 2200,
+              "height": 1556
+            }
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/images/resources/technical-articles/piston-pump/ea-500-product-dimension-drawing.webp",
+              "label": "Maßzeichnung vergrößern"
+            },
+            {
+              "href": "/assets/products/ea/2d-drawings/EA-0500UL.pdf",
+              "label": "Originale technische PDF-Zeichnung ansehen (chinesische Beschriftungen)"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Die Produktseiten von EA-500-PMMA, SM-100-PMMA und TM-100-PMMA ermöglichen beispielsweise die Prüfung von Aufbau und Konfiguration. Das Volumen in der Modellbezeichnung hilft bei der Vorauswahl. Daraus lässt sich jedoch weder die Genauigkeit mit unterschiedlichen Flüssigkeiten vergleichen noch lassen sich Werkstoffe, Druckgrenzen, Lebensdauer oder Rückmeldefunktionen einer Serie auf eine andere übertragen."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/products/pumps/piston-pump/ea-500-pmma/",
+              "label": "EA-500-PMMA"
+            },
+            {
+              "href": "/products/pumps/piston-pump/sm-100-pmma/",
+              "label": "SM-100-PMMA"
+            },
+            {
+              "href": "/products/pumps/piston-pump/tm-100-pmma/",
+              "label": "TM-100-PMMA"
+            },
+            {
+              "href": "/products/pumps/piston-pump/",
+              "label": "Weitere Kolbenpumpenkonfigurationen vergleichen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Wie wird die Dosierleistung einer Mikro-Kolbenpumpe im Gerät validiert?",
+      "tocLabel": "Systemprüfung",
+      "parts": [
+        {
+          "type": "paragraph",
+          "text": "Geprüft wird der vollständige Flüssigkeitspfad aus Pumpe, Ventilen, Leitungen und Auslass. Zunächst sind Flüssigkeit, Ansaug- und Dosiergeschwindigkeiten sowie Bewegungsablauf festzulegen. Danach werden minimale, übliche und maximale Arbeitsdosis getrennt gemessen. Ändern sich im Gerät Flüssigkeitsstand, Temperatur oder Gegendruck, sind die relevanten Grenzbedingungen ebenfalls abzudecken."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "label": "Annahmekriterien festlegen",
+              "text": "Für jede kritische Dosis Grenzwerte der mittleren Abweichung, Wiederholbarkeit, Wiederholungsanzahl und Auswertungsmethode vereinbaren."
+            },
+            {
+              "label": "Einheitlichen Ausgangszustand herstellen",
+              "text": "Dichtheit am Einlass prüfen, vollständig vorbefüllen und entlüften sowie Reagenzienstand, Temperatur, Leitungen und Zustand der Dosiernadel dokumentieren."
+            },
+            {
+              "label": "Tatsächlich abgegebenes Volumen messen",
+              "text": "Eine für Dosis und Flüssigkeit geeignete Messmethode verwenden. Bei gravimetrischer Messung Dichteumrechnung, Verdunstung und Umgebungsbedingungen berücksichtigen."
+            },
+            {
+              "label": "Vollständigen Ablauf validieren",
+              "text": "Erste Dosierung nach dem Start, stationären Betrieb sowie erste, mittlere und letzte Teilmenge nach einmaligem Ansaugen prüfen. Auch das Wiederanlaufverhalten nach dem Nachfüllen messen."
+            },
+            {
+              "label": "Langzeitbetrieb nachprüfen",
+              "text": "Nach repräsentativen Reinigungen, Flüssigkeitswechseln und Betriebszyklen erneut messen und Veränderungen bei Leckagen, Rückständen und Dosierabweichung prüfen."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Wie werden Abweichung und Wiederholbarkeit bei der Arbeitsdosis dokumentiert?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Für jede Messreihe sind Modell und Konfiguration, Flüssigkeit und Temperatur, Gegendruck oder Druckmessstellen, Ventile, Leitungen und Dosiernadel, Ansaug- und Dosiergeschwindigkeiten, Ventil- und Wartezeiten, Wiederholungsanzahl und Messmethode festzuhalten. Die verglichenen Phasen verwenden dasselbe Sollvolumen; jedes Rohresultat wird aufbewahrt. Bei gravimetrischen Messungen sind zusätzlich Dichte und Umrechnungsbedingungen zu dokumentieren."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Prüfphase",
+            "Sollvolumen / μL",
+            "Einzeln abgegebene Volumina / μL",
+            "Mittlere Abweichung / %",
+            "CV / %"
+          ],
+          "rows": [
+            [
+              "Erste Dosierung nach dem Start",
+              "Aufgabenwert eintragen",
+              "Ergebnisse der ersten Dosierung nach mehreren unabhängigen Starts aufbewahren",
+              "Nach Messung berechnen",
+              "Nach Messung berechnen"
+            ],
+            [
+              "Stationäre Dosierung",
+              "Aufgabenwert eintragen",
+              "V1, V2…Vn",
+              "Nach Messung berechnen",
+              "Nach Messung berechnen"
+            ],
+            [
+              "Letzte Teilmenge nach einer Befüllung",
+              "Aufgabenwert eintragen",
+              "Ergebnisse der letzten Teilmenge aus mehreren Zyklen aufbewahren",
+              "Nach Messung berechnen",
+              "Nach Messung berechnen"
+            ],
+            [
+              "Erste Dosierung nach dem Nachfüllen",
+              "Aufgabenwert eintragen",
+              "Erste Dosierergebnisse nach mehreren Nachfüllvorgängen aufbewahren",
+              "Nach Messung berechnen",
+              "Nach Messung berechnen"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Die Tabelle ist eine Dokumentationsvorlage, kein Produkttestergebnis. Die mittlere Abweichung wird als (mittleres abgegebenes Volumen − Sollvolumen) ÷ Sollvolumen × 100% berechnet; das Vorzeichen bleibt erhalten. Der Variationskoeffizient CV ergibt sich aus Standardabweichung ÷ mittleres abgegebenes Volumen × 100%. Wiederholungsanzahl, Berechnungsmethode der Standardabweichung und Annahmegrenzen sind vor der Prüfung zu vereinbaren. Ergebnisse unterschiedlicher Dosen oder Phasen dürfen nicht zu einer Messreihe zusammengefasst werden."
+        },
+        {
+          "type": "paragraph",
+          "text": "Jeweils nur eine Hauptvariable ändern und Rohdaten vor und nach der Anpassung aufbewahren. Bei einer Abweichung zunächst zwischen einer Verschiebung des mittleren Volumens und schlechterer Wiederholbarkeit unterscheiden. Anschließend Luftblasen, Ventilschaltzeiten, Leitungen und mechanischen Zustand prüfen. Spezifikationen dienen der Vorauswahl; Prüfungen im eingebauten System zeigen, ob der vollständige Flüssigkeitspfad die tatsächliche Aufgabe erfüllt."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/resources/technical-articles/piston-pump-dispensing-drift-diagnosis/",
+              "prefix": "Verschiebt sich das Volumen im Betrieb allmählich: ",
+              "label": "Diagnose von Dosierdrift bei Kolbenpumpen",
+              "suffix": "."
+            },
+            {
+              "href": "/resources/technical-articles/piston-pump-acceleration-deceleration-curves/",
+              "prefix": "Bei Schrittverlusten, Schwingungen oder Instabilität nach einer Geschwindigkeitserhöhung: ",
+              "label": "Beschleunigungs- und Verzögerungskurven für Kolbenpumpenantriebe",
+              "suffix": "."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Die Auswahldaten sollten mindestens den Arbeitsdosisbereich, die Teilmengensequenz nach einmaligem Ansaugen, Zykluszeit, Reagenz und Reinigungsflüssigkeit, Druckbedingungen, Leitungen, Anschlüsse und Einbaumaße umfassen. Diese Angaben sind mit Spezifikationen, Zeichnungen und Steuerungsunterlagen des gewählten Modells abzugleichen, um eine Konfiguration für die Prototypenprüfung festzulegen."
+        }
+      ]
+    }
+  ],
+  "faq": [],
+  "cta": {
+    "title": "Müssen Nennvolumen, Werkstoffe oder Steuerung der Kolbenpumpe geklärt werden?",
+    "description": "Nennen Sie minimale, übliche und maximale Einzeldosis, Flüssigkeit, zulässige Abweichung, Wiederholbarkeit, Gegendruck, Flüssigkeitspfad, Zykluszeit und Einbauraum, damit die Serien EA, SM und TM mit passender Konfiguration bewertet werden können.",
+    "contactLabel": "Technik kontaktieren",
+    "productsLabel": "Kolbenpumpen ansehen"
+  },
+  "subject": {
+    "about": [
+      "Mikro-Kolbenpumpe",
+      "Funktionsprinzip der Kolbenpumpe",
+      "Kolbenpumpenauswahl",
+      "Genauigkeit der Flüssigkeitsdosierung"
+    ],
+    "mentions": [
+      "FOREACH EA",
+      "FOREACH SM",
+      "FOREACH TM",
+      "Nennvolumen",
+      "Wiederholbarkeit",
+      "Umkehrspiel",
+      "Validierung des vollständigen Flüssigkeitspfads"
+    ]
+  }
+}
