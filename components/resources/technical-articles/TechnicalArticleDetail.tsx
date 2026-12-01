@@ -582,7 +582,7 @@ export function GermanTechnicalArticleDetail({ pageData, article, edition, previ
               sectionIds={isSamplingProbeGuide ? samplingProbeSectionIds : undefined}
               useShortTocLabels={isSamplingProbeGuide} />}
         {article.secondaryCategory === "plunger-pumps" ? (
-          <section className="technicalArticleClusterLinks" data-piston-application-guide-links="true">
+          <section className={article.slug === precisionPistonPumpArticleSlug ? undefined : "technicalArticleClusterLinks"} data-piston-application-guide-links="true">
             <h2>Anwendungen von Kolbenpumpen in Analysengeräten</h2>
             <ul>
               {PISTON_APPLICATION_GUIDES.map((guide, index) => {
@@ -789,7 +789,7 @@ export function ItalianTechnicalArticleDetail({
               sectionIds={sectionIds}
               useShortTocLabels={samplingProbeGuide} />}
         {article.secondaryCategory === "plunger-pumps" ? (
-          <section className="technicalArticleClusterLinks" data-piston-application-guide-links="true">
+          <section className={article.slug === precisionPistonPumpArticleSlug ? undefined : "technicalArticleClusterLinks"} data-piston-application-guide-links="true">
             <h2>Applicazioni delle pompe a pistone negli strumenti analitici</h2>
             <ul>
               {PISTON_APPLICATION_GUIDES.map((guide, index) => {
@@ -1975,7 +1975,7 @@ export default function TechnicalArticleDetail({
         ) : null}
         {isEnglishPistonLinkNetworkArticle ? (
           <section
-            className="technicalArticleClusterLinks"
+            className={article.slug === precisionPistonPumpArticleSlug ? undefined : "technicalArticleClusterLinks"}
             data-piston-application-guide-links="true"
           >
             <h2>Related analytical-instrument application guides</h2>

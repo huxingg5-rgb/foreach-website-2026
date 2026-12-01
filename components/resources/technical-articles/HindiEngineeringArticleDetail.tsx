@@ -210,7 +210,7 @@ export default function HindiEngineeringArticleDetail({
           </section>
         ) : null}
         {article.secondaryCategory === "plunger-pumps" ? (
-          <section className="technicalArticleClusterLinks" data-piston-application-guide-links="true">
+          <section className={article.slug === "micro-plunger-pump-selection" ? undefined : "technicalArticleClusterLinks"} data-piston-application-guide-links="true">
             <h2>विश्लेषणात्मक उपकरणों के लिए संबंधित उपयोग गाइड</h2>
             <ul>
               {PISTON_APPLICATION_GUIDES.map((guide, index) => {
