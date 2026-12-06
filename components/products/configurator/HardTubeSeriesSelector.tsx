@@ -1,0 +1,549 @@
+"use client";
+
+import { Fragment, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import {
+  formatTubeDiameters,
+  hardTubeProductCodeText,
+  type HardTubeAccessory,
+} from "@/data/products/configurator/hard-tube-accessories";
+import {
+  getHardTubeAccessoryCopy,
+  getHardTubeColorLabel,
+  getHardTubeMaterialLabel,
+} from "@/data/products/configurator/hard-tube-accessories.intl";
+import {
+  buildHardTubeSeriesDiameterSelection,
+  getHardTubeSeriesAccessoryConfig,
+  hardTubeSeriesAccessoryLabel,
+  matchingHardTubeSeriesAccessories,
+  pickHardTubeSeriesAccessory,
+  type HardTubeSeriesChoice,
+} from "@/data/products/configurator/hard-tube-series-configuration";
+import {
+  getStandaloneDimensionValues,
+  pickStandaloneDimension,
+  type StandaloneFittingOption,
+  type StandaloneFittingSelection,
+} from "@/data/products/configurator/standalone-fitting-selection";
+import washerPreviews from "@/data/products/configurator/hard-tube-washer-previews.generated.json";
+import { normalizeDrawingTypes, type CadDrawingType } from "@/data/products/detail/drawing-requirements";
+import { fittingText } from "@/data/products/detail/fitting-ui.intl";
+import ConfiguratorButton from "./ConfiguratorButton";
+import ConfiguratorDialogFrame from "./ConfiguratorDialogFrame";
+import DrawingRequirements from "./DrawingRequirements";
+import ProductCadViewer from "@/components/products/detail/ProductCadViewer";
+import { getCl1MatingFittings } from "@/data/products/configurator/hard-tube-ring-series";
+import { getHardTubeSeriesCadProps, getHardTubeSeriesSelectionAssets } from "@/data/products/detail/hard-tube-series-resources";
+import shared from "./QuickConnectPairSelector.module.css";
+import luerLayout from "./LuerPairSelector.module.css";
+import styles from "./HardTubeSeriesSelector.module.css";
+
+type Props = {
+  series: string;
+  config: StandaloneFittingSelection;
+  locale?: "zh" | "en";
+  initialChoice: HardTubeSeriesChoice;
+  drawingTypes: CadDrawingType[];
+  isAdded: (choice: HardTubeSeriesChoice, drawings: CadDrawingType[]) => boolean;
+  onAdd: (choice: HardTubeSeriesChoice, drawings: CadDrawingType[]) => void;
+  onConfirm: (choice: HardTubeSeriesChoice, drawings: CadDrawingType[]) => void;
+  onClose: () => void;
+};
+
+function SelectionRow({ label, children, description }: { label: string; children: ReactNode; description?: string }) {
+  const descriptionId = useId();
+  return (
+    <div className={shared.row} role="group" aria-label={label} aria-describedby={description ? descriptionId : undefined}>
+      <span className={shared.rowLabel}>{label}</span>
+      <div className={shared.chips}>{children}</div>
+      {description !== undefined && (
+        <p id={descriptionId} className={styles.tubeOdNote} aria-live="polite">{description}</p>
+      )}
+    </div>
+  );
+}
+
+function SelectionChip({ selected, onClick, children }: {
+  selected: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button type="button" className={selected ? shared.chipActive : shared.chip}
+      aria-pressed={selected} onClick={onClick}>
+      {children}
+    </button>
+  );
+}
+
+const selectorCopy = {
+  zh: {
+    title: (series: string, isKit: boolean) => series + (isKit ? " 卡环套件选型" : " 卡环接头选型"),
+    intro: (isKit: boolean) => isKit ? "先选接头系列，再按硬管外径选择套件。" : "先确认端口螺纹，再选择接头材质和硬管外径。可一并选配 CL-1S 卡环套件。",
+    close: "关闭选型", adjust: "加入清单后可调整数量。", unavailable: "该系列暂无可选型号。",
+    add: "加入清单", added: "已加入清单", confirm: "保存配置", mode: "选型方式",
+    pair: (label: string) => "接头与" + label, only: "仅选接头",
+    kitPair: "套件与接头", kitOnly: "仅选套件", fittingOptions: "接头螺纹和材质",
+    choose: (isKit: boolean) => isKit ? "套件规格" : "接头规格",
+    accessory: (label: string) => "配套" + label, accessoryMaterial: (label: string) => label + "材质",
+    noAccessory: (label: string) => "所选管外径暂无匹配的" + label + "。",
+    lookup: "按型号或商品编码查找", example: "例如 ", matches: "匹配型号", noMatch: "未找到匹配的型号。",
+    result: "所选配置", selectedOd: "硬管外径", parts: "所选部件", part: "部件", model: "型号", code: "商品编码",
+    fitting: "接头", kit: "卡环套件",
+    viewModel: "查看 3D 模型", closeModel: "返回产品预览",
+    ringReference: "外观以同系列 PEEK 接头为参考，内部尺寸请查看所选型号的图纸。", ferrulePreview: "配套卡箍型号见部件清单。",
+  },
+  en: {
+    title: (series: string, isKit: boolean) => series + (isKit ? " Compression Ring Kit Selector" : series === "HSF6" ? " Compression Ring Fitting Selector" : " Series Fitting Selector"),
+    intro: (isKit: boolean) => isKit ? "Select the kit by mating fitting and tube OD." : "Select the fitting specifications and any matching accessory.",
+    close: "Close fitting selector", adjust: "Adjust quantities in your list.", unavailable: "No fitting models are available for this series.",
+    add: "Add to List", added: "Added to List", confirm: "Confirm configuration", mode: "Selection mode",
+    pair: (label: string) => "Fitting with " + label, only: "Fitting only",
+    kitPair: "Kit with fitting", kitOnly: "Kit only", fittingOptions: "Mating fitting thread and material",
+    choose: (isKit: boolean) => isKit ? "Choose kit specifications" : "Choose fitting specifications",
+    accessory: (label: string) => "Choose a matching " + label.toLowerCase(), accessoryMaterial: (label: string) => label + " material",
+    noAccessory: (label: string) => "No matching " + label.toLowerCase() + " is available for this tube OD.",
+    lookup: "Know the fitting model or product code?", example: "e.g. ", matches: "Matching models", noMatch: "No model in this series matches your search.",
+    result: "Selected configuration", selectedOd: "Selected Tube OD", parts: "Selected parts", part: "Part", model: "Model", code: "Product code",
+    fitting: "Fitting", kit: "Compression ring kit",
+    viewModel: "View 3D model", closeModel: "Back to rendered views",
+    ringReference: "Exterior reference from the same PEEK series. See the selected model’s drawing for internal dimensions.", ferrulePreview: "Fitting shown. See the parts list for the matching ferrule.",
+  },
+};
+
+type WasherView = readonly [endX: number, axisY: number, outerSpan: number];
+
+// Percentages of the original square fitting image, measured at the end face.
+const washerViews: Partial<Record<string, readonly [WasherView, WasherView]>> = {
+  "HF-M6": [[98.25, 24.56, 22], [98.38, 75.56, 22]],
+  "HF-U28": [[98.13, 24.5, 23.88], [98.38, 75.5, 23.88]],
+  "HFL-M6": [[89.25, 24.75, 22.38], [89.25, 75.81, 22.25]],
+  "HFL-U28": [[89.38, 24.75, 24], [89.25, 75.81, 23.88]],
+  "HF6-M6": [[98, 20.31, 25.5], [98, 79.56, 25.5]],
+  "HF6-U28": [[98, 20.38, 27.63], [98, 79.56, 27.63]],
+  "HFL6-M6": [[98.25, 28, 25.87], [98.38, 71.38, 25.37]],
+  "HFL6-U28": [[98, 27.38, 27.13], [98, 70.81, 27]],
+};
+
+type WasherRender = { src: string; widthMm: number; heightMm: number };
+const washerRenderByCode: Partial<Record<string, {
+  side: WasherRender; section: WasherRender; angled?: WasherRender;
+}>> = washerPreviews;
+
+// The original two-view renders separate the fitting and ferrule with a white
+// strip. These widths end within that strip in both views of each render.
+const ferrulePreviewBodyWidths: Partial<Record<string, number>> = {
+  "hn-16": 75,
+  "hn-32": 77,
+  "hn6-16": 72,
+  "hn6-32": 74,
+  hnf: 76,
+  hnf6: 80,
+};
+
+function getFerrulePreviewBodyWidth(src: string) {
+  const match = src.match(/\/(?:standard|compact)-ferrule-fitting\/(hn|hn6|hnf|hnf6)-(?:m6|u28)-(\d+)(?:-[a-z]+)*-main\.jpg$/);
+  if (!match) return undefined;
+  const [, family, diameter] = match;
+  return ferrulePreviewBodyWidths[family + "-" + diameter] ?? ferrulePreviewBodyWidths[family];
+}
+
+function FittingPreview({ option, washer, fittingOnly, ringKitModel, locale }: {
+  option: StandaloneFittingOption;
+  washer?: HardTubeAccessory;
+  fittingOnly: boolean;
+  ringKitModel?: string;
+  locale: "zh" | "en";
+}) {
+  const bodyWidth = fittingOnly ? getFerrulePreviewBodyWidth(option.imagePath) : undefined;
+  const ferruleInset = bodyWidth !== undefined ? 100 - bodyWidth : 0;
+  const [family, thread] = option.model.split("-");
+  const views = washerViews[`${family}-${thread}`];
+  const render = washer && washerRenderByCode[washer.productCode];
+  const angled = option.model === "HFL6-U40-16-PK-N" && render ? render.angled : undefined;
+  const showWasher = washer && render && (views || angled);
+  const isRingKit = /^CL-1[XS]-/.test(option.model);
+  const hasRingRender = family === "HSF6" || isRingKit || Boolean(ringKitModel);
+  const ringModel = [option.model, ringKitModel].filter(Boolean).join("--").toLowerCase();
+  const ringImage = "/images/products/fittings/hard-tube-fittings/ring-preview/" + ringModel + ".webp";
+  const previewClass = hasRingRender ? styles.renderedFitting : ferruleInset ? styles.fittingOnlyImage : "";
+  const alt = isRingKit
+    ? option.model + (locale === "zh" ? " 外观与轴向剖面" : " side view and longitudinal section")
+    : showWasher ? option.model + " and selected washer " + washer.model
+    : ringKitModel ? option.model + " + " + ringKitModel : option.model;
+  // eslint-disable-next-line @next/next/no-img-element
+  const image = <img
+    className={[styles.fittingPreviewImage, previewClass].filter(Boolean).join(" ")}
+    src={hasRingRender ? ringImage : option.imagePath}
+    alt={alt}
+    style={ferruleInset ? {
+      clipPath: "inset(0 " + ferruleInset + "% 0 0)",
+      transform: "translateX(" + ferruleInset / 2 + "%)",
+    } : undefined}
+  />;
+  if (!washer || !render || !showWasher) return image;
+
+  return (
+    <div className={styles.washerStage} data-preview-washer={washer.model}>
+      {image}
+      {views?.map(([endX, axisY, outerSpan], index) => {
+        const view = index === 0 ? "side" : "section";
+        const scale = outerSpan / (thread === "M6" ? 4.6 : 5.1);
+        const position = (projection: WasherRender) => ({
+          left: `${endX + 1.5}%`,
+          top: `${view === "section" && option.model === "HFL6-U28-32-PS-B" ? 72.3 : axisY}%`,
+          width: `${projection.widthMm * scale}%`,
+          height: `${projection.heightMm * scale}%`,
+        });
+        return (
+          <Fragment key={view}>
+            {view === "section" && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className={styles.washerImage} src={render.side.src}
+                data-washer-view="section-body" alt="" style={position(render.side)} />
+            )}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className={styles.washerImage} src={render[view].src}
+              data-washer-view={view} alt="" style={position(render[view])} />
+          </Fragment>
+        );
+      })}
+      {angled && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className={`${styles.washerImage} ${styles.washerImageAngled}`} src={angled.src}
+          data-washer-view="angled" alt="" style={{
+            width: `${angled.widthMm * 15 / 2.7}%`,
+            height: `${angled.heightMm * 15 / 2.7}%`,
+          }} />
+      )}
+    </div>
+  );
+}
+
+export default function HardTubeSeriesSelector({
+  series,
+  config,
+  locale = "en",
+  initialChoice,
+  drawingTypes,
+  isAdded,
+  onAdd,
+  onConfirm,
+  onClose,
+}: Props) {
+  const copy = selectorCopy[locale];
+  const isHsf6 = series === "HSF6";
+  const isKit = series === "CL-1";
+  const { selection, diameters } = useMemo(() => buildHardTubeSeriesDiameterSelection(series, config), [series, config]);
+  const [draft, setDraft] = useState(() => {
+    const option = config.options.find(item => item.model === initialChoice.model) ?? config.options[0];
+    const compatible = option && getHardTubeSeriesAccessoryConfig(series, option);
+    const savedAccessory = compatible?.accessories.find(item => item.productCode === initialChoice.accessoryCode);
+    const sizes = compatible?.tubeOuterDiameters ?? [];
+    const diameter = sizes.find(size => size === initialChoice.tubeOuterDiameter)
+      ?? sizes.find(size => savedAccessory?.tubeOuterDiameters.includes(size))
+      ?? sizes[0];
+    const accessory = pickHardTubeSeriesAccessory(matchingHardTubeSeriesAccessories(compatible, diameter), savedAccessory);
+    const mates = isKit && option ? getCl1MatingFittings(option) : [];
+    const savedMate = mates.find(fitting => fitting.model === initialChoice.matingFittingModel);
+    return {
+      model: option?.model ?? "",
+      withAccessory: Boolean(savedAccessory || savedMate) || (isHsf6 && initialChoice.model === series),
+      matingFittingModel: (savedMate ?? mates[0])?.model,
+      accessoryCode: accessory?.productCode ?? null,
+      diameter,
+    };
+  });
+  const [inspectModel, setInspectModel] = useState(false);
+  const [drawings, setDrawings] = useState(() => normalizeDrawingTypes(drawingTypes));
+  const [lookup, setLookup] = useState("");
+  const id = useId();
+  const dialogRef = useRef<HTMLElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const overflow = document.body.style.overflow;
+    const backdrop = dialogRef.current?.parentElement;
+    const background = Array.from(document.body.children)
+      .filter((element): element is HTMLElement => element instanceof HTMLElement && element !== backdrop)
+      .map(element => ({ element, inert: element.inert }));
+    background.forEach(({ element }) => { element.inert = true; });
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+
+    function handleKey(event: KeyboardEvent) {
+      if (event.defaultPrevented) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
+        "button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled)",
+      );
+      if (!focusable?.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("keydown", handleKey);
+      document.body.style.overflow = overflow;
+      background.forEach(({ element, inert }) => { element.inert = inert; });
+      if (previousFocus?.isConnected) previousFocus.focus();
+    };
+  }, []);
+
+  const option = selection.options.find(item => item.model === draft.model && diameters.get(item) === draft.diameter);
+  const compatible = option && getHardTubeSeriesAccessoryConfig(series, option);
+  const accessoryCopy = getHardTubeAccessoryCopy(locale);
+  const accessoryLabel = compatible ? hardTubeSeriesAccessoryLabel(compatible.accessoryKind, locale) : "";
+  const availableAccessories = matchingHardTubeSeriesAccessories(compatible, draft.diameter);
+  const matingOptions = isKit && option ? getCl1MatingFittings(option) : [];
+  const canPair = Boolean(compatible?.accessories.length || matingOptions.length);
+  const withAccessory = canPair && draft.withAccessory;
+  const accessory = withAccessory
+    ? availableAccessories.find(item => item.productCode === draft.accessoryCode)
+    : undefined;
+  const matingFitting = withAccessory ? matingOptions.find(fitting => fitting.model === draft.matingFittingModel) : undefined;
+  const cad = (isHsf6 || isKit) && option
+    ? getHardTubeSeriesCadProps(getHardTubeSeriesSelectionAssets(option, accessory, matingFitting), locale)
+    : undefined;
+  const inlineCad = isHsf6 ? cad : undefined;
+  const sharedTubeOds = compatible?.tubeOuterDiameters ?? [];
+  let tubeOdNote = "";
+  if (locale === "en" && sharedTubeOds.length > 1) {
+    const sizes = new Intl.ListFormat(locale, { type: "disjunction" }).format(sharedTubeOds.map(size => formatTubeDiameters([size])));
+    const part = accessoryLabel.toLowerCase();
+    const sharesAccessory = accessory && sharedTubeOds.every(size => accessory.tubeOuterDiameters.includes(size));
+    tubeOdNote = sharesAccessory
+      ? `Tubing with an OD of ${sizes} uses the same fitting and ${part}. Both part numbers stay the same.`
+      : `Tubing with an OD of ${sizes} uses the same fitting.`;
+    if (accessory && !sharesAccessory) {
+      tubeOdNote += ` The ${part} part number changes with the selected tube OD.`;
+    }
+  } else if (isHsf6 && sharedTubeOds.length > 1) {
+    const sizes = sharedTubeOds.map(size => size.toFixed(1)).join("、");
+    tubeOdNote = `外径为 ${sizes} mm 的硬管可使用同一接头。`;
+    if (accessory) tubeOdNote += "卡环套件须按所选外径配用。";
+  }
+  const choice: HardTubeSeriesChoice | undefined = option && (!withAccessory || accessory || matingFitting)
+    ? { model: option.model, accessoryCode: accessory?.productCode ?? null, tubeOuterDiameter: draft.diameter,
+      matingFittingModel: matingFitting?.model }
+    : undefined;
+  const added = Boolean(choice && isAdded(choice, drawings));
+  const query = lookup.trim().toUpperCase();
+  const matches = query
+    ? config.options.filter(item => item.model.toUpperCase().includes(query) || item.productCode.includes(query))
+    : [];
+
+  function chooseModel(next: StandaloneFittingOption) {
+    const nextConfig = getHardTubeSeriesAccessoryConfig(series, next);
+    setDraft(current => {
+      const sizes = nextConfig?.tubeOuterDiameters ?? [];
+      const diameter = diameters.get(next) ?? sizes.find(size => size === current.diameter) ?? sizes[0];
+      const currentAccessory = compatible?.accessories.find(item => item.productCode === current.accessoryCode);
+      const nextAccessory = pickHardTubeSeriesAccessory(
+        matchingHardTubeSeriesAccessories(nextConfig, diameter), currentAccessory,
+      );
+      const mates = isKit ? getCl1MatingFittings(next) : [];
+      const currentMate = matingOptions.find(fitting => fitting.model === current.matingFittingModel);
+      const nextMate = mates.find(fitting => fitting.model === current.matingFittingModel)
+        ?? mates.find(fitting => fitting.attributes.thread === currentMate?.attributes.thread
+          && fitting.attributes.material === currentMate?.attributes.material)
+        ?? mates[0];
+      return { ...current, model: next.model, accessoryCode: nextAccessory?.productCode ?? null, diameter,
+        matingFittingModel: nextMate?.model };
+    });
+    setLookup("");
+  }
+
+  return (
+    <ConfiguratorDialogFrame
+      dialogRef={dialogRef}
+      closeRef={closeRef}
+      locale={locale}
+      className={`${shared.compact} ${styles.dialog}`}
+      titleId={`${id}-title`}
+      descriptionId={`${id}-description`}
+      title={copy.title(series, isKit)}
+      description={copy.intro(isKit)}
+      closeLabel={copy.close}
+      onClose={onClose}
+      notice={withAccessory && !accessory && !matingFitting
+        ? copy.noAccessory(isKit ? copy.fitting : accessoryLabel)
+        : option ? copy.adjust : copy.unavailable}
+      actions={
+        <>
+          <ConfiguratorButton active={added} disabled={!choice || added}
+            onClick={() => { if (choice) onAdd(choice, drawings); }}>
+            {added ? copy.added : copy.add}
+          </ConfiguratorButton>
+          <ConfiguratorButton variant="primary" disabled={!choice}
+            onClick={() => { if (choice) onConfirm(choice, drawings); }}>
+            {copy.confirm}
+          </ConfiguratorButton>
+        </>
+      }
+    >
+      <div className={shared.body} data-hard-tube-series-selector={series}>
+        {option && (
+          <>
+            {canPair && (
+              <div className={shared.selectionMode} role="group" aria-label={copy.mode}>
+                <span className={shared.rowLabel}>{copy.mode}</span>
+                <div className={shared.chips}>
+                  <SelectionChip selected={withAccessory}
+                    onClick={() => setDraft(current => ({ ...current, withAccessory: true }))}>
+                    {isKit ? copy.kitPair : copy.pair(accessoryLabel)}
+                  </SelectionChip>
+                  <SelectionChip selected={!withAccessory}
+                    onClick={() => setDraft(current => ({ ...current, withAccessory: false }))}>
+                    {isKit ? copy.kitOnly : copy.only}
+                  </SelectionChip>
+                </div>
+              </div>
+            )}
+            <div className={shared.columns}>
+              <section className={shared.picker} aria-labelledby={`${id}-fitting`}>
+                <h3 className={styles.sectionTitle} id={`${id}-fitting`}>{copy.choose(isKit)}</h3>
+                <div className={shared.rows}>
+                  {config.dimensions.map(field => {
+                    if (field.key === "family") return null;
+                    const values = getStandaloneDimensionValues(selection, option, field.key);
+                    if (!values.length || (field.key === "variant" && values.length === 1)) return null;
+                    return (
+                      <SelectionRow key={field.key} label={locale === "zh" && field.key === "tube" ? copy.selectedOd : fittingText(field.label, locale)}
+                        description={field.key === "tube" ? tubeOdNote : undefined}>
+                        {values.map(value => (
+                          <SelectionChip key={value} selected={option.attributes[field.key] === value}
+                            onClick={() => chooseModel(pickStandaloneDimension(selection, option, field.key, value))}>
+                            {fittingText(value, locale)}
+                          </SelectionChip>
+                        ))}
+                      </SelectionRow>
+                    );
+                  })}
+                </div>
+
+                {isKit && withAccessory && (
+                  <div className={shared.rows}>
+                    <SelectionRow label={copy.fittingOptions}>
+                      {matingOptions.map(fitting => (
+                        <SelectionChip key={fitting.model} selected={matingFitting?.model === fitting.model}
+                          onClick={() => setDraft(current => ({ ...current, matingFittingModel: fitting.model }))}>
+                          {fitting.attributes.thread} · {getHardTubeMaterialLabel(fitting.attributes.material, locale)}
+                        </SelectionChip>
+                      ))}
+                    </SelectionRow>
+                  </div>
+                )}
+                {withAccessory && compatible && (
+                  <section className={styles.accessories} aria-labelledby={`${id}-accessories`}>
+                    <h4 className={styles.sectionTitle} id={`${id}-accessories`}>{copy.accessory(accessoryLabel)}</h4>
+                    <div className={shared.rows}>
+                      {availableAccessories.length > 0 ? (
+                        <SelectionRow label={copy.accessoryMaterial(accessoryLabel)}>
+                          {availableAccessories.map(item => (
+                            <SelectionChip key={item.productCode} selected={accessory?.productCode === item.productCode}
+                              onClick={() => setDraft(current => ({ ...current, accessoryCode: item.productCode }))}>
+                              {getHardTubeMaterialLabel(item.material, locale)}
+                              {item.kind === "卡箍" ? ` · ${getHardTubeColorLabel(item.color, locale)}` : ""}
+                            </SelectionChip>
+                          ))}
+                        </SelectionRow>
+                      ) : <p className={shared.hint}>{copy.noAccessory(accessoryLabel)}</p>}
+                    </div>
+                  </section>
+                )}
+
+                <div className={shared.lookup}>
+                  <label htmlFor={`${id}-model`}>{copy.lookup}</label>
+                  <input id={`${id}-model`} type="search" value={lookup} autoComplete="off" spellCheck={false}
+                    placeholder={copy.example + option.model}
+                    onChange={event => {
+                      const value = event.currentTarget.value;
+                      const exact = value.trim().toUpperCase();
+                      const match = config.options.find(item =>
+                        item.model.toUpperCase() === exact || item.productCode === exact,
+                      );
+                      if (match) chooseModel(match);
+                      else setLookup(value);
+                    }}
+                    onKeyDown={event => {
+                      if (event.key === "Enter" && matches.length) {
+                        event.preventDefault();
+                        chooseModel(matches[0]);
+                      } else if (event.key === "Escape" && lookup) {
+                        event.preventDefault();
+                        setLookup("");
+                      }
+                    }} />
+                  {matches.length > 0 && (
+                    <div className={shared.suggestions} aria-label={copy.matches} role="group">
+                      {matches.slice(0, 6).map(item => (
+                        <button type="button" key={item.model} className={shared.suggestion} onClick={() => chooseModel(item)}>
+                          {item.model}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {query && !matches.length && <p className={shared.lookupStatusError} role="status">{copy.noMatch}</p>}
+                </div>
+              </section>
+              <section className={`${shared.result} ${styles.result}`} aria-labelledby={`${id}-result`}>
+                <DrawingRequirements locale={locale} value={drawings} onChange={setDrawings} />
+                <h3 className={styles.sectionTitle} id={`${id}-result`}>{copy.result}</h3>
+                {draft.diameter !== undefined && (
+                  <p className={styles.selectedTubeOd} aria-live="polite">{copy.selectedOd} · {formatTubeDiameters([draft.diameter])}</p>
+                )}
+                <figure className={styles.preview}>
+                  {inlineCad && inspectModel ? <ProductCadViewer {...inlineCad} active externalResourceTabs /> : (
+                    <FittingPreview option={matingFitting ?? option} locale={locale} washer={accessory?.kind === "垫片" ? accessory : undefined}
+                      ringKitModel={matingFitting ? option.model : accessory?.kind === "卡环组件" ? accessory.model : undefined}
+                      fittingOnly={compatible?.accessoryKind === "卡箍" && !withAccessory} />
+                  )}
+                  {inlineCad && <ConfiguratorButton onClick={() => setInspectModel(value => !value)} aria-pressed={inspectModel}>
+                    {inspectModel ? copy.closeModel : copy.viewModel}
+                  </ConfiguratorButton>}
+                  {(isHsf6 || matingFitting) && !cad && <figcaption className={luerLayout.previewNote}>{copy.ringReference}</figcaption>}
+                  {accessory?.kind === "卡箍" && <figcaption className={luerLayout.previewNote}>{copy.ferrulePreview}</figcaption>}
+                </figure>
+                <table className={luerLayout.partsTable} aria-label={copy.parts} aria-live="polite">
+                  <thead>
+                    <tr><th scope="col">{copy.part}</th><th scope="col">{copy.model}</th><th scope="col">{copy.code}</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>{isKit ? copy.kit : copy.fitting}</td><td>{option.model}</td><td>{option.productCode}</td></tr>
+                    {matingFitting && (
+                      <tr><td>{copy.fitting}</td><td>{matingFitting.model}</td><td>{matingFitting.productCode}</td></tr>
+                    )}
+                    {accessory && (
+                      <tr><td>{accessoryLabel}</td><td>{accessory.model}</td>
+                        <td>{hardTubeProductCodeText(accessory, accessoryCopy.pendingCode)}</td></tr>
+                    )}
+                  </tbody>
+                </table>
+              </section>
+            </div>
+          </>
+        )}
+      </div>
+    </ConfiguratorDialogFrame>
+  );
+}

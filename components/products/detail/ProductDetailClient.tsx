@@ -120,7 +120,7 @@ import ProductConfigurationWorkspace from "./ProductConfigurationWorkspace";
 import DetailSelectionWorkspace from "./DetailSelectionWorkspace";
 import { defaultInquiryDrawingTypes, findDefaultInquiryCartItem, getDefaultInquiryCopy, isDefaultInquiryChoice, isSameInquiryDetailHref } from "@/data/products/detail/default-inquiry";
 import { getCadRequestCopy, variantCadConfiguration, type CadRequestConfiguration } from "@/data/products/detail/cad-request";
-import { useFittingConfigurations, saveFittingConfiguration, removeFittingConfiguration, type FittingConfigurationChoice } from "@/data/products/configurator/fitting-configurations";
+import { useFittingConfigurations, saveFittingConfiguration, removeFittingConfiguration, isStandaloneFittingChoice, type FittingConfigurationChoice } from "@/data/products/configurator/fitting-configurations";
 import { useDetailConfigurations, saveDetailConfiguration, removeDetailConfiguration } from "@/data/products/configurator/detail-configurations";
 import { getSelectionWorkspaceCopy, getSelectionWorkspacePresentation } from "@/data/products/detail/selection-workspace-copy";
 import selectionWorkspaceStyles from "@/components/products/tubing-assemblies/FlangedTubingWorkspace.module.css";
@@ -202,18 +202,24 @@ import { getValvelessPumpConfigurator } from "@/data/products/configurator/valve
 import { getDiaphragmPumpConfigurator } from "@/data/products/configurator/diaphragm-pumps";
 import { getSolenoidViewConfigurationText } from "@/data/products/configurator/solenoid-valves.i18n";
 import HardTubeWasherConfigurator from "@/components/products/configurator/HardTubeWasherConfigurator";
-import { getHardTubeAccessoryConfig, getHardTubeAccessory, describeHardTubeAccessory, hardTubeProductCodeText, type HardTubeAccessoryChoice } from "@/data/products/configurator/hard-tube-accessories";
+import type { StandaloneFittingDialogCopy } from "@/components/products/configurator/StandaloneFittingSelector";
+import { getHardTubeAccessoryConfig, getHardTubeAccessory, describeHardTubeAccessory, formatTubeDiameters, hardTubeProductCodeText, type HardTubeAccessoryChoice } from "@/data/products/configurator/hard-tube-accessories";
 import { getHardTubeAccessoryCopy, getHardTubeAccessoryKindLabel, getHardTubeMaterialLabel, formatHardTubeCopy } from "@/data/products/configurator/hard-tube-accessories.intl";
 import QuickConnectPairSelector from "@/components/products/configurator/QuickConnectPairSelector";
 import LuerPairSelector from "@/components/products/configurator/LuerPairSelector";
-import { isStandaloneFittingType } from "@/data/products/configurator/standalone-fitting-selection";
+import { isStandaloneFittingType, type StandaloneFittingFamily, type StandaloneFittingOption, type StandaloneFittingSelection } from "@/data/products/configurator/standalone-fitting-selection";
+import { hardTubeSeriesAccessoryLabel, resolveHardTubeSeriesChoice, type HardTubeSeriesChoice } from "@/data/products/configurator/hard-tube-series-configuration";
+import { cl1KitImage } from "@/data/products/configurator/hard-tube-ring-series";
 import LuerAssemblyPreview from "@/components/products/configurator/LuerAssemblyPreview";
 import LuerCadViewer from "./LuerCadViewer";
 import FittingResourceViewer, { type FittingDrawing, type FittingModelSource } from "./FittingResourceViewer";
-import { getLuerRole } from "@/data/products/configurator/luer-combination";
+import HardTubeSeriesResources from "./HardTubeSeriesResources";
+import seriesResourceStyles from "./HardTubeSeriesResources.module.css";
+import ProductResourceSelector from "./ProductResourceSelector";
+import { getLuerRole, LUER_PAIR_QUERY, type LuerPairPreset } from "@/data/products/configurator/luer-combination";
 import { getLuerCadAssets } from "@/data/products/detail/luer-cad-assets";
 import luerAssemblyStyles from "@/components/products/configurator/LuerAssemblyPreview.module.css";
-import { getLuerPairConfig, resolveLuerPair, type LuerPairChoice } from "@/data/products/configurator/luer-pairing";
+import { getLuerPairConfig, getLuerPresetChoice, getLuerSeriesPairConfig, resolveLuerPair, type LuerPairChoice } from "@/data/products/configurator/luer-pairing";
 import { getQuickConnectPairConfig } from "@/data/products/configurator/quick-connect-pairing";
 import QuickConnectModelSelector, { type QuickConnectModelRow } from "@/components/products/configurator/QuickConnectModelSelector";
 import { localizeQuickConnectDetailData } from "@/data/products/detail/quick-connect-detail.intl";
@@ -342,6 +348,28 @@ function ProductTabLabel({
   );
 }
 
+export type FittingSelectionPresentation = {
+  title?: string;
+  description?: string;
+  introductionParagraphs?: readonly string[];
+  localizedIntroduction?: { locale: string; paragraphs: readonly string[] };
+  referenceDrawings?: FittingDrawing[];
+  galleryCover?: string;
+  galleryCoverAlt?: string;
+  selector?: {
+    productTypeId: StandaloneFittingFamily;
+    models: readonly string[];
+    dialogCopy?: StandaloneFittingDialogCopy;
+  };
+  hardTubeSeries?: {
+    series: string;
+    config: StandaloneFittingSelection;
+    specifications: { label: string; value: string }[];
+  };
+  luerPair?: LuerPairPreset;
+  breadcrumbs: { label: string; href?: string }[];
+};
+
 type ProductDetailClientProps = {
   data: ProductDetailPageData & Record<string, any>;
   analyticsProductId?: string;
@@ -351,6 +379,12 @@ type ProductDetailClientProps = {
   customerCategoryMode?: "quick-connect-zh" | "fitting-zh" | "luer-zh" | "hard-tube-zh" | "tubing-zh" | "tubing" | "tubing-assembly-zh" | "tubing-assembly" | "piston-pump-zh" | "piston-pump" | "diaphragm-pump" | "instrument-product-zh" | "instrument-product";
   customerCategoryUi?: InstrumentCategoryUi;
   customerCategoryContent?: Partial<Record<"product" | "selection" | "delivery", ReactNode>>;
+  fittingSelection?: FittingSelectionPresentation;
+  standaloneDetail?: import("@/data/products/selection/remaining-fitting-series-detail").RemainingFittingPresentation;
+  barbedConfiguration?: StandaloneFittingSelection & {
+    specifications: { label: string; value: string }[];
+    introductionParagraphs?: readonly string[];
+  };
   germanDetail?: GermanProductDetailContent;
   localizedDetail?: { locale: "it" | "hi"; copy: GermanProductDetailContent };
 };
@@ -1629,6 +1663,7 @@ function getScopedProductDisplayTitle(
 /* ===== FOREACH SCOPED PRODUCT DISPLAY TITLE END ===== */
 
 const StandaloneFittingSelector = dynamic(() => import("@/components/products/configurator/StandaloneFittingSelector"), {ssr: false});
+const HardTubeSeriesSelector = dynamic(() => import("@/components/products/configurator/HardTubeSeriesSelector"), { ssr: false });
 const FlangedTubingWorkspace = dynamic(() => import("@/components/products/tubing-assemblies/FlangedTubingWorkspace"));
 const TpuTubingSelectionContent = dynamic(() => import("./TpuTubingSelectionContent"));
 const ProbeProductContent = dynamic(() => import("./ProbeDetailContent").then(module => module.ProbeProductContent));
@@ -1647,6 +1682,9 @@ export default function ProductDetailClient({
   customerCategoryMode,
   customerCategoryUi,
   customerCategoryContent,
+  fittingSelection,
+  barbedConfiguration,
+  standaloneDetail,
   germanDetail,
   localizedDetail,
 }: ProductDetailClientProps) {
@@ -1966,7 +2004,7 @@ export default function ProductDetailClient({
       : undefined;
   const inheritedDetailH1 = valveDetailH1 || syringeDetailH1;
   const fittingModelTopic = getFittingModelTopic(data, fittingUiLocale);
-  const fittingHeading = fittingModelTopic?.title ||
+  const fittingHeading = fittingSelection?.title || fittingModelTopic?.title ||
     (data.productTypeId === "degassing-modules" ? data.h1Title : undefined);
   const originalHeading = fittingHeading || (isHindiTubing || isHindiAssembly || isHindiInstrumentPump ? hindiDetail?.title : undefined) || (isItalianSyringe || isItalianTubing || isItalianAssembly ? italianDetail?.title : undefined) || formatProductHeading(controlDetailH1 || tubingDetailH1 || (inheritedDetailH1 ? `${data.solenoidAuthoredContent ? "" : "FOREACH "}${inheritedDetailH1.replace(/^FOREACH\s+/i, "")}` : displayProductTitle));
   const showsModelAsHeading = [data.model, data.foreachModel, data.modelDisplay, data.displayModel, data.modelCode]
@@ -1974,8 +2012,8 @@ export default function ProductDetailClient({
   const productHeading = germanContent && (isGermanControl || isGermanTubing || !showsModelAsHeading) ? germanContent.title : originalHeading;
   // ===== FOREACH TARGET PRODUCT DISPLAY TITLE END =====
   const structuredData = useMemo(
-    () => buildProductPageStructuredData(data, pathname || "/", germanContent, draftDetail, localizedDetail?.locale),
-    [data, pathname, germanContent, draftDetail, localizedDetail?.locale]
+    () => fittingSelection ? null : buildProductPageStructuredData(data, pathname || "/", germanContent, draftDetail, localizedDetail?.locale),
+    [data, pathname, fittingSelection, germanContent, draftDetail, localizedDetail?.locale]
   );
   const copy = isGermanProduct ? germanProductDetailCopy : targetLocale
     ? HARD_TUBE_DETAIL_COPY[targetLocale]
@@ -2119,7 +2157,9 @@ export default function ProductDetailClient({
             : displayProductTitle,
         },
       ]);
-  const productBreadcrumbItems = isGermanProduct
+  const productBreadcrumbItems = fittingSelection
+    ? fittingSelection.breadcrumbs
+    : isGermanProduct
     ? legacyProductBreadcrumbItems.map(item => {
       if ((isGermanDiaphragm || isGermanAuthoredValve || isGermanValveless || isGermanSyringe || isGermanPipetting || isGermanAssembly) && item.href) {
         const link = getGermanDraftLink(item.href);
@@ -2328,16 +2368,42 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     variant => variant.id === (newDetailConfiguration ? null : editingDetailVariantId ?? detailConfigurations.activeId),
   ) ?? null;
   const isDetailModelConfiguratorEnabled = Boolean(detailModelConfigurator);
-  const baseHardTubeAccessoryConfig = getHardTubeAccessoryConfig(data, localizedDetail?.locale ?? configuratorLocale);
+  const hardTubeSeries = fittingSelection?.hardTubeSeries;
+  const isRingFittingSeries = hardTubeSeries?.series === "HSF6";
+  const isRingKitSeries = hardTubeSeries?.series === "CL-1";
+  const isRingSeries = isRingFittingSeries || isRingKitSeries;
+  const ringCopy = configuratorLocale === "zh" ? {
+    title: isRingFittingSeries ? "卡环接头选型" : "卡环套件选型",
+    description: isRingFittingSeries ? "先选接头的螺纹和材质，再按硬管外径搭配 CL-1S 卡环套件。" : "根据接头系列和硬管外径选择套件，也可一并选配接头。",
+    action: isRingFittingSeries ? "选择卡环接头" : "选择卡环套件",
+  } : {
+    title: isRingFittingSeries ? "Compression ring fitting selection" : "Compression ring kit selection",
+    description: isRingFittingSeries ? "Choose the fitting thread, material and tube size. Match the CL-1S kit to the tube OD." : "Select the CL-1 kit by mating fitting and tube OD.",
+    action: isRingFittingSeries ? "Select compression ring fitting" : "Select compression ring kit",
+  };
+  const [isHardTubeSeriesSelectorOpen, setIsHardTubeSeriesSelectorOpen] = useState(false);
+  const baseHardTubeAccessoryConfig = hardTubeSeries ? undefined : getHardTubeAccessoryConfig(data, localizedDetail?.locale ?? configuratorLocale);
   const hardTubeAccessoryConfig = baseHardTubeAccessoryConfig && draftDetail
     ? { ...baseHardTubeAccessoryConfig, productName: draftDetail.title }
     : baseHardTubeAccessoryConfig;
   const hardTubeCopy = getHardTubeAccessoryCopy(configuratorLocale);
   const isHardTubeConfiguratorEnabled = Boolean(hardTubeAccessoryConfig);
   const [isHardTubeConfiguratorOpen, setIsHardTubeConfiguratorOpen] = useState(false);
+  const supportsWasherSelection = hardTubeAccessoryConfig?.accessoryKind === "垫片";
+  useEffect(() => {
+    if (supportsWasherSelection && new URLSearchParams(window.location.search).get("configure") === "washer") {
+      setIsHardTubeConfiguratorOpen(true);
+    }
+  }, [pathname, supportsWasherSelection]);
   const [isStandaloneFittingSelectorOpen, setIsStandaloneFittingSelectorOpen] = useState(false);
-  const standaloneFittingType = isHardTubePlug(data) ? "hard-tube-plugs"
-    : isStandaloneFittingType(data.productTypeId) ? data.productTypeId : null;
+  const scopedFittingSelector = fittingSelection?.selector;
+  const standaloneConfiguration = barbedConfiguration ?? standaloneDetail?.selection;
+  const standaloneKind = barbedConfiguration ? "barbed" : "standalone-fitting";
+  const standaloneFittingType = hardTubeSeries || (standaloneDetail?.specifications && !standaloneConfiguration)
+    ? null : scopedFittingSelector?.productTypeId ?? (
+    isHardTubePlug(data) ? "hard-tube-plugs"
+      : isStandaloneFittingType(data.productTypeId) ? data.productTypeId : null
+  );
   const [hardTubeSelection, setHardTubeSelection] = useState<{ productCode: string; choice: HardTubeAccessoryChoice | null } | null>(null);
   const hardTubeAccessoryChoice = hardTubeSelection?.productCode === hardTubeAccessoryConfig?.productCode
     && (hardTubeSelection?.choice === "none" || getHardTubeAccessory(hardTubeAccessoryConfig, hardTubeSelection?.choice ?? null))
@@ -2372,34 +2438,36 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     return () => window.cancelAnimationFrame(frame);
   }, [isAssemblyConfigurator, isQuickConnectPairingEnabled, pathname]);
 
-  const luerPairConfig = useMemo(
-    () => getLuerPairConfig({ model: data.model, foreachModel: data.foreachModel, productTypeId: data.productTypeId }, configuratorLocale),
-    [data.model, data.foreachModel, data.productTypeId, configuratorLocale],
-  );
+  const luerSeriesPreset = fittingSelection?.luerPair;
+  const luerPairConfig = useMemo(() => {
+    const identity = { model: data.model, foreachModel: data.foreachModel, productTypeId: data.productTypeId };
+    return luerSeriesPreset ? getLuerSeriesPairConfig(identity, configuratorLocale, luerSeriesPreset)
+      : getLuerPairConfig(identity, configuratorLocale);
+  }, [data.model, data.foreachModel, data.productTypeId, configuratorLocale, luerSeriesPreset]);
   const isLuerPairingEnabled = Boolean(luerPairConfig);
-  const [luerPairSelection, setLuerPairSelection] = useState<LuerPairChoice | null>(luerPairConfig?.defaultChoice ?? null);
-  const [showLuerAssembly, setShowLuerAssembly] = useState(true);
+  const isLuerSeries = Boolean(luerPairConfig?.seriesPreset);
+  const [individualLuerPairSelection, setLuerPairSelection] = useState<LuerPairChoice | null>(() => luerPairConfig?.defaultChoice ?? null);
+  const [showLuerAssembly, setShowLuerAssembly] = useState(!luerSeriesPreset);
   const [isLuerPairSelectorOpen, setIsLuerPairSelectorOpen] = useState(false);
   const [luerDrawingRequest, setLuerDrawingRequest] = useState(false);
-  const luerSelectedParts = luerPairConfig && luerPairSelection ? resolveLuerPair(luerPairConfig, luerPairSelection) : null;
-  const fittingResourceDrawings: FittingDrawing[] = luerSelectedParts
-    ? luerSelectedParts.map(part => ({ role: getLuerRole(part.family), label: part.name, model: part.model, url: part.drawingHref }))
-    : quickConnectPairConfig
-      ? [{ role: quickConnectPairConfig.baseGender, label: quickConnectPairConfig.baseGender === "P" ? "公端" : "母端", model: quickConnectPairConfig.baseModel, url: drawingPreviewUrl },
-        ...(quickConnectPairOption ? [{ role: quickConnectPairOption.genderCode, label: quickConnectPairOption.genderCode === "P" ? "公端" : "母端", model: quickConnectPairOption.model, url: quickConnectPairOption.drawingHref }] : [])]
-      : [{ role: "base", label: "零件", model: data.model || data.foreachModel || data.slug, url: drawingPreviewUrl }];
-  const fittingResourceModel: FittingModelSource = quickConnectCadAssets
-    ? { kind: "cad", props: { modelId: quickConnectCadAssets.viewerId, title: quickConnectCadAssets.model,
-        productFamily: "quick-connect", fittingProduct: data.slug, quickConnectMate: quickConnectViewerMate, locale: localizedDetail?.locale ?? configuratorLocale } }
-    : luerCadAssets
-      ? { kind: "luer", parts: luerSelectedParts || [luerCadAssets] }
-      : fittingCadAssets || standaloneFittingCadAssets
-        ? { kind: "cad", props: { modelId: (fittingCadAssets || standaloneFittingCadAssets)!.viewerId,
-            title: (fittingCadAssets || standaloneFittingCadAssets)!.model, productFamily: "fitting",
-            fittingFinish: (fittingCadAssets || standaloneFittingCadAssets)!.fittingFinish,
-            fittingProduct: fittingCadAssets?.fittingProduct || data.slug,
-            fittingAccessory: fittingCadAssets ? hardTubeAccessoryChoice ?? undefined : undefined, locale: hindiDetail ? "hi" : configuratorLocale } }
-        : model3dUrl ? { kind: "file", slug: data.slug, model: data.model, url: model3dUrl } : null;
+  const luerEntryRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (!luerPairConfig || luerPairConfig.seriesPreset) return;
+    const preset = new URLSearchParams(window.location.search).get(LUER_PAIR_QUERY);
+    const entry = `${pathname}:${preset}`;
+    if (luerEntryRef.current === entry) return;
+    const choice = getLuerPresetChoice(luerPairConfig, preset);
+    if (!choice) return;
+
+    const frame = window.requestAnimationFrame(() => {
+      luerEntryRef.current = entry;
+      setLuerPairSelection(choice);
+      setShowLuerAssembly(false);
+      setLuerDrawingRequest(false);
+      setIsLuerPairSelectorOpen(true);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [luerPairConfig, pathname]);
   const [isQuickConnectSeriesSelectorOpen, setIsQuickConnectSeriesSelectorOpen] = useState(false);
   const [quickConnectSeriesModelSelection, setQuickConnectSeriesModelSelection] = useState<string | null>(null);
 
@@ -2411,6 +2479,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
   const openConfiguratorType = ([
     [isEaInquiryOpen, "ea_piston_pump"],
     [isStandaloneFittingSelectorOpen, "standalone_fitting"],
+    [isHardTubeSeriesSelectorOpen, "hard_tube_series"],
     [isHardTubeConfiguratorOpen, "hard_tube_fitting"],
     [isLuerPairSelectorOpen, "luer_pair"],
     [isQuickConnectSeriesSelectorOpen, "quick_connect_model"],
@@ -2458,7 +2527,11 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
   const isDetailVariantRequired = (isTubingConfiguratorEnabled && !selectedTubingVariant)
     || (isDetailModelConfiguratorEnabled && !selectedDetailVariant);
 
-  const isFittingCombinationWorkspace = isHardTubeConfiguratorEnabled || isLuerPairingEnabled || isQuickConnectPairingEnabled;
+  const isStandaloneSeries = Boolean(standaloneConfiguration && scopedFittingSelector);
+  const localizedFittingIntro = fittingSelection?.localizedIntroduction;
+  const fittingIntro = localizedFittingIntro?.paragraphs ?? standaloneDetail?.introductionParagraphs
+    ?? barbedConfiguration?.introductionParagraphs ?? fittingSelection?.introductionParagraphs;
+  const isFittingCombinationWorkspace = Boolean(hardTubeSeries || standaloneConfiguration) || isHardTubeConfiguratorEnabled || isLuerPairingEnabled || isQuickConnectPairingEnabled;
   const isFixedConfigurationWorkspace = !instrumentInquiryFamily && !isFittingCombinationWorkspace && !isEaInquiryEnabled && !isDetailModelConfiguratorEnabled
     && !isTubingConfiguratorEnabled && !isAssemblyConfigurator && !isAssemblyCustomerCategoryPage && !isProbeCustomerCategoryPage
     && !isQuickConnectSeriesDetail && hasConcreteDisplayModel && Boolean(isCadRequestAvailable || actionDatasheet);
@@ -2470,39 +2543,86 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     || isEaInquiryEnabled || isDetailModelConfiguratorEnabled || isTubingConfiguratorEnabled || isAssemblyConfigurator
     || isProbeCustomerCategoryPage || (data.showConfigurator && !isCustomProduct);
   const hasStandaloneProductActions = !instrumentInquiryFamily && !isAssemblyConfigurator && !isTubingConfiguratorEnabled;
-  const workspacePresentation = getSelectionWorkspacePresentation(fittingUiLocale,
+  const workspacePresentation = isRingSeries ? ringCopy : isLuerSeries ? {
+    title: configuratorLocale === "zh" ? "鲁尔组合配置" : "Luer assembly configurations",
+    description: workspaceCopy.empty,
+  } : standaloneConfiguration ? {
+    title: fittingText(barbedConfiguration ? "宝塔接头配置" : "接头配置", configuratorLocale),
+    description: workspaceCopy.empty,
+  } : getSelectionWorkspacePresentation(fittingUiLocale,
     isFittingCombinationWorkspace ? "fittings"
       : isInquiryResourceWorkspace || isProbeCustomerCategoryPage ? "custom"
         : isQuickConnectSeriesDetail || !isCadRequestAvailable ? "model" : "support");
   const [editingFittingConfigurationId, setEditingFittingConfigurationId] = useState<string | null>(null);
+  function resolveSeriesChoice(choice: HardTubeSeriesChoice) {
+    return hardTubeSeries && resolveHardTubeSeriesChoice(hardTubeSeries.series, hardTubeSeries.config, choice, isRingSeries ? configuratorLocale : "en");
+  }
+  function findStandaloneOption(model: string) {
+    return standaloneConfiguration?.options.find(option => option.model === model);
+  }
   function isValidFittingChoice(value: FittingConfigurationChoice) {
+    if (standaloneConfiguration) return value.kind === standaloneKind && Boolean(findStandaloneOption(value.choice));
+    if (hardTubeSeries) return value.kind === "hard-tube-series" && Boolean(resolveSeriesChoice(value.choice));
     if (value.kind === "hard-tube") return Boolean(hardTubeAccessoryConfig && (value.choice === "none" || getHardTubeAccessory(hardTubeAccessoryConfig, value.choice)));
     if (value.kind === "quick-connect") return Boolean(quickConnectPairConfig && (value.choice === "none" || quickConnectPairConfig.options.some(option => option.model === value.choice)));
-    return Boolean(luerPairConfig && resolveLuerPair(luerPairConfig, value.choice));
+    return value.kind === "luer" && Boolean(luerPairConfig && resolveLuerPair(luerPairConfig, value.choice));
   }
+  const individualLuerScope = luerPairConfig ? `luer:${luerPairConfig.base.productCode}:${luerPairConfig.base.model}` : null;
+  const referenceLuerModel = isLuerSeries ? String(data.foreachModel || data.model || "").trim().toUpperCase() : "";
+  const legacyLuerScope = referenceLuerModel && data.productCode ? `luer:${data.productCode}:${referenceLuerModel}` : null;
   const [fittingConfigurations, updateFittingConfigurations] = useFittingConfigurations(
-    hardTubeAccessoryConfig ? `hard-tube:${hardTubeAccessoryConfig.productCode}:${hardTubeAccessoryConfig.model}`
-      : luerPairConfig ? `luer:${luerPairConfig.base.productCode}:${luerPairConfig.base.model}`
+    hardTubeSeries ? `hard-tube-series:${hardTubeSeries.series}`
+      : standaloneConfiguration ? isStandaloneSeries ? `${standaloneKind}-series:${standaloneConfiguration.options[0].model}` : `${standaloneKind}-model:${sourceData.slug}`
+      : hardTubeAccessoryConfig ? `hard-tube:${hardTubeAccessoryConfig.productCode}:${hardTubeAccessoryConfig.model}`
+      : luerPairConfig ? (isLuerSeries ? `luer-series:${luerSeriesPreset}` : individualLuerScope)
       : quickConnectPairConfig ? `quick-connect:${quickConnectPairConfig.baseProductCode}:${quickConnectPairConfig.baseModel}` : null,
-    isValidFittingChoice);
+    isValidFittingChoice,
+    legacyLuerScope,
+  );
+  const activeLuerConfiguration = isLuerSeries
+    ? fittingConfigurations.configurations.find(item => item.id === fittingConfigurations.activeId) : undefined;
+  const luerPairSelection = isLuerSeries
+    ? (activeLuerConfiguration?.choice.kind === "luer" ? activeLuerConfiguration.choice.choice : luerPairConfig?.defaultChoice ?? null)
+    : individualLuerPairSelection;
+  const luerSelectedParts = luerPairConfig && luerPairSelection ? resolveLuerPair(luerPairConfig, luerPairSelection) : null;
+  const hasLuerAssemblyPreview = isLuerSeries ? (luerSelectedParts?.length ?? 0) > 1 : Boolean(luerPairConfig);
+  const displayLuerAssembly = hasLuerAssemblyPreview && showLuerAssembly;
+  const fittingResourceDrawings: FittingDrawing[] = fittingSelection?.referenceDrawings ?? (luerSelectedParts
+    ? luerSelectedParts.map(part => ({ role: getLuerRole(part.family), label: part.name, model: part.model, url: part.drawingHref }))
+    : quickConnectPairConfig
+      ? [{ role: quickConnectPairConfig.baseGender, label: quickConnectPairConfig.baseGender === "P" ? "公端" : "母端", model: quickConnectPairConfig.baseModel, url: drawingPreviewUrl },
+        ...(quickConnectPairOption ? [{ role: quickConnectPairOption.genderCode, label: quickConnectPairOption.genderCode === "P" ? "公端" : "母端", model: quickConnectPairOption.model, url: quickConnectPairOption.drawingHref }] : [])]
+      : [{ role: "base", label: "零件", model: data.model || data.foreachModel || data.slug, url: drawingPreviewUrl }]);
+  const fittingResourceModel: FittingModelSource = quickConnectCadAssets
+    ? { kind: "cad", props: { modelId: quickConnectCadAssets.viewerId, title: quickConnectCadAssets.model,
+        productFamily: "quick-connect", fittingProduct: data.slug, quickConnectMate: quickConnectViewerMate, locale: localizedDetail?.locale ?? configuratorLocale } }
+    : luerCadAssets
+      ? { kind: "luer", parts: luerSelectedParts || [luerCadAssets] }
+      : fittingCadAssets || standaloneFittingCadAssets
+        ? { kind: "cad", props: { modelId: (fittingCadAssets || standaloneFittingCadAssets)!.viewerId,
+            title: (fittingCadAssets || standaloneFittingCadAssets)!.model, productFamily: "fitting",
+            fittingFinish: (fittingCadAssets || standaloneFittingCadAssets)!.fittingFinish,
+            fittingProduct: fittingCadAssets?.fittingProduct || data.slug,
+            fittingAccessory: fittingCadAssets ? hardTubeAccessoryChoice ?? undefined : undefined, locale: hindiDetail ? "hi" : configuratorLocale } }
+        : model3dUrl ? { kind: "file", slug: data.slug, model: data.model, url: model3dUrl } : null;
   const baseModel = String(data.foreachModel || data.model || "");
   const detailCartSourceType = isTubingConfiguratorEnabled ? "tubing-selection" : "pump-selection";
   // Only a concrete product can be the default. Series and custom products still require selection.
-  const isDefaultInquiryEnabled = isFittingCombinationWorkspace || isFixedConfigurationWorkspace;
+  const isDefaultInquiryEnabled = !hardTubeSeries && !isStandaloneSeries && !isLuerSeries && (isFittingCombinationWorkspace || isFixedConfigurationWorkspace);
   const defaultInquiryCopy = getDefaultInquiryCopy(fittingUiLocale, isFittingCombinationWorkspace);
   const defaultInquiryIdentity = { sourceType: detailCartSourceType,
     productCode: getDetailCartProductCode(), foreachModel: String(data.modelDisplay || data.displayModel || baseModel).trim() } as const;
   const defaultInquiryCartItem = findDefaultInquiryCartItem(cartItems, defaultInquiryIdentity);
   const defaultFittingChoice: FittingConfigurationChoice | undefined = hardTubeAccessoryConfig ? { kind: "hard-tube", choice: "none" }
     : quickConnectPairConfig ? { kind: "quick-connect", choice: "none" }
-      : luerPairConfig ? { kind: "luer", choice: { mode: "single" } } : undefined;
+      : luerPairConfig && !isLuerSeries ? { kind: "luer", choice: { mode: "single" } } : undefined;
   const defaultSavedConfiguration = fittingConfigurations.configurations.find(item => isDefaultInquiryChoice(item.choice));
   const [modelDrawings, saveModelDrawings] = useModelDrawingRequirements(`${standaloneFittingType || data.productTypeId}:${baseModel}`,
     defaultInquiryDrawingTypes(isDefaultInquiryEnabled && isCadRequestAvailable));
   const defaultInquiryDrawings = defaultInquiryDrawingTypes(isCadRequestAvailable,
     defaultInquiryCartItem ?? (defaultFittingChoice ? defaultSavedConfiguration : { drawingTypes: modelDrawings }));
   const editingFittingConfiguration = fittingConfigurations.configurations.find(item => item.id === editingFittingConfigurationId);
-  const editingFittingDrawings = isDefaultInquiryEnabled ? defaultInquiryDrawingTypes(isCadRequestAvailable, editingFittingConfiguration)
+  const editingFittingDrawings = isDefaultInquiryEnabled || hardTubeSeries ? defaultInquiryDrawingTypes(isCadRequestAvailable, editingFittingConfiguration)
     : editingFittingConfiguration?.drawingTypes || [];
   const sameDrawings = (item: { drawingTypes?: CadDrawingType[]; needDrawing?: boolean } | undefined, types?: CadDrawingType[]) =>
     Boolean(item && (types === undefined || JSON.stringify(getDrawingTypes(item)) === JSON.stringify(normalizeDrawingTypes(types))));
@@ -2517,7 +2637,68 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     ...fittingSpecs.filter(row => row.value !== baseModel && row.value !== String(data.productCode || "")).slice(0, 6)
       .map(row => [row.label, row.value] as [string, string]),
   ] };
+  function standaloneOptionSpecs(option: StandaloneFittingOption) {
+    const isFemaleThreadUnion = data.productTypeId === "female-thread-adapters";
+    const isFemaleThreadToBarb = data.productTypeId === "thread-to-barbed-fittings" && option.attributes.family === "SC";
+    const specs = option.specs
+      .filter(row => !isFemaleThreadToBarb || row.label !== "密封方式")
+      .map(row => {
+        if (data.productTypeId === "bulkhead-barbed-fittings" && row.label === "螺纹规格") return { ...row, label: "安装螺纹" };
+        if ((isFemaleThreadUnion || isFemaleThreadToBarb) && row.label === "螺纹规格") {
+          return { label: "液路内螺纹", value: isFemaleThreadUnion && row.value === "M6" ? "M6×1" : row.value };
+        }
+        if (row.label === "材质" && row.value === "AC") return { ...row, value: "POM" };
+        return row;
+      });
+    const record = { model: option.model, productTypeId: data.productTypeId, specs };
+    return targetLocale ? localizeTargetProductDetailData(record, targetLocale, option.detailHref).specs
+      : configuratorLocale === "en" ? localizeProductDetailData(record).specs : specs;
+  }
   function presentFittingConfiguration(id: string, value: FittingConfigurationChoice, drawingTypes?: CadDrawingType[]): CadRequestConfiguration {
+    if (isStandaloneFittingChoice(value)) {
+      const option = findStandaloneOption(value.choice);
+      const rows: CadRequestConfiguration["rows"] = option ? [
+        [workspaceCopy.productCode, option.productCode],
+        ...standaloneOptionSpecs(option).filter(row => row.value !== option.model && row.value !== option.productCode)
+          .map(row => [row.label, row.value] as [string, string]),
+        [getCadRequestCopy(configuratorLocale).quantity, "1"],
+      ] : [];
+      return { id, model: value.choice, rows, drawingTypes: normalizeDrawingTypes(drawingTypes) };
+    }
+    if (value.kind === "hard-tube-series") {
+      const selection = resolveSeriesChoice(value.choice);
+      const rows: CadRequestConfiguration["rows"] = [];
+      if (selection && hardTubeSeries) {
+        const { option, accessory, matingFitting } = selection;
+        rows.push([workspaceCopy.productCode, option.productCode]);
+        for (const field of hardTubeSeries.config.dimensions) {
+          const specification = field.key === "tube" && value.choice.tubeOuterDiameter !== undefined
+            ? formatTubeDiameters([value.choice.tubeOuterDiameter])
+            : option.attributes[field.key];
+          if (specification && field.key !== "family" && field.key !== "variant") {
+            rows.push([fittingText(field.label, configuratorLocale), fittingText(specification, configuratorLocale)]);
+          }
+        }
+        if (accessory) rows.push([hardTubeSeriesAccessoryLabel(accessory.kind, configuratorLocale),
+          `${accessory.model} · ${hardTubeProductCodeText(accessory, hardTubeCopy.pendingCode)} · ${accessory.kind === "卡环组件"
+            ? getHardTubeMaterialLabel(accessory.material, configuratorLocale)
+            : describeHardTubeAccessory(accessory, configuratorLocale)}`]);
+        else if (!isRingKitSeries) rows.push([hardTubeCopy.pairing, hardTubeCopy.fittingOnly]);
+        if (matingFitting) rows.push([configuratorLocale === "zh" ? "配套接头型号" : "Mating fitting model",
+          matingFitting.model + " · " + matingFitting.productCode]);
+        rows.push([getCadRequestCopy(configuratorLocale).quantity, "1"]);
+      }
+      return { id, model: value.choice.model, rows, drawingTypes: normalizeDrawingTypes(drawingTypes) };
+    }
+    if (isLuerSeries && value.kind === "luer" && luerPairConfig) {
+      const parts = resolveLuerPair(luerPairConfig, value.choice) ?? [];
+      const rows: CadRequestConfiguration["rows"] = parts.map(part => [
+        fittingText(part.name, configuratorLocale),
+        `${part.model} · ${workspaceCopy.productCode}: ${part.productCode} · ${part.material}${part.tube ? ` · ${fittingText(`${part.tube} mm 内径软管`, configuratorLocale)}` : ""}`,
+      ]);
+      rows.push([getCadRequestCopy(configuratorLocale).quantity, "1"]);
+      return { id, model: parts[0]?.model ?? "", rows, drawingTypes: normalizeDrawingTypes(drawingTypes) };
+    }
     const rows = [...baseConfiguration.rows];
     if (value.kind === "hard-tube") {
       const accessory = getHardTubeAccessory(hardTubeAccessoryConfig, value.choice);
@@ -2542,6 +2723,36 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     : isFixedConfigurationWorkspace ? [baseConfiguration] : [];
   const workspaceConfigurations = isDefaultInquiryEnabled ? isFittingCombinationWorkspace ? additionalConfigurations.filter(item =>
     !isDefaultInquiryChoice(fittingConfigurations.configurations.find(saved => saved.id === item.id)?.choice)) : [] : additionalConfigurations;
+  const activeSeriesConfiguration = hardTubeSeries
+    ? fittingConfigurations.configurations.find(item => item.id === fittingConfigurations.activeId) ?? fittingConfigurations.configurations[0]
+    : undefined;
+  const activeSeriesChoice = activeSeriesConfiguration?.choice.kind === "hard-tube-series" ? activeSeriesConfiguration.choice.choice : undefined;
+  const activeSeriesResources = activeSeriesChoice && resolveSeriesChoice(activeSeriesChoice);
+  const activeStandaloneConfiguration = standaloneConfiguration
+    ? fittingConfigurations.configurations.find(item => item.id === fittingConfigurations.activeId)
+    : undefined;
+  const activeStandaloneOption = isStandaloneFittingChoice(activeStandaloneConfiguration?.choice)
+    ? findStandaloneOption(activeStandaloneConfiguration.choice.choice) : undefined;
+  const standaloneResourceSelectionLabel = fittingText("已保存的配置", configuratorLocale);
+  const standaloneResourceSlug = activeStandaloneOption?.detailHref.split("/").filter(Boolean).at(-1);
+  const standaloneResourceType = standaloneConfiguration?.productTypeId;
+  const standaloneResourceAssets = standaloneResourceSlug && standaloneResourceType
+    ? getRemainingFittingCadAssets(standaloneResourceType, standaloneResourceSlug)
+      || getStandaloneFittingCadAssets(standaloneResourceType, standaloneResourceSlug) : undefined;
+  const activeStandaloneDrawings: FittingDrawing[] | undefined = activeStandaloneOption && standaloneResourceSlug && standaloneResourceType ? [{
+    role: "base", label: "零件", model: activeStandaloneOption.model,
+    url: standaloneResourceSlug === data.slug ? drawingPreviewUrl
+      : getFittingDrawingHref(standaloneResourceType, standaloneResourceSlug) || standaloneResourceAssets?.drawingPdfUrl,
+  }] : undefined;
+  const activeStandaloneModel: FittingModelSource = standaloneResourceAssets && standaloneResourceSlug
+    ? { kind: "cad", props: { modelId: standaloneResourceAssets.viewerId, title: standaloneResourceAssets.model,
+        productFamily: "fitting", fittingProduct: standaloneResourceSlug, fittingFinish: standaloneResourceAssets.fittingFinish,
+        locale: configuratorLocale } }
+    : standaloneResourceSlug === data.slug ? fittingResourceModel : null;
+  const ringDefaultOption = isRingSeries ? hardTubeSeries?.config.options[0] : undefined;
+  const defaultRingResources = ringDefaultOption && !activeSeriesResources
+    ? resolveSeriesChoice({ model: ringDefaultOption.model, accessoryCode: null })
+    : undefined;
   const defaultInquiryConfiguration: CadRequestConfiguration = {
     ...(defaultFittingChoice ? presentFittingConfiguration("default", defaultFittingChoice, defaultInquiryDrawings) : baseConfiguration),
     id: "default", drawingTypes: defaultInquiryDrawings,
@@ -2552,12 +2763,14 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     const variant = detailModelConfigurator.variants.find(item => item.id === id);
     return variant ? [{ ...variantCadConfiguration(detailModelConfigurator, variant, detailModelPresentationLocale), drawingTypes: normalizeDrawingTypes(detailConfigurations.drawingTypes?.[id]) }] : [];
   }) : isDefaultInquiryEnabled ? [{ ...defaultInquiryConfiguration, label: defaultInquiryCopy.defaultLabel },
-    ...workspaceConfigurations.map((item, index) => ({ ...item, label: workspaceCopy.configuration(index + 1) }))] : additionalConfigurations;
+    ...workspaceConfigurations.map((item, index) => ({ ...item, label: workspaceCopy.configuration(index + 1) }))]
+    : isLuerSeries ? workspaceConfigurations.map((item, index) => ({ ...item, label: workspaceCopy.configuration(index + 1) }))
+    : additionalConfigurations;
 
   function applyFittingConfiguration(value: FittingConfigurationChoice) {
     if (value.kind === "hard-tube") setHardTubeAccessoryChoice(value.choice);
     else if (value.kind === "quick-connect") applyQuickConnectSelection(value.choice);
-    else { setLuerPairSelection(value.choice); setShowLuerAssembly(true); }
+    else if (value.kind === "luer") { setLuerPairSelection(value.choice); setShowLuerAssembly(true); }
   }
   function rememberFittingChoice(value: FittingConfigurationChoice, drawingTypes?: CadDrawingType[]) {
     if (!isValidFittingChoice(value)) return;
@@ -2584,7 +2797,8 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
   function openAdditionalConfiguration(id?: string) {
     setEditingFittingConfigurationId(id || null);
     if (id) selectFittingConfiguration(id);
-    if (standaloneFittingType) setIsStandaloneFittingSelectorOpen(true);
+    if (hardTubeSeries) setIsHardTubeSeriesSelectorOpen(true);
+    else if (standaloneFittingType && (!scopedFittingSelector || !isHardTubeConfiguratorEnabled || !id)) setIsStandaloneFittingSelectorOpen(true);
     else if (isHardTubeConfiguratorEnabled) setIsHardTubeConfiguratorOpen(true);
     else if (isLuerPairingEnabled) openLuerPairSelector();
     else if (isQuickConnectPairingEnabled) setIsQuickConnectPairConfiguratorOpen(true);
@@ -2592,6 +2806,8 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
   function isAdditionalConfigurationAdded(id: string) {
     const saved = fittingConfigurations.configurations.find(item => item.id === id), choice = saved?.choice;
     if (!choice) return sameDrawings(getItem(detailCartSourceType, getDetailCartProductCode()), modelDrawings);
+    if (isStandaloneFittingChoice(choice)) return sameDrawings(findStandaloneCartItem(choice.choice), saved?.drawingTypes);
+    if (choice.kind === "hard-tube-series") return sameDrawings(findHardTubeSeriesCartItem(choice.choice), saved?.drawingTypes);
     if (choice.kind === "hard-tube") return isHardTubeSelectionAdded(choice.choice, saved?.drawingTypes);
     if (choice.kind === "quick-connect") return isQuickConnectPairAdded(choice.choice, saved?.drawingTypes);
     return sameDrawings(findLuerPairCartGroup(choice.choice)?.primary, saved?.drawingTypes);
@@ -2601,6 +2817,14 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     if (!drawing && isAdditionalConfigurationAdded(id)) { openCart(); return; }
     if (!choice) { if (drawing) handleAddDrawing(); else handleAddList(); return; }
     selectFittingConfiguration(id);
+    if (isStandaloneFittingChoice(choice)) {
+      addStandaloneConfigurationToList(choice.choice, fittingDrawings(choice, drawing));
+      return;
+    }
+    if (choice.kind === "hard-tube-series") {
+      addHardTubeSeriesToList(choice.choice, fittingDrawings(choice, drawing));
+      return;
+    }
     if (drawing) {
       const existing = choice.kind === "hard-tube" && choice.choice !== "none"
         ? findHardTubeCartBundle(cartItems, hardTubeAccessoryConfig!, choice.choice)?.primary
@@ -2615,21 +2839,20 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     else addLuerSelection(choice.choice, drawing);
   }
 
+  const galleryCover = fittingSelection?.galleryCover;
+  const isLuerDetail = Boolean(fittingSelection) && data.productTypeId === "luer-fittings";
   const realImages = useMemo(() => {
-    const images: string[] = [];
-
-    if (data.mainImage) {
-      images.push(data.mainImage);
-    }
+    const firstImage = galleryCover || (isLuerDetail ? undefined : data.mainImage);
+    const images: string[] = firstImage ? [firstImage] : [];
 
     data.additionalImages.forEach((image) => {
-      if (image && !images.includes(image)) {
+      if (image && image !== data.mainImage && !images.includes(image)) {
         images.push(image);
       }
     });
 
     return images;
-  }, [data.additionalImages, data.mainImage]);
+  }, [data.additionalImages, data.mainImage, galleryCover, isLuerDetail]);
 
   const hasRealImages = realImages.length > 0;
   const activeRealImage = hasRealImages
@@ -2662,6 +2885,15 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     : [];
   const galleryViewLabels = [copy.frontView, copy.sideView, copy.portDetail].map(label => draftDetail ? draftDetailText(label) : label);
   const getProductImageAlt = (index: number) => {
+    if (isLuerDetail) {
+      const image = realImages[index];
+      if (image === galleryCover && fittingSelection?.galleryCoverAlt) return fittingSelection.galleryCoverAlt;
+      const photoIndex = data.additionalImages.indexOf(image);
+      const explicitAlt = additionalImageAlts[photoIndex];
+      const localizedAlt = explicitAlt && (localizedDetail ? draftDetailText(explicitAlt) : explicitAlt);
+      if (localizedAlt && (configuratorLocale === "zh" || !/[\u3400-\u9fff]/.test(localizedAlt))) return localizedAlt;
+      return getSharedFittingPhotoAlt(data.additionalImages, image, configuratorLocale) || galleryViewLabels[index] || copy.gallery;
+    }
     if (germanContent) {
       const familyPhotoAlt = getThreadToBarbedFittingImageAlt(realImages[index], "de");
       return familyPhotoAlt ?? (index === 0
@@ -2694,7 +2926,8 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
       return productImageAlt;
     }
 
-    const explicitAlt = additionalImageAlts[index - 1];
+    const additionalImageIndex = galleryCover ? data.additionalImages.indexOf(realImages[index]) : index - 1;
+    const explicitAlt = additionalImageAlts[additionalImageIndex];
 
     if (explicitAlt) {
       return localizeImageAlt(explicitAlt);
@@ -2704,14 +2937,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     return `${productImageAlt} - ${viewLabel}`;
   };
 
-  /*
-   * 正式数据中：
-   * 只有主图且没有附属图时，不显示缩略图栏。
-   *
-   * 当前测试数据尚未连接选型主图，因此保留 HTML 原型中的
-   * 三个 SVG 缩略图，便于核对版式。
-   */
-  const showThumbnailRow = hasRealImages ? realImages.length > 0 : true;
+  const showThumbnailRow = isLuerDetail || data.productTypeId === "barbed-fittings" || Boolean(standaloneDetail?.specifications) || !galleryCover || realImages.length > 1;
   const zoomStyle: ZoomStyle = {
     "--zoom-x": `${zoomPosition.x}%`,
     "--zoom-y": `${zoomPosition.y}%`,
@@ -2983,8 +3209,8 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     if (!parts) return undefined;
     return getCartGroups(cartItems).find(group =>
       group.primary.sourceType === detailCartSourceType
-      && group.primary.productCode === luerPairConfig.base.productCode
-      && group.primary.foreachModel === luerPairConfig.base.model
+      && group.primary.productCode === (isLuerSeries ? parts[0].productCode : luerPairConfig.base.productCode)
+      && group.primary.foreachModel === (isLuerSeries ? parts[0].model : luerPairConfig.base.model)
       && (parts.length > 1 || !group.primary.bundleId)
       && group.items.length === parts.length
       && group.items.every(item => parts.some(part => part.productCode === item.productCode && part.model === item.foreachModel)));
@@ -2999,19 +3225,97 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     setLuerPairSelection(choice); setShowLuerAssembly(true);
     const existing = findLuerPairCartGroup(choice);
     if (existing) { setDrawingTypes(existing.primary.id, drawings); return; }
-    const primary = createDetailCartItem(drawings.length > 0, undefined, drawings);
-    if (parts.length === 1) { addItem(primary); return; }
-    addBundle(primary, parts.slice(1).map(part => ({
+    const [selectedPrimary, ...accessories] = parts.map<SelectionCartItemInput>(part => ({
       sourceType: detailCartSourceType, sourceLabel: copy.detailSourceLabel,
       productName: fittingText(part.name, configuratorLocale), productCode: part.productCode, foreachModel: part.model,
       competitorModels: [], quantity: 1, needDrawing: drawings.length > 0, drawingTypes: drawings,
       imagePath: part.imagePath, detailHref: localizeInternalHref(part.detailHref, localePrefix),
-    })));
+    }));
+    const primary = isLuerSeries ? selectedPrimary : createDetailCartItem(drawings.length > 0, undefined, drawings);
+    if (!accessories.length) addItem(primary);
+    else addBundle(primary, accessories);
   }
 
   function openLuerPairSelector(needDrawing = false) {
     setLuerDrawingRequest(needDrawing);
     setIsLuerPairSelectorOpen(true);
+  }
+
+  function findStandaloneCartItem(model: string) {
+    const option = findStandaloneOption(model);
+    return option ? findDefaultInquiryCartItem(cartItems, {
+      sourceType: detailCartSourceType, productCode: option.productCode, foreachModel: option.model,
+    }) : undefined;
+  }
+
+  function addStandaloneConfigurationToList(model: string, drawingTypes: CadDrawingType[]) {
+    const option = findStandaloneOption(model);
+    if (!option) return;
+    const existing = findStandaloneCartItem(model);
+    if (existing) { setDrawingTypes(existing.id, drawingTypes); return; }
+    addItem({
+      sourceType: detailCartSourceType, sourceLabel: copy.detailSourceLabel,
+      productName: fittingSelection?.title || fittingText(option.name, configuratorLocale),
+      productCode: option.productCode, foreachModel: option.model, competitorModels: [],
+      quantity: 1, drawingTypes, needDrawing: drawingTypes.length > 0, imagePath: option.imagePath,
+      detailHref: localizeInternalHref(option.detailHref, localePrefix),
+    });
+  }
+
+  function findHardTubeSeriesCartItem(choice: HardTubeSeriesChoice) {
+    const selection = resolveSeriesChoice(choice);
+    if (!selection) return undefined;
+    const { accessory, accessoryConfig, option, matingFitting } = selection;
+    if (isRingSeries) {
+      const fitting = matingFitting ?? option;
+      const paired = matingFitting ? option : accessory;
+      return getCartGroups(cartItems).find(group =>
+        group.primary.sourceType === "pump-selection" && group.primary.productCode === fitting.productCode
+        && group.primary.foreachModel === fitting.model
+        && (paired ? group.accessories.length === 1 && group.accessories[0].sourceType === "pump-selection"
+          && group.accessories[0].productCode === paired.productCode && group.accessories[0].foreachModel === paired.model
+          : !group.primary.bundleId))?.primary;
+    }
+    if (accessory && accessoryConfig && accessoryConfig.accessoryKind !== "卡环组件") {
+      return findHardTubeCartBundle(cartItems, accessoryConfig, accessory.productCode)?.primary;
+    }
+    return findDefaultInquiryCartItem(cartItems, { sourceType: "pump-selection",
+      foreachModel: selection.option.model, productCode: selection.option.productCode });
+  }
+
+  function addHardTubeSeriesToList(choice: HardTubeSeriesChoice, drawingTypes: CadDrawingType[]) {
+    const selection = resolveSeriesChoice(choice);
+    if (!selection) return;
+    const existing = findHardTubeSeriesCartItem(choice);
+    if (existing) { setDrawingTypes(existing.id, drawingTypes); return; }
+    const { option, accessory, detailHref, matingFitting } = selection;
+    const primary = {
+      sourceType: "pump-selection" as const, sourceLabel: copy.detailSourceLabel,
+      productName: fittingSelection?.title || option.model, productCode: option.productCode,
+      foreachModel: option.model, competitorModels: [], quantity: 1, imagePath: option.imagePath,
+      needDrawing: drawingTypes.length > 0, drawingTypes, detailHref,
+    };
+    if (matingFitting) {
+      // Use the fitting first so both series pages resolve the same physical pair.
+      const prefix = configuratorLocale === "zh" ? "" : "/" + configuratorLocale;
+      addBundle({
+        ...primary,
+        productName: matingFitting.name, productCode: matingFitting.productCode, foreachModel: matingFitting.model,
+        imagePath: matingFitting.imagePath, detailHref: prefix + matingFitting.detailHref.replace(/\/?$/, "/"),
+      }, [primary]);
+      return;
+    }
+    if (!accessory) { addItem(primary); return; }
+    addBundle(primary, [{
+      sourceType: "pump-selection", sourceLabel: hardTubeCopy.source,
+      productName: formatHardTubeCopy(hardTubeCopy.accessoryProduct, {
+        material: getHardTubeMaterialLabel(accessory.material, configuratorLocale),
+        kind: hardTubeSeriesAccessoryLabel(accessory.kind, configuratorLocale), model: option.model,
+      }),
+      productCode: accessory.productCode, foreachModel: accessory.model, competitorModels: [], quantity: 1,
+      imagePath: accessory.kind === "卡环组件" ? cl1KitImage : undefined,
+      needDrawing: drawingTypes.length > 0, drawingTypes, detailHref,
+    }]);
   }
 
   function isHardTubeSelectionAdded(choice: HardTubeAccessoryChoice, drawings?: CadDrawingType[]) {
@@ -3197,7 +3501,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
       return;
     }
     if (isLuerPairingEnabled) {
-      if (!luerPairSelection) { openLuerPairSelector(true); return; }
+      if (!luerPairSelection || (isLuerSeries && !activeLuerConfiguration)) { openLuerPairSelector(true); return; }
       const group = findLuerPairCartGroup(luerPairSelection);
       if (group) toggleDrawingNeed(group.primary.id, !group.items.some(item => item.needDrawing));
       else addLuerSelection(luerPairSelection, true);
@@ -3248,15 +3552,24 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
       updateDetailConfigurations(current => ({ ...current, drawingTypes: { ...current.drawingTypes, [id]: types } }));
     } else if (fittingConfigurations.configurations.some(item => item.id === id)) {
       updateFittingConfigurations(current => ({ ...current, configurations: current.configurations.map(item => item.id === id ? { ...item, drawingTypes: types } : item) }));
+      const choice = fittingConfigurations.configurations.find(item => item.id === id)?.choice;
+      const cartItem = choice?.kind === "hard-tube-series" ? findHardTubeSeriesCartItem(choice.choice)
+        : isStandaloneFittingChoice(choice) ? findStandaloneCartItem(choice.choice) : undefined;
+      if (cartItem) setDrawingTypes(cartItem.id, types);
     } else saveModelDrawings(types);
   }
 
   function handleRequestCad(configurationId?: string) {
+    if ((hardTubeSeries || isStandaloneSeries || isLuerSeries) && cadConfigurations.length === 0) {
+      openAdditionalConfiguration();
+      return;
+    }
     const activeFitting = fittingConfigurations.configurations.find(item => item.id === fittingConfigurations.activeId);
     setCadConfigurationId(configurationId ?? (isEaInquiryEnabled ? eaConfigurations.activeId : isDetailModelConfiguratorEnabled ? detailConfigurations.activeId
       : isDefaultInquiryEnabled && (!activeFitting || isDefaultInquiryChoice(activeFitting.choice)) ? "default" : fittingConfigurations.activeId));
     const selectedPistonModel = eaInquiryConfiguration ? getEaPumpInquiryTarget(eaInquiryConfiguration.choice)?.model : undefined;
-    setCadRequestedModel(selectedDetailVariant?.model || selectedPistonModel || String(sourceData.foreachModel || sourceData.model || ""));
+    const seriesModel = hardTubeSeries || standaloneConfiguration || isLuerSeries ? cadConfigurations.find(item => item.id === (configurationId ?? fittingConfigurations.activeId))?.model : undefined;
+    setCadRequestedModel(seriesModel || selectedDetailVariant?.model || selectedPistonModel || String(sourceData.foreachModel || sourceData.model || ""));
     setIsCadRequestOpen(true);
 
     trackBeginInquiry({
@@ -3293,7 +3606,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
       return;
     }
     if (isLuerPairingEnabled) {
-      if (!luerPairSelection) openLuerPairSelector();
+      if (!luerPairSelection || (isLuerSeries && !activeLuerConfiguration)) openLuerPairSelector();
       else addLuerSelection(luerPairSelection);
       return;
     }
@@ -3558,6 +3871,23 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
           }}
         />
       ) : null}
+      {hardTubeSeries && isHardTubeSeriesSelectorOpen ? (
+        <HardTubeSeriesSelector
+          key={editingFittingConfigurationId ?? hardTubeSeries.series}
+          series={hardTubeSeries.series}
+          config={hardTubeSeries.config}
+          locale={isRingSeries && configuratorLocale === "zh" ? "zh" : "en"}
+          initialChoice={editingFittingConfiguration?.choice.kind === "hard-tube-series" ? editingFittingConfiguration.choice.choice : { model: baseModel, accessoryCode: null }}
+          drawingTypes={editingFittingDrawings}
+          isAdded={(choice, drawings) => sameDrawings(findHardTubeSeriesCartItem(choice), drawings)}
+          onAdd={addHardTubeSeriesToList}
+          onConfirm={(choice, drawings) => {
+            rememberFittingChoice({ kind: "hard-tube-series", choice }, drawings);
+            setIsHardTubeSeriesSelectorOpen(false);
+          }}
+          onClose={() => setIsHardTubeSeriesSelectorOpen(false)}
+        />
+      ) : null}
       {isHardTubeConfiguratorEnabled && isHardTubeConfiguratorOpen ? (
         <HardTubeWasherConfigurator
           key={hardTubeAccessoryConfig!.productCode}
@@ -3579,14 +3909,27 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
           locale={configuratorLocale}
           key={`${standaloneFittingType}:${data.model}`}
           productTypeId={standaloneFittingType}
-          model={String(data.foreachModel || data.model)}
+          model={isStandaloneFittingChoice(editingFittingConfiguration?.choice) ? editingFittingConfiguration.choice.choice : baseModel}
           sourceType={detailCartSourceType}
+          allowedModels={scopedFittingSelector?.models}
+          configuration={standaloneConfiguration ? {
+            selection: standaloneConfiguration,
+            drawingTypes: editingFittingConfiguration?.drawingTypes ?? [],
+          } : undefined}
+          dialogCopy={scopedFittingSelector?.dialogCopy}
           onClose={() => setIsStandaloneFittingSelectorOpen(false)}
-          onConfirm={option => {
-            trackConfigurationConfirmed("standalone_fitting");
+          onConfirm={(option, drawings) => {
             setIsStandaloneFittingSelectorOpen(false);
-            if (option.model !== String(data.foreachModel || data.model)) {
-              router.push(localizeInternalHref(option.detailHref, localePrefix), { scroll: false });
+            if (standaloneConfiguration) {
+              rememberFittingChoice({ kind: standaloneKind, choice: option.model }, drawings);
+              return;
+            }
+            trackConfigurationConfirmed("standalone_fitting");
+            const href = localizeInternalHref(option.detailHref, localePrefix);
+            if (standaloneFittingType === "flat-bottom-fittings") {
+              router.push(`${href.replace(/\/?$/, "/")}?configure=washer`, { scroll: false });
+            } else if (scopedFittingSelector || option.model !== String(data.foreachModel || data.model)) {
+              router.push(href, { scroll: false });
             }
           }}
         />
@@ -3659,14 +4002,16 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
 
         <section className={styles.productTop}>
           <div data-product-gallery="true" className={styles.gallery} aria-label={copy.gallery}>
-            {luerPairConfig ? <div className={luerAssemblyStyles.switch} role="group" aria-label="产品预览方式">
-              <button type="button" aria-pressed={showLuerAssembly} onClick={() => setShowLuerAssembly(true)}>{luerPairConfig.unifiedSelection && luerPairSelection?.mode === "single" ? luerPairConfig.baseRole === "core" ? "芯子预览" : "单件预览" : "组合预览"}</button>
-              <button type="button" aria-pressed={!showLuerAssembly} onClick={() => setShowLuerAssembly(false)}>产品图片</button>
+            {hasLuerAssemblyPreview ? <div className={luerAssemblyStyles.switch} role="group" aria-label={fittingText("产品预览方式", configuratorLocale)}>
+              <button type="button" aria-pressed={displayLuerAssembly} onClick={() => setShowLuerAssembly(true)}>{!isLuerSeries && luerPairConfig?.unifiedSelection && luerPairSelection?.mode === "single"
+                ? fittingText(luerPairConfig.baseRole === "core" ? "芯子预览" : "单件预览", configuratorLocale)
+                : fittingText("组合预览", configuratorLocale)}</button>
+              <button type="button" aria-pressed={!displayLuerAssembly} onClick={() => setShowLuerAssembly(false)}>{fittingText("产品图片", configuratorLocale)}</button>
             </div> : null}
             <div data-product-main-stage="true"
               className={[
                 styles.mainImage,
-                isZooming && !(isLuerPairingEnabled && showLuerAssembly) ? styles.isZooming : "",
+                isZooming && !displayLuerAssembly ? styles.isZooming : "",
               ]
                 .filter(Boolean)
                 .join(" ")}
@@ -3675,7 +4020,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
               onMouseLeave={() => setIsZooming(false)}
               onMouseMove={handleMainImageMove}
             >
-              {luerPairConfig && showLuerAssembly ? <LuerAssemblyPreview locale={fittingUiLocale} parts={luerSelectedParts} hero imageOnly assembleCore singleImage={luerPairSelection?.mode === "single"} /> : activeRealImage ? (
+              {displayLuerAssembly ? <LuerAssemblyPreview locale={fittingUiLocale} parts={luerSelectedParts} hero imageOnly assembleCore singleImage={!isLuerSeries && luerPairSelection?.mode === "single"} /> : activeRealImage ? (
                 <img data-product-main-image="true"
                   src={activeRealImage}
                   alt={getProductImageAlt(activeThumb)}
@@ -3803,7 +4148,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                         data-product-thumb-index={index}
                         className={[
                           styles.thumb,
-                          activeThumb === index && !(isLuerPairingEnabled && showLuerAssembly) ? styles.isActive : "",
+                          activeThumb === index && !displayLuerAssembly ? styles.isActive : "",
                         ]
                           .filter(Boolean)
                           .join(" ")}
@@ -3924,13 +4269,24 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
 
           <div className={styles.productInfo}>
             <div className={styles.titleGroup}>
-              <h1 className={styles.productModelTitle}>
+              <h1 className={styles.productModelTitle} lang={localizedFittingIntro ? "en" : undefined}>
                 {productHeading}
               </h1>
             </div>
 
 
-            {fittingModelTopic ? (
+            {(fittingIntro?.length || fittingSelection?.description) ? (
+              <div className={`${styles.productDesc} ${styles.productDescParagraphs}`}>
+                {fittingIntro?.length
+                  ? fittingIntro.map(paragraph => <p key={paragraph} lang={localizedFittingIntro?.locale}>{paragraph}</p>)
+                  : <p>{germanContent?.description ?? fittingSelection?.description}</p>}
+                {isStandaloneSeries ? <p aria-live="polite">
+                  {activeStandaloneOption
+                    ? fittingText("当前型号", configuratorLocale) + " " + activeStandaloneOption.model
+                    : fittingText("参考型号", configuratorLocale) + " " + baseModel}
+                </p> : !isLuerSeries && fittingSelection && configuratorLocale === "zh" && <p>当前型号 {data.foreachModel || data.model}</p>}
+              </div>
+            ) : fittingModelTopic ? (
               <p className={styles.productDesc}>{fittingModelTopic.description}</p>
             ) : diaphragmCopy?.introductionParagraphs ? (
               <div className={`${styles.productDesc} ${styles.productDescParagraphs}`} data-diaphragm-description="true">
@@ -4178,8 +4534,11 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
               </div> : null}
 
               {isAdditionalConfigurationWorkspace ? <DetailSelectionWorkspace
-                key={sourceData.slug} locale={fittingUiLocale} title={workspacePresentation.title}
+                key={luerSeriesPreset ?? sourceData.slug} locale={fittingUiLocale} title={workspacePresentation.title}
                 configurations={workspaceConfigurations} fixed={isFixedConfigurationWorkspace}
+                activeConfigurationId={hardTubeSeries ? activeSeriesConfiguration?.id ?? null
+                  : standaloneConfiguration ? activeStandaloneConfiguration?.id ?? null
+                    : isLuerSeries ? activeLuerConfiguration?.id ?? null : undefined}
                 helperText={isDefaultInquiryEnabled ? defaultInquiryCopy.helper
                     : !additionalConfigurations.length || isFixedConfigurationWorkspace ? workspacePresentation.description : undefined}
                 defaultSelection={isDefaultInquiryEnabled ? { label: defaultInquiryCopy.defaultLabel, configuration: defaultInquiryConfiguration,
@@ -4193,11 +4552,11 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                   window.location.href = localizedContactHref;
                 }
                   : isFittingCombinationWorkspace || standaloneFittingType ? () => openAdditionalConfiguration() : undefined}
-                newLabel={isInquiryResourceWorkspace ? customProductCopy.contact : isFixedConfigurationWorkspace ? workspaceCopy.chooseModel : workspaceCopy.add}
+                newLabel={isRingSeries ? ringCopy.action : !standaloneConfiguration && scopedFittingSelector && configuratorLocale === "zh" ? "选择接头规格" : isInquiryResourceWorkspace ? customProductCopy.contact : isFixedConfigurationWorkspace ? workspaceCopy.chooseModel : workspaceCopy.add}
                 onEdit={isFittingCombinationWorkspace || standaloneFittingType ? id => openAdditionalConfiguration(id) : undefined}
                 onDelete={isFittingCombinationWorkspace ? deleteFittingConfiguration : undefined}
                 isAdded={isAdditionalConfigurationAdded} onAdd={id => addAdditionalConfiguration(id)}
-                onDrawing={data.showDrawingRequest ? id => addAdditionalConfiguration(id, true) : undefined} drawingLabel={copy.drawing}
+                onDrawing={!hardTubeSeries && !standaloneConfiguration && data.showDrawingRequest ? id => addAdditionalConfiguration(id, true) : undefined} drawingLabel={copy.drawing}
               /> : null}
               {detailModelConfigurator ? <ProductConfigurationWorkspace
                 key={`${detailModelConfigurator.id}:${detailConfigurationRevision}`}
@@ -4494,7 +4853,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                 {isTubingCustomerCategoryPage && customerCategoryContent?.product ? customerCategoryContent.product
                   : probeGuide ? <ProbeProductContent guide={probeGuide} specs={data.specs} locale={probePresentationLocale} /> : <table className={styles.specTable}>
                   <tbody>
-                    {fittingSpecs.map((item) => (
+                    {(hardTubeSeries?.specifications ?? barbedConfiguration?.specifications ?? standaloneDetail?.specifications ?? fittingSpecs).map((item) => (
                       <tr data-product-spec-row="true" key={`${item.label}-${item.value}`}>
                         <th>
                           <span className={styles.specCellText}>
@@ -4510,6 +4869,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                     ))}
                   </tbody>
                 </table>}
+                {hardTubeSeries && !isRingSeries ? <p className={styles.seriesOptionsNote}>Use the fitting selector to check available combinations.</p> : null}
                 {specificationNote}
                 {isTubingAssembly && data.tubingAssemblySizeTable ? (
                   <TubingAssemblySizeTable data={data.tubingAssemblySizeTable} copy={data.tubingAssemblyUi} />
@@ -4536,7 +4896,52 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
 
             {!isTubingCustomerCategoryPage && !isAssemblyCustomerCategoryPage && !isProbeCustomerCategoryPage ? (
             <div className={styles.modelDrawingGroup}>
-            {instrumentInquiryFamily === "ABD" ? (
+            {hardTubeSeries ? (
+              <HardTubeSeriesResources active={showProductResourceTabs} analyticsProductId={analyticsProductId}
+                locale={isRingSeries ? configuratorLocale : "en"}
+                selection={{ label: isRingSeries && configuratorLocale === "zh" ? "已保存的配置" : "Saved configurations", value: activeSeriesConfiguration?.id ?? "",
+                  options: workspaceConfigurations.map((item, index) => ({ value: item.id, label: workspaceCopy.configuration(index + 1) })),
+                  onChange: selectFittingConfiguration }}
+                selected={activeSeriesResources || defaultRingResources} tubeOuterDiameter={activeSeriesChoice?.tubeOuterDiameter}
+                referenceDrawings={defaultRingResources ? fittingResourceDrawings : undefined}
+                onNew={() => openAdditionalConfiguration()} />
+            ) : activeStandaloneOption && activeStandaloneConfiguration && activeStandaloneDrawings ? (
+              <div className={seriesResourceStyles.layout}>
+                <aside className={seriesResourceStyles.configurations} aria-label={standaloneResourceSelectionLabel}>
+                  <h3>{standaloneResourceSelectionLabel}</h3>
+                  <ProductResourceSelector className={seriesResourceStyles.choices} selection={{
+                    label: standaloneResourceSelectionLabel,
+                    value: activeStandaloneConfiguration.id,
+                    options: workspaceConfigurations.map((item, index) => ({ value: item.id, label: workspaceCopy.configuration(index + 1) })),
+                    onChange: selectFittingConfiguration,
+                  }} />
+                  <dl className={seriesResourceStyles.parts} aria-live="polite">
+                    <div><dt>{workspaceCopy.model}</dt><dd translate="no">{activeStandaloneOption.model}</dd></div>
+                  </dl>
+                </aside>
+                <FittingResourceViewer locale={fittingUiLocale} analyticsProductId={analyticsProductId}
+                  drawings={activeStandaloneDrawings} modelSource={activeStandaloneModel} active={showProductResourceTabs} />
+              </div>
+            ) : activeLuerConfiguration && luerSelectedParts ? (
+              <div className={seriesResourceStyles.layout}>
+                <aside className={seriesResourceStyles.configurations} aria-label={standaloneResourceSelectionLabel}>
+                  <h3>{standaloneResourceSelectionLabel}</h3>
+                  <ProductResourceSelector className={seriesResourceStyles.choices} selection={{
+                    label: standaloneResourceSelectionLabel,
+                    value: activeLuerConfiguration.id,
+                    options: workspaceConfigurations.map((item, index) => ({ value: item.id, label: workspaceCopy.configuration(index + 1) })),
+                    onChange: selectFittingConfiguration,
+                  }} />
+                  <dl className={seriesResourceStyles.parts} aria-live="polite">
+                    {luerSelectedParts.map(part => (
+                      <div key={part.model}><dt>{fittingText(part.name, configuratorLocale)}</dt><dd translate="no">{part.model}</dd></div>
+                    ))}
+                  </dl>
+                </aside>
+                <FittingResourceViewer locale={fittingUiLocale} analyticsProductId={analyticsProductId}
+                  drawings={fittingResourceDrawings} modelSource={fittingResourceModel} active={showProductResourceTabs} />
+              </div>
+            ) : instrumentInquiryFamily === "ABD" ? (
               <AbdResourceViewer locale={fittingUiLocale} tubeOdCode={abdPreviewTubeOd} onTubeOdChange={setAbdPreviewTubeOd} active={showProductResourceTabs} />
             ) : useSharedFittingResources || useProductResourceLayout ? (
               <FittingResourceViewer locale={fittingUiLocale} analyticsProductId={analyticsProductId} key={`${configuratorLocale}:${data.slug}`}
@@ -4752,7 +5157,10 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                           styles.noDrawingDescription
                         }
                       >
-                        {copy.requestDrawing}
+                        {hardTubeSeries
+                          ? isRingSeries && configuratorLocale === "zh" ? "如需二维尺寸图，可在选型时勾选二维尺寸图并加入清单。"
+                            : "To request a 2D drawing, select 2D dimension drawing in the fitting selector and add the configuration to your list."
+                          : copy.requestDrawing}
                       </p>
                     ) : null}
                   </div>

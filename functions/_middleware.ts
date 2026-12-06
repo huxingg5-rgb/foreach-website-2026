@@ -1,5 +1,6 @@
 import { getSolenoidRedirectEntries } from "../lib/seo/solenoid-migration";
 import { getQuickConnectSeriesRedirectEntries } from "../lib/seo/quick-connect-migration";
+import { getLegacyFittingSelectionTarget } from "../lib/seo/fitting-selection-migration";
 import { normalizeControlModulePath } from "../data/products/selection/control-module-routes";
 import { getLegacyTubingSelectionTarget } from "../data/products/selection/tubing-selection-routes";
 import { normalizePipettingPath } from "../data/products/selection/pipetting-pump-routes";
@@ -61,6 +62,11 @@ export const onRequest: LegacyRedirectHandler = async ({
   }
 
   const requestUrl = new URL(request.url);
+  const fittingSelectionTarget = getLegacyFittingSelectionTarget(requestUrl);
+  if (fittingSelectionTarget) {
+    return Response.redirect(new URL(fittingSelectionTarget, requestUrl), 301);
+  }
+
   const quickConnectTarget = RETIRED_QUICK_CONNECT_SERIES.get(requestUrl.pathname);
   if (quickConnectTarget) {
     const target = new URL(requestUrl);

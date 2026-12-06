@@ -22,6 +22,17 @@ function Table({ headers, rows, code = false }: { headers: string[]; rows: React
   </table></div>;
 }
 
+export { Section as HardTubeDetailSection, Table as HardTubeDetailTable };
+
+export function HardTubeModelCode({ model, labels, label }: { model: string; labels: readonly string[]; label: string }) {
+  return <div className={`fx-pn ${localStyles.modelCode}`} aria-label={label}>
+    {model.split("-").map((part, index) => <div className={localStyles.modelPart} key={`${index}-${part}`}>
+      {index > 0 ? <span className={`fx-dash ${localStyles.separator}`} aria-hidden="true">-</span> : null}
+      <span className={`fx-seg ${localStyles.segment}`}><b><span>{part}</span></b><small>{labels[index]}</small></span>
+    </div>)}
+  </div>;
+}
+
 function Photo({ image, wide = false }: { image: DetailImage; wide?: boolean }) {
   return <figure className={wide ? localStyles.widePhoto : undefined}>
     <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`查看大图：${image.alt}`}>

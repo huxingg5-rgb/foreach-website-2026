@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { withPublishedTranslationMetadata } from "@/lib/seo/published-translation-metadata";
 import HardTubeFittingRelatedArticles from "@/components/products/detail/HardTubeFittingRelatedArticles";
 import FittingLocalizedSelectionContent from "@/components/products/detail/FittingLocalizedSelectionContent";
@@ -9,7 +10,7 @@ import {
   notFound,
 } from "next/navigation";
 
-import ProductDetailClient from "@/components/products/detail/ProductDetailClient";
+import ProductDetailClient, { type FittingSelectionPresentation } from "@/components/products/detail/ProductDetailClient";
 import { buildProductSocialMetadata } from "@/lib/seo/product-social-metadata";
 import { getHardTubeSeo } from "@/data/products/detail/hard-tube-seo";
 import { getGermanProductDetailContent, getGermanProductDetailMetadata } from "@/data/products/detail/product-detail-content.de";
@@ -382,7 +383,9 @@ async function getPageMetadata({
 
 export default async function LocalizedHardTubeDetailPage({
   params,
-}: PageProps) {
+  fittingSelection,
+  selectionContent,
+}: PageProps & { fittingSelection?: FittingSelectionPresentation; selectionContent?: ReactNode }) {
   const {
     locale: requestedLocale,
     seriesSlug,
@@ -406,10 +409,11 @@ export default async function LocalizedHardTubeDetailPage({
 
   return (
     <ProductDetailClient
+      fittingSelection={fittingSelection}
       germanDetail={germanDetail}
       localizedDetail={italianDetail ? { locale: "it", copy: italianDetail } : hindiDetail ? { locale: "hi", copy: hindiDetail } : undefined}
       customerCategoryMode="hard-tube-zh"
-      customerCategoryContent={{selection:<FittingLocalizedSelectionContent data={{...detail,productTypeId:"hard-tube-fittings"}} locale={locale} germanDraft={!!germanDetail} contentLocale={contentLocale}/>}}
+      customerCategoryContent={{selection:selectionContent ?? <FittingLocalizedSelectionContent data={{...detail,productTypeId:"hard-tube-fittings"}} locale={locale} germanDraft={!!germanDetail} contentLocale={contentLocale}/>}}
       afterContent={<HardTubeFittingRelatedArticles model={detail.model} locale={locale} germanDraft={!!germanDetail} contentLocale={contentLocale} />}
       data={
         toClientData(

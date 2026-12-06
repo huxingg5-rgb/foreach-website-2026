@@ -13,7 +13,10 @@ import {
   notFound,
 } from "next/navigation";
 
-import ProductDetailClient from "@/components/products/detail/ProductDetailClient";
+import ProductDetailClient, { type FittingSelectionPresentation } from "@/components/products/detail/ProductDetailClient";
+import { getBarbedSeriesSpecifications } from "@/data/products/configurator/barbed-series-specifications";
+import { loadStandaloneFittingSelection } from "@/data/products/configurator/standalone-fitting-selection";
+import { fittingLocale } from "@/data/products/detail/fitting-ui.intl";
 import QuickConnectDetailContent from "@/components/products/detail/QuickConnectDetailContent";
 import FittingRelatedResources from "@/components/products/detail/FittingRelatedResources";
 import type { TechnicalArticleLocale } from "@/data/resources/technical-articles/technical-articles.types";
@@ -40,6 +43,7 @@ type DetailRecord = {
 };
 
 type PageProps = {
+  fittingSelection?: FittingSelectionPresentation;
   germanDetail?: GermanProductDetailContent;
   localizedDetail?: ComponentProps<typeof ProductDetailClient>["localizedDetail"];
   renderLocale?: TechnicalArticleLocale;
@@ -57,6 +61,8 @@ const details =
 
 const ProductDetailView = ProductDetailClient as unknown as ComponentType<{
   data: Record<string, unknown>;
+  fittingSelection?: FittingSelectionPresentation;
+  barbedConfiguration?: ComponentProps<typeof ProductDetailClient>["barbedConfiguration"];
   afterContent?: ReactNode;
   germanDetail?: GermanProductDetailContent;
   localizedDetail?: ComponentProps<typeof ProductDetailClient>["localizedDetail"];
@@ -132,6 +138,7 @@ export async function generateMetadata({
 export default async function BarbedFittingDetailPage({
   params,
   renderLocale = "zh-CN",
+  fittingSelection,
   germanDetail,
   localizedDetail,
 }: PageProps) {
@@ -146,8 +153,20 @@ export default async function BarbedFittingDetailPage({
     notFound();
   }
 
+  const scopedModels = fittingSelection?.selector?.models;
+  const catalogueOptions = scopedModels?.length ? await loadStandaloneFittingSelection("barbed-fittings") : undefined;
+  const allowedModels = new Set(scopedModels);
+  const options = catalogueOptions?.options.filter(option => allowedModels.has(option.model)) ?? [];
+  const barbedConfiguration = catalogueOptions && options.length ? {
+    ...catalogueOptions,
+    options,
+    specifications: getBarbedSeriesSpecifications(options, fittingLocale(localizedDetail?.locale ?? (germanDetail ? "de" : renderLocale))),
+  } : undefined;
+
   return (
     <ProductDetailView
+      fittingSelection={fittingSelection}
+      barbedConfiguration={barbedConfiguration}
       germanDetail={germanDetail}
       localizedDetail={localizedDetail}
       customerCategoryMode="fitting-zh"

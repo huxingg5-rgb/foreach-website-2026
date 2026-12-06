@@ -14,7 +14,8 @@ import {
   notFound,
 } from "next/navigation";
 
-import ProductDetailClient from "@/components/products/detail/ProductDetailClient";
+import ProductDetailClient, { type FittingSelectionPresentation } from "@/components/products/detail/ProductDetailClient";
+import { getRemainingFittingPresentation } from "@/data/products/selection/remaining-fitting-series-detail";
 import QuickConnectDetailContent from "@/components/products/detail/QuickConnectDetailContent";
 import { withRemainingFittingChineseData } from "@/data/products/detail/remaining-fitting-detail.zh";
 import { getFittingModelTopic } from "@/data/products/detail/fitting-product-copy.intl";
@@ -41,6 +42,7 @@ type DetailRecord = {
 };
 
 type PageProps = {
+  fittingSelection?: FittingSelectionPresentation;
   germanDetail?: GermanProductDetailContent;
   localizedDetail?: ComponentProps<typeof ProductDetailClient>["localizedDetail"];
   renderLocale?: TechnicalArticleLocale;
@@ -57,7 +59,7 @@ const details =
   });
 
 const ProductDetailView =
-  ProductDetailClient as unknown as ComponentType<{
+  ProductDetailClient as unknown as ComponentType<{ fittingSelection?: FittingSelectionPresentation; standaloneDetail?: ComponentProps<typeof ProductDetailClient>["standaloneDetail"];
     data: any;
     germanDetail?: GermanProductDetailContent;
     localizedDetail?: ComponentProps<typeof ProductDetailClient>["localizedDetail"];
@@ -138,6 +140,7 @@ export async function generateMetadata({
 export default async function CheckValveDetailPage({
   params,
   renderLocale = "zh-CN",
+  fittingSelection,
   germanDetail,
   localizedDetail,
 }: PageProps) {
@@ -154,8 +157,14 @@ export default async function CheckValveDetailPage({
     notFound();
   }
 
+  const standaloneDetail = fittingSelection
+    ? await getRemainingFittingPresentation("check-valves", detail.model,
+        localizedDetail?.locale ?? (germanDetail ? "de" : renderLocale), fittingSelection.selector?.models)
+    : undefined;
   return (
     <ProductDetailView
+      fittingSelection={fittingSelection}
+      standaloneDetail={standaloneDetail}
       germanDetail={germanDetail}
       localizedDetail={localizedDetail}
       data={renderLocale === "zh-CN" ? withRemainingFittingChineseData({ ...detail, productTypeId: "check-valves" }) : detail}

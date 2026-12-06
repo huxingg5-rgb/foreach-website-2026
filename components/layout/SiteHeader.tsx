@@ -39,6 +39,7 @@ import { hindiHeaderText, getHindiNavigationText } from "@/data/navigation.hi";
 import { getInternationalUiText } from "@/lib/international-ui";
 import { getHindiDraftLink, hindiEnglishFallbackSuffix, isLocalizedHindiDraftPath, germanEnglishFallbackSuffix, getDraftHrefForEnglish, getDraftLinkLocaleFromPath, getEnglishDraftSourcePath, getGermanDraftLink, getItalianDraftLink, isDraftLocale, isLocalizedGermanDraftPath, isLocalizedItalianDraftPath, italianEnglishFallbackSuffix, type DraftLocale } from "@/lib/i18n/draft-languages";
 import { getLanguageHref, stripLocalePrefixFromPath } from "@/lib/i18n/language-switch";
+import { FITTING_SELECTION_PATH } from "@/data/products/selection/fitting-selection-paths";
 import { trackLanguageChange } from "@/lib/analytics/track-event";
 import SiteAnnouncementBar from "./SiteAnnouncementBar"; // 全站顶部公告条（展会等），删除时连同下方一行一起删
 
@@ -167,11 +168,18 @@ export default function SiteHeader({ fittingPathPattern }: { fittingPathPattern?
 
   function getPreviewAwareHref(href: Parameters<typeof getLocalizedHref>[0]) {
     const localizedHref = getLocalizedHref(href, currentLocale);
+    if (draftLocale && stripLocalePrefixFromPath(localizedHref).replace(/\/?$/, "/") === FITTING_SELECTION_PATH) {
+      return getLocalizedPreviewLink(href).href;
+    }
     return isHindiPage ? getHindiDraftLink(localizedHref).href : isItalianPage ? getItalianDraftLink(localizedHref).href : getDraftHrefForEnglish(localizedHref, draftLocale);
   }
 
   function getLocalizedPreviewLink(href: Parameters<typeof getLocalizedHref>[0]) {
     const englishHref = getLocalizedHref(href, "en");
+    if (draftLocale && stripLocalePrefixFromPath(englishHref).replace(/\/?$/, "/") === FITTING_SELECTION_PATH) {
+      const target = getLanguageHref(englishHref, draftLocale, "", fittingPathPattern);
+      return { href: target, hrefLang: target.startsWith("/en/") ? "en" as const : draftLocale };
+    }
     return isHindiPage ? getHindiDraftLink(englishHref) : isItalianPage ? getItalianDraftLink(englishHref) : getGermanDraftLink(englishHref, fittingPathPattern);
   }
 

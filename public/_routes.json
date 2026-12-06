@@ -1,6 +1,12 @@
 {
   "version": 1,
   "include": [
+    "/products/fittings/selection*",
+    "/en/products/fittings/selection*",
+    "/es/products/fittings/selection*",
+    "/fr/products/fittings/selection*",
+    "/ko/products/fittings/selection*",
+    "/ru/products/fittings/selection*",
     "/products/tubing/selection/*",
     "/en/products/tubing/selection/*",
     "/products/tubing",

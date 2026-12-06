@@ -11,6 +11,7 @@ type Props = {
   name: string;
   breadcrumbs: { label: string; href?: string }[];
   items?: { name: string; href: string }[];
+  usePublicPath?: boolean;
 };
 
 /** Describe the same localized breadcrumbs and cards rendered by the selector. */
@@ -19,10 +20,11 @@ export default function ProductSelectionStructuredData({
   name,
   breadcrumbs,
   items,
+  usePublicPath,
 }: Props) {
   const publicPathname = usePathname();
   const contentPathname = useContentPathname();
-  const pathname = locale === "de-DE" || locale === "it-IT" ? publicPathname : contentPathname;
+  const pathname = usePublicPath || locale === "de-DE" || locale === "it-IT" ? publicPathname : contentPathname;
   if (!pathname) return null;
 
   const url = getCanonicalUrl(pathname);

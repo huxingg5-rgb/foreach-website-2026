@@ -18,11 +18,18 @@ import styles from "./StandaloneFittingSelector.module.css";
 type Props = {
   locale?: string;
   productTypeId: StandaloneFittingFamily; model: string; sourceType: SelectionCartSourceType;
-  onClose: () => void; onConfirm: (option: StandaloneFittingOption) => void;
+  sourceLabel?: string;
+  allowedModels?: readonly string[];
+  dialogCopy?: StandaloneFittingDialogCopy;
+  configuration?: { selection: StandaloneFittingSelection; drawingTypes: CadDrawingType[] };
+  onClose: () => void; onConfirm: (option: StandaloneFittingOption, drawings: CadDrawingType[]) => void;
 };
 
-export default function StandaloneFittingSelector({ locale = "zh", productTypeId, model, sourceType, onClose, onConfirm }: Props) {
-  const [config, setConfig] = useState<StandaloneFittingSelection | null>(null);
+export type StandaloneFittingDialogCopy = { title: string; description: string; notice: string };
+
+export default function StandaloneFittingSelector({ locale = "zh", productTypeId, model, sourceType, sourceLabel, allowedModels, dialogCopy, configuration, onClose, onConfirm }: Props) {
+  const selectsWasherNext = productTypeId === "flat-bottom-fittings";
+  const [config, setConfig] = useState<StandaloneFittingSelection | null>(configuration?.selection ?? null);
   const [choice, setChoice] = useState(model);
   const [lookup, setLookup] = useState("");
   const [adjusted, setAdjusted] = useState("");
@@ -34,12 +41,17 @@ export default function StandaloneFittingSelector({ locale = "zh", productTypeId
   const close = useRef(onClose);
   useEffect(() => { close.current = onClose; }, [onClose]);
   useEffect(() => {
+    if (configuration) return;
     let active = true;
     loadStandaloneFittingSelection(productTypeId).then(value => {
-      if (active) {setConfig(value); setError(!value.options.length);}
+      if (!active) return;
+      const allowed = allowedModels ? new Set(allowedModels) : null;
+      const options = allowed ? value.options.filter(option => allowed.has(option.model)) : value.options;
+      setConfig({ ...value, options });
+      setError(!options.length);
     }).catch(() => {if (active) setError(true);});
     return () => {active = false;};
-  }, [productTypeId, attempt]);
+  }, [productTypeId, allowedModels, attempt, configuration]);
   useEffect(() => {
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const overflow = document.body.style.overflow, backdrop = dialog.current?.parentElement;
@@ -73,7 +85,10 @@ export default function StandaloneFittingSelector({ locale = "zh", productTypeId
   const matches = normalized ? config?.options.filter(option => option.model.includes(normalized) || option.productCode.includes(normalized)) || [] : [];
   const existing = selected ? getItem(sourceType, selected.productCode) : undefined;
   const [savedDrawings, saveDrawings] = useModelDrawingRequirements(`${productTypeId}:${selected?.model || model}`);
-  const drawings = selected ? drawingChoices[selected.productCode] ?? savedDrawings : [];
+  const initialDrawings = configuration ? (selected?.model === model ? configuration.drawingTypes : []) : savedDrawings;
+  const drawings = selected ? drawingChoices[selected.productCode] ?? initialDrawings : [];
+  const saveConfigurationLabel = "保存配置";
+  const configurationDescription = "选择规格并保存为本页配置，也可将对应型号加入清单。";
   const needDrawing = drawings.length > 0;
   const added = Boolean(existing && JSON.stringify(getDrawingTypes(existing)) === JSON.stringify(drawings));
   function locate(text: string) {
@@ -93,20 +108,27 @@ export default function StandaloneFittingSelector({ locale = "zh", productTypeId
   }
   function addSelection() {
     if (!selected || !config) return;
-    saveDrawings(drawings);
+    if (!configuration) saveDrawings(drawings);
     if (existing) {setDrawingTypes(existing.id, drawings); return;}
-    addItem({sourceType, sourceLabel: fittingText("产品详情页", locale), productName: fittingText(config.name, locale), productCode: selected.productCode,
+    addItem({sourceType, sourceLabel: sourceLabel || fittingText("产品详情页", locale), productName: fittingText(config.name, locale), productCode: selected.productCode,
       foreachModel: selected.model, competitorModels: [], quantity: 1, needDrawing, drawingTypes: normalizeDrawingTypes(drawings),
       imagePath: selected.imagePath, detailHref: locale === "zh" ? selected.detailHref : `/${locale}${selected.detailHref}`});
   }
   return fittingView(<ConfiguratorDialogFrame
     dialogRef={dialog} closeRef={closeButton} locale={locale} titleId={`${id}-title`} descriptionId={`${id}-description`}
-    title={`${config?.name || "接头"}选型`} description="在当前页面选择规格，查看对应型号并加入清单。"
+    title={dialogCopy?.title ?? `${config?.name || (selectsWasherNext ? "平底接头" : "接头")}选型`}
+    description={dialogCopy?.description ?? (configuration ? configurationDescription : selectsWasherNext ? "先选择接头规格，再选配匹配的垫片或仅选择接头。" : "在当前页面选择规格，查看对应型号并加入清单。")}
     closeLabel="关闭接头选型" onClose={onClose} className={`${shared.compact} ${styles.dialog}`}
-    notice="单件选购，每种型号 1 件；数量可在清单中调整。"
+    notice={dialogCopy?.notice ?? (selectsWasherNext ? undefined : "单件选购，每种型号 1 件；数量可在清单中调整。")}
     actions={<>
-      <ConfiguratorButton onClick={addSelection} disabled={!selected || added} active={added}>{added ? "已加入清单" : existing ? getDrawingRequirementsCopy(locale).update : "加入清单"}</ConfiguratorButton>
-      <ConfiguratorButton variant="primary" disabled={!selected} onClick={() => {if (selected) { saveDrawings(drawings); onConfirm(selected); }}}>确认选型</ConfiguratorButton>
+      {!selectsWasherNext && (
+        <ConfiguratorButton onClick={addSelection} disabled={!selected || added} active={added}>{added ? "已加入清单" : existing ? getDrawingRequirementsCopy(locale).update : "加入清单"}</ConfiguratorButton>
+      )}
+      <ConfiguratorButton variant="primary" disabled={!selected} onClick={() => {
+        if (!selected) return;
+        if (!selectsWasherNext && !configuration) saveDrawings(drawings);
+        onConfirm(selected, drawings);
+      }}>{selectsWasherNext ? "选配垫片" : configuration ? saveConfigurationLabel : "确认选型"}</ConfiguratorButton>
     </>}
   >
     <div className={shared.body} data-standalone-fitting-selector={productTypeId}>
@@ -146,7 +168,7 @@ export default function StandaloneFittingSelector({ locale = "zh", productTypeId
               {normalized ? exact ? "已定位到该型号" : matches.length ? `找到 ${matches.length} 个匹配，可继续输入或点击型号。` : "未找到该型号或商品编码，当前选型未改变。" : ""}
             </p>
           </div>
-          <p className={styles.status}>共 {pickerConfig.options.length} 个可选型号；后续选项随前面的规格更新。</p>
+          {(!dialogCopy || pickerConfig.options.length > 1) && <p className={styles.status}>共 {pickerConfig.options.length} 个可选型号；后续选项随前面的规格更新。</p>}
         </section>
         <section className={shared.result} aria-labelledby={`${id}-result`}>
           <h3 id={`${id}-result`} className={shared.pickerTitle}>选型结果</h3>
@@ -157,8 +179,10 @@ export default function StandaloneFittingSelector({ locale = "zh", productTypeId
             <div><dt>型号</dt><dd>{selected.model}</dd></div>
             <div><dt>商品编码</dt><dd>{selected.productCode}</dd></div>
           </dl>
-          <DrawingRequirements locale={locale} value={drawings}
-            onChange={value => setDrawingChoices(current => ({ ...current, [selected.productCode]: value }))} />
+          {!selectsWasherNext && (
+            <DrawingRequirements locale={locale} value={drawings}
+              onChange={value => setDrawingChoices(current => ({ ...current, [selected.productCode]: value }))} />
+          )}
         </section>
       </div>}
     </div>

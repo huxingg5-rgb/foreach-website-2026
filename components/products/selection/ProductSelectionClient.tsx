@@ -14,7 +14,8 @@ import { productOverviewIntrosEn } from "@/data/products/selection/product-intro
 import { getProductOverviewHeading } from "@/data/products/selection/product-overview-headings";
 import { getTubingIntro, getTubingSeriesCopy, getTubingMaterialCopy } from "@/data/products/tubing/content";
 import { getTubingDetailPath, getLegacyTubingSelectionTarget, getTubingSelectionPath, hasTubingSelectionLocale, isTubingMaterial } from "@/data/products/selection/tubing-selection-routes";
-import { fittingIntrosZh, fittingOverviewParagraphsZh } from "@/data/products/selection/fitting-headings.zh";
+import { fittingIntrosZh, fittingOverviewParagraphsZh, fittingSelectionIntrosZh } from "@/data/products/selection/fitting-headings.zh";
+import { fittingSelectionParagraphsEn } from "@/data/products/selection/fitting-selection-copy.en";
 import ProductTypeIntroImage from "./ProductTypeIntroImage";
 import { probeIntrosZh, probeOverviewParagraphsZh, probeTypesZh, getProbeProductTypeIdZh, getProbeSelectionPathZh } from "@/data/products/selection/probe-selection.zh";
 import { controlIntrosZh, controlOverviewParagraphsZh, controlTypesZh, getControlProductTypeIdZh, getControlSelectionPathZh } from "@/data/products/selection/control-selection.zh";
@@ -35,7 +36,8 @@ import {
   VALVELESS_PUMP_CATEGORY_LABEL_ZH,
 } from "@/data/products/selection/valveless-pump-routes";
 
-import { Suspense, useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { getHindiPipettingSelectionCopy, hindiSyringeSelectionCopy } from "@/data/products/selection/instrument-pump-selection.hi";
 import { hindiProductSelectionA11y, hindiProductSelectionIntros, hindiProductSelectionLabel, hindiProductSelectionText } from "@/data/products/selection/product-selection.hi";
@@ -170,10 +172,16 @@ import {
   threadToBarbedDetailHrefByProductCode,
 } from "@/data/products/selection/thread-to-barbed-detail-route-map.generated";
 
+import { fittingSelectionTypes, getFittingGroupHref, getFittingTypeSelectionHref } from "@/data/products/selection/fitting-group-selection.zh";
+import { FITTINGS_PATH, getFittingCatalogueBrowseHref, isFittingTypeSelectionId } from "@/data/products/selection/fitting-selection-paths";
+import { getLegacyFittingSelectionTarget } from "@/lib/seo/fitting-selection-migration";
 import { degassingModuleZh } from "@/data/products/detail/degassing-module.zh";
 import { degassingModuleSelectionProduct, degassingModuleTypeLabels } from "@/data/products/selection/degassing-module-selection";
 
 import ProductCardGrid from "./ProductCardGrid";
+import fittingCatalogueStyles from "./FittingCatalogueZh.module.css";
+import FittingViewSwitcher, { fittingViewLabels } from "./FittingViewSwitcher";
+import FittingCatalogueZh, { FittingCatalogueFilterRow, type FittingCatalogueType } from "./FittingCatalogueZh";
 import ProductCategoryTabs from "./ProductCategoryTabs";
 import ProductEmptyState from "./ProductEmptyState";
 import ProductFilterPanel from "./ProductFilterPanel";
@@ -415,8 +423,31 @@ type ProductSelectionClientProps = {
   initialCategoryId?: string;
   initialProductTypeId?: string;
   initialFilters?: Partial<Record<SelectionFilterKey, string[]>>;
-
+  fittingCatalogue?: FittingCatalogueType[];
+  fittingCatalogueRootIntro?: LocalizedFittingIntroduction;
+  fittingCatalogueRootBreadcrumbs?: { label: string; href?: string }[];
+  fittingCatalogueTypeIntros?: Partial<Record<string, LocalizedFittingIntroduction>>;
+  fittingCataloguePage?: {
+    groupId?: string;
+    groupOptions?: { value: string; label: string }[];
+    intro?: LocalizedFittingIntroduction;
+    breadcrumbs: { label: string; href?: string }[];
+  };
+  productCollection?: {
+    onlyWithStructure?: boolean;
+    title: string;
+    paragraphs: string[];
+    breadcrumbs: { label: string; href?: string }[];
+    products: { id: string; href?: string; extraFilters?: Partial<Record<SelectionFilterKey, string>> }[];
+    filterLabels?: ProductSelectionFilterLabel[];
+    structurePresets?: Record<string, readonly string[]>;
+  };
+  productCollectionContent?: ReactNode;
 };
+
+const fittingGroupOptionsByType = Object.fromEntries(fittingSelectionTypes
+  .filter(type => type.id === "hard-tube-fittings" || type.id === "barbed-fittings")
+  .map(type => [type.id, type.groups.filter(group => !group.hideFromCatalogue).map(group => ({ value: group.slug, label: group.name }))]));
 
 type SelectedFilterMap = Partial<Record<SelectionFilterKey, Set<string>>>;
 
@@ -811,7 +842,7 @@ const TARGET_UI_LABEL_TRANSLATIONS: Record<
     "Barb 3 ID": "Diamètre intérieur de cannelure 3",
     "Body Material": "Matériau du corps",
     Color: "Couleur",
-    "Bulkhead Barbed Fittings": "Raccords cannelés traversée de cloison",
+    "Bulkhead Barbed Fittings": "Raccords cannelés passe-cloison",
     "Product Structure": "Structure du produit",
     "Thread Size": "Dimension du filetage",
     "Tube ID": "Diamètre intérieur du tube",
@@ -845,7 +876,7 @@ const TARGET_UI_LABEL_TRANSLATIONS: Record<
     Shape: "Forme",
     "Housing Material": "Matériau du boîtier",
     "Quick-connect Fittings": "Raccords rapides",
-    "Thread to Barb Fittings": "Raccords filetés vers cannelure",
+    "Thread to Barb Fittings": "Raccords filetés à embout cannelé",
     "Connection Structure": "Structure de raccordement",
     "Sealing Method": "Méthode d'étanchéité",
     "Tubing ID": "Diamètre intérieur du tube",
@@ -1093,7 +1124,7 @@ type ProductTypeIntroCopyProps = {
   fittingGroups?: LocalizedFittingIntroduction["groups"];
   locale: SelectionLocale;
   germanDraft?: boolean;
-  contentLanguage?: "de" | "en" | "it" | "hi";
+  contentLanguage?: SelectionLocale | "de" | "it" | "hi";
   isPrimaryHeading: boolean;
   preserveCollapsedContentInDom?: boolean;
   collapsedParagraphCount?: number;
@@ -1133,11 +1164,11 @@ function ProductTypeIntroCopy({
           visibleCharacters >= collapsedTextBudget) break;
     }
   }
+  const hasFittingGroups = Boolean(fittingGroups?.length);
+  const hasDesktopHiddenParagraphs = paragraphs.length > desktopCollapsedParagraphCount || hasFittingGroups;
   const hasHiddenParagraphs = preserveCollapsedContentInDom
-    ? paragraphs.length > desktopCollapsedParagraphCount
-    : paragraphs.length > 1;
-  const hasDesktopHiddenParagraphs =
-    paragraphs.length > desktopCollapsedParagraphCount;
+    ? hasDesktopHiddenParagraphs
+    : paragraphs.length > 1 || hasFittingGroups;
   const disclosureText = germanDraft
     ? { more: "Mehr anzeigen", less: "Weniger anzeigen" }
     : contentLanguage === "it" ? { more: "Leggi di più", less: "Mostra meno" } : contentLanguage === "hi" ? { more: "और देखें", less: "कम देखें" } : PRODUCT_TYPE_INTRO_DISCLOSURE_TEXT[locale];
@@ -3399,6 +3430,13 @@ export default function ProductSelectionClient({
   initialCategoryId,
   initialProductTypeId,
   initialFilters,
+  fittingCatalogue,
+  fittingCatalogueRootIntro,
+  fittingCatalogueRootBreadcrumbs,
+  fittingCatalogueTypeIntros,
+  fittingCataloguePage,
+  productCollection: configuredProductCollection,
+  productCollectionContent,
 }: ProductSelectionClientProps) {
   const router = useRouter();
   const pathname = useContentPathname();
@@ -3408,11 +3446,24 @@ export default function ProductSelectionClient({
     (href: string) => contentLocale === "it" ? getItalianDraftLink(href).href : contentLocale === "hi" ? getHindiDraftLink(href).href : getDraftHrefForEnglish(href, isGermanDraft ? "de" : undefined),
     [contentLocale, isGermanDraft],
   );
+  const fittingCatalogueGroupId = fittingCataloguePage?.groupId;
+  const fittingLocale = isGermanDraft ? "de" : contentLocale ?? locale;
+  const hasFittingCatalogueRoutes = process.env.NODE_ENV === "development"
+    || !["de", "it", "hi"].includes(fittingLocale);
+  const fittingLocalePrefix = fittingLocale === "zh" ? "" : `/${fittingLocale}`;
+  const fittingSelectionPath = getFittingCatalogueBrowseHref(fittingLocale);
   const [querySelection, setQuerySelection] = useState<{
     categoryId?: string;
     productTypeId?: string;
     fittingStructure?: string;
   }>({});
+  const requestedStructure = querySelection.fittingStructure;
+  const productCollection = configuredProductCollection?.onlyWithStructure &&
+    (!requestedStructure || !Object.hasOwn(configuredProductCollection.structurePresets ?? {}, requestedStructure))
+    ? undefined
+    : configuredProductCollection;
+  const hasFixedProductType = Boolean(fittingCataloguePage || productCollection);
+  const structurePresets = productCollection?.structurePresets;
   const requestedCategoryId = querySelection.categoryId;
   const requestedProductTypeId = querySelection.productTypeId;
 
@@ -3494,6 +3545,7 @@ export default function ProductSelectionClient({
     useState("");
   const [searchKeyword, setSearchKeyword] =
     useState("");
+  const showFittingCatalogue = Boolean(fittingCatalogue) && !searchKeyword.trim();
   const [mobileCategoryOpen, setMobileCategoryOpen] = useState(false);
   const [mobileOpenFilterGroups, setMobileOpenFilterGroups] = useState<
     Record<string, boolean>
@@ -3560,10 +3612,10 @@ export default function ProductSelectionClient({
      * 4. 空关键词只清除搜索，不清除后来选择的筛选
      */
     if (normalizedValue) {
-      setActiveProductTypeId("");
+      if (!productCollection) setActiveProductTypeId("");
       setSelectedFilters({});
       setMobileOpenFilterGroups(
-        getDefaultMobileOpenFilterGroups("")
+        getDefaultMobileOpenFilterGroups(productCollection ? activeProductTypeId : "")
       );
     }
 
@@ -3808,6 +3860,13 @@ export default function ProductSelectionClient({
   }, [contentLocale, activeCategoryId, categoryProducts, locale]);
 
   const currentTypeProducts = useMemo(() => {
+    if (productCollection) {
+      const byId = new Map(categoryProducts.map(product => [product.productId, product]));
+      return productCollection.products.flatMap(({ id, href, extraFilters }) => {
+        const product = byId.get(id);
+        return product ? [{ ...product, detailHref: href ?? product.detailHref, filters: { ...product.filters, ...extraFilters } }] : [];
+      });
+    }
     if (!activeProductTypeId) {
       return categoryProducts;
     }
@@ -3823,11 +3882,11 @@ export default function ProductSelectionClient({
           )
         )
     );
-  }, [activeCategoryId, activeProductTypeId, categoryProducts]);
+  }, [activeCategoryId, activeProductTypeId, categoryProducts, productCollection]);
 
   const activeFilterLabels = useMemo(() => {
-    return getVisibleFilterLabels(activeProductTypeId);
-  }, [activeProductTypeId]);
+    return productCollection?.filterLabels ?? getVisibleFilterLabels(activeProductTypeId);
+  }, [activeProductTypeId, productCollection]);
 
   const filterGroups = useMemo<ProductSelectionFilterGroup[]>(() => {
     const groups: ProductSelectionFilterGroup[] = [];
@@ -4000,7 +4059,7 @@ export default function ProductSelectionClient({
     return groups;
   }, [activeCategoryId, activeFilterLabels, activeProductTypeId, currentTypeProducts, locale, productTypeOptions, selectedFilters]);
 
-  const showProductTypeResultCount = filterGroups.some((group) => group.key === "productType");
+  const showProductTypeResultCount = !productCollection && filterGroups.some((group) => group.key === "productType");
 
   const matchedProducts = useMemo(() => {
     const keyword = searchKeyword.trim().toLowerCase();
@@ -4116,11 +4175,28 @@ export default function ProductSelectionClient({
     features: [],
     image: { ...fittingIntroImage, alt: `FOREACH ${localizedFittingIntro.title}` },
   } : undefined);
-  const categoryOverviewHeading = !activeProductTypeId || (activeCategoryId === "tubing" && activeProductTypeId === "tubing")
-    ? getProductOverviewHeading(activeCategoryId, locale)
+  const localizedFittingCatalogueIntro = fittingCatalogueTypeIntros && showFittingCatalogue
+    ? fittingCatalogueTypeIntros[activeProductTypeId] ?? fittingCatalogueRootIntro
+    : undefined;
+  const fittingCatalogueIntro = showFittingCatalogue
+    ? fittingCataloguePage?.intro
+      ?? localizedFittingCatalogueIntro
+      ?? (locale === "zh" ? fittingSelectionIntrosZh[activeProductTypeId] : undefined)
+      ?? fittingIntroZh
+      ?? (activeCategoryId === "fittings" && !activeProductTypeId ? fittingCatalogueRootIntro : undefined)
+    : undefined;
+  const categoryOverviewHeading = productCollection?.title ?? fittingCatalogueIntro?.title ?? (
+    fittingCatalogue || !activeProductTypeId || (activeCategoryId === "tubing" && activeProductTypeId === "tubing")
+      ? getProductOverviewHeading(activeCategoryId, locale)
+      : undefined
+  );
+  const fittingCatalogueParagraphsEn = locale === "en" && showFittingCatalogue
+    ? fittingSelectionParagraphsEn[activeProductTypeId || "fittings"]
     : undefined;
   const categoryOverviewParagraphs = activeCategoryId === "fittings"
-    ? locale === "zh" ? fittingOverviewParagraphsZh : getLocalizedFittingIntroduction(locale)?.paragraphs || []
+    ? productCollection?.paragraphs ?? fittingCatalogueIntro?.paragraphs ?? fittingCatalogueParagraphsEn ?? (locale === "zh"
+      ? fittingOverviewParagraphsZh
+      : getLocalizedFittingIntroduction(locale)?.paragraphs || [])
     : !["zh", "en"].includes(locale)
     ? []
     : activeCategoryId === "tubing"
@@ -4140,7 +4216,7 @@ export default function ProductSelectionClient({
     ? getProductIntroductionParagraphsZh(activeCategoryId, activeProductTypeId, activeProductTypeIntroVariant)
     : undefined;
   const activeProductTypeIntroHeading = activeProductTypeIntro?.title || selectionTypeIntro?.title || "";
-  const germanCategoryOverview = isGermanDraft && categoryOverviewHeading
+  const germanCategoryOverview = isGermanDraft && categoryOverviewHeading && !fittingCatalogueIntro
     ? getGermanProductCategoryContent(activeCategoryId)
     : undefined;
   const categoryCopy = contentLocale === "hi" ? (activeCategoryId === "tubing" ? getTubingIntro("hi") : activeCategoryId === "needles" ? hindiProbeOverview : hindiProductSelectionIntros[activeCategoryId]) : contentLocale === "it" ? (activeCategoryId === "tubing" ? getTubingIntro("it") : activeCategoryId === "needles" || activeCategoryId === "control"
@@ -4220,7 +4296,7 @@ export default function ProductSelectionClient({
   ].join(":");
 
   useEffect(() => {
-    if (pagedProducts.length === 0) return;
+    if (showFittingCatalogue || pagedProducts.length === 0) return;
 
     const signature = `${analyticsListId}|${pagedProducts
       .map((product) => product.productId)
@@ -4262,7 +4338,7 @@ export default function ProductSelectionClient({
         productListViewTimerRef.current = null;
       }
     };
-  }, [analyticsListId, locale, pagedProducts, productsPageSize, safeCurrentProductPage]);
+  }, [analyticsListId, locale, pagedProducts, productsPageSize, safeCurrentProductPage, showFittingCatalogue]);
 
   useEffect(() => {
     const pendingSearch = pendingSearchRef.current;
@@ -4316,7 +4392,7 @@ export default function ProductSelectionClient({
 
   useEffect(() => {
     const fallbackCategoryId = categoryItems[0]?.id || "pumps";
-    const preferredCategoryId = requestedCategoryId || initialCategoryId;
+    const preferredCategoryId = hasFixedProductType ? initialCategoryId : requestedCategoryId || initialCategoryId;
 
     const nextCategoryId =
       preferredCategoryId &&
@@ -4325,7 +4401,7 @@ export default function ProductSelectionClient({
         : fallbackCategoryId;
 
     const categoryProductsForUrl = getProductsByCategory(nextCategoryId);
-    const preferredProductTypeId = requestedProductTypeId || initialProductTypeId;
+    const preferredProductTypeId = hasFixedProductType ? initialProductTypeId : requestedProductTypeId || initialProductTypeId;
 
     const productTypeExistsInProducts = Boolean(
       preferredProductTypeId &&
@@ -4361,6 +4437,10 @@ export default function ProductSelectionClient({
         .filter((value): value is string => Boolean(value));
       if (structureValues.length) nextFilters.filter01 = new Set(structureValues);
     }
+    if (structurePresets && querySelection.fittingStructure && Object.hasOwn(structurePresets, querySelection.fittingStructure)) {
+      nextFilters.filter01 = new Set(structurePresets[querySelection.fittingStructure]);
+    }
+
     setActiveCategoryId(nextCategoryId);
     setActiveProductTypeId(nextProductTypeId);
     setSelectedFilters(nextFilters);
@@ -4378,6 +4458,9 @@ export default function ProductSelectionClient({
     initialCategoryId,
     initialProductTypeId,
     initialFilters,
+    fittingCataloguePage,
+    hasFixedProductType,
+    structurePresets,
     locale,
   ]);
 
@@ -4474,7 +4557,9 @@ export default function ProductSelectionClient({
   }, [locale, requestedCategoryId, requestedProductTypeId, router, draftHref]);
 
   useEffect(() => {
-    const target = getLegacyTubingSelectionTarget(new URL(window.location.href));
+    const currentUrl = new URL(window.location.href);
+    const target = getLegacyFittingSelectionTarget(currentUrl, process.env.NODE_ENV === "development")
+      ?? getLegacyTubingSelectionTarget(currentUrl);
     if (target) router.replace(draftHref(target), { scroll: false });
   }, [pathname, requestedProductTypeId, router, draftHref]);
 
@@ -4521,6 +4606,12 @@ export default function ProductSelectionClient({
     setSearchKeyword("");
     setMobileCategoryOpen(false);
     setMobileOpenFilterGroups(getDefaultMobileOpenFilterGroups(firstProductTypeId));
+    if (categoryId === "fittings" && hasFittingCatalogueRoutes) {
+      if (window.location.pathname !== fittingSelectionPath || window.location.search) {
+        router.push(fittingSelectionPath, { scroll: false });
+      }
+      return;
+    }
     navigateCategorySelection(categoryId);
   }
 
@@ -4532,14 +4623,20 @@ export default function ProductSelectionClient({
   }
 
   function handleProductTypeChange(productTypeId: string) {
+    if (showFittingCatalogue) {
+      const nextType = activeProductTypeId === productTypeId ? "" : productTypeId;
+      router.push(getFittingCatalogueBrowseHref(fittingLocale, nextType), { scroll: false });
+      return;
+    }
+
     /*
-     * 搜索结果中的产品类型筛选：
+     * 搜索结果与接头分组选型中的产品类型筛选：
      * 1. 保留当前搜索关键词
      * 2. 不跳转产品类型页面
      * 3. 在搜索结果中继续缩小范围
      * 4. 清除上一个产品类型遗留的普通筛选条件
      */
-    if (searchKeyword.trim()) {
+    if (fittingCatalogue || searchKeyword.trim()) {
       pendingFilterRef.current = {
         filterCategory: activeCategoryId,
         filterName: "product_type_id",
@@ -4678,7 +4775,7 @@ export default function ProductSelectionClient({
      * 2. EA / SM / TM 会命中 product-route-map.ts 里的三级 URL
      * 3. 命中后不 router.push，而是原地切换状态并同步地址栏
      */
-    const seriesHref = getSeriesHrefByFilterValue(
+    const seriesHref = productCollection ? undefined : getSeriesHrefByFilterValue(
       activeCategoryId,
       activeProductTypeId,
       group.key,
@@ -5340,6 +5437,10 @@ function isFilterOptionActive(
      */
 
     if (key === "productType") {
+      if (fittingCatalogue) {
+        handleProductTypeChange("");
+        return;
+      }
       if (activeProductTypeId === "valveless-pump") {
         router.push(draftHref(localizeProductDetailHref("/products/pumps/")), { scroll: false });
         return;
@@ -5426,6 +5527,17 @@ function isFilterOptionActive(
     });
   }
   function resetCurrentFilters() {
+    if (showFittingCatalogue && (fittingCataloguePage || requestedProductTypeId)) {
+      router.push(fittingSelectionPath, { scroll: false });
+      return;
+    }
+    if (structurePresets) {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("structure")) {
+        url.searchParams.delete("structure");
+        window.history.replaceState(window.history.state, "", url);
+      }
+    }
     if (activeCategoryId === "valves" && ["电磁阀", "solenoid-valves"].includes(activeProductTypeId)) {
       setSelectedFilters({});
       setSearchInputValue("");
@@ -5604,13 +5716,13 @@ function isFilterOptionActive(
     ...(isTubingMaterial(activeProductTypeId) ? [{ label: productTypeOptions.find(option => option.value === activeProductTypeId)?.label || activeProductTypeId }] : []),
   ] : undefined;
   const fittingsCategoryBreadcrumbItems = locale === "en" && activeCategoryId === "fittings"
-    && pathname?.replace(/\/$/, "") === "/en/products/fittings" ? [
+    && (pathname?.replace(/\/$/, "") === "/en/products/fittings" || fittingCatalogue) ? [
       { label: pageText.breadcrumbHome, href: "/en/" },
       { label: pageText.breadcrumbCurrent, href: "/en/products/" },
       { label: activeCategory.label },
     ] : undefined;
-  const breadcrumbItems: { label: string; href?: string }[] = fittingsCategoryBreadcrumbItems || tubingBreadcrumbItems || valvelessBreadcrumbItems || (locale === "en" ? getProbeControlBreadcrumbsEn(pathname) : undefined) || getChineseProductPageBreadcrumbs(
-    pathname, locale, legacyBreadcrumbItems.at(-1)?.label,
+  const breadcrumbItems = productCollection?.breadcrumbs || fittingCataloguePage?.breadcrumbs || fittingCatalogueRootBreadcrumbs || fittingsCategoryBreadcrumbItems || tubingBreadcrumbItems || valvelessBreadcrumbItems || (locale === "en" ? getProbeControlBreadcrumbsEn(pathname) : undefined) || getChineseProductPageBreadcrumbs(
+    fittingCatalogue ? "/products/fittings/" : pathname, locale, legacyBreadcrumbItems.at(-1)?.label,
   ) || legacyBreadcrumbItems;
   const italianPistonSeries = contentLocale === "it" && activeProductTypeId === "plunger-pump"
     ? pathname?.replace(/\/$/, "").split("/").at(-1)
@@ -5657,7 +5769,7 @@ function isFilterOptionActive(
     : contentLocale === "hi" ? (tubingIntro ? { ...tubingIntro, imageAlt: tubingIntro.image.alt } : undefined) ?? (hindiProbeTypeIntro ? { ...hindiProbeTypeIntro, imageAlt: hindiProbeTypeIntro.image.alt } : undefined) ?? hindiValveCopy ?? hindiDiaphragmCopy ?? hindiInstrumentPumpCopy ?? hindiValvelessCopy ?? (hindiPistonSeries ? hindiProductSelectionIntros[hindiPistonSeries] : undefined) ?? hindiProductSelectionIntros[activeProductTypeId] : germanProductTypeOverview;
   const localizedSelectionLabel = contentLocale === "hi" ? hindiProductSelectionLabel : italianProductSelectionLabel;
   const localizedSelectionLink = contentLocale === "hi" ? getHindiDraftLink : getItalianDraftLink;
-  const displayBreadcrumbItems = isGermanDraft
+  const displayBreadcrumbItems = fittingCatalogueRootBreadcrumbs ? breadcrumbItems : isGermanDraft
     ? breadcrumbItems.map((item) => ({
         label: getGermanSelectionLabel(item.label, tubingBreadcrumbItems === breadcrumbItems && !item.href && isTubingMaterial(activeProductTypeId)
           ? activeProductTypeId : undefined),
@@ -5668,10 +5780,35 @@ function isFilterOptionActive(
         href: item.href ? draftHref(item.href) : undefined,
       })) : breadcrumbItems;
 
+  const visibleFittingTypes = showFittingCatalogue
+    ? fittingCatalogue?.filter(type => !activeProductTypeId || type.id === activeProductTypeId)
+    : undefined;
+  const visibleFittingItems = visibleFittingTypes?.flatMap(({ groups }) =>
+    groups.flatMap(({ name, href }) => href ? [{ name, href }] : []),
+  );
+  const fittingGroupOptions = fittingCataloguePage?.groupOptions ?? (locale === "zh" ? fittingGroupOptionsByType[activeProductTypeId] : undefined);
   const visibleFilterGroups = activeProductTypeId === "hard-tube-fittings" && [...(selectedFilters.filter01 || [])].some(value => hardTubePlugCopy.zh.names.includes(value))
     ? filterGroups.filter(group => group.key !== "filter03")
     : filterGroups;
 
+  const showFittingViewSwitcher = activeCategoryId === "fittings" && hasFittingCatalogueRoutes;
+  const showFittingSearchResults = showFittingViewSwitcher && Boolean(searchKeyword.trim());
+  const fittingTypeOptions = showFittingViewSwitcher && (isGermanDraft || contentLocale)
+    ? productTypeOptions.map(option => ({
+        ...option,
+        label: isGermanDraft ? getGermanSelectionLabel(option.label, option.value) : localizedSelectionLabel(option.label),
+      }))
+    : productTypeOptions;
+  const fittingSearchTypeIds = showFittingSearchResults
+    ? new Set(matchedProducts.map(product => product.productTypeId === "check-valves" ? "filters" : product.productTypeId))
+    : undefined;
+  const fittingSearchTypes = fittingSearchTypeIds ? fittingTypeOptions.filter(({ value }) =>
+    isFittingTypeSelectionId(value) && fittingSearchTypeIds.has(value),
+  ) : [];
+  const isFittingCatalogueView = Boolean(fittingCatalogue || (productCollection && publicPathname?.startsWith(fittingSelectionPath)));
+  const fittingModelsTypeHref = activeProductTypeId && getProductTypeHrefByIds("fittings", activeProductTypeId);
+  const fittingModelsHref = fittingLocalePrefix + (fittingModelsTypeHref ? `${fittingModelsTypeHref}/`
+    : activeProductTypeId ? `${FITTINGS_PATH}?productType=${encodeURIComponent(activeProductTypeId)}` : FITTINGS_PATH);
   const displayCategoryLabel = isGermanDraft
     ? getGermanSelectionLabel(activeCategory.label, activeCategory.id)
     : contentLocale ? localizedSelectionLabel(activeCategory.label) : activeCategory.label;
@@ -5708,6 +5845,7 @@ function isFilterOptionActive(
           : pageText.resultPrefix
       }
       resultSuffix={
+        productCollection ? " 个型号" :
         activeCategoryId === "needles" && locale === "zh" ? " 类定制产品" :
         tubingIntro ? (isGermanDraft
           ? (matchedProducts.length === 1 ? " Schlauchwerkstoff" : " Schlauchwerkstoffe")
@@ -5720,6 +5858,16 @@ function isFilterOptionActive(
             ? pageText.resultSingularSuffix || pageText.resultSuffix
             : pageText.resultSuffix
       }
+      filterControls={showFittingCatalogue ? (
+        <FittingCatalogueFilterRow
+          locale={fittingLocale === "zh" ? "zh" : "en"}
+          label={fittingLocale === "zh" ? "产品类别" : pageText.productTypeLabel}
+          options={fittingTypeOptions}
+          selected={activeProductTypeId}
+          onChange={handleProductTypeChange}
+          getOptionHref={typeId => getFittingCatalogueBrowseHref(fittingLocale, typeId)}
+        />
+      ) : undefined}
       resetButtonText={pageText.resetFilters}
       selectedTags={isGermanDraft ? selectedTagItems.map((tag) => ({
         ...tag,
@@ -5733,10 +5881,11 @@ function isFilterOptionActive(
   return (
     <div className="products-selection-page">
       <ProductSelectionStructuredData
-        locale={hasLocalizedSelectionSchema ? "de-DE" : contentLocale === "it" ? "it-IT" : contentLocale === "hi" ? "hi-IN" : locale}
-        name={(contentLocale ? typeCopy?.title ?? categoryCopy?.title : hasLocalizedSelectionSchema ? germanProductTypeOverview?.title : undefined) || categoryOverviewHeading || activeProductTypeIntroHeading || activeCategory.label}
+        locale={fittingCatalogueTypeIntros ? fittingLocale : hasLocalizedSelectionSchema ? "de-DE" : contentLocale === "it" ? "it-IT" : contentLocale === "hi" ? "hi-IN" : locale}
+        usePublicPath={Boolean(fittingCatalogueTypeIntros)}
+        name={localizedFittingCatalogueIntro?.title || (contentLocale ? typeCopy?.title ?? categoryCopy?.title : hasLocalizedSelectionSchema ? germanProductTypeOverview?.title : undefined) || categoryOverviewHeading || activeProductTypeIntroHeading || activeCategory.label}
         breadcrumbs={hasLocalizedSelectionSchema || contentLocale ? displayBreadcrumbItems : breadcrumbItems}
-        items={pagedProducts.map((product) => ({
+        items={visibleFittingItems ?? pagedProducts.map((product) => ({
           name: getProductSelectionCardName(
             product,
             locale,
@@ -5774,27 +5923,60 @@ function isFilterOptionActive(
         />
         <main className="products-main">
           <div className="products-container">
-            {categoryTabs}
+            {showFittingViewSwitcher ? (
+              <div className={fittingCatalogueStyles.categoryRow}>
+                {categoryTabs}
+                <FittingViewSwitcher
+                  view={isFittingCatalogueView ? "selection" : "models"}
+                  locale={fittingLocale}
+                  selectionHref={getFittingCatalogueBrowseHref(fittingLocale, activeProductTypeId)}
+                  modelsHref={fittingModelsHref}
+                />
+              </div>
+            ) : categoryTabs}
+
+            {showFittingCatalogue && (
+              <div className={fittingCatalogueStyles.typeFilterToolbar}>
+                {selectionToolbar}
+                {fittingGroupOptions && (
+                  <FittingCatalogueFilterRow
+                    locale={locale === "en" ? "en" : "zh"}
+                    label={locale === "en" ? "Fitting Style" : "接头类型"}
+                    options={fittingGroupOptions}
+                    selected={fittingCatalogueGroupId}
+                    getOptionHref={groupId => fittingLocalePrefix + getFittingGroupHref(activeProductTypeId, groupId)}
+                    onChange={groupId => {
+                      const href = groupId === fittingCatalogueGroupId
+                        ? getFittingTypeSelectionHref(activeProductTypeId)
+                        : getFittingGroupHref(activeProductTypeId, groupId);
+                      router.push(fittingLocalePrefix + href, { scroll: false });
+                    }}
+                  />
+                )}
+              </div>
+            )}
 
             {categoryOverviewHeading ? (
               <header className="category-overview-heading category-overview-intro">
                 <ProductTypeIntroCopy
                   germanDraft={isGermanDraft}
-                  contentLanguage={isGermanDraft ? (germanCategoryOverview ? "de" : "en") : categoryCopy && contentLocale ? contentLocale : undefined}
-                  collapsedParagraphCount={1}
+                  contentLanguage={localizedFittingCatalogueIntro ? fittingLocale : isGermanDraft ? (germanCategoryOverview ? "de" : "en") : categoryCopy && contentLocale ? contentLocale : undefined}
+                  collapsedParagraphCount={productCollection ? undefined : 1}
                   isPrimaryHeading
-                  key={`${activeCategoryId}-${locale}`}
+                  key={productCollection?.title ?? (fittingCatalogueIntro ? fittingCatalogueGroupId ?? activeProductTypeId : `${activeCategoryId}-${locale}`)}
                   locale={locale}
                   onFilterAction={handleProductTypeIntroFilterAction}
-                  paragraphs={categoryCopy?.paragraphs ?? categoryOverviewParagraphs}
+                  fittingGroups={showFittingCatalogue ? fittingCataloguePage?.intro?.groups : undefined}
+                  paragraphs={localizedFittingCatalogueIntro?.paragraphs ?? categoryCopy?.paragraphs ?? categoryOverviewParagraphs}
                   preserveCollapsedContentInDom
                   selectedFilters={selectedFilters}
-                  title={categoryCopy?.title ?? categoryOverviewHeading}
+                  title={productCollection?.title ?? localizedFittingCatalogueIntro?.title ?? categoryCopy?.title ?? categoryOverviewHeading}
                 />
+                {productCollection && productCollectionContent}
               </header>
             ) : null}
 
-            {activeProductTypeIntro && !(activeCategoryId === "tubing" && categoryOverviewHeading) ? (
+            {!productCollection && !fittingCatalogue && activeProductTypeIntro && !(activeCategoryId === "tubing" && categoryOverviewHeading) ? (
               <section
                 className={`product-type-intro-module${tubingIntro ? " tubing-type-intro-module" : ""}${["zh", "en"].includes(locale) && tubingIntro && !activeProductTypeId ? " category-overview-intro" : ""}`}
                 data-product-type-id={activeProductTypeId || ""}
@@ -5847,7 +6029,7 @@ function isFilterOptionActive(
                   title={typeCopy?.title ?? activeProductTypeIntroHeading}
                 />
               </section>
-            ) : selectionTypeIntro ? (
+            ) : !productCollection && !fittingCatalogue && selectionTypeIntro ? (
               <section
                 className={`product-type-intro-module ${activeCategoryId === "needles" ? "probe-type-intro-module" : activeCategoryId === "control" ? "control-type-intro-module" : "fitting-type-intro-module"}`}
                 data-product-type-id={activeProductTypeId}
@@ -5865,8 +6047,8 @@ function isFilterOptionActive(
                     key={`${activeProductTypeId}-${locale}`}
                     locale={locale}
                     onFilterAction={handleProductTypeIntroFilterAction}
-                    fittingGroups={isGermanDraft && !initialFilters
-                      ? getGermanFittingIntroductionGroups(activeProductTypeId)
+                    fittingGroups={locale === "en" && !contentLocale && !initialFilters
+                      ? isGermanDraft ? getGermanFittingIntroductionGroups(activeProductTypeId) : localizedFittingIntro?.groups
                       : undefined}
                     paragraphs={[
                       ...(typeCopy?.paragraphs ?? selectionTypeIntro.paragraphs),
@@ -5884,7 +6066,8 @@ function isFilterOptionActive(
               </section>
             ) : null}
         <section className="selection-section">
-          <div className="selection-layout">
+          <div className={showFittingCatalogue ? undefined : "selection-layout"}>
+            {!showFittingCatalogue && (
               <ProductFilterPanel
                 getOptionHref={(group, value) => {
                   if (!searchKeyword.trim() && group.key === "productType" && value === degassingModuleZh.typeId) {
@@ -5922,15 +6105,21 @@ function isFilterOptionActive(
                 onFilterChange={handleFilterChange}
                 emptyText={pageText.filterEmpty}
               />
+            )}
 
             <section
               className="product-area"
               id="product-selection-results"
             >
-              {selectionToolbar}
+              {!showFittingCatalogue && selectionToolbar}
 
-              {matchedProducts.length > 0 ? (
+              {visibleFittingTypes ? (
+                <FittingCatalogueZh types={visibleFittingTypes} modelCardTypography={locale === "en" && !contentLocale && !isGermanDraft} />
+              ) : matchedProducts.length > 0 ? (
                 <>
+                  {showFittingSearchResults && (
+                    <h2 className={fittingCatalogueStyles.searchResultsHeading}>{fittingViewLabels[fittingLocale].allModels}</h2>
+                  )}
                   <ProductCardGrid
                     products={pagedProducts as any}
                     germanFittingPathPattern={germanFittingPathPattern}
@@ -5982,6 +6171,28 @@ function isFilterOptionActive(
                     ariaLabel={displayA11yText?.paginationAriaLabel}
                     onPageChange={setCurrentProductPage}
                   />
+                  {fittingSearchTypes.length > 0 && (
+                    <section className={fittingCatalogueStyles.searchTypeResults}>
+                      <h2 className={fittingCatalogueStyles.searchResultsHeading}>{fittingViewLabels[fittingLocale].byType}</h2>
+                      <ul className={fittingCatalogueStyles.productLinks}>
+                        {fittingSearchTypes.map(({ value, label }) => {
+                          const href = getFittingCatalogueBrowseHref(fittingLocale, value);
+                          return (
+                            <li key={value}>
+                              <Link href={href} prefetch={false} onNavigate={event => {
+                                if (publicPathname === href) {
+                                  event.preventDefault();
+                                  resetCurrentFilters();
+                                }
+                              }}>
+                                {label}
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </section>
+                  )}
                 </>
               ) : (
                 <ProductEmptyState

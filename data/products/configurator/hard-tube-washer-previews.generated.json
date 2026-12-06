@@ -1,0 +1,319 @@
+{
+  "809215": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-18-08-ss-n-side.webp",
+      "widthMm": 0.8625,
+      "heightMm": 4.64792
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-18-08-ss-n-section.webp",
+      "widthMm": 0.8625,
+      "heightMm": 4.64792
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-46-18-8.fcad.gz"
+  },
+  "809216": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-18-09-pk-n-side.webp",
+      "widthMm": 0.95833,
+      "heightMm": 4.64792
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-18-09-pk-n-section.webp",
+      "widthMm": 0.95833,
+      "heightMm": 4.64792
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-46-18-9.fcad.gz"
+  },
+  "809217": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-18-09-pt-n-side.webp",
+      "widthMm": 0.95833,
+      "heightMm": 4.64792
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-18-09-pt-n-section.webp",
+      "widthMm": 0.95833,
+      "heightMm": 4.64792
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-46-18-9.fcad.gz"
+  },
+  "809221": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-21-08-ss-n-side.webp",
+      "widthMm": 0.8625,
+      "heightMm": 4.64792
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-21-08-ss-n-section.webp",
+      "widthMm": 0.8625,
+      "heightMm": 4.64792
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-46-21-8.fcad.gz"
+  },
+  "809222": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-21-09-pk-n-side.webp",
+      "widthMm": 0.95833,
+      "heightMm": 4.64792
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-21-09-pk-n-section.webp",
+      "widthMm": 0.95833,
+      "heightMm": 4.64792
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-46-21-9.fcad.gz"
+  },
+  "809223": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-21-09-pt-n-side.webp",
+      "widthMm": 0.95833,
+      "heightMm": 4.64792
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-21-09-pt-n-section.webp",
+      "widthMm": 0.95833,
+      "heightMm": 4.64792
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-46-21-9.fcad.gz"
+  },
+  "809226": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-26-08-ss-n-side.webp",
+      "widthMm": 0.8625,
+      "heightMm": 4.64792
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-26-08-ss-n-section.webp",
+      "widthMm": 0.8625,
+      "heightMm": 4.64792
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-46-26-8.fcad.gz"
+  },
+  "809227": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-26-09-pk-n-side.webp",
+      "widthMm": 0.95833,
+      "heightMm": 4.64792
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-26-09-pk-n-section.webp",
+      "widthMm": 0.95833,
+      "heightMm": 4.64792
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-46-26-9.fcad.gz"
+  },
+  "809228": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-26-09-pt-n-side.webp",
+      "widthMm": 0.95833,
+      "heightMm": 4.64792
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-26-09-pt-n-section.webp",
+      "widthMm": 0.95833,
+      "heightMm": 4.64792
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-46-26-9.fcad.gz"
+  },
+  "809229": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-33-09-ss-n-side.webp",
+      "widthMm": 0.95833,
+      "heightMm": 4.64792
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-33-09-ss-n-section.webp",
+      "widthMm": 0.95833,
+      "heightMm": 4.64792
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-46-33-9.fcad.gz"
+  },
+  "809230": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-33-09-pk-n-side.webp",
+      "widthMm": 0.95833,
+      "heightMm": 4.64792
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-46-33-09-pk-n-section.webp",
+      "widthMm": 0.95833,
+      "heightMm": 4.64792
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-46-33-9.fcad.gz"
+  },
+  "809233": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-18-08-ss-n-side.webp",
+      "widthMm": 0.87656,
+      "heightMm": 5.15313
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-18-08-ss-n-section.webp",
+      "widthMm": 0.87656,
+      "heightMm": 5.15313
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-51-18-8.fcad.gz"
+  },
+  "809234": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-18-09-pk-n-side.webp",
+      "widthMm": 0.95625,
+      "heightMm": 5.15313
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-18-09-pk-n-section.webp",
+      "widthMm": 0.95625,
+      "heightMm": 5.15313
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-51-18-9.fcad.gz"
+  },
+  "809235": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-18-09-pt-n-side.webp",
+      "widthMm": 0.95625,
+      "heightMm": 5.15313
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-18-09-pt-n-section.webp",
+      "widthMm": 0.95625,
+      "heightMm": 5.15313
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-51-18-9.fcad.gz"
+  },
+  "809239": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-21-08-ss-n-side.webp",
+      "widthMm": 0.87656,
+      "heightMm": 5.15313
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-21-08-ss-n-section.webp",
+      "widthMm": 0.87656,
+      "heightMm": 5.15313
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-51-21-8.fcad.gz"
+  },
+  "809240": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-21-09-pk-n-side.webp",
+      "widthMm": 0.95625,
+      "heightMm": 5.15313
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-21-09-pk-n-section.webp",
+      "widthMm": 0.95625,
+      "heightMm": 5.15313
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-51-21-9.fcad.gz"
+  },
+  "809241": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-21-09-pt-n-side.webp",
+      "widthMm": 0.95625,
+      "heightMm": 5.15313
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-21-09-pt-n-section.webp",
+      "widthMm": 0.95625,
+      "heightMm": 5.15313
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-51-21-9.fcad.gz"
+  },
+  "809244": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-26-08-ss-n-side.webp",
+      "widthMm": 0.87656,
+      "heightMm": 5.15313
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-26-08-ss-n-section.webp",
+      "widthMm": 0.87656,
+      "heightMm": 5.15313
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-51-26-8.fcad.gz"
+  },
+  "809245": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-26-09-pk-n-side.webp",
+      "widthMm": 0.95625,
+      "heightMm": 5.15313
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-26-09-pk-n-section.webp",
+      "widthMm": 0.95625,
+      "heightMm": 5.15313
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-51-26-9.fcad.gz"
+  },
+  "809246": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-26-09-pt-n-side.webp",
+      "widthMm": 0.95625,
+      "heightMm": 5.15313
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-26-09-pt-n-section.webp",
+      "widthMm": 0.95625,
+      "heightMm": 5.15313
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-51-26-9.fcad.gz"
+  },
+  "809247": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-33-09-ss-n-side.webp",
+      "widthMm": 0.95625,
+      "heightMm": 5.15313
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-33-09-ss-n-section.webp",
+      "widthMm": 0.95625,
+      "heightMm": 5.15313
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-51-33-9.fcad.gz"
+  },
+  "809248": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-33-09-pk-n-side.webp",
+      "widthMm": 0.95625,
+      "heightMm": 5.15313
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-33-09-pk-n-section.webp",
+      "widthMm": 0.95625,
+      "heightMm": 5.15313
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-51-33-9.fcad.gz"
+  },
+  "809249": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-33-09-pt-n-side.webp",
+      "widthMm": 0.95625,
+      "heightMm": 5.15313
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-51-33-09-pt-n-section.webp",
+      "widthMm": 0.95625,
+      "heightMm": 5.15313
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-51-33-9.fcad.gz"
+  },
+  "WS-27": {
+    "side": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-27-side.webp",
+      "widthMm": 0.82969,
+      "heightMm": 2.72813
+    },
+    "section": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-27-section.webp",
+      "widthMm": 0.82969,
+      "heightMm": 2.72813
+    },
+    "angled": {
+      "src": "/images/products/fittings/hard-tube-fittings/washer-preview/ws-27-angled.webp",
+      "widthMm": 2.68594,
+      "heightMm": 2.72813
+    },
+    "source": "/models/products/fittings/accessories/cad/accessory-ws-27-19-8.fcad.gz"
+  }
+}

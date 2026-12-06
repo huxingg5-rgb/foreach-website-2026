@@ -2,7 +2,7 @@ import FittingLocalizedSelectionContent from "@/components/products/detail/Fitti
 import type { ComponentProps } from "react";
 import type { GermanProductDetailContent } from "@/data/products/detail/product-detail-content.de";
 import type { TechnicalArticleLocale } from "@/data/resources/technical-articles/technical-articles.types";
-import ProductDetailClient from "./ProductDetailClient";
+import ProductDetailClient, { type FittingSelectionPresentation } from "./ProductDetailClient";
 import QuickConnectDetailContent from "./QuickConnectDetailContent";
 import QuickConnectQ20ZhContent from "./QuickConnectQ20ZhContent";
 import QuickConnectModelZhContent from "./QuickConnectModelZhContent";
@@ -17,11 +17,13 @@ export default function QuickConnectDetailPage({
   locale = "zh-CN",
   germanDetail,
   localizedDetail,
+  fittingSelection,
 }: {
   data: ComponentProps<typeof ProductDetailClient>["data"];
   locale?: TechnicalArticleLocale;
   germanDetail?: GermanProductDetailContent;
   localizedDetail?: ComponentProps<typeof ProductDetailClient>["localizedDetail"];
+  fittingSelection?: FittingSelectionPresentation;
 }) {
   const showChineseSections = locale === "zh-CN";
   const showReviewedQ2001Content = showChineseSections && data.slug === "q2001-pmv-sacn";
@@ -32,6 +34,7 @@ export default function QuickConnectDetailPage({
       data={localizedDetail?.locale === "it" ? withItalianQuickConnectConnection(data) : localizedDetail?.locale === "hi" ? withHindiQuickConnectConnection(data) : data}
       germanDetail={germanDetail}
       localizedDetail={localizedDetail}
+      fittingSelection={fittingSelection}
       customerCategoryMode="quick-connect-zh"
       customerCategoryContent={showReviewedQ2001Content ? {
         // Q2001 keeps its own reviewed Chinese content; other models use the shared template below.

@@ -4,7 +4,8 @@ import type { ComponentProps, ComponentType, ReactNode } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import ProductDetailClient from "@/components/products/detail/ProductDetailClient";
+import ProductDetailClient, { type FittingSelectionPresentation } from "@/components/products/detail/ProductDetailClient";
+import { getRemainingFittingPresentation } from "@/data/products/selection/remaining-fitting-series-detail";
 import QuickConnectDetailContent from "@/components/products/detail/QuickConnectDetailContent";
 import { withRemainingFittingChineseData, withRemainingFittingProductSpecs } from "@/data/products/detail/remaining-fitting-detail.zh";
 import FittingRelatedResources from "@/components/products/detail/FittingRelatedResources";
@@ -31,6 +32,7 @@ type DetailRecord = {
 };
 
 type PageProps = {
+  fittingSelection?: FittingSelectionPresentation;
   germanDetail?: GermanProductDetailContent;
   localizedDetail?: ComponentProps<typeof ProductDetailClient>["localizedDetail"];
   renderLocale?: TechnicalArticleLocale;
@@ -45,7 +47,7 @@ const details =
   });
 
 const ProductDetailView =
-  ProductDetailClient as unknown as ComponentType<{ data: Record<string, unknown>; afterContent?: ReactNode; germanDetail?: GermanProductDetailContent; localizedDetail?: ComponentProps<typeof ProductDetailClient>["localizedDetail"]; customerCategoryMode?: "fitting-zh"; customerCategoryContent?: Partial<Record<"selection" | "delivery", ReactNode>> }>;
+  ProductDetailClient as unknown as ComponentType<{ fittingSelection?: FittingSelectionPresentation; standaloneDetail?: ComponentProps<typeof ProductDetailClient>["standaloneDetail"]; data: Record<string, unknown>; afterContent?: ReactNode; germanDetail?: GermanProductDetailContent; localizedDetail?: ComponentProps<typeof ProductDetailClient>["localizedDetail"]; customerCategoryMode?: "fitting-zh"; customerCategoryContent?: Partial<Record<"selection" | "delivery", ReactNode>> }>;
 
 export const dynamicParams = false;
 
@@ -91,6 +93,7 @@ export async function generateMetadata({
 export default async function BulkheadBarbedFittingDetailPage({
   params,
   renderLocale = "zh-CN",
+  fittingSelection,
   germanDetail,
   localizedDetail,
 }: PageProps) {
@@ -101,7 +104,11 @@ export default async function BulkheadBarbedFittingDetailPage({
     notFound();
   }
 
-  return <ProductDetailView germanDetail={germanDetail} localizedDetail={localizedDetail} data={renderLocale === "zh-CN" ? withRemainingFittingChineseData({ ...detail, productTypeId: "bulkhead-barbed-fittings" }) : renderLocale === "en" ? withRemainingFittingProductSpecs({ ...detail, productTypeId: "bulkhead-barbed-fittings" }) : detail}
+  const standaloneDetail = fittingSelection
+    ? await getRemainingFittingPresentation("bulkhead-barbed-fittings", detail.model,
+        localizedDetail?.locale ?? (germanDetail ? "de" : renderLocale), fittingSelection.selector?.models)
+    : undefined;
+  return <ProductDetailView fittingSelection={fittingSelection} standaloneDetail={standaloneDetail} germanDetail={germanDetail} localizedDetail={localizedDetail} data={renderLocale === "zh-CN" ? withRemainingFittingChineseData({ ...detail, productTypeId: "bulkhead-barbed-fittings" }) : renderLocale === "en" ? withRemainingFittingProductSpecs({ ...detail, productTypeId: "bulkhead-barbed-fittings" }) : detail}
     customerCategoryMode="fitting-zh"
     customerCategoryContent={renderLocale === "zh-CN" ? {
       selection: <QuickConnectDetailContent data={{ ...detail, productTypeId: "bulkhead-barbed-fittings" }} section="selection" variant="standalone-fitting" />,

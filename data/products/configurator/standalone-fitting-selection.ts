@@ -8,7 +8,10 @@ export const STANDALONE_FITTING_TYPES = [
 export type StandaloneFittingType = typeof STANDALONE_FITTING_TYPES[number];
 // Plugs share the hard-tube catalogue, but use single-part selection rather
 // than the washer/ferrule pairing used by through fittings.
-export type StandaloneFittingFamily = StandaloneFittingType | "hard-tube-plugs";
+export type StandaloneFittingFamily = StandaloneFittingType | "hard-tube-plugs" | "flat-bottom-fittings" | "hard-tube-series";
+export const FLAT_BOTTOM_FITTING_SERIES: readonly string[] = [
+  "standard-flat-bottom-fitting", "compact-flat-bottom-fitting",
+];
 export type FittingDimension = { key: string; label: string };
 export type StandaloneFittingOption = {
   model: string; productCode: string; name: string; imagePath: string; detailHref: string;
@@ -34,6 +37,8 @@ const productTypeNames: Record<StandaloneFittingFamily, string> = {
   "filters": "过滤器",
   "check-valves": "单向阀",
   "hard-tube-plugs": "堵头",
+  "flat-bottom-fittings": "平底接头",
+  "hard-tube-series": "硬管接头",
 };
 const dimensions: Record<StandaloneFittingFamily, FittingDimension[]> = {
   "thread-to-barbed-fittings": [dimension("family", "接头系列"), dimension("shape", "连接结构"), dimension("seal", "密封方式"), dimension("thread", "螺纹规格"), dimension("tube", "接管内径"), dimension("profile", "倒刺代号"), dimension("material", "材质"), dimension("color", "颜色")],
@@ -43,14 +48,20 @@ const dimensions: Record<StandaloneFittingFamily, FittingDimension[]> = {
   "filters": [dimension("filterMaterial", "滤网材质"), dimension("accuracy", "过滤精度"), dimension("tube", "接管内径"), dimension("material", "壳体材质"), dimension("color", "颜色")],
   "check-valves": [dimension("seal", "密封类型"), dimension("diaphragm", "膜片材质"), dimension("tube", "接管内径"), dimension("material", "壳体材质"), dimension("color", "颜色")],
   "hard-tube-plugs": [dimension("family", "接头系列"), dimension("thread", "螺纹规格"), dimension("material", "材质"), dimension("color", "颜色")],
+  "flat-bottom-fittings": [dimension("family", "接头系列"), dimension("thread", "螺纹规格"), dimension("tube", "接管外径"), dimension("material", "主体材质"), dimension("color", "颜色")],
+  "hard-tube-series": [dimension("family", "接头系列"), dimension("thread", "螺纹规格"), dimension("tube", "接管外径"), dimension("bore", "通径"), dimension("material", "主体材质"), dimension("color", "颜色")],
 };
 
 // The published manifest supplies identity, images and routes. Detail specs are
 // authoritative here; old selection portValues do not describe every reducer.
 export function buildStandaloneFittingSelection(type: StandaloneFittingFamily, details: Detail[]): StandaloneFittingSelection {
   const isPlugSelection = type === "hard-tube-plugs";
+  const isFlatBottomSelection = type === "flat-bottom-fittings";
+  const productType = isPlugSelection || isFlatBottomSelection || type === "hard-tube-series" ? "hard-tube-fittings" : type;
   const published = FITTING_PUBLISHED_PRODUCTS.filter(row =>
-    row.productTypeId === (isPlugSelection ? "hard-tube-fittings" : type) && (!isPlugSelection || isHardTubePlug({ model: row.foreachModel })));
+    row.productTypeId === productType
+    && (!isPlugSelection || isHardTubePlug({ model: row.foreachModel }))
+    && (!isFlatBottomSelection || FLAT_BOTTOM_FITTING_SERIES.includes(row.seriesId)));
   const options = published.flatMap(row => {
     const detail = details.find(item => item.productCode === row.productCode && (item.foreachModel || item.model) === row.foreachModel);
     if (!detail) return [];
@@ -60,7 +71,7 @@ export function buildStandaloneFittingSelection(type: StandaloneFittingFamily, d
     const profileCodes = fields.slice(type === "thread-to-barbed-fittings" ? 2 : 1, -2)
       .map(code => code.match(/[A-Z]+$/)?.[0] || "未标注");
     const profile = [...new Set(profileCodes)].join(" / ");
-    const commonTube = spec("接管内径");
+    const commonTube = spec(productType === "hard-tube-fittings" ? "接管外径" : "接管内径");
     const ports = spec("接口形式");
     const portCount = /^(\d)通/.exec(ports)?.[1] || (ports === "单端堵头" ? "1" : "");
     const attributes: Record<string, string> = {
@@ -111,7 +122,7 @@ export function pickStandaloneDimension(config: StandaloneFittingSelection, sele
 
 // Load only the requested family's data after the selector opens.
 export async function loadStandaloneFittingSelection(type: StandaloneFittingFamily): Promise<StandaloneFittingSelection> {
-  const records = type === "hard-tube-plugs" ? (await import("@/data/products/generated/fittings/hard-tube-fittings/detail/index.json")).default
+  const records = type === "hard-tube-plugs" || type === "flat-bottom-fittings" || type === "hard-tube-series" ? (await import("@/data/products/generated/fittings/hard-tube-fittings/detail/index.json")).default
     : type === "barbed-fittings" ? (await import("@/data/products/generated/fittings/barbed-fittings/detail/index.json")).default
     : type === "thread-to-barbed-fittings" ? (await import("@/data/products/generated/fittings/thread-to-barbed-fittings/detail/index.json")).default
     : type === "female-thread-adapters" ? (await import("@/data/products/generated/fittings/female-thread-adapters/detail/index.json")).default

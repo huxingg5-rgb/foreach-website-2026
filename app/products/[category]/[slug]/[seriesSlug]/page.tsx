@@ -23,7 +23,10 @@ import {
 } from "react";
 
 import ProductPageSkeleton from "@/components/common/ProductPageSkeleton";
-import ProductDetailClient from "@/components/products/detail/ProductDetailClient";
+import ProductDetailClient, { type FittingSelectionPresentation } from "@/components/products/detail/ProductDetailClient";
+import LuerSeriesSelectionContent from "@/components/products/detail/LuerSeriesSelectionContent";
+import { getLuerDetailPresentation } from "@/data/products/selection/luer-detail-presentation";
+import { getRemainingFittingPresentation } from "@/data/products/selection/remaining-fitting-series-detail";
 import { withRemainingFittingChineseData, withRemainingFittingProductSpecs } from "@/data/products/detail/remaining-fitting-detail.zh";
 import QuickConnectDetailContent from "@/components/products/detail/QuickConnectDetailContent";
 import ProductSelectionClient from "@/components/products/selection/ProductSelectionClient";
@@ -54,6 +57,8 @@ type ProductsSeriesRoutePageProps = {
   germanDetail?: GermanProductDetailContent;
   localizedDetail?: ComponentProps<typeof ProductDetailClient>["localizedDetail"];
   fittingModelLinks?: ReactNode;
+  fittingSelection?: FittingSelectionPresentation;
+  selectionContent?: ReactNode;
   params: Promise<{
     category: string;
     slug: string;
@@ -153,6 +158,8 @@ const ProductDetailView =
     data: Record<string, unknown>;
     afterContent?: ReactNode;
     customerCategoryMode?: "fitting-zh" | "luer-zh" | "hard-tube-zh";
+    fittingSelection?: FittingSelectionPresentation;
+    standaloneDetail?: ComponentProps<typeof ProductDetailClient>["standaloneDetail"];
     customerCategoryContent?: Partial<Record<"selection" | "delivery", ReactNode>>;
     germanDetail?: GermanProductDetailContent;
     localizedDetail?: ComponentProps<typeof ProductDetailClient>["localizedDetail"];
@@ -661,6 +668,8 @@ export default async function ProductsSeriesRoutePage({
   params,
   renderLocale = "zh-CN",
   fittingModelLinks,
+  fittingSelection,
+  selectionContent,
   germanDetail,
   localizedDetail,
 }: ProductsSeriesRoutePageProps) {
@@ -678,12 +687,28 @@ export default async function ProductsSeriesRoutePage({
     );
 
   if (fittingDetail) {
+    const { productTypeId, detail } = fittingDetail;
+    const locale = localizedDetail?.locale ?? (germanDetail ? "de" : renderLocale);
+    const model = String(detail.foreachModel || detail.model || "");
+    const standaloneDetail = fittingSelection
+      ? productTypeId === "luer-fittings"
+        ? getLuerDetailPresentation(model, locale, fittingSelection.luerPair)
+        : await getRemainingFittingPresentation(productTypeId, model, locale, fittingSelection.selector?.models)
+      : undefined;
+    const luerSelection = fittingSelection?.luerPair && (renderLocale === "zh-CN" || renderLocale === "en")
+      ? <LuerSeriesSelectionContent preset={fittingSelection.luerPair} locale={renderLocale} />
+      : undefined;
+    const catalogueSelection = selectionContent ?? luerSelection;
+
     return (
         <ProductDetailView
+        key={fittingSelection?.luerPair}
+        fittingSelection={fittingSelection}
+        standaloneDetail={standaloneDetail}
         germanDetail={germanDetail}
         localizedDetail={localizedDetail}
         customerCategoryMode={fittingDetail.productTypeId === "hard-tube-fittings" ? "hard-tube-zh" : fittingDetail.productTypeId === "luer-fittings" ? "luer-zh" : ["thread-to-barbed-fittings", "female-thread-adapters"].includes(fittingDetail.productTypeId) ? "fitting-zh" : undefined}
-        customerCategoryContent={renderLocale === "zh-CN" && fittingDetail.productTypeId === "hard-tube-fittings" ? {
+        customerCategoryContent={catalogueSelection ? { selection: catalogueSelection } : renderLocale === "zh-CN" && fittingDetail.productTypeId === "hard-tube-fittings" ? {
           selection: <HardTubeDetailContent data={fittingDetail.detail} section="selection" />,
         } : renderLocale === "zh-CN" && fittingDetail.productTypeId === "luer-fittings" ? {
           selection: <>

@@ -6,6 +6,7 @@ import { resolveEnglishApplicationArticleHref } from "@/data/applications/applic
 import { industrialInkjetPrinting } from "@/data/applications/industrial-inkjet-printing";
 import { getInkjetNav, inkjetSceneKeys, type InkjetLocale } from "@/data/applications/inkjet-guide-navigation";
 import { VALVELESS_PUMP_CATEGORY_LABEL_ZH } from "@/data/products/selection/valveless-pump-routes";
+import { FITTING_SELECTION_PATH } from "@/data/products/selection/fitting-selection-paths";
 import { getValvelessPumpNames } from "@/data/products/detail/valveless-pump-names";
 
 /* ================================
@@ -511,7 +512,7 @@ const productMegaDropdown: MegaDropdown = {
       categoryKey: "fittings",
       title: t("接头系列", "Fitting Series", "Series de racores", "Séries de raccords", "피팅 시리즈", "Серии фитингов"),
       description: t("接头、转接件、快插连接与定制管路组件", "Connectors, adapters, quick connectors, and custom tubing assemblies", "Conectores, adaptadores, conectores rápidos y conjuntos de tubos personalizados", "Connecteurs, adaptateurs, connecteurs rapides et assemblages de tubes personnalisés", "커넥터, 어댑터, 퀵 커넥터 및 맞춤형 튜빙 어셈블리", "Соединители, адаптеры, быстроразъемные соединители и индивидуальные трубные сборки"),
-      href: localizedPath("/products/fittings"),
+      href: localizedPath(FITTING_SELECTION_PATH),
       images: [
         productImage("/images/products/FIT/For rigid tubing_200x200_01_v001.jpg", t("硬管接头", "Hard Tube Fittings", "Racores para tubos rígidos", "Raccords pour tubes rigides", "경질 튜브 피팅", "Фитинги для жестких трубок"), t("用于硬管连接与精密液路固定", "For rigid tubing connection and precise fluidic assembly", "Para conexión de tubos rígidos y montaje preciso", "Pour connexion de tubes rigides et assemblage fluidique précis", "경질 튜브 연결 및 정밀 유체 조립용", "Для соединения жестких трубок и точной сборки"), localizedPath("/products/fittings/hard-tube-fittings")),
         productImage("/images/products/FIT/Barbed connector_200x200_01_v001.jpg", t("倒刺接头", "Barbed Fittings", "Racores de espiga", "Raccords cannelés", "바브 피팅", "Штуцерные фитинги"), t("用于软管连接与低压液路装配", "For flexible tubing connection and low-pressure fluid paths", "Para conexión de tubos flexibles y líneas de baja presión", "Pour connexion de tubes souples et circuits basse pression", "연질 튜브 연결 및 저압 유로용", "Для соединения гибких трубок и низкого давления"), localizedPath("/products/fittings/barbed-fittings")),
@@ -1480,7 +1481,7 @@ function getMobileCategoryHref(
       pumps: "/products/pumps",
       valves: "/products/valves",
       tubing: "/products/tubing",
-      fittings: "/products/fittings",
+      fittings: FITTING_SELECTION_PATH,
       probes: "/products/probes",
       control: "/products?category=control",
     };

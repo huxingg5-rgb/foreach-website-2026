@@ -1,3 +1,4 @@
+import { FITTINGS_PATH, FITTING_SELECTION_PATH, FITTING_TYPE_SELECTION_IDS, getFittingTypeSelectionHref } from "@/data/products/selection/fitting-selection-paths";
 import { PRODUCT_CENTER_BREADCRUMB_LABELS } from "./product-breadcrumb-label";
 
 type Breadcrumb = { label: string; href?: string };
@@ -13,6 +14,21 @@ const fittingTypes = new Map<string, { label: string; slug?: string }>([
   // Check valves share the public filters/check-valves selection page.
   ["check-valves", { label: "Filters and Check Valves", slug: "filters" }],
 ]);
+
+export function getFittingSelectionRootBreadcrumbs(locale: "zh" | "en"): Breadcrumb[] {
+  const prefix = locale === "en" ? "/en" : "";
+  return [
+    { label: locale === "en" ? "Home" : "首页", href: `${prefix}/` },
+    { label: PRODUCT_CENTER_BREADCRUMB_LABELS[locale], href: `${prefix}/products/` },
+    { label: locale === "en" ? "Fittings" : "接头系列", href: prefix + FITTING_SELECTION_PATH },
+  ];
+}
+
+export function getFittingSelectionTypeBreadcrumbHref(typeId: string) {
+  return FITTING_TYPE_SELECTION_IDS.some(id => id === typeId)
+    ? getFittingTypeSelectionHref(typeId)
+    : `${FITTINGS_PATH}${typeId}/`;
+}
 
 /** One English fitting-detail hierarchy for navigation and BreadcrumbList.
  * Other product families, selectors and locales retain their own adapters. */

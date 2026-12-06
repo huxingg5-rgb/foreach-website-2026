@@ -18,8 +18,10 @@ type CadViewerProps = {
   fittingFinish?: FittingCadFinish;
   fittingProduct?: string;
   fittingAccessory?: string;
+  lockFittingAccessory?: boolean;
   quickConnectMate?: string;
   externalResourceTabs?: boolean;
+  embeddedLayout?: "quick-connect-category";
   productSelection?: ProductResourceSelection;
 };
 const loadingCopy = {
@@ -36,7 +38,7 @@ const loadingCopy = {
 
 /** Shared CAD viewer for prepared product display models. */
 export default function ProductCadViewer(props: CadViewerProps) {
-  return <LoadedCadViewer key={`${props.modelId || "placeholder"}:${props.locale}:${props.drawingUrl || ""}:${props.previewImageUrl || ""}:${props.productFamily || ""}:${props.headMaterial || ""}:${props.fittingFinish || ""}:${props.fittingProduct || ""}`} {...props} />;
+  return <LoadedCadViewer key={`${props.modelId || "placeholder"}:${props.locale}:${props.drawingUrl || ""}:${props.previewImageUrl || ""}:${props.productFamily || ""}:${props.headMaterial || ""}:${props.fittingFinish || ""}:${props.fittingProduct || ""}:${Boolean(props.lockFittingAccessory)}:${props.embeddedLayout || ""}`} {...props} />;
 }
 
 function LoadedCadViewer(props: CadViewerProps) {
@@ -64,7 +66,7 @@ function LoadedCadViewer(props: CadViewerProps) {
   </div>;
 }
 
-function CadFrame({ modelId, title, locale, active, drawingUrl, productFamily, headMaterial, fittingFinish, fittingProduct, fittingAccessory, quickConnectMate, externalResourceTabs, productSelection, attempt = 0, onState }: CadViewerProps & {
+function CadFrame({ modelId, title, locale, active, drawingUrl, productFamily, headMaterial, fittingFinish, fittingProduct, fittingAccessory, lockFittingAccessory, quickConnectMate, externalResourceTabs, embeddedLayout, productSelection, attempt = 0, onState }: CadViewerProps & {
   attempt?: number;
   onState?: (status: "ready" | "error") => void;
 }) {
@@ -72,8 +74,9 @@ function CadFrame({ modelId, title, locale, active, drawingUrl, productFamily, h
   const isQuickConnect = productFamily === "quick-connect";
   const placeholder = !modelId;
   const frame = useRef<HTMLIFrameElement>(null);
-  const [initialAccessory] = useState(fittingAccessory);
-  const latestAccessory = useRef(fittingAccessory);
+  const accessory = fittingAccessory || (lockFittingAccessory ? "none" : undefined);
+  const [initialAccessory] = useState(accessory);
+  const latestAccessory = useRef(accessory);
   const [initialMate] = useState(quickConnectMate);
   const latestMate = useRef(quickConnectMate);
   useEffect(() => {
@@ -81,9 +84,9 @@ function CadFrame({ modelId, title, locale, active, drawingUrl, productFamily, h
     if (quickConnectMate) frame.current?.contentWindow?.postMessage({ type: "quick-connect-mate", slug: quickConnectMate }, window.location.origin);
   }, [quickConnectMate]);
   useEffect(() => {
-    latestAccessory.current = fittingAccessory;
-    if (fittingAccessory) frame.current?.contentWindow?.postMessage({ type: "fitting-accessory", code: fittingAccessory }, window.location.origin);
-  }, [fittingAccessory]);
+    latestAccessory.current = accessory;
+    if (accessory) frame.current?.contentWindow?.postMessage({ type: "fitting-accessory", code: accessory }, window.location.origin);
+  }, [accessory]);
   useEffect(() => {
     const send = () => frame.current?.contentWindow?.postMessage({ type: "solenoid-active", active }, window.location.origin);
     const ready = (event: MessageEvent) => {
@@ -107,7 +110,7 @@ function CadFrame({ modelId, title, locale, active, drawingUrl, productFamily, h
     label: productSelection.label, value: productSelection.value, options: productSelection.options,
   }))}` : "";
   return <iframe ref={frame} key={viewerModelId}
-    src={`/models/valves/6010/viewer.html?v=cad-viewer-locales-20261128-1&loader=parent&model=${encodeURIComponent(viewerModelId)}&lang=${encodeURIComponent(locale)}${selectionQuery}${externalResourceTabs ? "&resources=external" : ""}${placeholder ? "&placeholder=true" : ""}${drawingUrl ? `&drawing=${encodeURIComponent(drawingUrl)}` : ""}${initialMate ? `&mate=${encodeURIComponent(initialMate)}` : ""}${headMaterial ? `&head=${headMaterial}` : ""}${fittingFinish ? `&finish=${fittingFinish}` : ""}${fittingProduct ? `&product=${encodeURIComponent(fittingProduct)}` : ""}${initialAccessory ? `&accessory=${encodeURIComponent(initialAccessory)}` : ""}${attempt ? `&retry=${attempt}` : ""}`}
+    src={`/models/valves/6010/viewer.html?v=cad-viewer-locales-20261128-1&loader=parent&model=${encodeURIComponent(viewerModelId)}&lang=${encodeURIComponent(locale)}${selectionQuery}${externalResourceTabs ? "&resources=external" : ""}${embeddedLayout ? `&layout=${embeddedLayout}` : ""}${placeholder ? "&placeholder=true" : ""}${drawingUrl ? `&drawing=${encodeURIComponent(drawingUrl)}` : ""}${initialMate ? `&mate=${encodeURIComponent(initialMate)}` : ""}${headMaterial ? `&head=${headMaterial}` : ""}${fittingFinish ? `&finish=${fittingFinish}` : ""}${fittingProduct ? `&product=${encodeURIComponent(fittingProduct)}` : ""}${lockFittingAccessory ? "&lockFittingAccessory=true" : ""}${initialAccessory ? `&accessory=${encodeURIComponent(initialAccessory)}` : ""}${attempt ? `&retry=${attempt}` : ""}`}
     onError={() => onState?.("error")}
     title={`${title} 3D`} allow="fullscreen"
     style={{ display: "block", width: "100%", height: "min(680px, 75svh)", minHeight: isQuickConnect || !productFamily ? 640 : 440, border: 0, borderRadius: 12 }} />;

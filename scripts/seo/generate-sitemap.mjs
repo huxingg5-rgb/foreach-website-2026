@@ -168,6 +168,11 @@ function isRedirectedTubingSelectionRoute(route) {
   return /^\/(?:en\/)?products\/tubing\/selection\/(?:pvc|tpu|fep|ptfe|peek|pfa)-tubing\/$/.test(route);
 }
 
+function isFittingCatalogueChildRoute(route) {
+  // The fittings catalogue rollout submits the overview and reviewed type landing pages.
+  return /^\/(?:[a-z]{2}\/)?products\/fittings\/(?:selection\/[^/]+\/[^/]+\/|quick-connect-fittings\/options\/[^/]+\/)/.test(route);
+}
+
 function extractAttributes(tag) {
   const attributes = {};
 
@@ -325,7 +330,8 @@ async function main() {
       isSearchRoute(route) ||
       isSystemRoute(route) ||
       isVerificationRoute(route) ||
-      isRedirectedTubingSelectionRoute(route)
+      isRedirectedTubingSelectionRoute(route) ||
+      isFittingCatalogueChildRoute(route)
     ) {
       if (route) {
         excludedRoutes.push(route);

@@ -1,0 +1,117 @@
+{
+  "barbed:BT:3通等径": [
+    "Les tés cannelés à diamètres identiques de la série BT ajoutent une dérivation perpendiculaire à un tronçon droit de tube souple. Ils conviennent aux circuits d’alimentation en réactifs et de rinçage des instruments.",
+    "Les trois orifices acceptent des tubes de même diamètre intérieur. Les dimensions disponibles sont 1,6, 2,4, 3,2, 4,0, 6,4, 9,5 et 12,7 mm. Selon la dimension, le corps est en PP naturel ou en PA blanc. La version de 12,7 mm est en PP naturel. Les profils cannelés C, F, D, V et X répondent à différentes duretés de tube et exigences de montage.",
+    "Emmanchez les tubes sur les trois embouts cannelés et prévoyez assez d’espace pour la courbure de la dérivation latérale. Pour remplacer un té comparable d’un fabricant international, vérifiez à chaque extrémité le diamètre intérieur du tube, le profil de l’embout et les dimensions de montage. Confirmez ensuite l’ajustement avec le tube prévu."
+  ],
+  "barbed:BT:3通异径": [
+    "Les tés cannelés réducteurs de la série BT raccordent une dérivation perpendiculaire à un tronçon droit. Selon la configuration, le changement de diamètre se fait sur la dérivation ou sur l’un des orifices du tronçon droit.",
+    "La dérivation accepte des tubes de 1,6, 2,4, 3,2 ou 6,4 mm de diamètre intérieur. L’option 9,5 mm est également disponible pour les orifices du tronçon droit. Selon la dimension, le corps est en PP naturel ou en PA blanc. Les profils d’embout vérifiés comprennent D et V. L’ajustement dépend de la dureté du tube à chaque orifice.",
+    "Avant le montage, repérez la dérivation et les deux orifices du tronçon droit sur le plan du raccord. Pour remplacer un raccord comparable d’un fabricant international, vérifiez les dimensions et le profil à chaque orifice et confirmez l’ajustement avec le tube prévu."
+  ],
+  "barbed:BL:2通等径": [
+    "Les coudes cannelés à diamètres identiques de la série BL dévient de 90° une ligne en tube souple. Ils conviennent au passage dans les angles d’un boîtier ou le long des bords d’un panneau.",
+    "Les deux orifices acceptent des tubes de même diamètre intérieur. Les dimensions disponibles sont 1,6, 2,4, 3,2, 4,0, 6,4, 9,5 et 12,7 mm. Selon la dimension, le corps est en PP naturel ou en PA blanc. La version de 12,7 mm est en PP naturel. Les profils cannelés F, D et V offrent plusieurs solutions selon la dureté du tube et les exigences de montage.",
+    "Vérifiez l’orientation des deux tronçons de tube et prévoyez le dégagement nécessaire à l’emmanchement. Pour remplacer un coude comparable d’un fabricant international, vérifiez le diamètre intérieur du tube, le profil des embouts cannelés et les dimensions hors tout avant de contrôler l’ajustement."
+  ],
+  "barbed:BL:2通异径": [
+    "Les coudes cannelés réducteurs de la série BL relient des tubes de diamètres intérieurs différents tout en déviant la ligne de 90°. Ils conviennent lorsqu’un changement de diamètre est nécessaire dans un angle.",
+    "Les couples de diamètres intérieurs sont 1,6 × 2,4, 1,6 × 3,2 et 2,4 × 3,2 mm. Les deux extrémités sont munies d’embouts cannelés de profil D. Selon la dimension, le corps est en PP naturel ou en PA blanc. Contrôlez l’ajustement en tenant compte de la dureté et de l’épaisseur de paroi des deux tubes.",
+    "Après le montage, vérifiez que les tubes ne sont ni pliés ni soumis à une traction latérale près du coude. Pour remplacer un raccord comparable d’un fabricant international, vérifiez les dimensions des deux extrémités, le profil des embouts et l’orientation des tubes. Confirmez ensuite l’ajustement avec le tube prévu."
+  ],
+  "barbed:BY:3通等径": [
+    "Les raccords cannelés en Y à diamètres identiques de la série BY comportent un orifice commun et deux branches inclinées. Ils permettent de diviser une ligne d’alimentation en deux ou de réunir deux lignes de retour.",
+    "Les trois orifices acceptent des tubes de même diamètre intérieur. Les dimensions disponibles sont 1,6, 2,4, 3,2, 4,0, 4,8, 6,4, 9,5 et 12,7 mm. Selon la dimension, le corps est en PP naturel ou en PA blanc. La version de 12,7 mm est en PP naturel. Les profils cannelés F, D, V et X répondent à différentes duretés de tube et exigences de montage.",
+    "Faites suivre aux tubes des dérivations l’orientation des sorties inclinées et prévoyez un dégagement suffisant pour leur courbure. Pour remplacer un raccord en Y comparable d’un fabricant international, vérifiez les dimensions des trois extrémités, le profil des embouts et la disposition des branches avant de contrôler l’ajustement."
+  ],
+  "barbed:BY:3通异径": [
+    "Les raccords cannelés en Y réducteurs de la série BY relient une ligne commune de plus grand diamètre à deux branches de même diamètre, plus petit. Ils permettent de diviser ou de réunir les flux.",
+    "Les orifices communs pour tubes de 2,4 ou 3,2 mm de diamètre intérieur s’associent à deux branches de 1,6 mm. L’orifice commun pour 6,4 mm s’associe à deux branches de 3,2 mm. Les trois extrémités sont munies d’embouts cannelés de profil D. Selon la dimension, le corps est en PP naturel ou en PA blanc. Vérifiez la dureté du tube et l’ajustement à l’orifice commun et sur les deux branches.",
+    "Repérez l’orifice commun avant d’emmancher les tubes des deux branches. Pour remplacer un raccord en Y comparable d’un fabricant international, vérifiez les dimensions et le profil des trois extrémités et confirmez l’ajustement avec le tube prévu."
+  ],
+  "barbed:BA:2通等径": [
+    "Les unions droites cannelées à diamètres identiques de la série BA relient deux tronçons de tube souple en ligne. Elles permettent de prolonger une ligne ou de remplacer une section d’un circuit de fluide d’instrument.",
+    "Les deux extrémités acceptent des tubes de même diamètre intérieur. Les dimensions disponibles sont 1,6, 2,4, 3,2, 4,0 et 6,4 mm. Selon la dimension, le corps est en PP naturel ou en PA blanc. Les profils cannelés C, F et D permettent d’adapter le choix à la dureté du tube et aux exigences de montage.",
+    "Emmanchez les deux extrémités de tube coupées d’équerre et vérifiez qu’aucun des tronçons n’exerce de traction sur l’union. Le raccord peut remplacer une union comparable d’un fabricant international si les dimensions de raccordement et le profil cannelé correspondent et si l’ajustement a été vérifié."
+  ],
+  "barbed:BA:2通异径": [
+    "Les unions droites cannelées réductrices de la série BA relient deux tubes de diamètres intérieurs différents. Elles conviennent aux circuits qui nécessitent un changement de diamètre sans dévier la ligne.",
+    "La petite extrémité accepte des tubes de 1,6, 2,4, 3,2 ou 6,4 mm de diamètre intérieur. La grande extrémité est disponible dans certaines dimensions comprises entre 2,4 et 12,7 mm. Selon la dimension, le corps est en PP naturel ou en PA blanc. La combinaison 1,6 × 2,4 mm est également disponible en PVDF naturel. Les profils cannelés C, F, D, V et X répondent à différentes duretés de tube et exigences de montage.",
+    "Emmanchez chaque tube sur l’embout cannelé correspondant. Pour remplacer une union réductrice comparable d’un fabricant international, vérifiez aux deux extrémités le diamètre intérieur du tube, le profil de l’embout et les dimensions de montage. Confirmez ensuite l’ajustement."
+  ],
+  "barbed:BBL:单端堵头": [
+    "Les bouchons cannelés de la série BBL obturent l’extrémité d’une ligne en tube souple de réserve ou temporairement inutilisée.",
+    "Le bouchon comporte un seul embout cannelé de profil D et accepte des tubes de 1,6, 2,4 ou 3,2 mm de diamètre intérieur. Selon la dimension, le corps est en PP naturel ou en PA blanc. Contrôlez l’ajustement en tenant compte de la dureté et de l’épaisseur de paroi du tube.",
+    "Emmanchez le bouchon dans une extrémité de tube coupée d’équerre. Pour remplacer un bouchon comparable d’un fabricant international, vérifiez les dimensions de l’extrémité et le profil de l’embout. Contrôlez ensuite l’étanchéité et la tenue du bouchon dans les conditions de service prévues."
+  ],
+  "thread-to-barbed:thread-seal": [
+    "Les raccords droits SA à filetage mâle et embout cannelé relient un orifice à filetage femelle d’une pompe, d’une vanne ou d’un collecteur à un tube souple. Côté appareil, l’étanchéité se fait au niveau du filetage. Le tube s’emmanche sur l’embout cannelé.",
+    "Les versions 1/4-28 UNF acceptent des tubes de 1,6, 2,4, 3,2, 4,0 ou 4,8 mm de diamètre intérieur. Les versions 10-32 UNF acceptent des tubes de 3,2 mm et celles à filetage conique X32 des tubes de 2,4 ou 3,2 mm. Le filetage X32 porte la désignation 3,4 dans le catalogue. Selon le modèle, le corps est en PP naturel ou en PA blanc et l’embout cannelé présente un profil F ou D.",
+    "Vérifiez d’abord le plan de l’orifice de l’appareil. Utilisez ensuite du ruban PTFE pour filetage ou un produit d’étanchéité compatible, selon les indications du modèle. Emmanchez le tube au-delà du sommet de la cannelure et vérifiez l’étanchéité aux deux extrémités dans les conditions de service prévues."
+  ],
+  "thread-to-barbed:bottom-seal": [
+    "Les raccords SB standard et SBS à corps court relient directement un orifice fileté à fond plat à un tube souple. Le serrage plaque la face du raccord contre le fond de l’orifice. Si le dégagement axial est limité, vérifiez les dimensions du SBS à corps court.",
+    "Les versions SB M5×0,8 sont disponibles en PP naturel ou en PA blanc pour des tubes de 1,6, 2,4, 3,2 ou 4,0 mm de diamètre intérieur. Les versions SB en POM noir acceptent des tubes de 2,4 ou 4,0 mm avec un filetage M6×1, et de 1,6 ou 4,0 mm avec un filetage 1/4-28 UNF. Les raccords SBS ont un filetage M6×1 et un embout cannelé de profil D pour des tubes de 2,4 ou 3,2 mm de diamètre intérieur. Leur corps est en PP naturel ou en PA blanc.",
+    "Reportez-vous au plan pour vérifier le fond de l’orifice, la profondeur du filetage et la longueur de pénétration du raccord, afin que les portées d’étanchéité se rencontrent à la bonne profondeur. Maintenez les deux portées propres et vérifiez que le tube est complètement emmanché lors du montage."
+  ],
+  "thread-to-barbed:elbow": [
+    "Les coudes SAL à 90° à filetage mâle et embout cannelé orientent le tube souple sur le côté d’un orifice fileté de l’appareil. Côté appareil, l’étanchéité se fait au niveau du filetage.",
+    "Les versions à filetage mâle 10-32 UNF et 1/4-28 UNF acceptent des tubes de 1,6 ou 3,2 mm de diamètre intérieur. Elles comportent des embouts cannelés de profil D et un corps en PP naturel ou en PA blanc.",
+    "Vérifiez la hauteur nécessaire, le dégagement latéral et l’espace pour la courbure du tube. Respectez la procédure d’étanchéité du filetage du raccord sélectionné et confirmez l’orientation du tube après serrage."
+  ],
+  "thread-to-barbed:swivel": [
+    "Les raccords orientables SBR à filetage mâle et embout cannelé relient directement un orifice fileté à un tube souple. Une pièce extérieure filetée indépendante permet d’orienter le tube au montage. Côté appareil, l’étanchéité se fait contre le fond plat de l’orifice.",
+    "Les raccords ont un filetage mâle 1/4-28 UNF et un corps en PP naturel. Les embouts cannelés acceptent des tubes de 1,6, 2,4 ou 3,2 mm de diamètre intérieur.",
+    "Contrôlez le fond de l’orifice et la profondeur du filetage, puis prévoyez assez de place pour tourner la pièce extérieure. Après serrage, vérifiez l’étanchéité sur la portée et la position du tube."
+  ],
+  "thread-to-barbed:female-thread": [
+    "Les raccords SC à filetage femelle et embout cannelé relient une pièce à filetage mâle compatible à un tube souple. Ils servent couramment à raccorder un connecteur de tube rigide à une ligne en tube souple.",
+    "Les versions à filetage femelle 1/4-28 UNF sont munies d’embouts cannelés de profil D pour des tubes de 1,6, 2,4 ou 3,2 mm de diamètre intérieur. Les versions à filetage femelle M6×1 acceptent des tubes de 1,6 ou 3,2 mm de diamètre intérieur. Tous les corps sont en PP naturel.",
+    "Vérifiez le filetage, la portée d’étanchéité et les éléments d’étanchéité de la pièce à raccorder. Montez l’assemblage fileté conformément aux indications de cette pièce, puis emmanchez le tube souple sur l’embout cannelé."
+  ],
+  "female-thread:straight": [
+    "Les unions droites à filetage femelle de la série U raccordent deux circuits de fluide en ligne. Elles conviennent aux raccordements droits dans les instruments d’analyse et les équipements d’automatisation de laboratoire.",
+    "Le diamètre de passage interne est de 2,0 mm. Les versions à filetage femelle M6×1 aux deux orifices sont disponibles en PP naturel ou en POM noir. La version à filetage femelle 1/4-28 UNF aux deux orifices est en PP naturel.",
+    "Avant la pose, vérifiez les filetages correspondants, la profondeur de vissage et les portées d’étanchéité. Maintenez le corps de l’union et prévoyez assez de place pour serrer les raccords aux deux extrémités."
+  ],
+  "female-thread:square": [
+    "Les unions à corps carré et filetage femelle de la série US raccordent en ligne deux circuits de fluide d’un instrument. Le même corps existe avec différents diamètres de passage pour s’adapter à plusieurs configurations d’écoulement.",
+    "Les deux orifices ont un filetage femelle M6×1. Les diamètres de passage internes sont de 0,5, 1,0 et 1,5 mm. Chaque diamètre de passage est disponible en PP naturel ou en POM noir.",
+    "Choisissez le diamètre de passage en fonction du diamètre intérieur du tube et du débit requis. Avant le montage, contrôlez le dégagement autour du corps carré et vérifiez la portée d’étanchéité ainsi que l’accès pour serrer chaque raccord associé."
+  ],
+  "female-thread:tee": [
+    "Les tés à filetage femelle de la série UT comportent deux orifices en ligne et une dérivation latérale. Ils permettent d’ajouter une dérivation à une ligne principale droite ou de réunir deux flux de fluide.",
+    "Les trois orifices de fluide ont un filetage femelle 1/4-28 UNF. Le diamètre de passage interne est de 1,5 ou 2,0 mm. Ces deux dimensions existent en PP naturel ou en PPS noir.",
+    "Vérifiez sur le plan le diamètre et l’entraxe des deux trous de fixation. Laissez assez de place pour serrer les trois raccords associés et contrôlez la portée d’étanchéité de chaque orifice."
+  ],
+  "female-thread:y": [
+    "Les raccords en Y à filetage femelle de la série UY comportent un orifice commun et deux branches inclinées. Ils permettent de diviser une ligne d’alimentation en deux ou de réunir deux lignes de retour.",
+    "Les trois orifices de fluide ont un filetage femelle 1/4-28 UNF. Les diamètres de passage internes sont de 1,0, 1,5 et 2,0 mm. Le corps est en PP naturel.",
+    "Orientez les deux branches selon les orifices inclinés et prévoyez le dégagement nécessaire au serrage de chaque raccord associé. Vérifiez sur le plan l’emplacement et les dimensions des deux trous de fixation avant de fixer le corps."
+  ],
+  "female-thread:bulkhead": [
+    "Les unions passe-cloison à filetage femelle de la série PMU raccordent les circuits de fluide de part et d’autre du panneau d’un instrument. Le filetage extérieur de montage et l’écrou correspondant fixent le corps au panneau.",
+    "Les deux orifices de fluide ont un filetage femelle 1/4-28 UNF. Le diamètre de passage interne est de 2,0 mm et le corps est en PP naturel. Le filetage de montage M12×1,5 convient aux panneaux d’une épaisseur maximale de 12,5 mm.",
+    "Vérifiez la découpe et l’épaisseur du panneau sur le plan. Fixez le corps à l’aide de l’écrou correspondant avant de raccorder les deux lignes de fluide. Vérifiez le filetage et la portée d’étanchéité de chaque orifice de fluide."
+  ],
+  "accessory:pmb": [
+    "Les unions passe-cloison à embouts cannelés PMB relient deux tubes en ligne à travers le panneau d’un instrument. L’épaulement du corps et l’écrou correspondant serrent la paroi du boîtier ou de la cloison. Le filetage central sert à fixer le raccord au panneau.",
+    "Les versions répertoriées ont un filetage de montage 1/4-28 UNF et des embouts cannelés de profil D aux deux extrémités. Choisissez le même diamètre intérieur de tube de chaque côté, 1,6, 2,4 ou 3,2 mm, avec un corps en PP naturel ou en PA blanc et l’écrou PMBSN-U28 correspondant.",
+    "Reportez-vous au plan de montage pour confirmer un trou de fixation de 6,5 à 7,5 mm et une épaisseur de panneau maximale de 3,5 mm. Fixez le corps avant d’emmancher les tubes. Laissez de la place pour manœuvrer l’écrou et pour la courbure des tubes, puis vérifiez l’étanchéité des raccordements dans les conditions de service."
+  ],
+  "accessory:inline-filter": [
+    "Les filtres en ligne F-PE retiennent les particules dans les circuits de fluide des instruments avant qu’elles n’atteignent les pompes, les vannes ou les passages étroits en aval. Choisissez la plage de filtration selon la taille de particule tolérée par les composants en aval.",
+    "Les versions répertoriées utilisent un média filtrant en PEHD (HDPE) et un boîtier en PP naturel. Les deux embouts cannelés acceptent des tubes de 3,2 mm de diamètre intérieur. Les plages de filtration disponibles sont de 40–60 μm et de 80–100 μm.",
+    "Lors du raccordement des tubes, suivez le plan du modèle et les repères de sens d’écoulement. Prévoyez assez d’espace pour remplacer le filtre. Mesurez la perte de charge initiale avec le fluide prévu au débit cible, puis fixez les critères d’entretien ou de remplacement selon la charge particulaire."
+  ],
+  "accessory:diaphragm-check-valve": [
+    "Le clapet anti-retour à membrane CV-BE limite le refoulement de liquide dans les circuits de fluide des instruments. La pression différentielle dans le sens de passage ouvre la membrane, tandis que la pression différentielle en sens inverse la ramène sur son siège.",
+    "Le modèle répertorié CV-BE-32-PP-N comporte un corps en PP naturel et une membrane en EPDM. Les deux embouts cannelés acceptent des tubes de 3,2 mm de diamètre intérieur. Vérifiez la compatibilité des matériaux du corps et de la membrane avec les fluides de service et de nettoyage.",
+    "Montez le clapet en orientant la flèche du corps dans le sens d’écoulement prévu. Vérifiez la pression d’ouverture, la perte de charge au débit cible, l’étanchéité en sens inverse et les deux raccordements de tube dans les conditions réelles de service."
+  ],
+  "accessory:ef-ag3-b": [
+    "Le module EF-AG3-B assure le dégazage sous vide en ligne des circuits d’alimentation en encre des imprimantes industrielles à jet d’encre. L’encre s’écoule à l’extérieur des fibres creuses en PMP et le gaz dissous traverse leur paroi avant d’être évacué par un orifice de vide séparé.",
+    "Le module comporte deux orifices de liquide et un orifice de vide, tous à filetage femelle 1/8 NPT. La plage de température de fonctionnement du liquide et de l’environnement est de 5–45 °C. La pression relative maximale côté liquide est de 200 kPa.",
+    "Raccordez les lignes de liquide et de vide selon les repères des orifices. Évaluez la pression côté vide en valeur absolue. Pour les liquides aqueux, maintenez la pression absolue côté vide au moins au niveau de la pression de vapeur saturante du liquide à la température de service. Vérifiez la compatibilité des matériaux avec l’encre et le fluide de nettoyage prévus, puis contrôlez l’efficacité du dégazage et la perte de charge côté liquide au débit cible."
+  ]
+}

@@ -1,9 +1,11 @@
 import { isVideoGuideLocaleAvailable, getVideoGuideDetailLocales } from "@/data/resources/installation-guide/video-guide-route-availability";
 import { localizeValvelessPumpCategoryPath } from "@/data/products/selection/valveless-pump-routes";
 import { getTubingLanguagePath } from "@/data/products/selection/tubing-selection-routes";
+import { FITTINGS_PATH, FITTING_SELECTION_PATH, getFittingCatalogueTypeFromPath, getFittingTypeSelectionHref, isFittingTypeSelectionId, normalizeFittingSelectionPath } from "@/data/products/selection/fitting-selection-paths";
+import { isFittingCategoryDetailPath } from "@/lib/i18n/fitting-category-detail-paths";
 import { getTechnicalArticleLanguagePath } from "@/data/resources/technical-articles/technical-article-availability";
 import type { LocaleCode } from "@/lib/i18n";
-import { getDraftHrefForEnglish, getDraftLocaleFromPath, getEnglishDraftSourcePath, isDraftLocale, isLocalizedGermanDraftPath, type DraftLocale } from "@/lib/i18n/draft-languages";
+import { getDraftHrefForEnglish, getDraftLocaleFromPath, getEnglishDraftSourcePath, isDraftLocale, isLocalizedGermanDraftPath, isLocalizedHindiDraftPath, isLocalizedItalianDraftPath, type DraftLocale } from "@/lib/i18n/draft-languages";
 import inkjetRoutes from "@/data/applications/industrial-inkjet-routes.json";
 
 const LOCALE_PATH_PREFIXES = ["en", "es", "fr", "ko", "ru"] as const;
@@ -162,9 +164,40 @@ export function getLanguageHref(
   suffix = "",
   fittingPathPattern?: string,
 ): string {
-  pathname = getEnglishDraftSourcePath(pathname);
+  pathname = normalizeFittingSelectionPath(getEnglishDraftSourcePath(pathname));
+  if (stripLocalePrefixFromPath(pathname).replace(/\/?$/, "/") === FITTING_SELECTION_PATH) {
+    const source = new URL(pathname + suffix, "https://www.foreachtek.com");
+    const typeId = source.searchParams.get("productType");
+    if (isFittingTypeSelectionId(typeId)) {
+      source.searchParams.delete("productType");
+      pathname = getFittingTypeSelectionHref(typeId);
+      suffix = source.search + source.hash;
+    }
+  }
+
+  const fittingSource = stripLocalePrefixFromPath(pathname).replace(/\/?$/, "/");
+  const fittingGroup = fittingSource.match(/^\/products\/fittings\/selection\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?(?:\/[a-z0-9-]+)?\/$/)
+    ?? fittingSource.match(/^\/products\/fittings\/([a-z0-9-]+)\/options(?:\/([a-z0-9-]+))?\/$/);
+  const typeId = fittingGroup?.[1];
+  const hasEnglishFittingGroup = fittingGroup && !["washers", "male", "female", "male-cores", "accessories", "q20", "q40", "q60"].includes(fittingGroup[2]);
+  const fittingSelectionBase = !fittingGroup || getFittingCatalogueTypeFromPath(fittingSource) || locale === "zh-CN"
+    || isFittingCategoryDetailPath(fittingSource) || (locale === "en" && hasEnglishFittingGroup) ? undefined
+    : isFittingTypeSelectionId(typeId) ? getFittingTypeSelectionHref(typeId) : undefined;
+
   if (isDraftLocale(locale)) {
-    const englishHref = getLanguageHref(pathname, "en", suffix);
+    const draftSuffix = fittingSelectionBase ? new URL(pathname + suffix, "https://www.foreachtek.com").search : suffix;
+    if (process.env.NODE_ENV !== "development" && (fittingSource === FITTING_SELECTION_PATH || isFittingTypeSelectionId(typeId))) {
+      const search = new URL(pathname + suffix, "https://www.foreachtek.com").search;
+      const modelPath = !typeId || typeId === "degassing-modules" ? FITTINGS_PATH : FITTINGS_PATH + typeId + "/";
+      const modelUrl = new URL("/" + locale + modelPath + search, "https://www.foreachtek.com");
+      if (typeId === "degassing-modules") modelUrl.searchParams.set("productType", typeId);
+      const isLocalized = locale === "de"
+        ? isLocalizedGermanDraftPath(modelUrl.pathname, fittingPathPattern)
+        : locale === "it" ? isLocalizedItalianDraftPath(modelUrl.pathname) : isLocalizedHindiDraftPath(modelUrl.pathname);
+      return isLocalized ? modelUrl.pathname + modelUrl.search : getLanguageHref(fittingSelectionBase ?? pathname, "en", draftSuffix);
+    }
+
+    const englishHref = getLanguageHref(fittingSelectionBase ?? pathname, "en", draftSuffix);
     return locale === "de"
       ? getGermanLanguageHref(englishHref, fittingPathPattern)
       : getDraftHrefForEnglish(englishHref, locale);
@@ -195,7 +228,7 @@ export function getLanguageHref(
     (locale !== "en" && /^\/en\/resources\/installation-guide\/sv10-solenoid-valve-overview\/?$/.test(normalizedSource));
   const sourcePath = useDomainHub ? `/en/applications/${domain}/`
     : useInstallationGuideHub ? "/resources/installation-guide/"
-    : chinesePaginationBase ?? pathname;
+    : fittingSelectionBase ?? chinesePaginationBase ?? pathname;
   const localizedPath = buildLocalizedPathname(sourcePath, locale);
   const target = new URL(localizedPath, "https://www.foreachtek.com");
   if (useVideoPlayer && videoGuideSlug && locale !== "zh-CN") target.searchParams.set("guide", videoGuideSlug);
@@ -213,6 +246,6 @@ export function getLanguageHref(
   }
   // Section IDs from a deep document do not identify sections in its hub fallback.
   const useIvdHub = locale === "zh-CN" && /^\/(?:en|es|fr|ko|ru)\/applications\/ivd(?:\/|$)/.test(pathname);
-  const hash = useDomainHub || useIvdHub || useInstallationGuideHub ? "" : target.hash || url.hash;
+  const hash = useDomainHub || useIvdHub || useInstallationGuideHub || fittingSelectionBase ? "" : target.hash || url.hash;
   return target.pathname + target.search + hash;
 }

@@ -2967,3 +2967,10 @@
     font-size: clamp(12px, 3.5vw, 20px);
   }
 }
+
+.seriesOptionsNote {
+  margin: 12px 0 0;
+  color: #52637a;
+  font-size: 14px;
+  line-height: 1.5;
+}

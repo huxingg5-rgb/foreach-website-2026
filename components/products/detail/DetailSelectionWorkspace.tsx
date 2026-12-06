@@ -25,12 +25,13 @@ type Props = {
   onAdd: (id: string) => void; isAdded: (id: string) => boolean;
   onDrawing?: (id: string) => void; drawingLabel?: string;
   fixed?: boolean; helperText?: string;
+  activeConfigurationId?: string | null;
   defaultSelection?: { label: string; configuration: CadRequestConfiguration; added: boolean; onToggle: () => void; cancelLabel: string; touchHelperText?: string };
 };
 
 /** Shared outer presentation; each product retains its own selection and cart rules. */
 export default function DetailSelectionWorkspace({ locale, title, configurations, onSelect, onNew, newLabel,
-  onEdit, onDelete, onAdd, isAdded, onDrawing, drawingLabel, fixed = false, helperText, defaultSelection }: Props) {
+  onEdit, onDelete, onAdd, isAdded, onDrawing, drawingLabel, fixed = false, helperText, activeConfigurationId, defaultSelection }: Props) {
   const copy = getSelectionWorkspaceCopy(locale), panelId = useId();
   const root = useRef<HTMLElement>(null);
   const defaultPointer = useRef<string | null>(null);
@@ -91,7 +92,8 @@ export default function DetailSelectionWorkspace({ locale, title, configurations
         {defaultSelection.label}
       </ConfiguratorButton> : null}
       {configurations.map((item, index) => <ConfiguratorButton key={item.id}
-        variant={expanded?.id === item.id ? "primary" : "secondary"}
+        variant={(activeConfigurationId === undefined ? expanded?.id : activeConfigurationId) === item.id ? "primary" : "secondary"}
+        aria-pressed={activeConfigurationId === undefined ? undefined : activeConfigurationId === item.id}
         aria-expanded={expanded?.id === item.id} aria-controls={panelId}
         onPointerEnter={event => { if (event.pointerType === "mouse" && !pinnedId) setPreviewId(item.id); }}
         onClick={() => { setPinnedId(pinnedId === item.id ? null : item.id); setPreviewId(null); setDeletingId(null); onSelect(item.id); }}>

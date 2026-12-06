@@ -10,3 +10,8 @@ export const assemblyRingSpecifications = [
   { model:"HSF6-U28-32-PS-B", code:"809815", thread:"1/4-28 UNF", material:"PPS", color:"黑色", outerDiameters:[2,2.5,3,3.2], cadKey:"HSF6-U28-32", drawingFile:"443-02-00498-C.pdf" },
 ];
 export const assemblyRingDrawingRoot = "/downloads/products/tubing-assemblies/ring-fittings/";
+
+export const miniatureRingFittingModel = "HFL6-U40-16-PK-N";
+export const miniatureRingFittingCode = "809841";
+export const miniatureRingFittingCadSlug = "retaining-ring-hfl6-u40-16-pk-n";
+export const miniatureRingKitCode = "809653";

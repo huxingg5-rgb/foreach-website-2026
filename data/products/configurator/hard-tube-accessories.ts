@@ -1,3 +1,4 @@
+import { normalizeFittingSelectionPath } from "../selection/fitting-selection-paths";
 import products from "./hard-tube-accessory-products.generated.json";
 import { HARD_TUBE_ACCESSORY_LOCALES, getHardTubeAccessoryCopy, getHardTubeColorLabel, getHardTubeMaterialLabel, type HardTubeAccessoryLocale } from "./hard-tube-accessories.intl";
 
@@ -122,7 +123,7 @@ export function hardTubeProductCodeText(item: { productCode: string; foreachMode
 }
 
 export function normalizeHardTubeDetailHref(href = "") {
-  return href.replace(/^\/(en|es|fr|ko|ru)(?=\/products\/fittings\/hard-tube-fittings\/)/, "");
+  return normalizeFittingSelectionPath(href).replace(/^\/(en|es|fr|ko|ru|it)(?=\/products\/fittings\/(?:selection\/)?hard-tube-fittings\/)/, "");
 }
 
 // Allow only an exact catalog accessory, paired with a compatible localized

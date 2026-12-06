@@ -320,3 +320,16 @@ export function fittingText(text: string, localeValue: string): string {
 }
 
 export const fittingUiRows = rows;
+
+export function formatFittingSpecificationValues(values: readonly string[], locale: string): string {
+  const language = fittingLocale(locale);
+  const separator = language === "zh" ? "、" : ", ";
+  if (!values.length || !values.every(value => /^\d+(?:\.\d+)? mm$/.test(value))) {
+    return values.join(separator);
+  }
+
+  const usesDecimalComma = language === "es" || language === "fr" || language === "ru";
+  const numbers = values.map(value => value.slice(0, -3));
+  const formatted = usesDecimalComma ? numbers.map(value => value.replace(".", ",")) : numbers;
+  return formatted.join(usesDecimalComma ? " · " : separator) + " mm";
+}

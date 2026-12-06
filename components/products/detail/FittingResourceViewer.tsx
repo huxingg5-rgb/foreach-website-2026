@@ -19,6 +19,7 @@ export type FittingDrawing = {
   label: string;
   model: string;
   url: string | null | undefined;
+  note?: string;
 };
 
 export type FittingModelSource =
@@ -38,7 +39,7 @@ function drawingPreviewHref(url: string) {
 }
 
 /** One activation lifecycle for every fitting detail, regardless of CAD renderer. */
-export default function FittingResourceViewer({ locale = "zh", drawings, modelSource, active, preview = false, drawingOnly = false, productLayout = false, productSelection, controls, drawingPreview, drawingUnavailableMessage, analyticsProductId }: {
+export default function FittingResourceViewer({ locale = "zh", drawings, modelSource, active, preview = false, drawingOnly = false, productLayout = false, productSelection, controls, drawingPreview, drawingUnavailableMessage, modelUnavailableMessage, analyticsProductId }: {
   locale?: string;
   drawings: FittingDrawing[];
   modelSource: FittingModelSource;
@@ -50,6 +51,7 @@ export default function FittingResourceViewer({ locale = "zh", drawings, modelSo
   controls?: ReactNode;
   drawingPreview?: ReactNode;
   drawingUnavailableMessage?: string;
+  modelUnavailableMessage?: string;
   analyticsProductId?: string;
 }) {
   const id = useId();
@@ -216,6 +218,7 @@ export default function FittingResourceViewer({ locale = "zh", drawings, modelSo
             value={drawing?.role || ""} onChange={event => setDrawingRole(event.target.value)}>
             {drawings.map(item => <option key={item.role} value={item.role}>{item.label} · {item.model}</option>)}
           </select>}
+          {drawing?.note && <p className={styles.drawingNote}>{drawing.note}</p>}
           {drawing?.url ? drawingPreview ?? <PdfDrawingPreview
             productDrawing pdfPreviewUrl={drawingPreviewHref(drawing.url)} documentTitle={drawing.model} autoOpen deferDesktopUntilOpen
             showPreviewDescription={false} text={{ title: fittingText("2D 图纸", locale), loadingLabel: fittingText("2D 图纸加载中", locale), previewButton: fittingText("点击预览图纸",locale), description: "", errorLabel: fittingText("图纸加载失败，请刷新页面后重试",locale), pageLabel: fittingText("页",locale), retryLabel: fittingText("重新加载",locale) }}
@@ -240,9 +243,9 @@ export default function FittingResourceViewer({ locale = "zh", drawings, modelSo
                     <ProductResourceSelector selection={viewerSelection!} className={styles.specSelector} />
                     <div className={styles.drawingModel}><span>{copy.model}</span><strong>{drawing?.model}</strong></div>
                   </aside>
-                  <div className={styles.empty} role="status">当前型号暂无公开 3D 模型，请以对应图纸核对结构与尺寸。</div>
+                  <div className={styles.empty} role="status">{modelUnavailableMessage || "当前型号暂无公开 3D 模型，请以对应图纸核对结构与尺寸。"}</div>
                 </div>
-              : <div className={styles.empty} role="status">当前型号暂无公开 3D 模型，请以对应图纸核对结构与尺寸。</div>)}
+              : <div className={styles.empty} role="status">{modelUnavailableMessage || "当前型号暂无公开 3D 模型，请以对应图纸核对结构与尺寸。"}</div>)}
       </div>}
     </div>
   </section>, locale);

@@ -1,5 +1,18 @@
 import { withPublishedTranslationMetadata } from "@/lib/seo/published-translation-metadata";
 import { getFittingSelectionMetadata } from "@/lib/seo/fitting-selection-metadata";
+import { getFittingCatalogueIndexMetadata } from "@/lib/seo/fitting-catalogue-metadata";
+import { englishFittingCatalogueSegments, getEnglishFittingCataloguePage } from "@/data/products/selection/fitting-catalogue.en";
+import { getLocalizedFittingCategoryDetail } from "@/data/products/selection/fitting-category-detail-copy";
+import { fittingCategoryDetailDraftLocales, fittingCategoryDetailPublicLocales, fittingCategoryDetailSegments } from "@/lib/i18n/fitting-category-detail-paths";
+import EnglishFittingCataloguePage from "@/components/products/selection/EnglishFittingCataloguePage";
+import LocalizedFittingCataloguePage, {
+  getLocalizedFittingCatalogueBreadcrumbs,
+  getLocalizedFittingCatalogueIntro,
+  localizedFittingCatalogueSegments,
+} from "@/components/products/selection/LocalizedFittingCataloguePage";
+import { degassingModuleZh } from "@/data/products/detail/degassing-module.zh";
+import { isDegassingModuleLocale } from "@/data/products/detail/degassing-module-locales";
+import { FITTING_SELECTION_PATH, getFittingCatalogueTypeFromPath, getFittingTypeSelectionHref } from "@/data/products/selection/fitting-selection-paths";
 import { getFittingDetailMetadata } from "@/lib/seo/fitting-detail-metadata";
 import { getProbeControlDetailMetadata } from "@/lib/seo/probe-control-detail-metadata";
 import { getFittingMainImageAlt } from "@/data/products/detail/fitting-image-description";
@@ -46,7 +59,7 @@ import { getGermanDiaphragmPumpSelectionCopy } from "@/data/products/selection/d
 import { getGermanProductCategoryContent } from "@/components/products/selection/product-selection-content.de";
 import { getGermanProductDetailContent, getGermanProductDetailMetadata, type GermanProductDetailContent } from "@/data/products/detail/product-detail-content.de";
 import { germanFittingDraftFamilies, germanFittingDraftPathPattern } from "@/data/products/detail/german-fitting-draft-routes";
-import { isLocalizedHindiDraftPath, isLocalizedItalianDraftPath, germanControlProductDraftPaths, germanProbeDetailDraftPaths, germanHpValveDraftPath, germanDiaphragmPumpDraftPaths, germanPistonPumpDraftPaths, germanValvelessPumpDraftPaths, germanSyringePumpDraftPaths, germanPipettingPumpDraftPaths, germanLocalizedProductSelectionPaths, languageDraftsEnabled } from "@/lib/i18n/draft-languages";
+import { isLocalizedGermanDraftPath, isLocalizedHindiDraftPath, isLocalizedItalianDraftPath, germanControlProductDraftPaths, germanProbeDetailDraftPaths, germanHpValveDraftPath, germanDiaphragmPumpDraftPaths, germanPistonPumpDraftPaths, germanValvelessPumpDraftPaths, germanSyringePumpDraftPaths, germanPipettingPumpDraftPaths, germanLocalizedProductSelectionPaths, languageDraftsEnabled } from "@/lib/i18n/draft-languages";
 import { getItalianQuickConnectFittingContent, italianQuickConnectFittingSlugs } from "@/data/products/detail/quick-connect-detail.it";
 import { getItalianFemaleAdapterContent, italianFemaleAdapterSlugs } from "@/data/products/detail/female-adapter-detail.it";
 import { getItalianCompactFittingContent, italianCompactFittingSlugs } from "@/data/products/detail/compact-fitting-detail.it";
@@ -238,6 +251,16 @@ const ROUTE_TITLES: Record<string, string> = {
 export const dynamicParams = false;
 
 const INTERNATIONAL_PRODUCT_LOCALES: LocaleCode[] = ["en", "es", "fr", "ko", "ru"];
+const FITTING_CATEGORY_DETAIL_LOCALES = [
+  ...fittingCategoryDetailPublicLocales,
+  ...(process.env.NODE_ENV === "development" ? fittingCategoryDetailDraftLocales : []),
+];
+
+function getLocalizedFittingCatalogueRoute(locale: string, path: string) {
+  const typeId = getFittingCatalogueTypeFromPath(path);
+  const catalogueLocale = FITTING_CATEGORY_DETAIL_LOCALES.find(language => language === locale);
+  if (catalogueLocale && (path === FITTING_SELECTION_PATH || typeId)) return { locale: catalogueLocale, typeId };
+}
 
 const englishProbeControlSelectionRoutes = [
   ["control"],
@@ -254,7 +277,7 @@ function getProductRoutesForLocale(locale: LocaleCode | string) {
     )).map(model => ["pumps", "pipetting-pumps", model]),
     ...syringeSeriesSlugs.map(slug => ["pumps", "syringe-pumps", slug]),
     ...valvelessPumpSeries.map(({ slug }) => ["pumps", VALVELESS_PUMP_CATEGORY_SLUG_INTL, slug]),
-    ...(locale === "en" ? englishProbeControlSelectionRoutes : []),
+    ...(locale === "en" ? [...englishProbeControlSelectionRoutes, ...englishFittingCatalogueSegments] : []),
   ])
     .map(segments => segments[0] === "pumps" && segments[1] === VALVELESS_PUMP_LEGACY_CATEGORY_SLUG
       ? ["pumps", VALVELESS_PUMP_CATEGORY_SLUG_INTL, ...segments.slice(2)] : segments)
@@ -326,6 +349,8 @@ function isTubingSelectionRoute(segments: string[]) {
 
 export function generateStaticParams() {
   return [
+    ...FITTING_CATEGORY_DETAIL_LOCALES.flatMap(locale => [...localizedFittingCatalogueSegments, ...fittingCategoryDetailSegments]
+      .map(segments => ({ locale, segments }))),
     ...[...italianValvelessSelectionSegments, ...VALVELESS_PUMP_MODEL_SLUGS.map(slug => ["pumps", VALVELESS_PUMP_CATEGORY_SLUG_INTL, slug])]
       .filter(segments => isLocalizedHindiDraftPath("/hi/products/" + segments.join("/") + "/"))
       .map(segments => ({ locale: "hi", segments })),
@@ -691,6 +716,46 @@ async function getPageMetadata({
   params,
 }: ProductLocaleRoutePageProps): Promise<Metadata> {
   const { locale, segments } = await params;
+  const cataloguePath = `/products/${segments.join("/")}/`;
+  const catalogueRoute = getLocalizedFittingCatalogueRoute(locale, cataloguePath);
+  if (catalogueRoute) {
+    const intro = getLocalizedFittingCatalogueIntro(catalogueRoute.locale, catalogueRoute.typeId);
+    return {
+      title: { absolute: `${intro?.title ?? "FOREACH"} | FOREACH` },
+      description: intro?.paragraphs[0],
+      ...getFittingCatalogueIndexMetadata(catalogueRoute.locale, catalogueRoute.typeId),
+    };
+  }
+  const localizedFitting = getLocalizedFittingCategoryDetail(locale, segments);
+  if (localizedFitting) {
+    const path = `/products/${segments.join("/")}/`;
+    const isDraft = fittingCategoryDetailDraftLocales.some(draft => draft === locale);
+    return {
+      title: { absolute: `${localizedFitting.page.title} | FOREACH` },
+      description: localizedFitting.localizedIntroduction.paragraphs[0],
+      alternates: {
+        canonical: `/${locale}${path}`,
+        languages: {
+          "zh-CN": path, "en-US": `/en${path}`,
+          ...Object.fromEntries(fittingCategoryDetailPublicLocales.map(language => [language, `/${language}${path}`])),
+        },
+      },
+      ...(isDraft ? { robots: { index: false, follow: true } } : {}),
+    };
+  }
+  const fittingCatalogue = locale === "en" && segments[0] === "fittings" ? getEnglishFittingCataloguePage(segments) : undefined;
+  if (fittingCatalogue) {
+    const typeId = getFittingCatalogueTypeFromPath(cataloguePath);
+    const canonical = `/en${cataloguePath}`;
+    const indexMetadata = cataloguePath === FITTING_SELECTION_PATH || typeId
+      ? getFittingCatalogueIndexMetadata("en", typeId)
+      : { alternates: { canonical, languages: { "en-US": canonical, "zh-CN": cataloguePath } } };
+    return {
+      title: { absolute: `${fittingCatalogue.title}${fittingCatalogue.catalogue ? " by Type" : ""} | FOREACH` },
+      description: fittingCatalogue.paragraphs[0]?.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"),
+      ...indexMetadata,
+    };
+  }
   if (locale === "hi" && segments.join("/") === "valves/high-pressure-valves/hp") {
     return isLocalizedHindiDraftPath("/hi/products/valves/high-pressure-valves/hp/") ? getHpValveMetadata("hi") : {};
   }
@@ -1178,6 +1243,35 @@ export default async function ProductLocaleRoutePage({
 }: ProductLocaleRoutePageProps) {
   const { locale: requestedLocale, segments } = await params;
   const path = `/products/${segments.join("/")}/`;
+  const catalogueRoute = getLocalizedFittingCatalogueRoute(requestedLocale, path);
+  if (catalogueRoute) {
+    const { locale: catalogueLocale, typeId } = catalogueRoute;
+    const publicRoutes = new Set(getProductRoutesForLocale(catalogueLocale).map(route => `/products/${route.join("/")}/`));
+    const hasLocalizedHref = (href: string) => {
+      if (href === degassingModuleZh.href) return isDegassingModuleLocale(catalogueLocale);
+      if (catalogueLocale === "de") return isLocalizedGermanDraftPath("/de" + href, germanFittingDraftPathPattern);
+      if (catalogueLocale === "it") return isLocalizedItalianDraftPath("/it" + href);
+      if (catalogueLocale === "hi") return isLocalizedHindiDraftPath("/hi" + href);
+      return publicRoutes.has(href);
+    };
+    return <LocalizedFittingCataloguePage locale={catalogueLocale} typeId={typeId} hasLocalizedHref={hasLocalizedHref} />;
+  }
+  const localizedFitting = getLocalizedFittingCategoryDetail(requestedLocale, segments);
+  if (localizedFitting) {
+    const { locale } = localizedFitting.localizedIntroduction;
+    const typeId = localizedFitting.page.fittingDetail?.selection.luerPair ? "luer-fittings" : undefined;
+    const breadcrumbs = getLocalizedFittingCatalogueBreadcrumbs(locale, typeId);
+    const parentPath = typeId ? getFittingTypeSelectionHref(typeId) : FITTING_SELECTION_PATH;
+    const localizedBreadcrumbs = [
+      ...breadcrumbs.map((item, index) => index === breadcrumbs.length - 1 ? { ...item, href: `/${locale}${parentPath}` } : item),
+      { label: localizedFitting.page.title },
+    ];
+    return <EnglishFittingCataloguePage {...localizedFitting} path={path} localizedBreadcrumbs={localizedBreadcrumbs} />;
+  }
+  if (requestedLocale === "en" && segments[0] === "fittings") {
+    const fittingCatalogue = getEnglishFittingCataloguePage(segments);
+    if (fittingCatalogue) return <EnglishFittingCataloguePage page={fittingCatalogue} path={path} />;
+  }
   const isGermanDraft = requestedLocale === "de" && languageDraftsEnabled;
   const controlDetailSlug = getControlModuleDetailSlugFromSegments(segments);
   const germanControl = isGermanDraft ? getGermanControlDetail(controlDetailSlug) : undefined;

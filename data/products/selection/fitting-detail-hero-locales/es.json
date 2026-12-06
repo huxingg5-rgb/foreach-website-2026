@@ -1,0 +1,117 @@
+{
+  "barbed:BT:3通等径": [
+    "Los racores en T con espiga de igual diámetro de la serie BT añaden un ramal perpendicular a un tramo recto de tubo flexible. Son adecuados para líneas de alimentación de reactivos y de lavado en instrumentos.",
+    "Las tres bocas admiten tubos del mismo diámetro interior. Hay tamaños de 1,6, 2,4, 3,2, 4,0, 6,4, 9,5 y 12,7 mm. Según el tamaño, el cuerpo es de PP natural o PA blanca. La versión de 12,7 mm es de PP natural. Los perfiles de espiga C, F, D, V y X permiten adaptar la conexión a distintas durezas del tubo y a diferentes requisitos de montaje.",
+    "Encaje el tubo en las tres espigas y deje espacio para curvar el ramal lateral. Para sustituir una T equivalente de un fabricante internacional, compruebe en cada extremo el diámetro interior del tubo, el perfil de la espiga y las dimensiones de montaje. Después, confirme el ajuste con el tubo previsto."
+  ],
+  "barbed:BT:3通异径": [
+    "Los racores en T reductores con espiga de la serie BT conectan un ramal perpendicular a un tramo recto de tubo. Según la configuración, el cambio de diámetro se realiza en el ramal o en una de las bocas del tramo recto.",
+    "El ramal admite tubos con diámetros interiores de 1,6, 2,4, 3,2 y 6,4 mm. Las bocas del tramo recto también ofrecen una opción de 9,5 mm. Según el tamaño, el cuerpo es de PP natural o PA blanca. Entre los perfiles de espiga verificados están D y V. El ajuste depende de la dureza del tubo en cada boca.",
+    "Consulte el plano del racor para identificar el ramal y las dos bocas del tramo recto antes del montaje. Para sustituir un racor equivalente de un fabricante internacional, compruebe las dimensiones y el perfil de cada boca y confirme el ajuste con el tubo previsto."
+  ],
+  "barbed:BL:2通等径": [
+    "Los codos con espiga de igual diámetro de la serie BL desvían 90° una línea de tubo flexible. Son adecuados para pasar por las esquinas de una carcasa o por los bordes de un panel.",
+    "Las dos bocas admiten tubos del mismo diámetro interior. Hay tamaños de 1,6, 2,4, 3,2, 4,0, 6,4, 9,5 y 12,7 mm. Según el tamaño, el cuerpo es de PP natural o PA blanca. La versión de 12,7 mm es de PP natural. Los perfiles F, D y V ofrecen opciones para distintas durezas del tubo y requisitos de montaje.",
+    "Compruebe la dirección de ambos tramos y deje espacio para encajar los tubos. Si sustituye un codo equivalente de un fabricante internacional, verifique el diámetro interior de los tubos, el perfil de las espigas y las dimensiones exteriores del codo antes de comprobar el ajuste."
+  ],
+  "barbed:BL:2通异径": [
+    "Los codos reductores con espiga de la serie BL unen tubos de distinto diámetro interior y desvían la línea 90°. Son adecuados cuando el cambio de diámetro coincide con un giro de la línea.",
+    "Las combinaciones de diámetros interiores son 1,6 × 2,4, 1,6 × 3,2 y 2,4 × 3,2 mm. Ambos extremos tienen espigas de perfil D. Según el tamaño, el cuerpo es de PP natural o PA blanca. Compruebe el ajuste teniendo en cuenta la dureza y el espesor de pared de ambos tubos.",
+    "Tras el montaje, compruebe que los tubos no se acoden ni sufran tracción lateral cerca del codo. Para sustituir un racor equivalente de un fabricante internacional, verifique las dimensiones de ambos extremos, los perfiles de las espigas y el sentido de salida de los tubos. Después, confirme el ajuste con el tubo previsto."
+  ],
+  "barbed:BY:3通等径": [
+    "Los racores en Y con espiga de igual diámetro de la serie BY tienen una boca común y dos ramales inclinados. Permiten dividir una línea de alimentación en dos o reunir dos líneas de retorno.",
+    "Las tres bocas admiten tubos del mismo diámetro interior. Hay tamaños de 1,6, 2,4, 3,2, 4,0, 4,8, 6,4, 9,5 y 12,7 mm. Según el tamaño, el cuerpo es de PP natural o PA blanca. La versión de 12,7 mm es de PP natural. Los perfiles de espiga F, D, V y X se adaptan a distintas durezas del tubo y requisitos de montaje.",
+    "Dirija los tubos de los ramales siguiendo las salidas inclinadas y deje espacio para que ambos se curven. Si sustituye un racor en Y equivalente de un fabricante internacional, verifique las dimensiones de los tres extremos, los perfiles de las espigas y la disposición de los ramales antes de comprobar el ajuste."
+  ],
+  "barbed:BY:3通异径": [
+    "Los racores en Y reductores con espiga de la serie BY conectan un tubo común de mayor diámetro con dos ramales más pequeños del mismo diámetro entre sí. Permiten dividir o reunir el caudal.",
+    "Las bocas comunes para tubos de 2,4 o 3,2 mm de diámetro interior se combinan con dos ramales de 1,6 mm. La boca común para 6,4 mm se combina con dos ramales de 3,2 mm. Los tres extremos llevan espigas de perfil D. Según el tamaño, el cuerpo es de PP natural o PA blanca. Compruebe la dureza del tubo y el ajuste en la boca común y en ambos ramales.",
+    "Identifique la boca común antes de montar los tubos de los dos ramales. Para sustituir un racor en Y equivalente de un fabricante internacional, verifique las dimensiones y el perfil de los tres extremos y confirme el ajuste con el tubo previsto."
+  ],
+  "barbed:BA:2通等径": [
+    "Las uniones rectas con espiga de igual diámetro de la serie BA conectan dos tramos de tubo flexible en línea. Sirven para prolongar una línea o sustituir un tramo de un circuito de fluidos en un instrumento.",
+    "Ambos extremos admiten tubos del mismo diámetro interior. Hay tamaños de 1,6, 2,4, 3,2, 4,0 y 6,4 mm. Según el tamaño, el cuerpo es de PP natural o PA blanca. Los perfiles de espiga C, F y D permiten elegir según la dureza del tubo y el montaje requerido.",
+    "Encaje los dos extremos de tubo cortados perpendicularmente y compruebe que ninguno tire de la unión. El racor puede sustituir una unión equivalente de un fabricante internacional cuando coincidan las dimensiones de conexión y el perfil de la espiga y se haya verificado el ajuste."
+  ],
+  "barbed:BA:2通异径": [
+    "Las uniones reductoras con espiga de la serie BA conectan en línea dos tubos de distinto diámetro interior. Son adecuadas cuando hay que cambiar de diámetro sin desviar la línea de fluido.",
+    "El extremo menor admite tubos de 1,6, 2,4, 3,2 o 6,4 mm de diámetro interior. El extremo mayor está disponible en tamaños seleccionados de 2,4 a 12,7 mm. Según el tamaño, el cuerpo es de PP natural o PA blanca. La combinación de 1,6 × 2,4 mm se ofrece también en PVDF natural. Los perfiles de espiga C, F, D, V y X se adaptan a distintas durezas del tubo y requisitos de montaje.",
+    "Encaje cada tubo en su espiga correspondiente. Para sustituir una unión reductora equivalente de un fabricante internacional, verifique el diámetro interior del tubo, el perfil de la espiga y las dimensiones de montaje en ambos extremos. Después, confirme el ajuste."
+  ],
+  "barbed:BBL:单端堵头": [
+    "Los tapones con espiga de la serie BBL cierran el extremo de una línea de tubo flexible de reserva o temporalmente fuera de servicio.",
+    "El tapón tiene una sola espiga de perfil D y admite tubos de 1,6, 2,4 y 3,2 mm de diámetro interior. Según el tamaño, el cuerpo es de PP natural o PA blanca. Compruebe el ajuste teniendo en cuenta la dureza y el espesor de pared del tubo.",
+    "Encaje el tapón en un extremo de tubo cortado perpendicularmente. Para sustituir un tapón equivalente de un fabricante internacional, verifique las dimensiones del extremo y el perfil de la espiga. Compruebe después la estanqueidad y la retención en las condiciones de funcionamiento previstas."
+  ],
+  "thread-to-barbed:thread-seal": [
+    "Los racores rectos SA con rosca macho y espiga conectan una boca con rosca hembra de una bomba, válvula o colector a un tubo flexible. La estanqueidad del lado del equipo se obtiene en la rosca y el tubo se encaja sobre la espiga.",
+    "Las versiones de 1/4-28 UNF admiten tubos de 1,6, 2,4, 3,2, 4,0 o 4,8 mm de diámetro interior. Las de 10-32 UNF admiten tubos de 3,2 mm, y las de rosca cónica X32, tubos de 2,4 o 3,2 mm. El catálogo designa la rosca X32 como 3,4. Según el modelo, el cuerpo es de PP natural o PA blanca y la espiga tiene perfil F o D.",
+    "Consulte primero el plano de la boca del equipo. Use cinta de PTFE para roscas o un sellante de roscas compatible según lo especificado para el modelo. Encaje el tubo hasta que sobrepase la cresta de la espiga y verifique la estanqueidad en ambos extremos en las condiciones de funcionamiento previstas."
+  ],
+  "thread-to-barbed:bottom-seal": [
+    "Los racores SB estándar y SBS de cuerpo corto conectan directamente un tubo flexible a una boca roscada de fondo plano. Al apretar la rosca, la cara del racor se asienta contra el fondo de la boca. Compruebe las dimensiones del SBS de cuerpo corto cuando el espacio axial sea limitado.",
+    "Las versiones SB con rosca M5×0,8 se ofrecen en PP natural o PA blanca para tubos de 1,6, 2,4, 3,2 o 4,0 mm de diámetro interior. Las versiones SB de POM negro admiten tubos de 2,4 o 4,0 mm con rosca M6×1, y de 1,6 o 4,0 mm con rosca 1/4-28 UNF. Los SBS tienen rosca M6×1 y espiga de perfil D para tubos de 2,4 o 3,2 mm de diámetro interior, con cuerpo de PP natural o PA blanca.",
+    "Consulte el plano para comprobar el fondo de la boca, la profundidad de la rosca y el alcance del racor, de modo que las caras de sellado se apoyen a la profundidad correcta. Mantenga limpias ambas caras y compruebe que el tubo quede completamente encajado durante el montaje."
+  ],
+  "thread-to-barbed:elbow": [
+    "Los codos SAL de 90° con rosca macho y espiga desvían lateralmente el tubo flexible desde una boca roscada del equipo. La estanqueidad del lado del equipo se obtiene en la rosca.",
+    "Las versiones con rosca macho 10-32 UNF y 1/4-28 UNF están disponibles para tubos de 1,6 o 3,2 mm de diámetro interior. Incorporan espigas de perfil D con cuerpo de PP natural o PA blanca.",
+    "Compruebe la altura necesaria, el espacio lateral y el espacio para curvar el tubo. Siga el procedimiento de sellado de la rosca del racor seleccionado y confirme la dirección de salida del tubo después del apriete."
+  ],
+  "thread-to-barbed:swivel": [
+    "Los racores orientables SBR con rosca macho y espiga conectan directamente una boca roscada a un tubo flexible. Una pieza exterior roscada independiente permite orientar el extremo del tubo durante el montaje. La estanqueidad del lado del equipo se obtiene contra el fondo plano de la boca.",
+    "Los racores tienen rosca macho 1/4-28 UNF y cuerpo de PP natural. Las espigas admiten tubos de 1,6, 2,4 o 3,2 mm de diámetro interior.",
+    "Compruebe el fondo de la boca y la profundidad de la rosca, y deje espacio para girar la pieza exterior. Después del apriete, verifique la estanqueidad en la cara de sellado y la posición del tubo."
+  ],
+  "thread-to-barbed:female-thread": [
+    "Los racores SC con rosca hembra y espiga conectan una pieza compatible de rosca macho a un tubo flexible. Se utilizan habitualmente para unir un racor de tubo rígido a una línea de tubo flexible.",
+    "Las versiones con rosca hembra 1/4-28 UNF llevan espigas de perfil D para tubos de 1,6, 2,4 o 3,2 mm de diámetro interior. Las versiones con rosca hembra M6×1 admiten tubos de 1,6 o 3,2 mm de diámetro interior. Todos los cuerpos son de PP natural.",
+    "Compruebe la rosca, la cara de sellado y los elementos de estanqueidad de la pieza acoplada. Monte la conexión roscada según las especificaciones de esa pieza y, a continuación, encaje el tubo flexible sobre la espiga."
+  ],
+  "female-thread:straight": [
+    "Las uniones de rosca hembra de la serie U conectan en línea dos circuitos de fluidos. Son adecuadas para conexiones rectas en instrumentos analíticos y equipos de automatización de laboratorio.",
+    "El diámetro de paso interno es de 2,0 mm. Las versiones con rosca hembra M6×1 en ambas bocas se ofrecen en PP natural o POM negro. La versión con rosca hembra 1/4-28 UNF en ambas bocas es de PP natural.",
+    "Antes del montaje, compruebe las roscas de acoplamiento, la profundidad de roscado y las caras de sellado. Sujete el cuerpo de la unión y deje espacio para apretar los racores en ambos extremos."
+  ],
+  "female-thread:square": [
+    "Las uniones con cuerpo cuadrado y rosca hembra de la serie US conectan en línea dos circuitos de fluidos de un instrumento. El mismo cuerpo se ofrece con varios diámetros de paso para adaptarse a distintos recorridos de flujo.",
+    "Ambas bocas tienen rosca hembra M6×1. Los diámetros de paso internos son 0,5, 1,0 y 1,5 mm. Cada diámetro de paso está disponible en PP natural o POM negro.",
+    "Seleccione el diámetro de paso en función del diámetro interior del tubo y de los requisitos de caudal. Antes del montaje, compruebe el espacio alrededor del cuerpo cuadrado y verifique la cara de sellado y el acceso para apretar cada racor acoplado."
+  ],
+  "female-thread:tee": [
+    "Los racores en T de rosca hembra de la serie UT tienen dos bocas en línea y un ramal lateral. Permiten añadir una derivación a una línea principal recta o reunir dos corrientes de fluido.",
+    "Las tres bocas de fluido tienen rosca hembra 1/4-28 UNF. El diámetro de paso interno es de 1,5 o 2,0 mm. Ambos tamaños se ofrecen en PP natural o PPS negro.",
+    "Consulte el plano para verificar el diámetro y la separación entre los dos orificios de montaje. Deje espacio para apretar los tres racores acoplados y compruebe la cara de sellado en cada boca."
+  ],
+  "female-thread:y": [
+    "Los racores en Y de rosca hembra de la serie UY tienen una boca común y dos ramales inclinados. Permiten dividir una línea de alimentación en dos o reunir dos líneas de retorno.",
+    "Las tres bocas de fluido tienen rosca hembra 1/4-28 UNF. Los diámetros de paso internos son 1,0, 1,5 y 2,0 mm. El cuerpo es de PP natural.",
+    "Dirija los tubos de los dos ramales de acuerdo con las bocas inclinadas y deje espacio para apretar cada racor acoplado. Antes de fijar el cuerpo, compruebe en el plano la posición y las dimensiones de los dos orificios de montaje."
+  ],
+  "female-thread:bulkhead": [
+    "Las uniones pasamuros de rosca hembra de la serie PMU conectan los circuitos de fluido de ambos lados del panel de un instrumento. Una rosca exterior de montaje y la tuerca correspondiente fijan el cuerpo al panel.",
+    "Ambas bocas de fluido tienen rosca hembra 1/4-28 UNF. El diámetro de paso interno es de 2,0 mm y el cuerpo es de PP natural. La rosca de montaje M12×1,5 admite paneles de hasta 12,5 mm de espesor.",
+    "Compruebe en el plano la abertura y el espesor del panel. Fije el cuerpo con la tuerca correspondiente antes de conectar las dos líneas de fluido. Verifique la rosca y la cara de sellado de cada boca de fluido."
+  ],
+  "accessory:pmb": [
+    "Las uniones pasamuros PMB con espigas conectan en línea tubos que atraviesan el panel de un instrumento. El hombro del cuerpo y la tuerca correspondiente sujetan la pared de la carcasa o el tabique, y la rosca central sirve para fijar la unión al panel.",
+    "Las versiones publicadas tienen una rosca de montaje 1/4-28 UNF y espigas de perfil D en ambos extremos. Elija el mismo diámetro interior de tubo en ambos lados, 1,6, 2,4 o 3,2 mm, con cuerpo de PP natural o PA blanca y la tuerca PMBSN-U28 correspondiente.",
+    "Consulte el plano de montaje para confirmar un orificio de entre 6,5 y 7,5 mm y un espesor de panel de hasta 3,5 mm. Fije el cuerpo antes de encajar los tubos. Deje espacio para manipular la tuerca y para que los tubos se curven. Verifique después la estanqueidad de las conexiones en las condiciones de funcionamiento."
+  ],
+  "accessory:inline-filter": [
+    "Los filtros en línea F-PE retienen partículas en los circuitos de fluido de los instrumentos antes de que lleguen a bombas, válvulas o conductos estrechos situados aguas abajo. Elija el intervalo de filtración según el tamaño de partícula que admitan los componentes aguas abajo.",
+    "Las versiones publicadas incorporan un medio filtrante de HDPE y una carcasa de PP natural. Ambas espigas admiten tubos de 3,2 mm de diámetro interior. Hay intervalos de filtración de 40–60 μm y de 80–100 μm.",
+    "Al conectar los tubos, siga el plano del modelo y las indicaciones de sentido de flujo. Reserve espacio para sustituir el filtro. Compruebe la pérdida de carga inicial con el fluido previsto al caudal objetivo y establezca los criterios de mantenimiento o sustitución según la carga de partículas."
+  ],
+  "accessory:diaphragm-check-valve": [
+    "La válvula antirretorno de membrana CV-BE limita el retorno de líquido en los circuitos de fluido de los instrumentos. La diferencia de presión en el sentido de paso abre la membrana y la diferencia de presión en sentido inverso la apoya en su asiento.",
+    "El modelo publicado CV-BE-32-PP-N tiene una carcasa de PP natural y una membrana de EPDM. Ambas espigas admiten tubos de 3,2 mm de diámetro interior. Compruebe la compatibilidad de los materiales de la carcasa y la membrana con los fluidos de trabajo y limpieza.",
+    "Instale la válvula con la flecha del cuerpo orientada en el sentido de flujo previsto. Verifique la presión de apertura, la pérdida de carga al caudal objetivo, la estanqueidad en sentido inverso y ambas conexiones de tubo en las condiciones reales de funcionamiento."
+  ],
+  "accessory:ef-ag3-b": [
+    "El módulo EF-AG3-B desgasifica en línea y al vacío la tinta de los circuitos de alimentación de impresoras industriales de inyección de tinta. La tinta circula por el exterior de las fibras huecas de PMP. El gas disuelto atraviesa las paredes de las fibras y se extrae por una boca de vacío independiente.",
+    "El módulo tiene dos bocas de líquido y una de vacío, todas con rosca hembra 1/8 NPT. La temperatura de funcionamiento, tanto del líquido como del ambiente, es de 5–45 °C. La presión manométrica máxima del lado del líquido es de 200 kPa.",
+    "Conecte las líneas de líquido y vacío siguiendo las marcas de las bocas. Evalúe el lado de vacío en términos de presión absoluta. Con líquidos acuosos, mantenga la presión absoluta del lado de vacío igual o por encima de la presión de vapor de saturación del líquido a la temperatura de funcionamiento. Compruebe la compatibilidad de materiales con la tinta y el fluido de limpieza previstos y verifique el rendimiento de la desgasificación y la pérdida de carga del lado del líquido al caudal objetivo."
+  ]
+}

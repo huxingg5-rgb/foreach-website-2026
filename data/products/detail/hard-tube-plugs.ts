@@ -8,6 +8,12 @@ export const hardTubePlugFamilies = {
 } as const;
 type PlugFamily = keyof typeof hardTubePlugFamilies;
 type Identity = Record<string, unknown>;
+const plugPhotoRoot = "/images/products/fittings/hard-tube-fittings/plugs/";
+export const hardTubePlugSeriesPhotos = {
+  HBL: { src: plugPhotoRoot + "hbl-series-photo-card.webp", colorCode: "N" },
+  HBL6: { src: plugPhotoRoot + "hbl6-series-photo-card.webp", colorCode: "B" },
+  HBL6X: { src: plugPhotoRoot + "hbl6x-series-photo-card.webp", colorCode: "N" },
+} as const;
 type Spec = { label: string; value: string };
 type Copy = {
   names: [string, string, string];

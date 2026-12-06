@@ -1,0 +1,118 @@
+.sectionTitle {
+  margin: 0 0 10px;
+  color: #172033;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.tubeOdNote {
+  grid-column: 2;
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 3px solid #50739d;
+  background: #f1f6fb;
+  color: #29435f;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.tubeOdNote:empty {
+  display: none;
+}
+
+.selectedTubeOd {
+  margin: 0;
+  color: #29435f;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.accessories {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.result {
+  padding-inline: 0;
+  padding-bottom: 0;
+}
+
+.preview {
+  --preview-image-height: clamp(170px, 28vh, 260px);
+  margin: 16px 0 12px;
+  text-align: center;
+}
+
+.fittingPreviewImage {
+  display: block;
+  width: min(100%, 360px);
+  height: var(--preview-image-height);
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.renderedFitting {
+  width: min(100%, var(--preview-image-height));
+  height: auto;
+}
+
+.fittingOnlyImage {
+  width: min(100%, var(--preview-image-height));
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.washerStage {
+  position: relative;
+  width: min(80%, var(--preview-image-height));
+  margin: 0 auto;
+}
+
+.washerStage .fittingPreviewImage {
+  width: 100%;
+  height: auto;
+}
+
+.washerImage {
+  position: absolute;
+  display: block;
+  object-fit: contain;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.washerImage[data-washer-view="section-body"] {
+  opacity: 0.28;
+}
+
+.washerImage[data-washer-view="section"] {
+  opacity: 0.55;
+}
+
+.washerImageAngled {
+  top: 60%;
+  left: 78%;
+  transform: translateY(-50%) rotate(19deg);
+}
+
+.preview figcaption {
+  margin-top: 10px;
+  text-align: left;
+}
+
+@media (max-width: 760px) {
+  .tubeOdNote {
+    grid-column: 1;
+  }
+
+  .dialog {
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+
+  .preview {
+    --preview-image-height: 180px;
+  }
+}

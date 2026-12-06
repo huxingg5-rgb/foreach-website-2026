@@ -1,0 +1,2266 @@
+{
+  "products": {
+    "Q2001-PMV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2001-pmv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -23.64294383154975,
+          -9.285451266500685
+        ],
+        "max": [
+          11.472944594489206,
+          9.285451266500685
+        ]
+      }
+    },
+    "Q2001-PMV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2001-pmv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -23.64294383154975,
+          -9.285451266500685
+        ],
+        "max": [
+          11.472944594489206,
+          9.285451266500685
+        ]
+      }
+    },
+    "Q2001-PMX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2001-pmx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -23.631832720438638,
+          -9.273499870300293
+        ],
+        "max": [
+          9.461833483378093,
+          9.273499870300293
+        ]
+      }
+    },
+    "Q2001-PMX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2001-pmx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -23.631832720438638,
+          -9.273499870300293
+        ],
+        "max": [
+          9.461833483378093,
+          9.273499870300293
+        ]
+      }
+    },
+    "Q2001-PNV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2001-pnv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -23.9444436762068,
+          -7.2187498033046715
+        ],
+        "max": [
+          11.44444424841139,
+          7.2187498033046715
+        ]
+      }
+    },
+    "Q2001-PNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2001-pnv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -23.9444436762068,
+          -7.2187498033046715
+        ],
+        "max": [
+          11.44444424841139,
+          7.2187498033046715
+        ]
+      }
+    },
+    "Q2001-PNX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2001-pnx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -9.754999997880722,
+          -6.457499869664509
+        ],
+        "max": [
+          9.354999616410995,
+          6.457499869664509
+        ]
+      }
+    },
+    "Q2001-PNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2001-pnx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.754999997880722,
+          -6.457499869664509
+        ],
+        "max": [
+          9.354999616410995,
+          6.457499869664509
+        ]
+      }
+    },
+    "Q2001-SMV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2001-smv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.5483341005113367,
+          -9.303325343132016
+        ],
+        "max": [
+          33.548333337571876,
+          11.670425105094907
+        ]
+      }
+    },
+    "Q2001-SMV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2001-smv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.5483341005113367,
+          -9.303325343132016
+        ],
+        "max": [
+          33.548333337571876,
+          11.670425105094907
+        ]
+      }
+    },
+    "Q2001-SMX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2001-smx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.5483341005113367,
+          -9.298533656862045
+        ],
+        "max": [
+          33.548333337571876,
+          11.625633456971908
+        ]
+      }
+    },
+    "Q2001-SMX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2001-smx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.5483341005113367,
+          -9.298533656862045
+        ],
+        "max": [
+          33.548333337571876,
+          11.625633456971908
+        ]
+      }
+    },
+    "Q2001-SNV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2001-snv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.5484437539842357,
+          -8.675472237004168
+        ],
+        "max": [
+          33.56844444062973,
+          11.615471817387473
+        ]
+      }
+    },
+    "Q2001-SNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2001-snv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.5484437539842357,
+          -8.675472237004168
+        ],
+        "max": [
+          33.56844444062973,
+          11.615471817387473
+        ]
+      }
+    },
+    "Q2001-SNX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2001-snx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.548440401882596,
+          -8.6743120405409
+        ],
+        "max": [
+          33.56753944973415,
+          11.616121694776744
+        ]
+      }
+    },
+    "Q2001-SNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2001-snx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.548440401882596,
+          -8.6743120405409
+        ],
+        "max": [
+          33.56753944973415,
+          11.616121694776744
+        ]
+      }
+    },
+    "Q2002-PMV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-pmv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -30.111445672247147,
+          -9.31563965148396
+        ],
+        "max": [
+          12.01144450876448,
+          9.315638697809643
+        ]
+      }
+    },
+    "Q2002-PMV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-pmv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -30.111445672247147,
+          -9.31563965148396
+        ],
+        "max": [
+          12.01144450876448,
+          9.315638697809643
+        ]
+      }
+    },
+    "Q2002-PMX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-pmx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -30.12474969387054,
+          -9.300499963760375
+        ],
+        "max": [
+          9.524750151634215,
+          9.300499963760375
+        ]
+      }
+    },
+    "Q2002-PMX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-pmx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -30.12474969387054,
+          -9.300499963760375
+        ],
+        "max": [
+          9.524750151634215,
+          9.300499963760375
+        ]
+      }
+    },
+    "Q2002-PNV-LACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-pnv-lacn-side.webp",
+      "bounds": {
+        "min": [
+          -28.49687423110008,
+          -7.241666491826375
+        ],
+        "max": [
+          11.49687480330467,
+          7.241666491826375
+        ]
+      }
+    },
+    "Q2002-PNV-LPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-pnv-lppe-side.webp",
+      "bounds": {
+        "min": [
+          -28.469609883626294,
+          -11.034671767552688
+        ],
+        "max": [
+          11.499611104329428,
+          8.01659153302511
+        ]
+      }
+    },
+    "Q2002-PNV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-pnv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -30.414056629604765,
+          -7.255722406175401
+        ],
+        "max": [
+          12.18405556148953,
+          7.255722406175401
+        ]
+      }
+    },
+    "Q2002-PNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-pnv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -30.414056629604765,
+          -7.255722406175401
+        ],
+        "max": [
+          12.18405556148953,
+          7.255722406175401
+        ]
+      }
+    },
+    "Q2002-PNX-LACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-pnx-lacn-side.webp",
+      "bounds": {
+        "min": [
+          -13.344999999999999,
+          -6.484374999999998
+        ],
+        "max": [
+          9.404999999999998,
+          6.484374999999998
+        ]
+      }
+    },
+    "Q2002-PNX-LPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-pnx-lppe-side.webp",
+      "bounds": {
+        "min": [
+          -13.344999999999999,
+          -6.484374999999998
+        ],
+        "max": [
+          9.404999999999998,
+          6.484374999999998
+        ]
+      }
+    },
+    "Q2002-PNX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-pnx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -16.19055522742801,
+          -6.500694370932049
+        ],
+        "max": [
+          9.390555594401889,
+          6.500694370932049
+        ]
+      }
+    },
+    "Q2002-PNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-pnx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -16.19055522742801,
+          -6.500694370932049
+        ],
+        "max": [
+          9.390555594401889,
+          6.500694370932049
+        ]
+      }
+    },
+    "Q2002-SMV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-smv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.685166284773082,
+          -9.34015843338436
+        ],
+        "max": [
+          40.11516697141858,
+          11.707258195347254
+        ]
+      }
+    },
+    "Q2002-SMV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-smv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.5840563244289783,
+          -9.319693440861169
+        ],
+        "max": [
+          40.0140558666653,
+          11.68679320282406
+        ]
+      }
+    },
+    "Q2002-SMX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-smx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.5840563244289783,
+          -9.339693421787683
+        ],
+        "max": [
+          40.0140558666653,
+          11.666793221897546
+        ]
+      }
+    },
+    "Q2002-SMX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-smx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.5840563244289783,
+          -9.339693421787683
+        ],
+        "max": [
+          40.0140558666653,
+          11.666793221897546
+        ]
+      }
+    },
+    "Q2002-SNV-LACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-snv-lacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.5734437539842325,
+          -19.13473573393291
+        ],
+        "max": [
+          38.09344444062974,
+          11.64473596281475
+        ]
+      }
+    },
+    "Q2002-SNV-LPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-snv-lppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.5734437539842325,
+          -19.13473573393291
+        ],
+        "max": [
+          38.09344444062974,
+          11.64473596281475
+        ]
+      }
+    },
+    "Q2002-SNV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-snv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.613436810970299,
+          -8.716250117619829
+        ],
+        "max": [
+          40.0634378027916,
+          11.656249698003133
+        ]
+      }
+    },
+    "Q2002-SNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-snv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.584165977901886,
+          -8.716250327428178
+        ],
+        "max": [
+          40.03416696972316,
+          11.656249488194785
+        ]
+      }
+    },
+    "Q2002-SNX-LACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-snx-lacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.5734404018825927,
+          -19.13439198599921
+        ],
+        "max": [
+          38.09253944973415,
+          11.644392214881046
+        ]
+      }
+    },
+    "Q2002-SNX-LPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-snx-lppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.5734404018825927,
+          -19.13439198599921
+        ],
+        "max": [
+          38.09253944973415,
+          11.644392214881046
+        ]
+      }
+    },
+    "Q2002-SNX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-snx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.5841626258002357,
+          -8.715127976735427
+        ],
+        "max": [
+          40.03326197882757,
+          11.656937630971271
+        ]
+      }
+    },
+    "Q2002-SNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2002-snx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.5841626258002357,
+          -8.715127976735427
+        ],
+        "max": [
+          40.03326197882757,
+          11.656937630971271
+        ]
+      }
+    },
+    "Q2003-PMV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2003-pmv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -34.10072314368354,
+          -9.339402998818292
+        ],
+        "max": [
+          11.530722380744084,
+          9.339402998818292
+        ]
+      }
+    },
+    "Q2003-PMV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2003-pmv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -34.10072314368354,
+          -9.339402998818292
+        ],
+        "max": [
+          11.530722380744084,
+          9.339402998818292
+        ]
+      }
+    },
+    "Q2003-PMX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2003-pmx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -34.08961203257243,
+          -9.344833564758302
+        ],
+        "max": [
+          9.519611269632975,
+          9.344833564758302
+        ]
+      }
+    },
+    "Q2003-PMX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2003-pmx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -34.08961203257243,
+          -9.344833564758302
+        ],
+        "max": [
+          9.519611269632975,
+          9.344833564758302
+        ]
+      }
+    },
+    "Q2003-PNV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2003-pnv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -34.40222298834059,
+          -7.282916758457819
+        ],
+        "max": [
+          11.502222034666273,
+          7.282916758457819
+        ]
+      }
+    },
+    "Q2003-PNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2003-pnv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -34.40222298834059,
+          -7.282916758457819
+        ],
+        "max": [
+          11.502222034666273,
+          7.282916758457819
+        ]
+      }
+    },
+    "Q2003-PNX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2003-pnx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -20.21277777876514,
+          -6.53145837211438
+        ],
+        "max": [
+          9.41277795269448,
+          6.53145837211438
+        ]
+      }
+    },
+    "Q2003-PNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2003-pnx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -20.21277777876514,
+          -6.53145837211438
+        ],
+        "max": [
+          9.41277795269448,
+          6.53145837211438
+        ]
+      }
+    },
+    "Q2003-SMV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2003-smv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.606111876169841,
+          -9.349019650618231
+        ],
+        "max": [
+          44.00611073176066,
+          11.716119412581126
+        ]
+      }
+    },
+    "Q2003-SMV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2003-smv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.606111876169841,
+          -9.349019650618231
+        ],
+        "max": [
+          44.00611073176066,
+          11.716119412581126
+        ]
+      }
+    },
+    "Q2003-SMX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2003-smx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.606111876169841,
+          -9.369019631544745
+        ],
+        "max": [
+          44.00611073176066,
+          11.696119431654612
+        ]
+      }
+    },
+    "Q2003-SMX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2003-smx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.606111876169841,
+          -9.369019631544745
+        ],
+        "max": [
+          44.00611073176066,
+          11.696119431654612
+        ]
+      }
+    },
+    "Q2003-SNV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2003-snv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.6062215296427382,
+          -8.746861084302264
+        ],
+        "max": [
+          44.026221834818514,
+          11.686860664685565
+        ]
+      }
+    },
+    "Q2003-SNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2003-snv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.6062215296427382,
+          -8.746861084302264
+        ],
+        "max": [
+          44.026221834818514,
+          11.686860664685565
+        ]
+      }
+    },
+    "Q2003-SNX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2003-snx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.606218177541095,
+          -8.745757035414375
+        ],
+        "max": [
+          44.02531684392292,
+          11.687566689650215
+        ]
+      }
+    },
+    "Q2003-SNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2003-snx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.606218177541095,
+          -8.745757035414375
+        ],
+        "max": [
+          44.02531684392292,
+          11.687566689650215
+        ]
+      }
+    },
+    "Q2004-PMV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-pmv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -34.10072314368354,
+          -8.273833529154459
+        ],
+        "max": [
+          11.530722380744084,
+          8.273833529154459
+        ]
+      }
+    },
+    "Q2004-PMV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-pmv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -34.10072314368354,
+          -8.273833529154459
+        ],
+        "max": [
+          11.530722380744084,
+          8.273833529154459
+        ]
+      }
+    },
+    "Q2004-PMX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-pmx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -34.08961203257243,
+          -9.344833564758302
+        ],
+        "max": [
+          9.519611269632975,
+          9.344833564758302
+        ]
+      }
+    },
+    "Q2004-PMX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-pmx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -34.08961203257243,
+          -9.344833564758302
+        ],
+        "max": [
+          9.519611269632975,
+          9.344833564758302
+        ]
+      }
+    },
+    "Q2004-PNV-LACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-pnv-lacn-side.webp",
+      "bounds": {
+        "min": [
+          -28.49687423110008,
+          -7.241666491826375
+        ],
+        "max": [
+          11.49687480330467,
+          7.241666491826375
+        ]
+      }
+    },
+    "Q2004-PNV-LPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-pnv-lppe-side.webp",
+      "bounds": {
+        "min": [
+          -28.49687423110008,
+          -7.241666491826375
+        ],
+        "max": [
+          11.49687480330467,
+          7.241666491826375
+        ]
+      }
+    },
+    "Q2004-PNV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-pnv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -34.40222298834059,
+          -7.282916758457819
+        ],
+        "max": [
+          11.502222034666273,
+          7.282916758457819
+        ]
+      }
+    },
+    "Q2004-PNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-pnv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -34.40222298834059,
+          -7.282916758457819
+        ],
+        "max": [
+          11.502222034666273,
+          7.282916758457819
+        ]
+      }
+    },
+    "Q2004-PNX-LACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-pnx-lacn-side.webp",
+      "bounds": {
+        "min": [
+          -13.877777777777773,
+          -6.484722222222221
+        ],
+        "max": [
+          9.377777777777773,
+          6.484722222222219
+        ]
+      }
+    },
+    "Q2004-PNX-LPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-pnx-lppe-side.webp",
+      "bounds": {
+        "min": [
+          -13.877777777777775,
+          -6.4847222222222225
+        ],
+        "max": [
+          9.377777777777778,
+          6.484722222222221
+        ]
+      }
+    },
+    "Q2004-PNX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-pnx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -21.218333334320693,
+          -6.522916704118767
+        ],
+        "max": [
+          9.418333508250033,
+          6.522916704118767
+        ]
+      }
+    },
+    "Q2004-PNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-pnx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -21.218332566155322,
+          -6.5229165024227544
+        ],
+        "max": [
+          9.418333329094779,
+          6.5229165024227544
+        ]
+      }
+    },
+    "Q2004-SMV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-smv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.606111876169841,
+          -9.349019650618231
+        ],
+        "max": [
+          44.00611073176066,
+          11.716119412581126
+        ]
+      }
+    },
+    "Q2004-SMV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-smv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.606111876169841,
+          -9.349019650618231
+        ],
+        "max": [
+          44.00611073176066,
+          11.716119412581126
+        ]
+      }
+    },
+    "Q2004-SMX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-smx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.606111876169841,
+          -9.369019631544745
+        ],
+        "max": [
+          44.00611073176066,
+          11.696119431654612
+        ]
+      }
+    },
+    "Q2004-SMX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-smx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.606111876169841,
+          -9.369019631544745
+        ],
+        "max": [
+          44.00611073176066,
+          11.696119431654612
+        ]
+      }
+    },
+    "Q2004-SNV-LACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-snv-lacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.5734437539842325,
+          -23.662111038631856
+        ],
+        "max": [
+          38.09344444062974,
+          11.642110580868186
+        ]
+      }
+    },
+    "Q2004-SNV-LPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-snv-lppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.5734437539842325,
+          -23.662111038631856
+        ],
+        "max": [
+          38.09344444062974,
+          11.642110580868186
+        ]
+      }
+    },
+    "Q2004-SNV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-snv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.6062215296427382,
+          -8.746861084302264
+        ],
+        "max": [
+          44.026221834818514,
+          11.686860664685565
+        ]
+      }
+    },
+    "Q2004-SNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-snv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.6062215296427382,
+          -8.746861084302264
+        ],
+        "max": [
+          44.026221834818514,
+          11.686860664685565
+        ]
+      }
+    },
+    "Q2004-SNX-LACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-snx-lacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.5734404018825927,
+          -23.661716757880313
+        ],
+        "max": [
+          38.09253944973415,
+          11.641716300116643
+        ]
+      }
+    },
+    "Q2004-SNX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-snx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.606218177541095,
+          -8.745757035414375
+        ],
+        "max": [
+          44.02531684392292,
+          11.687566689650215
+        ]
+      }
+    },
+    "Q2004-SNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2004-snx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.606218177541095,
+          -8.745757035414375
+        ],
+        "max": [
+          44.02531684392292,
+          11.687566689650215
+        ]
+      }
+    },
+    "Q2018N-PNV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2018n-pnv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -27.463888120651244,
+          -7.218749821186066
+        ],
+        "max": [
+          11.463888692855836,
+          7.218749821186066
+        ]
+      }
+    },
+    "Q2018N-PNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2018n-pnv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -27.463888120651244,
+          -7.218749821186066
+        ],
+        "max": [
+          11.463888692855836,
+          7.218749821186066
+        ]
+      }
+    },
+    "Q2018N-PNX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2018n-pnx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -12.77166666759544,
+          -7.299999972184499
+        ],
+        "max": [
+          9.371666581364206,
+          7.299999972184499
+        ]
+      }
+    },
+    "Q2018N-PNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2018n-pnx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -12.77166666759544,
+          -7.299999972184499
+        ],
+        "max": [
+          9.371666581364206,
+          7.299999972184499
+        ]
+      }
+    },
+    "Q2018N-SNV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2018n-snv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.5678881984286797,
+          -8.689069476392529
+        ],
+        "max": [
+          37.08788888507418,
+          11.62906905677583
+        ]
+      }
+    },
+    "Q2018N-SNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2018n-snv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.5678881984286797,
+          -8.689069476392529
+        ],
+        "max": [
+          37.08788888507418,
+          11.62906905677583
+        ]
+      }
+    },
+    "Q2018N-SNX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2018n-snx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.5678848463270363,
+          -8.687931738959414
+        ],
+        "max": [
+          37.08698389417859,
+          11.629741393195257
+        ]
+      }
+    },
+    "Q2018N-SNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q2018n-snx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.5678848463270363,
+          -8.687931738959414
+        ],
+        "max": [
+          37.08698389417859,
+          11.629741393195257
+        ]
+      }
+    },
+    "Q4004-PMV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4004-pmv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -37.43888888888888,
+          -12.277777777777777
+        ],
+        "max": [
+          15.13888888888889,
+          12.277777777777777
+        ]
+      }
+    },
+    "Q4004-PMV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4004-pmv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -37.43888888888888,
+          -12.277777777777777
+        ],
+        "max": [
+          15.13888888888889,
+          12.277777777777777
+        ]
+      }
+    },
+    "Q4004-PMX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4004-pmx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -37.42222222222222,
+          -12.25
+        ],
+        "max": [
+          12.122222222222224,
+          12.25
+        ]
+      }
+    },
+    "Q4004-PMX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4004-pmx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -37.42222222222222,
+          -12.25
+        ],
+        "max": [
+          12.122222222222224,
+          12.25
+        ]
+      }
+    },
+    "Q4004-PNV-LACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4004-pnv-lacn-side.webp",
+      "bounds": {
+        "min": [
+          -30.908166553709243,
+          -10.3645128150781
+        ],
+        "max": [
+          16.078167049619886,
+          24.681612386306128
+        ]
+      }
+    },
+    "Q4004-PNV-LPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4004-pnv-lppe-side.webp",
+      "bounds": {
+        "min": [
+          -30.908166553709243,
+          -10.3645128150781
+        ],
+        "max": [
+          16.078167049619886,
+          24.681612386306128
+        ]
+      }
+    },
+    "Q4004-PNV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4004-pnv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -35.43316751268175,
+          -10.370979415045843
+        ],
+        "max": [
+          16.103167054918075,
+          10.370979415045843
+        ]
+      }
+    },
+    "Q4004-PNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4004-pnv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -35.43316751268175,
+          -10.370979415045843
+        ],
+        "max": [
+          16.103167054918075,
+          10.370979415045843
+        ]
+      }
+    },
+    "Q4004-PNX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4004-pnx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -21.23277777653267,
+          -8.087916617419491
+        ],
+        "max": [
+          12.032777576469528,
+          8.087916617419491
+        ]
+      }
+    },
+    "Q4004-PNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4004-pnx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -21.23277777653267,
+          -8.087916617419491
+        ],
+        "max": [
+          12.032777576469528,
+          8.087916617419491
+        ]
+      }
+    },
+    "Q4004-SMV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4004-smv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.6330563227335695,
+          -12.259205198287965
+        ],
+        "max": [
+          48.8830555597941,
+          14.48954520225525
+        ]
+      }
+    },
+    "Q4004-SMV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4004-smv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.6330563227335695,
+          -12.259205198287965
+        ],
+        "max": [
+          48.8830555597941,
+          14.48954520225525
+        ]
+      }
+    },
+    "Q4004-SMX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4004-smx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.634168201022675,
+          -12.276184564166595
+        ],
+        "max": [
+          49.08416667514376,
+          14.50652456813388
+        ]
+      }
+    },
+    "Q4004-SMX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4004-smx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.6330563227335695,
+          -12.259205198287965
+        ],
+        "max": [
+          48.8830555597941,
+          14.48954520225525
+        ]
+      }
+    },
+    "Q4004-SNX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4004-snx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.6330563227335695,
+          -10.912500381469727
+        ],
+        "max": [
+          48.8830555597941,
+          14.5625
+        ]
+      }
+    },
+    "Q4004-SNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4004-snx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.6330563227335695,
+          -10.912500381469727
+        ],
+        "max": [
+          48.8830555597941,
+          14.5625
+        ]
+      }
+    },
+    "Q4005-PMV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4005-pmv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -37.44444444444444,
+          -12.293055555555554
+        ],
+        "max": [
+          16.144444444444446,
+          12.293055555555554
+        ]
+      }
+    },
+    "Q4005-PMV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4005-pmv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -37.44444444444444,
+          -12.293055555555554
+        ],
+        "max": [
+          16.144444444444446,
+          12.293055555555554
+        ]
+      }
+    },
+    "Q4005-PMX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4005-pmx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -37.42222222222222,
+          -12.25
+        ],
+        "max": [
+          12.122222222222224,
+          12.25
+        ]
+      }
+    },
+    "Q4005-PMX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4005-pmx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -37.42222222222222,
+          -12.25
+        ],
+        "max": [
+          12.122222222222224,
+          12.25
+        ]
+      }
+    },
+    "Q4005-PNV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4005-pnv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -35.43316751268175,
+          -10.370979415045843
+        ],
+        "max": [
+          16.103167054918075,
+          10.370979415045843
+        ]
+      }
+    },
+    "Q4005-PNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4005-pnv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -35.43316751268175,
+          -10.370979415045843
+        ],
+        "max": [
+          16.103167054918075,
+          10.370979415045843
+        ]
+      }
+    },
+    "Q4005-PNX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4005-pnx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -20.729999998754895,
+          -8.099999949918127
+        ],
+        "max": [
+          12.029999798691751,
+          8.099999949918127
+        ]
+      }
+    },
+    "Q4005-PNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4005-pnx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -20.729999998754895,
+          -8.099999949918127
+        ],
+        "max": [
+          12.029999798691751,
+          8.099999949918127
+        ]
+      }
+    },
+    "Q4005-SMV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4005-smv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.6330563227335695,
+          -12.259205198287965
+        ],
+        "max": [
+          48.8830555597941,
+          14.48954520225525
+        ]
+      }
+    },
+    "Q4005-SMV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4005-smv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.6330563227335695,
+          -12.259205198287965
+        ],
+        "max": [
+          48.8830555597941,
+          14.48954520225525
+        ]
+      }
+    },
+    "Q4005-SMX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4005-smx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.6330563227335695,
+          -12.259205198287965
+        ],
+        "max": [
+          48.8830555597941,
+          14.48954520225525
+        ]
+      }
+    },
+    "Q4005-SMX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4005-smx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.6330563227335695,
+          -12.259205198287965
+        ],
+        "max": [
+          48.8830555597941,
+          14.48954520225525
+        ]
+      }
+    },
+    "Q4005-SNV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4005-snv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.6330563227335695,
+          -10.912500381469727
+        ],
+        "max": [
+          48.8830555597941,
+          14.5625
+        ]
+      }
+    },
+    "Q4005-SNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4005-snv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.6330563227335695,
+          -10.912500381469727
+        ],
+        "max": [
+          48.8830555597941,
+          14.5625
+        ]
+      }
+    },
+    "Q4005-SNX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4005-snx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.6330563227335695,
+          -10.912500381469727
+        ],
+        "max": [
+          48.8830555597941,
+          14.5625
+        ]
+      }
+    },
+    "Q4005-SNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4005-snx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.6330563227335695,
+          -10.912500381469727
+        ],
+        "max": [
+          48.8830555597941,
+          14.5625
+        ]
+      }
+    },
+    "Q4006-PMV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4006-pmv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -37.44444370447795,
+          -12.293054380591556
+        ],
+        "max": [
+          16.144443255869547,
+          12.293055845721717
+        ]
+      }
+    },
+    "Q4006-PMV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4006-pmv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -37.44444370447795,
+          -12.293054380591556
+        ],
+        "max": [
+          16.144443255869547,
+          12.293055845721717
+        ]
+      }
+    },
+    "Q4006-PMX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4006-pmx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -37.422222768486876,
+          -12.24999926743492
+        ],
+        "max": [
+          12.122221675957572,
+          12.25000073256508
+        ]
+      }
+    },
+    "Q4006-PMX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4006-pmx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -37.422222768486876,
+          -12.24999926743492
+        ],
+        "max": [
+          12.122221675957572,
+          12.25000073256508
+        ]
+      }
+    },
+    "Q4006-PNV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4006-pnv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -35.43493806627062,
+          -10.400243111634335
+        ],
+        "max": [
+          16.423817765977645,
+          10.400246865036674
+        ]
+      }
+    },
+    "Q4006-PNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4006-pnv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -35.43493806627062,
+          -10.400243111634335
+        ],
+        "max": [
+          16.423817765977645,
+          10.400246865036674
+        ]
+      }
+    },
+    "Q4006-PNX-LACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4006-pnx-lacn-side.webp",
+      "bounds": {
+        "min": [
+          -17.31111111111111,
+          -8.075694444444443
+        ],
+        "max": [
+          12.01111111111111,
+          8.075694444444443
+        ]
+      }
+    },
+    "Q4006-PNX-LPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4006-pnx-lppe-side.webp",
+      "bounds": {
+        "min": [
+          -17.31168593984257,
+          -8.075936485817024
+        ],
+        "max": [
+          12.011415115892058,
+          8.075936485817024
+        ]
+      }
+    },
+    "Q4006-PNX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4006-pnx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -20.730000008477102,
+          -8.100000286102294
+        ],
+        "max": [
+          12.030001534356007,
+          8.100000476837156
+        ]
+      }
+    },
+    "Q4006-PNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4006-pnx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -20.730000008477102,
+          -8.100000286102294
+        ],
+        "max": [
+          12.030001534356007,
+          8.100000476837156
+        ]
+      }
+    },
+    "Q4006-SMV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4006-smv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -3.7402777777777736,
+          -12.687503570980493
+        ],
+        "max": [
+          49.09027777777777,
+          12.494093651241723
+        ]
+      }
+    },
+    "Q4006-SMV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4006-smv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.6330563227335695,
+          -12.259205198287965
+        ],
+        "max": [
+          48.8830555597941,
+          14.48954520225525
+        ]
+      }
+    },
+    "Q4006-SMX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4006-smx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.634168201022675,
+          -12.276184564166595
+        ],
+        "max": [
+          49.08416667514376,
+          14.50652456813388
+        ]
+      }
+    },
+    "Q4006-SMX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4006-smx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.6330563227335695,
+          -12.259205198287965
+        ],
+        "max": [
+          48.8830555597941,
+          14.48954520225525
+        ]
+      }
+    },
+    "Q4006-SNV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4006-snv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.6330563227335695,
+          -10.912500381469727
+        ],
+        "max": [
+          48.8830555597941,
+          14.5625
+        ]
+      }
+    },
+    "Q4006-SNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4006-snv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.6330563227335695,
+          -10.912500381469727
+        ],
+        "max": [
+          48.8830555597941,
+          14.5625
+        ]
+      }
+    },
+    "Q4006-SNX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4006-snx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.634168201022675,
+          -10.891458903418645
+        ],
+        "max": [
+          49.08416667514376,
+          14.541458521948918
+        ]
+      }
+    },
+    "Q4006-SNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4006-snx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.6330563227335695,
+          -10.912500381469727
+        ],
+        "max": [
+          48.8830555597941,
+          14.5625
+        ]
+      }
+    },
+    "Q4014N-PNV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4014n-pnv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -31.109277440177074,
+          -10.371109463291777
+        ],
+        "max": [
+          16.07927915679084,
+          10.371113216694116
+        ]
+      }
+    },
+    "Q4014N-PNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4014n-pnv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -31.109277440177074,
+          -10.371109463291777
+        ],
+        "max": [
+          16.07927915679084,
+          10.371113216694116
+        ]
+      }
+    },
+    "Q4014N-SNV-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4014n-snv-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.609167432785039,
+          -10.874167013168336
+        ],
+        "max": [
+          44.559166479110715,
+          14.524166631698609
+        ]
+      }
+    },
+    "Q4014N-SNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4014n-snv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.609167432785039,
+          -10.874167013168336
+        ],
+        "max": [
+          44.559166479110715,
+          14.524166631698609
+        ]
+      }
+    },
+    "Q4014N-SNX-SACN": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4014n-snx-sacn-side.webp",
+      "bounds": {
+        "min": [
+          -2.609167432785039,
+          -10.874167013168336
+        ],
+        "max": [
+          44.559166479110715,
+          14.524166631698609
+        ]
+      }
+    },
+    "Q4014N-SNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q4014n-snx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -2.609167432785039,
+          -10.874167013168336
+        ],
+        "max": [
+          44.559166479110715,
+          14.524166631698609
+        ]
+      }
+    },
+    "Q6006-PNV-LPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6006-pnv-lppe-side.webp",
+      "bounds": {
+        "min": [
+          -31.584443673027884,
+          -13.06124963760378
+        ],
+        "max": [
+          21.094443673027882,
+          24.71124925613401
+        ]
+      }
+    },
+    "Q6006-PNX-LPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6006-pnx-lppe-side.webp",
+      "bounds": {
+        "min": [
+          -31.562221450805662,
+          -24.697568655014056
+        ],
+        "max": [
+          17.07222145080566,
+          13.04756903648374
+        ]
+      }
+    },
+    "Q6006-SMV-LPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6006-smv-lppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.397777006361217,
+          -20.42361081971063
+        ],
+        "max": [
+          62.99777700636121,
+          24.823610438240888
+        ]
+      }
+    },
+    "Q6006-SMV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6006-smv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.444999229907982,
+          -20.426460431681726
+        ],
+        "max": [
+          62.6449996113777,
+          21.205761121379
+        ]
+      }
+    },
+    "Q6006-SMX-LPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6006-smx-lppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.397777006361213,
+          -24.831737862692933
+        ],
+        "max": [
+          62.997777006361204,
+          21.211038933859918
+        ]
+      }
+    },
+    "Q6006-SMX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6006-smx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.444999229907982,
+          -20.426460431681726
+        ],
+        "max": [
+          62.6449996113777,
+          21.205761121379
+        ]
+      }
+    },
+    "Q6006-SNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6006-snv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.444999229907982,
+          -16.491292854150124
+        ],
+        "max": [
+          62.6449996113777,
+          21.185373206933335
+        ]
+      }
+    },
+    "Q6006-SNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6006-snx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.444999229907982,
+          -16.491292854150124
+        ],
+        "max": [
+          62.6449996113777,
+          21.185373206933335
+        ]
+      }
+    },
+    "Q6008-PNV-LPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6008-pnv-lppe-side.webp",
+      "bounds": {
+        "min": [
+          -33.293888884650336,
+          -13.055555290646051
+        ],
+        "max": [
+          21.10388812171088,
+          24.305555290645994
+        ]
+      }
+    },
+    "Q6008-PNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6008-pnv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -31.282777773539223,
+          -13.057916474342342
+        ],
+        "max": [
+          21.092777010599768,
+          13.057916474342345
+        ]
+      }
+    },
+    "Q6008-PNX-LPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6008-pnx-lppe-side.webp",
+      "bounds": {
+        "min": [
+          -33.27166666242811,
+          -24.299999713897723
+        ],
+        "max": [
+          17.081665899488655,
+          13.04999971389768
+        ]
+      }
+    },
+    "Q6008-PNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6008-pnx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -31.260555551317,
+          -13.045416458447797
+        ],
+        "max": [
+          17.070554788377546,
+          13.04541645844775
+        ]
+      }
+    },
+    "Q6008-SMV-LPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6008-smv-lppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.407221455044212,
+          -24.414793862236863
+        ],
+        "max": [
+          64.70722221798366,
+          21.19409455193413
+        ]
+      }
+    },
+    "Q6008-SMV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6008-smv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.396110343933099,
+          -20.40618276596068
+        ],
+        "max": [
+          62.696111106872536,
+          21.185483455657952
+        ]
+      }
+    },
+    "Q6008-SMX-LPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6008-smx-lppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.407221455044212,
+          -24.414793862236863
+        ],
+        "max": [
+          64.70722221798366,
+          21.19409455193413
+        ]
+      }
+    },
+    "Q6008-SMX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6008-smx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.396110343933099,
+          -20.40618276596068
+        ],
+        "max": [
+          62.696111106872536,
+          21.185483455657952
+        ]
+      }
+    },
+    "Q6008-SNV-LPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6008-snv-lppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.407221455044223,
+          -24.410580763837935
+        ],
+        "max": [
+          64.70722221798366,
+          21.198307650333064
+        ]
+      }
+    },
+    "Q6008-SNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6008-snv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.396110343933099,
+          -16.501503396034227
+        ],
+        "max": [
+          62.696111106872536,
+          21.03002398014068
+        ]
+      }
+    },
+    "Q6008-SNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6008-snx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.396110343933099,
+          -16.51775128841399
+        ],
+        "max": [
+          62.696111106872536,
+          21.2118316411972
+        ]
+      }
+    },
+    "Q6012-PNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6012-pnv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -32.288333329094776,
+          -13.053333144717762
+        ],
+        "max": [
+          21.09833256615532,
+          13.053333144717726
+        ]
+      }
+    },
+    "Q6012-PNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6012-pnx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -32.26611110687256,
+          -13.0472220182419
+        ],
+        "max": [
+          17.0761103439331,
+          13.047222018241861
+        ]
+      }
+    },
+    "Q6012-SMV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6012-smv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.401665899488655,
+          -20.446807768609787
+        ],
+        "max": [
+          63.7016666624281,
+          21.226108458307053
+        ]
+      }
+    },
+    "Q6012-SMX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6012-smx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.401665899488655,
+          -20.446807768609787
+        ],
+        "max": [
+          63.7016666624281,
+          21.226108458307053
+        ]
+      }
+    },
+    "Q6012-SNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6012-snv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.401665899488655,
+          -16.531292957729757
+        ],
+        "max": [
+          63.7016666624281,
+          21.225373310512968
+        ]
+      }
+    },
+    "Q6012-SNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6012-snx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.401665899488655,
+          -16.531292957729757
+        ],
+        "max": [
+          63.7016666624281,
+          21.225373310512968
+        ]
+      }
+    },
+    "Q6012N-PNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6012n-pnv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -29.171110723283554,
+          -14.875485768583104
+        ],
+        "max": [
+          21.081110341813826,
+          14.875485768583065
+        ]
+      }
+    },
+    "Q6012N-PNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6012n-pnx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -29.148888501061332,
+          -14.852499628067036
+        ],
+        "max": [
+          17.058888119591604,
+          14.852499628066994
+        ]
+      }
+    },
+    "Q6038N-PNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6038n-pnv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -29.473129524654812,
+          -14.861215033796098
+        ],
+        "max": [
+          21.0827789539761,
+          14.86121467616823
+        ]
+      }
+    },
+    "Q6038N-PNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6038n-pnx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -29.450556318495007,
+          -14.854136625925719
+        ],
+        "max": [
+          17.0605547926161,
+          14.85419670740761
+        ]
+      }
+    },
+    "Q6038N-SNV-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6038n-snv-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.586111524369976,
+          -16.471762339643625
+        ],
+        "max": [
+          60.68646362092759,
+          21.174260059622924
+        ]
+      }
+    },
+    "Q6038N-SNX-SPPE": {
+      "url": "/images/products/fittings/quick-connect-fittings/assembly-static/q6038n-snx-sppe-side.webp",
+      "bounds": {
+        "min": [
+          -9.386110348171645,
+          -16.475876490275052
+        ],
+        "max": [
+          60.88611187405054,
+          21.169956843058262
+        ]
+      }
+    }
+  }
+}

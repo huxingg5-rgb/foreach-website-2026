@@ -1,3 +1,13 @@
+export const LUER_PAIR_QUERY = "luer-pair";
+export const LUER_PAIR_PRESETS = {
+  "inline-integral": { male: "LP", female: "LS" },
+  "inline-rotating": { male: "LPR", female: "LS" },
+  "panel-rotating": { male: "LPR", female: "PMLS" },
+  "panel-fixed": { male: "LPS", female: "PMLS" },
+  "female-port-plug": { male: "LPBL", female: "LS" },
+} as const;
+export type LuerPairPreset = keyof typeof LUER_PAIR_PRESETS;
+
 export type LuerRole = "male" | "female" | "core" | "collar" | "ring" | "nut" | "plug";
 export function getLuerRole(family: string): LuerRole {
   if (["LPS", "LPR", "LP"].includes(family)) return "male";

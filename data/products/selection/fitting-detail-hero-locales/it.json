@@ -1,0 +1,117 @@
+{
+  "barbed:BT:3通等径": [
+    "I raccordi portagomma a T BT a diametro uguale aggiungono una derivazione perpendicolare a un tratto rettilineo di tubo flessibile. Sono adatti alle linee di alimentazione dei reagenti e di lavaggio negli strumenti.",
+    "Tutti e tre gli attacchi sono adatti allo stesso diametro interno del tubo. Le misure disponibili sono 1,6, 2,4, 3,2, 4,0, 6,4, 9,5 e 12,7 mm. A seconda della misura, il corpo è in PP naturale o PA bianca. La versione da 12,7 mm è in PP naturale. I profili portagomma C, F, D, V e X rispondono a diverse esigenze di durezza del tubo e di montaggio.",
+    "Calzare i tubi su tutti e tre gli attacchi e lasciare spazio per la curvatura della derivazione. Per sostituire un raccordo a T analogo di un produttore internazionale, verificare il diametro interno del tubo, il profilo portagomma e le quote di montaggio di ciascun attacco, quindi provare l’accoppiamento con il tubo previsto."
+  ],
+  "barbed:BT:3通异径": [
+    "I raccordi portagomma a T ridotti BT collegano una derivazione perpendicolare a un tratto rettilineo di tubo. A seconda della configurazione, il cambio di diametro avviene sulla derivazione o su uno degli attacchi in linea.",
+    "La derivazione è disponibile per tubi con diametro interno di 1,6, 2,4, 3,2 o 6,4 mm. Per gli attacchi in linea è disponibile anche la misura da 9,5 mm. A seconda della misura, il corpo è in PP naturale o PA bianca. Tra i profili portagomma verificati figurano D e V. L’accoppiamento dipende dalla durezza del tubo su ciascun attacco.",
+    "Prima del montaggio, identificare sul disegno la derivazione e i due attacchi in linea. Per sostituire un raccordo analogo di un produttore internazionale, controllare le dimensioni e il profilo di ciascun attacco e provare l’accoppiamento con il tubo previsto."
+  ],
+  "barbed:BL:2通等径": [
+    "I raccordi portagomma a gomito BL a diametro uguale deviano il tubo flessibile di 90°. Sono adatti al passaggio dei tubi intorno agli angoli di un contenitore o lungo i bordi dei pannelli.",
+    "Entrambi gli attacchi sono adatti allo stesso diametro interno del tubo. Le misure disponibili sono 1,6, 2,4, 3,2, 4,0, 6,4, 9,5 e 12,7 mm. A seconda della misura, il corpo è in PP naturale o PA bianca. La versione da 12,7 mm è in PP naturale. I profili portagomma F, D e V coprono diverse esigenze di durezza del tubo e di montaggio.",
+    "Verificare il percorso di entrambi i tubi e lasciare spazio per calzarli sugli attacchi. Per sostituire un gomito analogo di un produttore internazionale, verificare il diametro interno del tubo, il profilo portagomma e le dimensioni d’ingombro, quindi controllare l’accoppiamento."
+  ],
+  "barbed:BL:2通异径": [
+    "I raccordi portagomma a gomito ridotti BL collegano tubi con diametri interni diversi e deviano la linea di 90°. Sono indicati quando il cambio di diametro avviene in corrispondenza di un angolo.",
+    "Le combinazioni di diametri interni dei tubi sono 1,6 × 2,4, 1,6 × 3,2 e 2,4 × 3,2 mm. Entrambe le estremità hanno un profilo portagomma D. A seconda della misura, il corpo è in PP naturale o PA bianca. Per verificare l’accoppiamento, considerare la durezza e lo spessore della parete di entrambi i tubi.",
+    "Dopo il montaggio, controllare che vicino al gomito i tubi non presentino pieghe strette o trazioni laterali. Per sostituire un raccordo analogo di un produttore internazionale, controllare le misure dei due attacchi, i profili portagomma e il percorso dei tubi, quindi provare l’accoppiamento con il tubo previsto."
+  ],
+  "barbed:BY:3通等径": [
+    "I raccordi portagomma a Y BY a diametro uguale hanno un attacco comune e due derivazioni oblique. Possono dividere una linea di alimentazione o riunire due linee di ritorno.",
+    "Tutti e tre gli attacchi sono adatti allo stesso diametro interno del tubo. Le misure disponibili sono 1,6, 2,4, 3,2, 4,0, 4,8, 6,4, 9,5 e 12,7 mm. A seconda della misura, il corpo è in PP naturale o PA bianca. La versione da 12,7 mm è in PP naturale. I profili portagomma F, D, V e X coprono diverse esigenze di durezza del tubo e di montaggio.",
+    "Disporre i tubi delle derivazioni lungo gli attacchi obliqui e lasciare spazio per la curvatura di entrambi. Per sostituire un raccordo a Y analogo di un produttore internazionale, controllare la misura dei tre attacchi, i profili portagomma e la disposizione delle derivazioni, quindi verificare l’accoppiamento."
+  ],
+  "barbed:BY:3通异径": [
+    "I raccordi portagomma a Y ridotti BY collegano una linea comune più grande a due derivazioni più piccole della stessa misura. Possono dividere o riunire il flusso.",
+    "Gli attacchi comuni per tubi con diametro interno di 2,4 o 3,2 mm sono abbinati a due derivazioni da 1,6 mm. L’attacco comune da 6,4 mm è abbinato a due derivazioni da 3,2 mm. Tutti e tre gli attacchi hanno profilo portagomma D. A seconda della misura, il corpo è in PP naturale o PA bianca. Verificare la durezza del tubo e l’accoppiamento sull’attacco comune e su entrambe le derivazioni.",
+    "Identificare l’attacco comune prima di montare i due tubi delle derivazioni. Per sostituire un raccordo a Y analogo di un produttore internazionale, verificare la misura e il profilo di tutti e tre gli attacchi e provare l’accoppiamento con il tubo previsto."
+  ],
+  "barbed:BA:2通等径": [
+    "I raccordi portagomma diritti BA a diametro uguale collegano in linea due tratti di tubo flessibile della stessa misura. Sono adatti per prolungare i tubi o sostituire un tratto di una linea fluidica dello strumento.",
+    "Entrambi gli attacchi sono adatti allo stesso diametro interno del tubo. Le misure disponibili sono 1,6, 2,4, 3,2, 4,0 e 6,4 mm. A seconda della misura, il corpo è in PP naturale o PA bianca. I profili portagomma C, F e D coprono diverse esigenze di durezza del tubo e di montaggio.",
+    "Calzare sui portagomma entrambe le estremità dei tubi, tagliate ad angolo retto, e controllare che nessuno dei due tubi tiri sul raccordo. Il raccordo può sostituire un modello analogo di un produttore internazionale se le dimensioni degli attacchi e i profili portagomma coincidono e l’accoppiamento è stato verificato."
+  ],
+  "barbed:BA:2通异径": [
+    "I raccordi portagomma diritti ridotti BA collegano in linea tubi con diametri interni diversi. Sono indicati quando occorre cambiare diametro mantenendo la direzione della linea.",
+    "L’attacco più piccolo accetta tubi con diametro interno di 1,6, 2,4, 3,2 o 6,4 mm. L’attacco più grande è disponibile in misure selezionate fra 2,4 e 12,7 mm. A seconda della misura, il corpo è in PP naturale o PA bianca. La combinazione 1,6 × 2,4 mm è disponibile anche in PVDF naturale. I profili portagomma C, F, D, V e X coprono diverse esigenze di durezza del tubo e di montaggio.",
+    "Calzare ciascun tubo sull’attacco corrispondente. Per sostituire un raccordo ridotto analogo di un produttore internazionale, verificare il diametro interno del tubo, il profilo portagomma e le quote di montaggio su entrambe le estremità, quindi controllare l’accoppiamento."
+  ],
+  "barbed:BBL:单端堵头": [
+    "I tappi portagomma BBL chiudono l’estremità di un tubo flessibile di riserva o temporaneamente inutilizzato.",
+    "Il tappo ha un solo attacco con profilo portagomma D ed è disponibile per tubi con diametro interno di 1,6, 2,4 e 3,2 mm. A seconda della misura, il corpo è in PP naturale o PA bianca. Verificare l’accoppiamento in base alla durezza del tubo e allo spessore della parete.",
+    "Inserire a fondo il tappo nell’estremità del tubo, tagliata ad angolo retto. Per sostituire un tappo analogo di un produttore internazionale, verificare le dimensioni dell’attacco e il profilo portagomma, quindi controllare la tenuta e la ritenzione nelle condizioni di esercizio previste."
+  ],
+  "thread-to-barbed:thread-seal": [
+    "I raccordi diritti SA con filettatura maschio e portagomma collegano una porta filettata femmina di una pompa, una valvola o un collettore a un tubo flessibile. Sul lato apparecchiatura la tenuta avviene sulla filettatura, mentre il tubo calza sul portagomma.",
+    "Le versioni 1/4-28 UNF sono adatte a tubi con diametro interno di 1,6, 2,4, 3,2, 4,0 o 4,8 mm. Le versioni 10-32 UNF sono adatte a 3,2 mm e quelle con filettatura conica X32 a 2,4 o 3,2 mm. Il catalogo indica la filettatura X32 come 3.4. A seconda del modello, il corpo è in PP naturale o PA bianca, con profilo portagomma F o D.",
+    "Controllare prima il disegno della porta dell’apparecchiatura, quindi utilizzare nastro sigillante in PTFE o un sigillante per filettature compatibile, secondo le indicazioni del modello. Calzare il tubo oltre la cresta del portagomma e verificare la tenuta su entrambi i lati nelle condizioni operative previste."
+  ],
+  "thread-to-barbed:bottom-seal": [
+    "I raccordi SB standard e SBS a corpo corto collegano direttamente a un tubo flessibile una porta filettata a fondo piano. Serrando la filettatura, la faccia del raccordo si appoggia al fondo della porta. Se lo spazio assiale è limitato, controllare le quote del modello SBS a corpo corto.",
+    "I raccordi SB M5×0,8 sono disponibili in PP naturale o PA bianca per tubi con diametro interno di 1,6, 2,4, 3,2 o 4,0 mm. I raccordi SB in POM nero accettano tubi da 2,4 o 4,0 mm con M6×1 e da 1,6 o 4,0 mm con 1/4-28 UNF. SBS ha una filettatura M6×1 e un profilo portagomma D per tubi da 2,4 o 3,2 mm, con corpo in PP naturale o PA bianca.",
+    "Verificare sul disegno il fondo della porta, la profondità della filettatura e la sporgenza del raccordo, affinché le facce di tenuta si incontrino alla profondità corretta. Tenere pulite entrambe le facce e controllare che il tubo sia inserito a fondo."
+  ],
+  "thread-to-barbed:elbow": [
+    "I raccordi portagomma a gomito SAL a 90°, con filettatura maschio, portano il tubo flessibile lateralmente rispetto alla porta filettata dell’apparecchiatura. Sul lato apparecchiatura la tenuta avviene sulla filettatura.",
+    "Entrambe le versioni con filettatura maschio 10-32 UNF e 1/4-28 UNF sono disponibili per tubi con diametro interno di 1,6 o 3,2 mm. Il profilo portagomma è D e il corpo è in PP naturale o PA bianca.",
+    "Verificare l’altezza necessaria, lo spazio laterale e lo spazio per la curvatura del tubo. Seguire la procedura di sigillatura della filettatura per il raccordo scelto e verificare l’orientamento del tubo dopo il serraggio."
+  ],
+  "thread-to-barbed:swivel": [
+    "I raccordi portagomma orientabili SBR con filettatura maschio collegano direttamente una porta filettata a un tubo flessibile. Un elemento esterno filettato separato permette di orientare il lato tubo durante il montaggio. La tenuta sul lato apparecchiatura avviene sul fondo piano della porta.",
+    "I raccordi hanno filettatura maschio 1/4-28 UNF e corpo in PP naturale. Gli attacchi portagomma sono adatti a tubi con diametro interno di 1,6, 2,4 o 3,2 mm.",
+    "Controllare il fondo della porta e la profondità della filettatura, lasciando spazio per ruotare l’elemento esterno. Dopo il serraggio, verificare la tenuta sulla faccia e la posizione del tubo."
+  ],
+  "thread-to-barbed:female-thread": [
+    "I raccordi SC con filettatura femmina e attacco portagomma collegano un componente con filettatura maschio compatibile a un tubo flessibile. Si usano comunemente per raccordare un tubo rigido a una linea flessibile.",
+    "Le versioni con filettatura femmina 1/4-28 UNF hanno un profilo portagomma D per tubi con diametro interno di 1,6, 2,4 o 3,2 mm. Le versioni con filettatura femmina M6×1 sono adatte a tubi da 1,6 o 3,2 mm. Tutte le versioni hanno corpo in PP naturale.",
+    "Verificare la filettatura, la faccia di tenuta e gli elementi di tenuta del componente da accoppiare. Montare il collegamento filettato secondo le indicazioni del componente compatibile, quindi calzare il tubo flessibile sul portagomma."
+  ],
+  "female-thread:straight": [
+    "I raccordi diritti della serie U, con filettatura femmina a entrambe le estremità, uniscono in linea due condotte per fluidi. Sono adatti agli strumenti di analisi e alle apparecchiature per l’automazione di laboratorio.",
+    "Il foro interno ha un diametro di 2,0 mm. Le versioni con filettatura femmina M6×1 su entrambi gli attacchi sono in PP naturale o POM nero. La versione con filettatura femmina 1/4-28 UNF su entrambi gli attacchi è in PP naturale.",
+    "Prima dell’installazione, verificare le filettature di accoppiamento, la profondità di avvitamento e le facce di tenuta. Sostenere il corpo del raccordo e lasciare spazio per serrare i componenti su entrambe le estremità."
+  ],
+  "female-thread:square": [
+    "I raccordi diritti della serie US, a corpo quadro e con filettatura femmina, uniscono in linea due condotte fluidiche dello strumento. A parità di forma del corpo, sono disponibili diversi diametri di foro per adattarsi al percorso del fluido.",
+    "Entrambi gli attacchi hanno filettatura femmina M6×1. I diametri del foro interno sono 0,5, 1,0 e 1,5 mm. Ogni diametro è disponibile in PP naturale o POM nero.",
+    "Scegliere il foro in base al diametro interno del tubo e alla portata richiesta. Prima del montaggio, verificare lo spazio intorno al corpo quadro, le facce di tenuta e l’accesso per il serraggio dei componenti di accoppiamento."
+  ],
+  "female-thread:tee": [
+    "I raccordi a T della serie UT, con filettatura femmina, hanno due attacchi in linea e una derivazione laterale. Possono aggiungere una derivazione a una linea principale rettilinea o riunire due flussi.",
+    "Tutti e tre gli attacchi fluidici hanno filettatura femmina 1/4-28 UNF. Il diametro del foro interno è di 1,5 o 2,0 mm. Entrambe le misure sono disponibili in PP naturale o PPS nero.",
+    "Consultare il disegno per verificare il diametro e l’interasse dei due fori di montaggio. Lasciare spazio per serrare i tre componenti di accoppiamento e verificare la faccia di tenuta di ogni attacco."
+  ],
+  "female-thread:y": [
+    "I raccordi a Y della serie UY, con filettatura femmina, hanno un attacco comune e due derivazioni oblique. Possono dividere una linea di alimentazione o riunire due linee di ritorno.",
+    "Tutti e tre gli attacchi fluidici hanno filettatura femmina 1/4-28 UNF. I diametri del foro interno sono 1,0, 1,5 e 2,0 mm. Il corpo è in PP naturale.",
+    "Disporre le due derivazioni lungo gli attacchi obliqui e lasciare spazio per serrare ogni raccordo di accoppiamento. Prima di fissare il corpo, verificare sul disegno la posizione e le dimensioni dei due fori di montaggio."
+  ],
+  "female-thread:bulkhead": [
+    "I raccordi passaparete PMU con filettatura femmina collegano le condotte fluidiche sui due lati di un pannello dello strumento. Una filettatura di montaggio esterna e il relativo dado fissano il corpo al pannello.",
+    "Entrambi gli attacchi fluidici hanno filettatura femmina 1/4-28 UNF. Il foro interno ha un diametro di 2,0 mm e il corpo è in PP naturale. La filettatura di montaggio M12×1,5 permette l’installazione su pannelli spessi fino a 12,5 mm.",
+    "Verificare sul disegno l’apertura e lo spessore del pannello. Fissare il corpo con il dado abbinato prima di collegare le due linee e verificare la filettatura e la faccia di tenuta di ciascun attacco fluidico."
+  ],
+  "accessory:pmb": [
+    "I raccordi passaparete diritti PMB con attacchi portagomma collegano due tubi attraverso un pannello dello strumento. La battuta del corpo e il dado abbinato bloccano la parete del contenitore o il divisorio. La filettatura centrale serve al fissaggio.",
+    "Le versioni a catalogo utilizzano una filettatura di montaggio 1/4-28 UNF e attacchi portagomma con profilo D su entrambe le estremità. Entrambi i lati richiedono lo stesso diametro interno del tubo, a scelta tra 1,6, 2,4 e 3,2 mm. Il corpo è in PP naturale o PA bianca e si usa con il relativo dado PMBSN-U28.",
+    "Consultare il disegno di montaggio per verificare un foro di fissaggio compreso fra 6,5 e 7,5 mm e uno spessore del pannello fino a 3,5 mm. Fissare il corpo prima di calzare i tubi. Lasciare spazio per il dado e la curvatura dei tubi, poi verificare la tenuta degli attacchi nelle condizioni di esercizio."
+  ],
+  "accessory:inline-filter": [
+    "I filtri in linea F-PE trattengono le particelle nei circuiti fluidici degli strumenti, prima che raggiungano pompe, valvole o passaggi di piccola sezione a valle. Scegliere il grado di filtrazione in base alle dimensioni delle particelle tollerate dai componenti a valle.",
+    "Le versioni a catalogo utilizzano un mezzo filtrante in HDPE e un corpo in PP naturale. Entrambi gli attacchi portagomma accettano tubi con diametro interno di 3,2 mm. Gli intervalli di filtrazione disponibili sono 40–60 μm e 80–100 μm.",
+    "Collegare i tubi seguendo il disegno del modello e le indicazioni del verso di flusso e lasciare spazio per sostituire il filtro. Misurare la perdita di carico iniziale con il fluido previsto alla portata di progetto. Definire i criteri di manutenzione o sostituzione in base al carico di particelle."
+  ],
+  "accessory:diaphragm-check-valve": [
+    "La valvola di ritegno a membrana CV-BE limita il riflusso di liquido nei circuiti fluidici degli strumenti. Il differenziale di pressione nel verso di flusso apre la membrana. Il differenziale in verso opposto la riporta sulla sede.",
+    "Il modello a catalogo CV-BE-32-PP-N ha un corpo in PP naturale e una membrana in EPDM. Entrambi gli attacchi portagomma accettano tubi con diametro interno di 3,2 mm. Verificare la compatibilità dei due materiali con i fluidi di esercizio e pulizia.",
+    "Installare la valvola con la freccia sul corpo orientata nel verso di flusso previsto. Nelle condizioni effettive di esercizio, verificare la pressione di apertura, la perdita di carico alla portata di progetto, la tenuta in controflusso e i due collegamenti dei tubi."
+  ],
+  "accessory:ef-ag3-b": [
+    "Il modulo EF-AG3-B degasa sottovuoto l’inchiostro in linea nelle condotte di alimentazione dei sistemi a getto d’inchiostro industriali. L’inchiostro scorre all’esterno delle fibre cave in PMP. Il gas disciolto attraversa la parete delle fibre ed è aspirato da un attacco del vuoto separato.",
+    "Il modulo dispone di due attacchi per il liquido e uno per il vuoto, tutti con filettatura femmina 1/8 NPT. La temperatura di esercizio del liquido e dell’ambiente è di 5–45 °C e la pressione relativa massima lato liquido è di 200 kPa.",
+    "Collegare le linee del liquido e del vuoto seguendo le marcature degli attacchi. Valutare il lato vuoto in termini di pressione assoluta. Per i liquidi acquosi, mantenere la pressione assoluta lato vuoto pari o superiore alla pressione di vapore saturo del liquido alla temperatura di esercizio. Verificare la compatibilità dei materiali con l’inchiostro e il fluido di pulizia previsti, quindi controllare le prestazioni di degasaggio e la perdita di carico lato liquido alla portata di progetto."
+  ]
+}
