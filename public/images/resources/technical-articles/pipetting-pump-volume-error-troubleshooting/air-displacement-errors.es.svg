@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1740" viewBox="0 0 1400 1740" role="img" aria-labelledby="title description" lang="es" xml:lang="es">
+<title id="title">Pipeteo por desplazamiento de aire</title>
+<desc id="description">Esquema de principio, con cotas y proporciones ilustrativas.</desc>
+<defs>
+  <linearGradient id="liquid" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+    <stop offset="0" stop-color="#b9e3f6"/><stop offset="1" stop-color="#73b8dc"/>
+  </linearGradient>
+
+  <linearGradient id="air" x1="0" x2="1" y1="0" y2="0" gradientUnits="objectBoundingBox">
+    <stop offset="0" stop-color="#eff8fd"/><stop offset=".56" stop-color="#d2eaf7"/><stop offset="1" stop-color="#e8f4fb"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" x2="1" y1="0" y2="0" gradientUnits="objectBoundingBox">
+    <stop offset="0" stop-color="#aebfca"/><stop offset=".5" stop-color="#f4f8fa"/><stop offset="1" stop-color="#9bafbd"/>
+  </linearGradient>
+  <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 12 6 0 12Z" fill="#1676a6"/></marker>
+  <clipPath id="tip"><path d="M448 961H544L505 1503H487Z"/></clipPath>
+  <clipPath id="vessel"><rect x="203" y="1408" width="560" height="182" rx="28"/></clipPath>
+</defs>
+<rect width="1400" height="1740" fill="#fff"/>
+<g font-family="Arial, Nirmala UI, 'Noto Sans Devanagari', 'Malgun Gothic', 'Noto Sans CJK SC', sans-serif">
+
+<path d="M65 93h42" fill="none" stroke="#1676a6" stroke-width="7" stroke-linecap="round"/>
+<text x="127" y="106" fill="#213649" font-size="52" font-weight="700" text-anchor="start"><tspan x="127" dy="0">Pipeteo por desplazamiento de aire</tspan></text>
+<path d="M65 155H1341" stroke="#dae5eb" stroke-width="2"/>
+<rect x="277" y="237" width="438" height="415" rx="47" fill="#28455a" stroke="#20384a" stroke-width="4"/>
+<path d="M309 292V597M680 292V597" stroke="#4e6b7f" stroke-width="12" stroke-linecap="round"/>
+<rect x="381" y="330" width="230" height="570" rx="45" fill="url(#air)" stroke="#7ea2b6" stroke-width="4"/>
+<rect x="419" y="414" width="154" height="200" rx="28" fill="url(#metal)" stroke="#698595" stroke-width="4"/>
+<rect x="475" y="262" width="42" height="158" rx="10" fill="url(#metal)" stroke="#698595" stroke-width="3"/>
+<rect x="421" y="205" width="150" height="72" rx="19" fill="url(#metal)" stroke="#698595" stroke-width="4"/>
+<path d="M496 568V466" fill="none" stroke="#1676a6" stroke-width="7" stroke-linecap="round" marker-end="url(#arrow)"/>
+<path d="M394 386V840" stroke="#fff" stroke-opacity=".8" stroke-width="8" stroke-linecap="round"/>
+<path d="M369 882H623L578 960Q573 970 551 970H441Q419 970 414 960Z" fill="url(#metal)" stroke="#718e9e" stroke-width="4"/>
+<ellipse cx="496" cy="882" rx="127" ry="17" fill="#e3edf2" stroke="#718e9e" stroke-width="4"/>
+<ellipse cx="496" cy="882" rx="103" ry="10" fill="#a0b6c5"/>
+<rect x="203" y="1408" width="560" height="182" rx="28" fill="#eef6fa" fill-opacity=".65" stroke="#9ab6c6" stroke-width="3"/>
+<rect x="203" y="1454" width="560" height="136" fill="url(#liquid)" fill-opacity=".7" clip-path="url(#vessel)"/>
+<path d="M204 1454H762" stroke="#77aeca" stroke-width="3"/>
+<path d="M448 961H544L505 1503H487Z" fill="#f7fbfd" fill-opacity=".94"/>
+<path d="M446 1070Q496 1080 546 1070V1508H446Z" fill="url(#liquid)" clip-path="url(#tip)"/>
+<path d="M448 961H544L505 1503H487Z" fill="none" stroke="#7595a5" stroke-width="4" stroke-linejoin="round"/>
+<path d="M456 1071Q496 1079 536 1071" fill="none" stroke="#2787b9" stroke-width="4" clip-path="url(#tip)"/>
+<path d="M474 1090L493 1483" stroke="#ffffff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+<path d="M295 426H415M293 682L370 699H432M302 923H389M324 1069H360M342 1069V1501M324 1501H360" fill="none" stroke="#6d8698" stroke-width="3"/>
+<path d="M281 1414V1441" fill="none" stroke="#1676a6" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M573 414L688 333H742" fill="none" stroke="#6d8698" stroke-width="3"/>
+<text x="64" y="423" fill="#213649" font-size="32" font-weight="700" text-anchor="start"><tspan x="64" dy="0">Pistón</tspan></text>
+<text x="758" y="340" fill="#1676a6" font-size="30" font-weight="700" text-anchor="start"><tspan x="758" dy="0">Retroceso del</tspan>
+<tspan x="758" dy="38">pistón</tspan></text>
+<text x="64" y="664" fill="#213649" font-size="32" font-weight="700" text-anchor="start"><tspan x="64" dy="0">Colchón de aire</tspan></text>
+<text x="64" y="754" fill="#1676a6" font-size="30" font-weight="400" text-anchor="start"><tspan x="64" dy="0">V_air</tspan></text>
+<text x="64" y="917" fill="#213649" font-size="32" font-weight="700" text-anchor="start"><tspan x="64" dy="0">Adaptador de</tspan>
+<tspan x="64" dy="41">punta</tspan></text>
+<text x="64" y="1109" fill="#213649" font-size="32" font-weight="700" text-anchor="start"><tspan x="64" dy="0">Columna de</tspan>
+<tspan x="64" dy="41">líquido h</tspan></text>
+<text x="64" y="1196" fill="#496274" font-size="29" font-weight="400" text-anchor="start"><tspan x="64" dy="0">Presión</tspan>
+<tspan x="64" dy="37">hidrostática ρgh</tspan></text>
+<text x="64" y="1287" fill="#213649" font-size="32" font-weight="700" text-anchor="start"><tspan x="64" dy="0">Presión</tspan>
+<tspan x="64" dy="41">atmosférica pₐ</tspan></text>
+<text x="64" y="1362" fill="#496274" font-size="29" font-weight="400" text-anchor="start"><tspan x="64" dy="0">Actúa sobre la</tspan>
+<tspan x="64" dy="37">superficie</tspan></text>
+<text x="500" y="1552" fill="#213649" font-size="32" font-weight="700" text-anchor="middle"><tspan x="500" dy="0">Líquido a aspirar</tspan></text>
+<path d="M610 644H735Q752 644 761 589H785" fill="none" stroke="#6d8698" stroke-width="3" stroke-dasharray="9 7"/>
+<circle cx="610" cy="644" r="7" fill="#1676a6"/>
+<rect x="785" y="505" width="556" height="284" rx="24" fill="#f5f9fc" stroke="#c9dae5" stroke-width="2"/>
+<circle cx="828" cy="558" r="24" fill="#1676a6"/>
+<text x="828" y="568" fill="#fff" font-size="28" font-weight="700" text-anchor="middle"><tspan x="828" dy="0">3</tspan></text>
+<text x="873" y="569" fill="#213649" font-size="36" font-weight="700" text-anchor="start"><tspan x="873" dy="0">Presión y altura</tspan></text>
+<text x="873" y="653" fill="#496274" font-size="27" font-weight="400" text-anchor="start"><tspan x="873" dy="0">Presión ambiental y columna</tspan>
+<tspan x="873" dy="35">de líquido</tspan></text>
+<text x="873" y="727" fill="#496274" font-size="26" font-weight="400" text-anchor="start"><tspan x="873" dy="0">Variación del volumen aspirado</tspan></text>
+<path d="M603 913H735Q752 913 761 915H785" fill="none" stroke="#6d8698" stroke-width="3" stroke-dasharray="9 7"/>
+<circle cx="603" cy="913" r="7" fill="#1676a6"/>
+<rect x="785" y="831" width="556" height="284" rx="24" fill="#f5f9fc" stroke="#c9dae5" stroke-width="2"/>
+<circle cx="828" cy="884" r="24" fill="#1676a6"/>
+<text x="828" y="894" fill="#fff" font-size="28" font-weight="700" text-anchor="middle"><tspan x="828" dy="0">1</tspan></text>
+<text x="873" y="895" fill="#213649" font-size="36" font-weight="700" text-anchor="start"><tspan x="873" dy="0">Sellado y geometría</tspan></text>
+<text x="873" y="979" fill="#496274" font-size="27" font-weight="400" text-anchor="start"><tspan x="873" dy="0">Acoplamiento y volumen de</tspan>
+<tspan x="873" dy="35">aire</tspan></text>
+<text x="873" y="1053" fill="#496274" font-size="26" font-weight="400" text-anchor="start"><tspan x="873" dy="0">Fugas o resistencia a la</tspan>
+<tspan x="873" dy="33">aspiración</tspan></text>
+<path d="M526 1210H735Q752 1210 761 1234H785" fill="none" stroke="#6d8698" stroke-width="3" stroke-dasharray="9 7"/>
+<circle cx="526" cy="1210" r="7" fill="#1676a6"/>
+<rect x="785" y="1150" width="556" height="284" rx="24" fill="#f5f9fc" stroke="#c9dae5" stroke-width="2"/>
+<circle cx="828" cy="1203" r="24" fill="#1676a6"/>
+<text x="828" y="1213" fill="#fff" font-size="28" font-weight="700" text-anchor="middle"><tspan x="828" dy="0">2</tspan></text>
+<text x="873" y="1214" fill="#213649" font-size="36" font-weight="700" text-anchor="start"><tspan x="873" dy="0">Humectación de la</tspan>
+<tspan x="873" dy="46">punta</tspan></text>
+<text x="873" y="1298" fill="#496274" font-size="27" font-weight="400" text-anchor="start"><tspan x="873" dy="0">Evaporación y película</tspan>
+<tspan x="873" dy="35">residual</tspan></text>
+<text x="873" y="1372" fill="#496274" font-size="26" font-weight="400" text-anchor="start"><tspan x="873" dy="0">Desviación inicial o goteo</tspan></text>
+<path d="M65 1630H1341" stroke="#dae5eb" stroke-width="2"/>
+<text x="65" y="1682" fill="#496274" font-size="27" font-weight="400" text-anchor="start"><tspan x="65" dy="0">Esquema de principio, con cotas y proporciones ilustrativas.</tspan></text>
+</g>
+</svg>

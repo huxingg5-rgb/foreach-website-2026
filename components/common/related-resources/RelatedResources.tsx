@@ -6,6 +6,7 @@ import { getGermanRelatedArticles } from "@/services/resources/technical-article
 import { getHindiDraftLink, getItalianDraftLink } from "@/lib/i18n/draft-languages";
 import { getItalianArticleFields, getItalianTechnicalArticleEdition } from "@/services/resources/technical-articles/getItalianTechnicalArticlesPageData";
 import { getHindiTechnicalArticleEdition, getHindiTechnicalArticleFields } from "@/services/resources/technical-articles/getHindiTechnicalArticlesPageData";
+import { pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { hindiProductSelectionLabel } from "@/data/products/selection/product-selection.hi";
 import RelatedResourcesLoader from "./RelatedResourcesLoader";
 import type { RelatedResourcesData, RelatedResourcesProps } from "./related-resources.types";
@@ -36,6 +37,8 @@ export function localizeItalianRelatedResources(data: RelatedResourcesData): Rel
     return {
       ...article,
       ...(copy ? { title: copy.title, summary: copy.summary } : {}),
+      ...(article.slug === pipettingPumpVolumeErrorSlug && edition?.kind === "selection"
+        ? { coverImage: edition.copy.metadata.coverImage } : {}),
       href: destination.href,
       contentLanguage: copy ? "it" as const : "en" as const,
       destinationLanguage: destination.hrefLang,
@@ -57,6 +60,8 @@ export function localizeHindiRelatedResources(data: RelatedResourcesData): Relat
     return {
       ...article,
       ...(copy ? { title: copy.title, summary: copy.summary } : {}),
+      ...(article.slug === pipettingPumpVolumeErrorSlug && edition?.kind === "selection"
+        ? { coverImage: edition.copy.metadata.coverImage } : {}),
       href: destination.href,
       contentLanguage: copy ? "hi" as const : "en" as const,
       destinationLanguage: destination.hrefLang,

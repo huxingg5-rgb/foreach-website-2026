@@ -53,10 +53,11 @@ const copy = {
   },
 } as const;
 
-export default function HardTubeRingSeriesDetail({ series, locale, title, image, paragraphs, breadcrumbs }: {
+export default function HardTubeRingSeriesDetail({ series, locale, title, heading, image, paragraphs, breadcrumbs }: {
   series: HardTubeRingSeries;
   locale: Locale;
   title: string;
+  heading?: string;
   image: { src: string; alt: string };
   paragraphs: readonly string[];
   breadcrumbs: SiteBreadcrumbItem[];
@@ -114,7 +115,7 @@ export default function HardTubeRingSeriesDetail({ series, locale, title, image,
         showDrawingRequest: false, show3DRequest: false,
       }}
       fittingSelection={{
-        title, description: paragraphs[0], introductionParagraphs: paragraphs, breadcrumbs: seriesBreadcrumbs, referenceDrawings,
+        title, heading, description: paragraphs[0], introductionParagraphs: paragraphs, breadcrumbs: seriesBreadcrumbs, referenceDrawings,
         hardTubeSeries: {
           series: model,
           config: getHardTubeRingSeriesSelection(series),

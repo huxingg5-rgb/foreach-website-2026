@@ -1,0 +1,334 @@
+{
+  "copy": {
+    "metadata": {
+      "title": "Errores de volumen en bombas de pipeteo: punta, prehumectación y presión",
+      "seoTitle": "Errores de volumen en bombas de pipeteo | FOREACH",
+      "seoDescription": "Identifique la causa de una desviación de volumen en el pipeteo por desplazamiento de aire. Compruebe el sellado, la prehumectación, la presión y la inmersión de la punta.",
+      "coverImage": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/cover.webp",
+      "coverAlt": "Comparación entre una punta vertical y una inclinada que muestra cómo la altura de la columna de líquido afecta al equilibrio hidrostático"
+    },
+    "deck": "Aunque una bomba de pipeteo por desplazamiento de aire ejecute los pasos programados, el volumen dispensado puede diferir del objetivo. Compruebe primero la estanqueidad de la punta, compare la primera dispensación con las siguientes y revise después la presión atmosférica, la profundidad de inmersión y la orientación. Cambie una sola variable por vez y mida el volumen dispensado.",
+    "leadBlocks": [
+      {
+        "type": "paragraph",
+        "text": "El momento en que aparece la desviación ayuda a localizar su causa. Si hay burbujas o la punta aspira aire tras un cambio, revise el montaje y el sellado. Si solo falla la primera dispensación y las siguientes se estabilizan, compruebe la prehumectación y los tiempos de espera. Si varios volúmenes se desvían tras trasladar el instrumento, registre la presión absoluta y la temperatura y repita las mediciones en el nuevo lugar."
+      }
+    ],
+    "sections": [
+      {
+        "title": "¿Por qué difieren la carrera del pistón y el volumen dispensado en el pipeteo por desplazamiento de aire?",
+        "tocLabel": "Carrera del pistón y volumen dispensado",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "El colchón de aire transmite el movimiento del pistón. Cuando el pistón retrocede, aumenta el volumen de la cámara y disminuye la presión. La presión exterior impulsa el líquido hacia la punta. Conviene distinguir el volumen desplazado por el pistón, el volumen aspirado a la punta y el volumen que llega al recipiente. La expansión del aire absorbe parte del desplazamiento durante la aspiración. Al dispensar, las gotas o una película residual pueden reducir aún más la cantidad entregada."
+          },
+          {
+            "type": "paragraph",
+            "text": "Para estimar la diferencia durante la aspiración, se puede usar un modelo isotérmico de gas ideal. Se supone que la cámara parte de la presión atmosférica absoluta y se omiten las fugas, la disolución del aire, la evaporación y los cambios de temperatura."
+          },
+          {
+            "type": "formula",
+            "expression": "pₐ × V_air = (pₐ − Δp) × (V_air + ΔVₚ − Vₗ)"
+          },
+          {
+            "type": "formula",
+            "expression": "Vₗ = ΔVₚ − V_air × Δp / (pₐ − Δp)"
+          },
+          {
+            "type": "list",
+            "items": [
+              "V_air es el volumen de aire antes de aspirar. Depende de la geometría de la cámara, el adaptador y la punta, así como de la posición inicial del pistón. Una fuga invalida la hipótesis de estanqueidad.",
+              "pₐ es la presión atmosférica absoluta. Δp es la diferencia entre la presión exterior y la de la cámara durante la aspiración. Depende de la presión hidrostática, la resistencia al flujo y las condiciones de aspiración.",
+              "ΔVₚ es el aumento del volumen de la cámara al retroceder el pistón. Vₗ es el volumen aspirado en la condición evaluada."
+            ]
+          },
+          {
+            "type": "notice",
+            "label": "Ejemplo de cálculo",
+            "text": "Con V_air = 100 μL, pₐ = 101 kPa y Δp = 1 kPa, el término del colchón de aire es de 1 μL. La misma diferencia supone el 1 % de un objetivo de 100 μL y el 10 % de uno de 10 μL. El volumen de aire y la diferencia de presión cambian con la configuración y la secuencia. Determine mediante ensayos cualquier compensación necesaria."
+          },
+          {
+            "type": "figure",
+            "src": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/air-displacement-errors.webp",
+            "alt": "Corte de un sistema de pipeteo por desplazamiento de aire con pistón, cámara de aire, unión de la punta, columna de líquido y presión atmosférica",
+            "width": 1400,
+            "height": 1740,
+            "caption": "La estanqueidad de la unión, la humectación de la punta y la presión afectan a la transmisión por el colchón de aire y al volumen dispensado. El esquema es ilustrativo.",
+            "link": {
+              "label": "Ampliar el esquema de desplazamiento de aire",
+              "href": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/air-displacement-errors.webp"
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "label": "Principio y funciones de supervisión de una bomba de pipeteo programable por desplazamiento de aire",
+                "href": "/resources/technical-articles/what-is-a-programmable-pipetting-pump/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "¿Cómo verificar la geometría y el sellado de la punta si aparecen burbujas o se aspira aire tras cambiarla?",
+        "tocLabel": "Estanqueidad y geometría de la punta",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Compruebe la referencia de la punta, la superficie cónica del adaptador, la profundidad de montaje y la alineación de ambos ejes. Si la inserción es insuficiente, puede entrar aire y variar el volumen de una dispensación a otra. Una inserción excesiva puede deformar la punta, aumentar el esfuerzo de expulsión y alterar el sellado tras varios cambios. A igual capacidad nominal pueden variar el cono, el diámetro interior, el material y el lote. Antes de cambiar de referencia, mida el volumen dispensado y compruebe la estanqueidad."
+          },
+          {
+            "type": "paragraph",
+            "text": "Con el sellado confirmado, examine el volumen de aire y la resistencia al flujo. Si el volumen objetivo está dentro del rango de trabajo, la unión es compatible y la aspiración es estable, compruebe si una punta de menor capacidad reduce el volumen efectivo de aire. Un diámetro interior distinto puede cambiar la resistencia con la misma secuencia. Tras cambiar la punta, revalide la velocidad y la espera posterior a la aspiración."
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "label": "SMTP2-510 (LTE045, 45 mm)",
+                "href": "/products/pumps/pipetting-pumps/smtp2-programmable-pipetting-module/smtp2-510/",
+                "suffix": ": el plano indica un diámetro de acoplamiento de Ø5,43 mm para la interfaz representada."
+              }
+            ]
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "label": "SMTP2-500 (LTE008, 8 mm)",
+                "href": "/products/pumps/pipetting-pumps/smtp2-programmable-pipetting-module/smtp2-500/",
+                "suffix": ": esta versión utiliza un adaptador más corto. La longitud del adaptador influye en la posición de montaje. Ambas configuraciones tienen una capacidad nominal de 1000 μL. Compruebe la profundidad alcanzable con la longitud de la punta, la forma del recipiente y el recorrido del eje Z."
+              }
+            ]
+          },
+          {
+            "type": "figure",
+            "src": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/lte045-tip-interface.webp",
+            "alt": "Plano de montaje del adaptador LTE045 con longitud de 45 mm, diámetro de acoplamiento de Ø5,43 mm, longitud de la punta y longitud total",
+            "width": 542,
+            "height": 233,
+            "caption": "Interfaz para puntas del adaptador FOREACH LTE045. Confirme las cotas en el plano del modelo elegido y verifique la referencia de la punta.",
+            "link": {
+              "label": "Ampliar el plano de la interfaz LTE045",
+              "href": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/lte045-tip-interface.webp"
+            }
+          },
+          {
+            "type": "paragraph",
+            "text": "A un volumen objetivo fijo, pueden hacerse 10 mediciones con puntas de la misma referencia y del mismo lote y repetirlas con otro lote u otra referencia. Mantenga el líquido, las velocidades, la profundidad de inmersión y los tiempos de espera. Si cambian claramente la media o la dispersión, descarte fugas, deformación y diferencias de montaje antes de ajustar la bomba."
+          }
+        ]
+      },
+      {
+        "title": "¿Cómo verificar la prehumectación cuando falla la primera dispensación o quedan gotas?",
+        "tocLabel": "Prehumectación y primera dispensación",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Al aspirar por primera vez con una punta seca, la evaporación modifica la presión parcial de vapor de la cámara. El colchón de aire puede expandirse, alterar el volumen aspirado y empujar líquido fuera de la punta durante el traslado. En la pared interior también se forma una película que puede dejar residuos tras dispensar. El sentido de la desviación depende de la volatilidad, la tensión superficial, el material de la punta y la secuencia. Observe por separado el goteo fuera del recipiente y el volumen que llega a él."
+          },
+          {
+            "type": "paragraph",
+            "text": "Prehumecte la punta aspirando y dispensando el mismo líquido. Con las condiciones reales y la cadencia prevista, compare la primera dispensación de una punta nueva y seca, la primera de una punta prehumectada y las siguientes. Pruebe distintos números de ciclos de prehumectación y seleccione el que reduzca la diferencia entre la primera dispensación y el régimen estable. Si el líquido se adhiere a la pared, compare con puntas de baja retención. Si el goteo de un líquido volátil persiste, evalúe el desplazamiento positivo."
+          }
+        ]
+      },
+      {
+        "title": "¿Cómo influyen la presión atmosférica, la inmersión y la inclinación de la punta en el volumen pipeteado?",
+        "tocLabel": "Presión, inmersión y orientación",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Cuando Δp es mucho menor que pₐ, la siguiente relación estima la diferencia asociada al colchón de aire respecto al volumen aspirado. Con la misma punta y secuencia, una presión atmosférica absoluta menor suele acentuar el efecto. La misma diferencia absoluta supone una proporción mayor si el volumen objetivo es pequeño."
+          },
+          {
+            "type": "formula",
+            "expression": "ΔV / Vₗ ≈ (V_air / Vₗ) × (Δp / pₐ)",
+            "note": "ΔV es la diferencia entre el volumen desplazado por el pistón y el volumen aspirado. La aproximación describe una tendencia."
+          },
+          {
+            "type": "paragraph",
+            "text": "Al sumergir más la punta aumenta la presión hidrostática en su orificio. Al inclinarla, también cambia la altura vertical de la columna de líquido. Compruebe la alineación en la estación automatizada, mantenga la punta vertical y ajuste la profundidad según el nivel del líquido. Valide la aspiración con el recipiente a niveles alto y bajo."
+          },
+          {
+            "type": "figure",
+            "src": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/tip-immersion-angle.webp",
+            "alt": "Comparación de puntas vertical e inclinada con la profundidad de inmersión y la componente vertical de la columna de líquido",
+            "width": 1600,
+            "height": 874,
+            "caption": "A igual profundidad de inmersión, la inclinación modifica la altura vertical de la columna en este modelo hidrostático simplificado. La aspiración real también depende del líquido, la geometría y la secuencia.",
+            "link": {
+              "label": "Ampliar la comparación de orientaciones de la punta",
+              "href": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/tip-immersion-angle.webp"
+            }
+          },
+          {
+            "type": "paragraph",
+            "text": "Tras trasladar el equipo a otra altitud, mida la presión absoluta y la temperatura en el lugar de uso. Repita las pruebas con los volúmenes de trabajo y compare los resultados con las tolerancias del proyecto. Si se superan, evalúe la calibración o compensación admitida por el instrumento. Para investigar una deriva en un mismo lugar, registre también las variaciones de presión debidas al tiempo atmosférico."
+          }
+        ]
+      },
+      {
+        "title": "¿En qué orden conviene investigar un error de volumen en una bomba de pipeteo?",
+        "tocLabel": "Síntomas y orden de comprobación",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Síntomas frecuentes y comprobaciones en el pipeteo por desplazamiento de aire"
+          },
+          {
+            "type": "table",
+            "headers": [
+              "Síntoma",
+              "Comprobación prioritaria",
+              "Cómo verificarlo"
+            ],
+            "rows": [
+              [
+                "Desviación en la primera dispensación y estabilización posterior",
+                "Prehumectación, espera y evaporación",
+                "Mantener el líquido y la cadencia. Comparar la primera dispensación con punta seca, la primera con punta prehumectada y las estabilizadas."
+              ],
+              [
+                "Desviaciones en el mismo sentido, con proporción variable según el volumen",
+                "Estanqueidad, geometría y volumen de aire",
+                "Con una punta nueva de la misma referencia, verificar inserción, alineación y superficie cónica. Comparar a distintos volúmenes objetivo."
+              ],
+              [
+                "Burbujas o aspiración de aire",
+                "Fuga, punta dañada o inmersión insuficiente",
+                "Sustituir la punta por otra intacta de la misma referencia. Revisar el recorrido de montaje y el nivel real del líquido."
+              ],
+              [
+                "Goteo durante el traslado o residuo tras dispensar",
+                "Evaporación, retención en la pared y secuencia de dispensación",
+                "Observar por separado el goteo y el residuo. Comparar la prehumectación, la velocidad de dispensación o la espera posterior."
+              ],
+              [
+                "Volúmenes sistemáticamente bajos tras un cambio de altitud",
+                "Presión absoluta local, temperatura y cambio de punta",
+                "Registrar la presión, mantener la misma punta y líquido y medir en el lugar de trabajo para decidir si se calibra o compensa."
+              ],
+              [
+                "La desviación varía con el nivel del recipiente o la orientación",
+                "Presión hidrostática y profundidad de inmersión",
+                "Mantener vertical la punta y comparar los niveles alto y bajo con la misma profundidad de inmersión."
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Valide con las puntas, el líquido y la cadencia del proyecto. Si utiliza gravimetría, convierta la masa en volumen con la densidad del líquido a la temperatura medida y controle la demora del pesaje y la evaporación. Registre por separado la desviación media y la repetibilidad en los volúmenes de trabajo mínimo, habitual y máximo. Si una aspiración da lugar a varias dispensaciones, compruebe por separado la primera, las intermedias y la última."
+          }
+        ]
+      },
+      {
+        "title": "¿Qué debe comprobar el integrador para diagnosticar un error con módulos SMTP2 y SMTP4?",
+        "tocLabel": "Comparación entre SMTP2 y SMTP4",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Configuración de SMTP2 y SMTP4 y comprobaciones del instrumento"
+          },
+          {
+            "type": "table",
+            "headers": [
+              "Serie",
+              "Funciones de la configuración",
+              "Comprobaciones del instrumento"
+            ],
+            "rows": [
+              [
+                "SMTP2 (capacidad nominal de 1000 μL)",
+                "Accionamiento y control integrados. Detección de nivel (pLLD / cLLD / hLLD), detección de obstrucción de la punta (TPBD), detección de punta presente o ausente (TPON / TPOFF) y expulsión automática de la punta (ADTP).",
+                "Confirmar la referencia de la punta, el modo de detección y la lógica de activación. Medir el volumen de la primera dispensación y el de los ensayos repetidos."
+              ],
+              [
+                "SMTP4",
+                "El integrador aporta la electrónica de accionamiento y la secuencia. La expulsión automática de puntas puede coordinarse con los movimientos del instrumento.",
+                "Comprobar los recorridos de inserción y expulsión. Configurar la detección de nivel y de anomalías según el proyecto. Verificar velocidad, cadencia y volumen dispensado."
+              ]
+            ]
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "label": "Consultar las especificaciones y el plano del acoplamiento de SMTP2-510",
+                "href": "/products/pumps/pipetting-pumps/smtp2-programmable-pipetting-module/smtp2-510/"
+              },
+              {
+                "label": "Consultar el montaje y el accionamiento de SMTP4-100 μL",
+                "href": "/products/pumps/pipetting-pumps/smtp4-pipetting-module/smtp4-100ul/",
+                "prefix": " · "
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Confirme la capacidad, la resolución y las funciones de detección del modelo elegido. Verifique mediante medición la exactitud del instrumento completo. Compruebe primero el montaje de la punta y la prehumectación con el líquido previsto. Repita las mediciones en el lugar de uso con el nivel y la orientación reales. Ajuste la carrera o la compensación después de estabilizar esas condiciones."
+          }
+        ]
+      }
+    ],
+    "faqTitle": "",
+    "faqItems": [],
+    "cta": {
+      "title": "Verificar la configuración de la bomba y de la punta",
+      "description": "Indique la referencia de la punta, el volumen objetivo, las propiedades del líquido y la desviación observada para comprobar la compatibilidad y las condiciones de ensayo.",
+      "contactLabel": "Contactar con ingeniería",
+      "productsLabel": "Ver modelos de bombas de pipeteo",
+      "productsHref": "/products/pumps/pipetting-pumps/"
+    }
+  },
+  "diagrams": {
+    "mechanism": {
+      "title": "Pipeteo por desplazamiento de aire",
+      "ambientPressure": "Presión atmosférica",
+      "pressureActsOn": "Actúa sobre la superficie",
+      "piston": "Pistón",
+      "retraction": "Retroceso del pistón",
+      "airCushion": "Colchón de aire",
+      "adapter": "Adaptador de punta",
+      "liquidColumn": "Columna de líquido",
+      "hydrostaticPressure": "Presión hidrostática",
+      "sample": "Líquido a aspirar",
+      "causes": [
+        {
+          "title": "Sellado y geometría",
+          "detail": "Acoplamiento y volumen de aire",
+          "effect": "Fugas o resistencia a la aspiración"
+        },
+        {
+          "title": "Humectación de la punta",
+          "detail": "Evaporación y película residual",
+          "effect": "Desviación inicial o goteo"
+        },
+        {
+          "title": "Presión y altura",
+          "detail": "Presión ambiental y columna de líquido",
+          "effect": "Variación del volumen aspirado"
+        }
+      ],
+      "note": "Esquema de principio, con cotas y proporciones ilustrativas."
+    },
+    "interface": {
+      "title": "Interfaz del adaptador LTE045",
+      "tipLength": "Longitud de la punta",
+      "fitDiameter": "Diámetro de acoplamiento",
+      "totalLength": "Longitud total",
+      "reachNote": "Compruebe el alcance con el recipiente, la punta y el recorrido del eje Z."
+    },
+    "posture": {
+      "title": "Orientación de la punta y presión hidrostática",
+      "legend": "Misma profundidad de inmersión",
+      "vertical": "Punta vertical",
+      "tilted": "Punta inclinada",
+      "axialColumn": "Longitud de la columna",
+      "verticalNote": "La columna asciende en vertical.",
+      "tiltedNote": "Disminuye la altura vertical de la columna."
+    }
+  }
+}

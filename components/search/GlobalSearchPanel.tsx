@@ -19,6 +19,8 @@ import { getLocalizedSearchPageCopy, useLocalizedSearchPageCopy } from "@/compon
 import { getGermanNavigationText } from "@/data/navigation.de";
 import { getControlModuleSearchItems, isControlModuleSearchDetail } from "@/data/search/control-module-search";
 import { getHindiProductSearchAliases } from "@/data/search/hindi-product-search";
+import pipettingPumpVolumeErrorSearch from "@/data/search/pipetting-pump-volume-error-search.json";
+import { pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getHindiNavigationText } from "@/data/navigation.hi";
 import { getItalianNavigationText } from "@/data/navigation.it";
 import { getDraftHrefForEnglish, getEnglishDraftSourcePath, getHindiDraftLink, hindiEnglishFallbackSuffix, getItalianDraftLink, isLocalizedGermanDraftPath, type DraftLocale } from "@/lib/i18n/draft-languages";
@@ -508,6 +510,21 @@ export default function GlobalSearchPanel({
       ? items.filter(item => item.m !== "material-compatibility" || !/[?&]tab=features&q=(?:PSU|PMMA)(?:[&#]|$)/.test(item.h))
       : items;
     const localizedItems = searchItems.map(item => {
+      if ((translatedSearchLocale === "it" || translatedSearchLocale === "hi") &&
+        item.m === "technical-articles" && item.h.replace(/\/+$/, "").endsWith("/" + pipettingPumpVolumeErrorSlug)) {
+        // This localized reference is an intentional noindex page and is absent from the generated page-copy overlay.
+        const articleCopy = pipettingPumpVolumeErrorSearch[translatedSearchLocale];
+        return {
+          ...item,
+          t: articleCopy.title,
+          s: articleCopy.subtitle,
+          d: articleCopy.summary,
+          i: articleCopy.image,
+          k: articleCopy.keywords,
+          x: [item.x, articleCopy.title, articleCopy.summary, articleCopy.keywords].join(" "),
+          g: true as const,
+        };
+      }
       if (!translatedSearchLocale || item.g) return item;
       const labels = localResultLabels[translatedSearchLocale];
       const labeledSubtitle = item.s

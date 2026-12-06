@@ -78,8 +78,20 @@ function SelectionChip({ selected, onClick, children }: {
 
 const selectorCopy = {
   zh: {
-    title: (series: string, isKit: boolean) => series + (isKit ? " 卡环套件选型" : " 卡环接头选型"),
-    intro: (isKit: boolean) => isKit ? "先选接头系列，再按硬管外径选择套件。" : "先确认端口螺纹，再选择接头材质和硬管外径。可一并选配 CL-1S 卡环套件。",
+    title: (series: string, isKit: boolean) => {
+      if (isKit) return series + " 卡环套件选型";
+      if (series === "HSF6") return series + " 卡环接头选型";
+      if (series === "HFL6-U40") return series + " 微型卡环接头选型";
+      if (series.startsWith("HBL")) return series + " 堵头选型";
+      return series + " 系列接头选型";
+    },
+    intro: (isKit: boolean, series: string) => {
+      if (isKit) return "先选接头系列，再按硬管外径选择套件。";
+      if (series === "HSF6") return "先确认端口螺纹，再选择接头材质和硬管外径。可一并选配 CL-1S 卡环套件。";
+      if (series === "HFL6-U40") return "请核对 6-40 UNF 端口螺纹和 1.6 mm 硬管外径。CL-1X-16 卡环套件请另选。";
+      if (series.startsWith("HBL")) return "请按端口螺纹及材质要求选择堵头规格。";
+      return "请核对端口及管路尺寸，选择接头规格。可选配件会随所选型号更新。";
+    },
     close: "关闭选型", adjust: "加入清单后可调整数量。", unavailable: "该系列暂无可选型号。",
     add: "加入清单", added: "已加入清单", confirm: "保存配置", mode: "选型方式",
     pair: (label: string) => "接头与" + label, only: "仅选接头",
@@ -169,7 +181,7 @@ function FittingPreview({ option, washer, fittingOnly, ringKitModel, locale }: {
   const previewClass = hasRingRender ? styles.renderedFitting : ferruleInset ? styles.fittingOnlyImage : "";
   const alt = isRingKit
     ? option.model + (locale === "zh" ? " 外观与轴向剖面" : " side view and longitudinal section")
-    : showWasher ? option.model + " and selected washer " + washer.model
+    : showWasher ? option.model + (locale === "zh" ? " 与所选垫片 " : " and selected washer ") + washer.model
     : ringKitModel ? option.model + " + " + ringKitModel : option.model;
   // eslint-disable-next-line @next/next/no-img-element
   const image = <img
@@ -337,10 +349,18 @@ export default function HardTubeSeriesSelector({
     if (accessory && !sharesAccessory) {
       tubeOdNote += ` The ${part} part number changes with the selected tube OD.`;
     }
-  } else if (isHsf6 && sharedTubeOds.length > 1) {
+  } else if (sharedTubeOds.length > 1) {
     const sizes = sharedTubeOds.map(size => size.toFixed(1)).join("、");
     tubeOdNote = `外径为 ${sizes} mm 的硬管可使用同一接头。`;
-    if (accessory) tubeOdNote += "卡环套件须按所选外径配用。";
+    if (accessory) {
+      if (isHsf6) {
+        tubeOdNote += "卡环套件须按所选外径配用。";
+      } else if (sharedTubeOds.every(size => accessory.tubeOuterDiameters.includes(size))) {
+        tubeOdNote += `这些外径也可使用同一${accessoryLabel}。`;
+      } else {
+        tubeOdNote += `${accessoryLabel}型号须按所选硬管外径核对。`;
+      }
+    }
   }
   const choice: HardTubeSeriesChoice | undefined = option && (!withAccessory || accessory || matingFitting)
     ? { model: option.model, accessoryCode: accessory?.productCode ?? null, tubeOuterDiameter: draft.diameter,
@@ -382,7 +402,7 @@ export default function HardTubeSeriesSelector({
       titleId={`${id}-title`}
       descriptionId={`${id}-description`}
       title={copy.title(series, isKit)}
-      description={copy.intro(isKit)}
+      description={copy.intro(isKit, series)}
       closeLabel={copy.close}
       onClose={onClose}
       notice={withAccessory && !accessory && !matingFitting

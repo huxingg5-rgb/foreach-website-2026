@@ -1,0 +1,248 @@
+{
+  "copy": {
+    "metadata": {
+      "title": "Errori di volume nel pipettaggio: puntale, preumettazione e pressione",
+      "seoTitle": "Errori di volume nelle pompe per pipettaggio | FOREACH",
+      "seoDescription": "Come distinguere perdite dal puntale, preumettazione insufficiente e variazioni di pressione nelle pompe per pipettaggio a spostamento d’aria.",
+      "coverImage": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/cover.webp",
+      "coverAlt": "Confronto tra puntale verticale e inclinato e relativo effetto dell’altezza della colonna di liquido sulla pressione idrostatica"
+    },
+    "deck": "Una pompa per pipettaggio a spostamento d’aria può erogare un volume diverso da quello previsto anche quando esegue tutti i passi impostati. Verificare prima la tenuta del puntale, poi confrontare il primo trasferimento con quelli successivi e infine controllare la pressione ambiente, la profondità di immersione e l’orientamento del puntale. Modificare una sola variabile per volta e misurare il volume erogato per verificare se l’errore si riduce.",
+    "leadBlocks": [
+      {
+        "type": "paragraph",
+        "text": "Il momento in cui compare il problema aiuta a individuare la causa. Se si formano bolle o viene aspirata aria dopo la sostituzione del puntale, verificare il montaggio e la tenuta. Se la deviazione riguarda solo il primo trasferimento, verificare la preumettazione e i tempi di attesa. Se più volumi impostati cambiano dopo il trasferimento dello strumento, registrare la pressione assoluta e la temperatura nel nuovo sito e ripetere le misurazioni."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Perché la corsa del pistone e il volume erogato possono differire?",
+        "tocLabel": "Corsa del pistone e volume erogato",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Nel pipettaggio a spostamento d’aria, quando il pistone arretra il volume della camera d’aria aumenta e la pressione diminuisce. La pressione esterna spinge il liquido nel puntale. Occorre distinguere il volume corrispondente alla corsa del pistone, quello che entra nel puntale e quello che raggiunge il recipiente. Una parte della corsa viene assorbita dall’espansione del cuscino d’aria. Le gocce e i residui sulle pareti del puntale possono ridurre ulteriormente il volume erogato."
+          },
+          {
+            "type": "paragraph",
+            "text": "Il modello isotermo del gas ideale consente di stimare la differenza in aspirazione. Si assume che prima dell’aspirazione la pressione nella camera coincida con la pressione ambiente assoluta e si trascurano perdite d’aria, dissoluzione del gas, evaporazione e cambiamenti di temperatura."
+          },
+          { "type": "formula", "expression": "pₐ × V_air = (pₐ − Δp) × (V_air + ΔVₚ − Vₗ)" },
+          { "type": "formula", "expression": "Vₗ = ΔVₚ − V_air × Δp / (pₐ − Δp)" },
+          {
+            "type": "list",
+            "items": [
+              "V_air è il volume della camera d’aria prima dell’aspirazione. Dipende dalla geometria della pompa, dell’adattatore e del puntale, oltre che dalla posizione iniziale del pistone. Il modello presuppone un accoppiamento a tenuta.",
+              "pₐ è la pressione ambiente assoluta. Δp è la differenza tra la pressione esterna e quella nella camera durante l’aspirazione. Dipende dalla pressione idrostatica della colonna di liquido, dalla resistenza al flusso e dalle condizioni di aspirazione.",
+              "ΔVₚ è l’aumento di volume della camera dovuto all’arretramento del pistone. Vₗ è il volume di liquido entrato nel puntale nella condizione di aspirazione considerata."
+            ]
+          },
+          {
+            "type": "notice",
+            "label": "Esempio di calcolo",
+            "text": "Con V_air pari a 100 μL, pₐ pari a 101 kPa e Δp pari a 1 kPa, il termine relativo al cuscino d’aria vale 1 μL. La stessa differenza corrisponde all’1% di un volume obiettivo di 100 μL o al 10% di 10 μL. Volume d’aria e differenza di pressione variano con la configurazione e il movimento. Determinare sperimentalmente l’eventuale compensazione."
+          },
+          {
+            "type": "figure",
+            "src": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/air-displacement-errors.webp",
+            "alt": "Sezione di una pompa a spostamento d’aria con pistone, camera d’aria, raccordo del puntale, colonna di liquido e pressione ambiente",
+            "width": 1400,
+            "height": 1740,
+            "caption": "Tenuta del puntale, bagnatura delle pareti interne e pressione influiscono sul comportamento del cuscino d’aria e sul volume erogato. Le proporzioni del disegno sono indicative.",
+            "link": { "label": "Ingrandisci lo schema del pipettaggio a spostamento d’aria", "href": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/air-displacement-errors.webp" }
+          },
+          {
+            "type": "links",
+            "items": [{
+              "label": "Principio di funzionamento e funzioni di monitoraggio delle pompe programmabili per pipettaggio",
+              "href": "/resources/technical-articles/what-is-a-programmable-pipetting-pump/"
+            }]
+          }
+        ]
+      },
+      {
+        "title": "La pompa aspira aria dopo il cambio del puntale? Come verificare tenuta e geometria",
+        "tocLabel": "Tenuta e geometria del puntale",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Controllare il codice del puntale, le superfici coniche di accoppiamento, la profondità di inserimento e la coassialità. Un inserimento insufficiente può lasciar passare aria e rendere incostante l’aspirazione. Uno eccessivo può deformare il puntale, aumentare la forza necessaria per l’espulsione e alterare la tenuta nei cambi successivi. Puntali con la stessa capacità nominale possono differire per conicità, diametro interno, materiale o lotto. Dopo una sostituzione, verificare la tenuta e misurare il volume erogato."
+          },
+          {
+            "type": "paragraph",
+            "text": "Una volta stabilizzata la tenuta, considerare il volume del cuscino d’aria e la resistenza al flusso. Se il volume obiettivo rientra nell’intervallo di lavoro raccomandato, il puntale è compatibile e l’aspirazione è regolare, verificare se un puntale di capacità inferiore riduce il cuscino d’aria. Il diametro interno può cambiare la resistenza al flusso. Dopo la sostituzione, verificare anche la velocità e l’attesa dopo l’aspirazione."
+          },
+          {
+            "type": "links",
+            "items": [{
+              "label": "SMTP2-510 (LTE045, 45 mm)",
+              "href": "/products/pumps/pipetting-pumps/smtp2-programmable-pipetting-module/smtp2-510/",
+              "suffix": " presenta un diametro di accoppiamento di Ø5,43 mm nell’interfaccia raffigurata."
+            }]
+          },
+          {
+            "type": "links",
+            "items": [{
+              "label": "SMTP2-500 (LTE008, 8 mm)",
+              "href": "/products/pumps/pipetting-pumps/smtp2-programmable-pipetting-module/smtp2-500/",
+              "suffix": " utilizza l’adattatore corto. La sporgenza dell’adattatore influisce sul montaggio. Entrambe le configurazioni hanno una capacità nominale di 1000 μL. Per verificare la profondità raggiungibile, considerare la lunghezza del puntale, la geometria del recipiente e la corsa dell’asse Z."
+            }]
+          },
+          {
+            "type": "figure",
+            "src": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/lte045-tip-interface.webp",
+            "alt": "Montaggio dell’adattatore LTE045 con sporgenza di 45 mm, diametro di accoppiamento di Ø5,43 mm, lunghezza del puntale e lunghezza totale",
+            "width": 542,
+            "height": 233,
+            "caption": "Schema di accoppiamento tra adattatore FOREACH LTE045 e puntale. Verificare le quote sul disegno del modello scelto e sulla documentazione del puntale.",
+            "link": { "label": "Apri il disegno dell’adattatore LTE045", "href": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/lte045-tip-interface.webp" }
+          },
+          {
+            "type": "paragraph",
+            "text": "Come prova comparativa, misurare 10 erogazioni allo stesso volume obiettivo con puntali dello stesso codice e lotto. Ripetere con un altro lotto o codice mantenendo costanti il liquido, le velocità di aspirazione ed erogazione, la profondità di immersione e le attese. Se cambiano sensibilmente la media o la dispersione delle misure, verificare perdite, deformazioni e montaggio prima di modificare i parametri della pompa."
+          }
+        ]
+      },
+      {
+        "title": "Come verificare la preumettazione se il primo volume è anomalo o il puntale gocciola?",
+        "tocLabel": "Preumettazione e primo trasferimento",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Alla prima aspirazione con un puntale asciutto, l’evaporazione modifica la pressione parziale di vapore nella camera d’aria. L’espansione del cuscino d’aria può alterare il volume aspirato o causare gocciolamento durante il trasferimento. Sulla parete interna si forma anche un film liquido che può lasciare residui dopo l’erogazione. Il primo volume può quindi risultare inferiore o superiore all’obiettivo a seconda di volatilità, tensione superficiale, materiale del puntale e tempi del ciclo. Osservare separatamente le gocce fuori dal recipiente e il volume effettivamente erogato."
+          },
+          {
+            "type": "paragraph",
+            "text": "Confrontare il primo trasferimento da un puntale nuovo e asciutto con quello da un puntale preumettato aspirando ed erogando lo stesso liquido. Provare diversi numeri di cicli di preumettazione con il liquido e la cadenza effettivi, quindi confrontare i primi trasferimenti con quelli in condizioni stabili. Se il liquido aderisce alle pareti, provare puntali a bassa ritenzione. Se l’evaporazione continua a causare gocciolamento, valutare il pipettaggio a spostamento positivo."
+          }
+        ]
+      },
+      {
+        "title": "Come influiscono pressione, immersione e orientamento del puntale sul volume pipettato?",
+        "tocLabel": "Pressione, immersione e orientamento",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Quando Δp è molto minore di pₐ, la formula seguente stima il rapporto tra la differenza dovuta al cuscino d’aria e il volume effettivamente aspirato. A parità di volume d’aria iniziale e differenza di pressione richiesta per aspirare, una pressione ambiente assoluta più bassa aumenta l’effetto del cuscino d’aria. La stessa differenza di volume pesa di più quando il volume obiettivo è piccolo."
+          },
+          {
+            "type": "formula",
+            "expression": "ΔV / Vₗ ≈ (V_air / Vₗ) × (Δp / pₐ)",
+            "note": "ΔV è la differenza tra il volume corrispondente alla corsa del pistone e il volume effettivamente aspirato. L’approssimazione descrive la tendenza."
+          },
+          {
+            "type": "paragraph",
+            "text": "La profondità di immersione modifica la pressione idrostatica all’apertura del puntale. Inclinando il puntale si modifica anche l’altezza verticale della colonna di liquido al suo interno. Nello strumento automatico, controllare l’allineamento verticale e regolare la quota dell’asse Z in funzione del livello del liquido. Verificare l’aspirazione con il recipiente sia a livello alto sia a livello basso."
+          },
+          {
+            "type": "figure",
+            "src": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/tip-immersion-angle.webp",
+            "alt": "Puntale verticale e inclinato a confronto con indicazione della profondità di immersione e dell’altezza verticale della colonna di liquido",
+            "width": 1600,
+            "height": 874,
+            "caption": "Nel modello idrostatico semplificato, a parità di immersione l’inclinazione modifica la componente verticale della colonna. L’aspirazione reale dipende anche dalle proprietà del liquido, dalla geometria del puntale e dai tempi del ciclo.",
+            "link": { "label": "Ingrandisci il confronto tra puntali verticali e inclinati", "href": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/tip-immersion-angle.webp" }
+          },
+          {
+            "type": "paragraph",
+            "text": "Dopo l’installazione a un’altitudine diversa, registrare la pressione assoluta e la temperatura ambiente, della pompa e del liquido. La temperatura può modificare lo stato del gas, la viscosità e l’evaporazione. Ripetere le misurazioni ai volumi di lavoro effettivi. Se si superano i limiti di errore del sistema, applicare la procedura di taratura o compensazione dello strumento. Registrare anche le variazioni locali della pressione per verificare se coincidono con la deriva del volume."
+          }
+        ]
+      },
+      {
+        "title": "Come risalire alla causa degli errori di volume dai sintomi del pipettaggio?",
+        "tocLabel": "Sintomi e verifiche",
+        "blocks": [
+          { "type": "paragraph", "text": "Sintomi ricorrenti nel pipettaggio a spostamento d’aria e prove di verifica" },
+          {
+            "type": "table",
+            "headers": ["Sintomo osservato", "Prima verifica", "Prova"],
+            "rows": [
+              ["Primo trasferimento anomalo, poi volumi stabili", "Preumettazione, attesa e volatilità", "A liquido e cadenza costanti, confrontare il primo trasferimento con puntale asciutto, quello con puntale preumettato e i trasferimenti a regime"],
+              ["Scostamento sempre nello stesso senso, con entità relativa diversa in base al volume", "Tenuta, geometria e volume del cuscino d’aria", "Con un nuovo puntale dello stesso codice controllare inserimento, coassialità e cono. Ripetere la prova a diversi volumi obiettivo"],
+              ["Bolle visibili o aspirazione di aria", "Perdita all’interfaccia, puntale danneggiato o immersione insufficiente", "Usare un puntale integro dello stesso codice e controllare la corsa di montaggio e il livello reale del liquido"],
+              ["Gocce durante il trasferimento, residuo sulla punta o liquido fuori dal recipiente dopo l’erogazione", "Evaporazione, residui sulle pareti e tempi di erogazione", "Osservare separatamente gocce e residui. Confrontare preumettazione, velocità di erogazione e attesa finale modificando una sola variabile per volta"],
+              ["Volumi sistematicamente inferiori dopo un cambio di altitudine", "Pressione assoluta locale, temperatura e possibili differenze di puntale", "Registrare pressione e temperatura, ripetere le misurazioni sul posto con lo stesso puntale e liquido e valutare taratura o compensazione"],
+              ["Scostamento che varia insieme al livello del liquido o all’orientamento del puntale", "Pressione idrostatica e profondità di immersione", "Con il puntale verticale, ripetere la prova a livello alto e basso mantenendo costante la profondità di immersione"]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Usare il puntale, il liquido e la cadenza previsti dal progetto. Nelle prove gravimetriche convertire la massa in volume usando la densità alla temperatura del liquido e controllare tempi di pesata ed evaporazione. Registrare separatamente lo scostamento medio e la ripetibilità al volume minimo, a quello di uso corrente e al massimo. Se una sola aspirazione alimenta più erogazioni, verificare separatamente la prima, quelle intermedie e l’ultima."
+          }
+        ]
+      },
+      {
+        "title": "Come verificare gli errori di volume negli strumenti con pompe SMTP2 e SMTP4?",
+        "tocLabel": "Confronto tra SMTP2 e SMTP4",
+        "blocks": [
+          { "type": "paragraph", "text": "Configurazione delle due serie e verifiche sullo strumento completo" },
+          {
+            "type": "table",
+            "headers": ["Serie", "Funzioni disponibili", "Verifiche sullo strumento"],
+            "rows": [
+              ["SMTP2 (capacità nominale di 1000 μL)", "Azionamento e controllo integrati. Supporta il rilevamento del livello del liquido (pLLD / cLLD / hLLD), dell’ostruzione del puntale (TPBD), della presenza o assenza del puntale (TPON / TPOFF) e l’espulsione automatica del puntale (ADTP)", "Verificare codice del puntale, metodo di rilevamento e condizioni di attivazione. Misurare il volume erogato al primo trasferimento e nelle prove successive"],
+              ["SMTP4", "Circuito di azionamento e sequenza operativa a cura dell’integratore. L’espulsione automatica del puntale richiede il coordinamento con il movimento dello strumento", "Controllare le corse di inserimento ed espulsione. Configurare il rilevamento del livello e delle anomalie secondo il progetto e convalidare velocità, cadenza e volume erogato"]
+            ]
+          },
+          {
+            "type": "links",
+            "items": [
+              { "label": "Specifiche e disegno di accoppiamento del puntale SMTP2-510", "href": "/products/pumps/pipetting-pumps/smtp2-programmable-pipetting-module/smtp2-510/" },
+              { "label": "Installazione e azionamento del modello SMTP4 da 100 μL", "href": "/products/pumps/pipetting-pumps/smtp4-pipetting-module/smtp4-100ul/" }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Verificare la capacità, la risoluzione e le funzioni di rilevamento per il modello scelto. Misurare poi l’accuratezza dello strumento completo. Accertarsi che il puntale sia montato correttamente e che la preumettazione sia adatta al liquido. Ripetere le prove nel sito d’uso con l’orientamento e i livelli previsti. Regolare la corsa o la compensazione dopo aver stabilizzato queste condizioni."
+          }
+        ]
+      }
+    ],
+    "faqTitle": "",
+    "faqItems": [],
+    "cta": {
+      "title": "Verifica la configurazione della pompa e del puntale",
+      "description": "Indica il codice del puntale, il volume obiettivo, le proprietà del liquido e il problema osservato per verificare l’accoppiamento e definire le prove per la tua applicazione.",
+      "contactLabel": "Contatta il supporto tecnico",
+      "productsLabel": "Vedi le pompe per pipettaggio",
+      "productsHref": "/products/pumps/pipetting-pumps/"
+    }
+  },
+  "diagrams": {
+    "mechanism": {
+      "title": "Cause degli errori di volume",
+      "ambientPressure": "Pressione ambiente",
+      "pressureActsOn": "Agisce sulla superficie",
+      "piston": "Pistone",
+      "retraction": "Arretramento",
+      "airCushion": "Cuscino d’aria",
+      "adapter": "Adattatore del puntale",
+      "liquidColumn": "Colonna di liquido",
+      "hydrostaticPressure": "Pressione idrostatica",
+      "sample": "Liquido nel recipiente",
+      "causes": [
+        { "title": "Tenuta e geometria", "detail": "Cono, inserimento e allineamento", "effect": "Perdite o volume d’aria diverso" },
+        { "title": "Bagnatura del puntale", "detail": "Evaporazione e film sulle pareti", "effect": "Gocce, residui e scostamento iniziale" },
+        { "title": "Pressione e immersione", "detail": "Pressione ambiente e altezza del liquido", "effect": "Variazione del volume aspirato" }
+      ],
+      "note": "Schema di principio. Proporzioni indicative."
+    },
+    "interface": {
+      "title": "Interfaccia del puntale LTE045",
+      "tipLength": "Lunghezza puntale",
+      "fitDiameter": "Diametro di accoppiamento",
+      "totalLength": "Lunghezza totale",
+      "reachNote": "Verificare la profondità raggiungibile con il puntale e il recipiente reali."
+    },
+    "posture": {
+      "title": "Orientamento del puntale in aspirazione",
+      "legend": "Stessa profondità di immersione",
+      "vertical": "Puntale verticale",
+      "tilted": "Puntale inclinato",
+      "axialColumn": "Colonna lungo l’asse",
+      "verticalNote": "L’altezza coincide con la lunghezza della colonna.",
+      "tiltedNote": "L’altezza è la proiezione verticale della colonna."
+    }
+  }
+}

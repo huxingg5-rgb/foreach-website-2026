@@ -5,12 +5,14 @@ import FittingSeriesOverview from "@/components/products/detail/FittingSeriesOve
 import HardTubeRingSeriesDetail, { isHardTubeRingSeries } from "@/components/products/detail/HardTubeRingSeriesDetail";
 import HardTubeFittingRelatedArticles from "@/components/products/detail/HardTubeFittingRelatedArticles";
 import TubingAssemblyDetailContent from "@/components/products/tubing-assemblies/TubingAssemblyDetailContent";
+import { getHardTubeSeriesPresentation } from "@/data/products/configurator/hard-tube-series-configuration";
+import { loadStandaloneFittingSelection } from "@/data/products/configurator/standalone-fitting-selection";
 import { getEnglishFittingCataloguePage } from "@/data/products/selection/fitting-catalogue.en";
 import { getFittingSelectionRootBreadcrumbs, getFittingSelectionTypeBreadcrumbHref } from "@/lib/seo/fitting-breadcrumbs";
 import {
   fittingSelectionTypes, getFittingGroupHref, getFittingGroupPage,
 } from "@/data/products/selection/fitting-group-selection.zh";
-import { getFittingSubgroups } from "@/data/products/selection/fitting-subgroups.zh";
+import { getFittingSubgroups, isVisibleFittingSubgroup, toFittingSubgroupCard } from "@/data/products/selection/fitting-subgroups.zh";
 import { getHardTubeSeriesIntroduction } from "@/data/products/selection/hard-tube-series-detail-copy";
 
 type Params = { type: string; group: string; series: string };
@@ -52,6 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function FittingSeriesDetailPage({ params }: Props) {
   const { type, group, card } = getSeriesPage(await params);
+  const heading = isVisibleFittingSubgroup(card) ? toFittingSubgroupCard(type.id, group.slug, card).name : undefined;
   const breadcrumbs = [
     ...getFittingSelectionRootBreadcrumbs("zh"),
     { label: type.name, href: getFittingSelectionTypeBreadcrumbHref(type.id) },
@@ -65,13 +68,13 @@ export default async function FittingSeriesDetailPage({ params }: Props) {
   if (!representative) {
     if (!card.image || !introductionParagraphs) notFound();
     if (type.id === "hard-tube-fittings" && isHardTubeRingSeries(card.slug)) {
-      return <HardTubeRingSeriesDetail series={card.slug} locale="zh" title={card.name}
+      return <HardTubeRingSeriesDetail series={card.slug} locale="zh" title={card.name} heading={heading}
         image={card.image} paragraphs={introductionParagraphs} breadcrumbs={breadcrumbs} />;
     }
     return (
       <FittingSeriesOverview
         locale="zh"
-        title={card.name}
+        title={heading ?? card.name}
         image={card.image}
         paragraphs={introductionParagraphs}
         breadcrumbs={breadcrumbs}
@@ -80,24 +83,21 @@ export default async function FittingSeriesDetailPage({ params }: Props) {
     );
   }
 
-  const productTypeId = group.slug === "flat-bottom" ? "flat-bottom-fittings" : group.selector ?? "hard-tube-series";
-  const isMiniatureRingFitting = type.id === "hard-tube-fittings" && group.slug === "retaining-ring" && card.slug === "hfl6-u40";
+  const models = card.models.map(model => model.name);
+  const hardTubeSeries = type.id === "hard-tube-fittings"
+    ? getHardTubeSeriesPresentation(card.slug.toUpperCase(), await loadStandaloneFittingSelection("hard-tube-series"), models, "zh")
+    : undefined;
+  const isMiniatureRingFitting = hardTubeSeries?.series === "HFL6-U40" && group.slug === "retaining-ring";
 
   return (
     <FittingCatalogueDetail modelHref={representative.href} fittingSelection={{
       title: card.name,
+      heading,
       description: card.description,
       introductionParagraphs,
       galleryCover: "galleryCover" in card ? card.galleryCover : undefined,
-      selector: {
-        productTypeId,
-        models: card.models.map(model => model.name),
-        dialogCopy: isMiniatureRingFitting ? {
-          title: "HFL6-U40 微型卡环接头选型",
-          description: "请核对端口螺纹和硬管外径。此接头采用 6-40 UNF 螺纹，适配外径 1.6 mm 的硬管。",
-          notice: "加入清单后可调整数量。卡环套件请另选 CL-1X-16。",
-        } : undefined,
-      },
+      hardTubeSeries,
+      selector: hardTubeSeries ? undefined : { productTypeId: group.selector ?? "hard-tube-series", models },
       breadcrumbs,
     }} selectionContent={isMiniatureRingFitting ? <TubingAssemblyDetailContent family="retaining-ring-kits" section="selection" /> : undefined} />
   );

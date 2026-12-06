@@ -1,0 +1,334 @@
+{
+  "copy": {
+    "metadata": {
+      "title": "Erreurs de volume d’une pompe de pipetage : embout, prémouillage et pression",
+      "seoTitle": "Erreurs de volume d’une pompe de pipetage | FOREACH",
+      "seoDescription": "Identifiez la cause d’un écart de volume en pipetage à déplacement d’air. Vérifiez l’étanchéité de l’embout, le prémouillage, la pression et la profondeur d’immersion.",
+      "coverImage": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/cover.webp",
+      "coverAlt": "Comparaison d’un embout vertical et d’un embout incliné montrant l’effet de la hauteur de la colonne de liquide sur l’équilibre hydrostatique"
+    },
+    "deck": "Même si la pompe à déplacement d’air exécute le nombre de pas prévu, le volume délivré peut s’écarter de la cible. Vérifiez d’abord l’étanchéité de l’embout, comparez la première distribution aux suivantes, puis contrôlez la pression atmosphérique, la profondeur d’immersion et l’orientation. Modifiez un seul paramètre à la fois et mesurez le volume réellement délivré.",
+    "leadBlocks": [
+      {
+        "type": "paragraph",
+        "text": "Le moment d’apparition de l’écart oriente le diagnostic. Des bulles ou une aspiration à vide après un changement d’embout indiquent qu’il faut d’abord contrôler le montage et l’étanchéité. Si l’écart se limite à la première distribution puis se stabilise, testez le prémouillage et les temps d’attente. Si plusieurs volumes dérivent après le déplacement de l’instrument, relevez la pression absolue et la température sur le nouveau site, puis répétez les mesures."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Pourquoi la course du piston et le volume délivré diffèrent-ils en pipetage à déplacement d’air ?",
+        "tocLabel": "Course du piston et volume délivré",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Le coussin d’air transmet le mouvement du piston. Au recul du piston, le volume de la chambre augmente et la pression diminue. La pression extérieure pousse alors le liquide dans l’embout. Il faut distinguer le volume balayé par le piston, le volume aspiré dans l’embout et le volume qui atteint le récipient. La dilatation du coussin d’air absorbe une partie du déplacement à l’aspiration. À la distribution, des gouttes ou un film résiduel peuvent encore réduire le volume délivré."
+          },
+          {
+            "type": "paragraph",
+            "text": "Pour estimer l’écart à l’aspiration, on peut appliquer le modèle isotherme du gaz parfait. On suppose que la chambre est initialement à la pression atmosphérique absolue et on néglige les fuites, la dissolution de l’air, l’évaporation et les variations de température."
+          },
+          {
+            "type": "formula",
+            "expression": "pₐ × V_air = (pₐ − Δp) × (V_air + ΔVₚ − Vₗ)"
+          },
+          {
+            "type": "formula",
+            "expression": "Vₗ = ΔVₚ − V_air × Δp / (pₐ − Δp)"
+          },
+          {
+            "type": "list",
+            "items": [
+              "V_air est le volume d’air avant l’aspiration. Il dépend de la géométrie de la chambre, de l’adaptateur et de l’embout, ainsi que de la position initiale du piston. Une fuite invalide l’hypothèse d’étanchéité.",
+              "pₐ est la pression atmosphérique absolue. Δp est la différence entre la pression extérieure et celle de la chambre pendant l’aspiration. Elle dépend de la pression hydrostatique, de la résistance à l’écoulement et des conditions d’aspiration.",
+              "ΔVₚ est l’augmentation du volume de la chambre au recul du piston. Vₗ est le volume de liquide aspiré au point considéré."
+            ]
+          },
+          {
+            "type": "notice",
+            "label": "Exemple de calcul",
+            "text": "Avec V_air = 100 μL, pₐ = 101 kPa et Δp = 1 kPa, le terme lié au coussin d’air vaut 1 μL. Le même écart représente 1 % d’une cible de 100 μL et 10 % d’une cible de 10 μL. Le volume d’air et la différence de pression évoluent avec la configuration et la séquence. Déterminez la compensation éventuelle par des essais."
+          },
+          {
+            "type": "figure",
+            "src": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/air-displacement-errors.webp",
+            "alt": "Coupe d’un système de pipetage à déplacement d’air montrant le piston, le coussin d’air, le raccordement de l’embout, la colonne de liquide et la pression atmosphérique",
+            "width": 1400,
+            "height": 1740,
+            "caption": "L’étanchéité du raccordement, le mouillage de l’embout et la pression influencent la transmission par le coussin d’air et le volume délivré. Le schéma est indicatif.",
+            "link": {
+              "label": "Agrandir le schéma du déplacement d’air",
+              "href": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/air-displacement-errors.webp"
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "label": "Principe et fonctions de surveillance d’une pompe de pipetage programmable à déplacement d’air",
+                "href": "/resources/technical-articles/what-is-a-programmable-pipetting-pump/"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Comment contrôler la géométrie et l’étanchéité de l’embout après des bulles ou une aspiration à vide ?",
+        "tocLabel": "Étanchéité et géométrie de l’embout",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Vérifiez la référence de l’embout, la portée conique de l’adaptateur, la profondeur d’emmanchement et l’alignement des axes. Un emmanchement insuffisant peut laisser entrer de l’air et rendre les volumes irréguliers. Un emmanchement excessif peut déformer l’embout, augmenter l’effort d’éjection et modifier l’étanchéité au fil des changements. À capacité nominale égale, le cône, le diamètre intérieur, le matériau et le lot peuvent varier. Contrôlez l’étanchéité et le volume avant de changer de référence."
+          },
+          {
+            "type": "paragraph",
+            "text": "Une fois l’étanchéité confirmée, examinez le volume d’air et la résistance à l’écoulement. Si le volume cible figure dans la plage d’utilisation, si l’interface est compatible et si l’aspiration reste régulière, vérifiez si un embout de capacité inférieure réduit le volume d’air effectif. Un diamètre intérieur différent peut modifier la résistance pour la même séquence. Revalidez la vitesse et le temps d’attente après aspiration."
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "label": "SMTP2-510 (LTE045, 45 mm)",
+                "href": "/products/pumps/pipetting-pumps/smtp2-programmable-pipetting-module/smtp2-510/",
+                "suffix": " : le plan indique un diamètre d’ajustement de Ø5,43 mm pour l’interface représentée."
+              }
+            ]
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "label": "SMTP2-500 (LTE008, 8 mm)",
+                "href": "/products/pumps/pipetting-pumps/smtp2-programmable-pipetting-module/smtp2-500/",
+                "suffix": " : cette version utilise un adaptateur plus court. La longueur de l’adaptateur influe sur la position de montage. La capacité nominale est de 1000 μL dans les deux configurations. Vérifiez la profondeur accessible en tenant compte de la longueur de l’embout, de la forme du récipient et de la course de l’axe Z."
+              }
+            ]
+          },
+          {
+            "type": "figure",
+            "src": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/lte045-tip-interface.webp",
+            "alt": "Plan de montage de l’adaptateur LTE045 avec longueur de 45 mm, diamètre d’ajustement de Ø5,43 mm, longueur de l’embout et longueur totale",
+            "width": 542,
+            "height": 233,
+            "caption": "Interface pour embout de l’adaptateur FOREACH LTE045. Vérifiez les cotes sur le plan du modèle retenu et confirmez la référence de l’embout.",
+            "link": {
+              "label": "Agrandir le plan de l’interface LTE045",
+              "href": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/lte045-tip-interface.webp"
+            }
+          },
+          {
+            "type": "paragraph",
+            "text": "À volume cible fixe, on peut effectuer 10 mesures avec des embouts de même référence et du même lot, puis répéter la série avec un deuxième lot ou une autre référence. Conservez le même liquide, les mêmes vitesses, la même immersion et les mêmes temps d’attente. Si la moyenne ou la dispersion change nettement, recherchez une fuite, une déformation ou un écart de montage avant d’ajuster la pompe."
+          }
+        ]
+      },
+      {
+        "title": "Comment vérifier le prémouillage si la première distribution est irrégulière ou laisse une goutte ?",
+        "tocLabel": "Prémouillage et première distribution",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Lors de la première aspiration avec un embout sec, l’évaporation modifie la pression partielle de vapeur dans la chambre. Le coussin d’air peut se dilater, influer sur le volume aspiré et pousser du liquide hors de l’embout pendant le transfert. Un film se forme aussi sur la paroi, où du liquide peut subsister après la distribution. Le sens de l’écart dépend de la volatilité, de la tension superficielle, du matériau de l’embout et de la séquence. Observez séparément les gouttes perdues hors du récipient et le volume qui atteint le récipient."
+          },
+          {
+            "type": "paragraph",
+            "text": "Prémouillez l’embout en aspirant et en redistribuant le même liquide. Dans les conditions réelles et à la cadence prévue, comparez la première distribution avec un embout neuf et sec, la première avec un embout prémouillé et les distributions suivantes. Faites varier le nombre de cycles de prémouillage et retenez celui qui réduit l’écart entre la première distribution et le régime stabilisé. Si le liquide adhère à la paroi, comparez des embouts à faible rétention. Si un liquide volatil continue à goutter, évaluez le déplacement positif."
+          }
+        ]
+      },
+      {
+        "title": "Comment la pression atmosphérique, l’immersion et l’inclinaison influencent-elles le volume pipeté ?",
+        "tocLabel": "Pression, immersion et orientation",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Lorsque Δp est très inférieur à pₐ, la relation suivante estime l’écart dû au coussin d’air rapporté au volume aspiré. À embout et séquence identiques, une pression atmosphérique absolue plus faible tend à accentuer cet effet. Un même écart absolu pèse davantage lorsque le volume cible diminue."
+          },
+          {
+            "type": "formula",
+            "expression": "ΔV / Vₗ ≈ (V_air / Vₗ) × (Δp / pₐ)",
+            "note": "ΔV est la différence entre le volume balayé par le piston et le volume aspiré. Cette approximation indique une tendance."
+          },
+          {
+            "type": "paragraph",
+            "text": "Une immersion plus profonde augmente la pression hydrostatique à l’orifice de l’embout. Lorsque l’embout s’incline, la hauteur verticale de la colonne de liquide change aussi. Sur un poste automatisé, vérifiez l’alignement et maintenez l’embout vertical. Adaptez la profondeur au niveau du liquide et testez l’aspiration aux niveaux haut et bas du récipient."
+          },
+          {
+            "type": "figure",
+            "src": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/tip-immersion-angle.webp",
+            "alt": "Comparaison d’embouts vertical et incliné montrant la profondeur d’immersion et la composante verticale de la colonne de liquide",
+            "width": 1600,
+            "height": 874,
+            "caption": "À profondeur d’immersion égale, l’inclinaison modifie la hauteur verticale de la colonne de liquide dans ce modèle hydrostatique simplifié. L’aspiration réelle dépend aussi du liquide, de la géométrie et de la séquence.",
+            "link": {
+              "label": "Agrandir la comparaison des orientations de l’embout",
+              "href": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/tip-immersion-angle.webp"
+            }
+          },
+          {
+            "type": "paragraph",
+            "text": "Après un transfert de l’instrument à une autre altitude, mesurez la pression absolue et la température sur place. Répétez les essais aux volumes d’utilisation et comparez les résultats aux tolérances du projet. En cas de dépassement, évaluez l’étalonnage ou la compensation pris en charge par l’instrument. Consignez aussi les variations de pression liées à la météo si vous recherchez une dérive sur un même site."
+          }
+        ]
+      },
+      {
+        "title": "Dans quel ordre rechercher la cause d’une erreur de volume de pipetage ?",
+        "tocLabel": "Symptômes et ordre des contrôles",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Symptômes fréquents et contrôles du pipetage à déplacement d’air"
+          },
+          {
+            "type": "table",
+            "headers": [
+              "Symptôme",
+              "Contrôle prioritaire",
+              "Vérification"
+            ],
+            "rows": [
+              [
+                "Écart sur la première distribution, puis stabilisation",
+                "Prémouillage, temps d’attente et évaporation",
+                "À liquide et cadence fixes, comparer la première distribution d’un embout sec à celle d’un embout prémouillé et aux distributions stabilisées."
+              ],
+              [
+                "Écarts de même sens, proportion variable selon le volume",
+                "Étanchéité, géométrie et volume d’air",
+                "Avec un embout neuf de même référence, vérifier l’emmanchement, l’alignement et la portée conique, puis comparer plusieurs volumes cibles."
+              ],
+              [
+                "Bulles ou aspiration à vide",
+                "Fuite d’air, embout endommagé ou immersion insuffisante",
+                "Monter un embout intact de même référence et vérifier la course d’emmanchement et le niveau réel du liquide."
+              ],
+              [
+                "Gouttes pendant le transfert ou liquide résiduel après distribution",
+                "Évaporation, rétention sur la paroi et séquence de distribution",
+                "Observer séparément les pertes en transit et les résidus. Comparer le prémouillage, la vitesse de distribution ou le temps d’attente qui suit."
+              ],
+              [
+                "Volumes systématiquement faibles après un changement d’altitude",
+                "Pression absolue locale, température et changement d’embout",
+                "Relever la pression, conserver le même embout et le même liquide, puis mesurer sur place pour décider d’un étalonnage ou d’une compensation."
+              ],
+              [
+                "Écart variable avec le niveau de liquide ou l’orientation de l’embout",
+                "Pression hydrostatique et profondeur d’immersion",
+                "Maintenir l’embout vertical et comparer les résultats aux niveaux haut et bas avec une profondeur d’immersion constante."
+              ]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Vérifiez avec l’embout, le liquide et la cadence du projet. Par gravimétrie, convertissez la masse en volume avec la masse volumique du liquide à la température mesurée et maîtrisez le délai de pesée ainsi que l’évaporation. Relevez séparément l’écart moyen et la répétabilité aux volumes minimal, habituel et maximal d’utilisation. Si une aspiration alimente plusieurs distributions, évaluez séparément la première, les intermédiaires et la dernière."
+          }
+        ]
+      },
+      {
+        "title": "Quels contrôles réaliser sur l’instrument équipé d’un module SMTP2 ou SMTP4 ?",
+        "tocLabel": "Comparaison SMTP2 et SMTP4",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Configurations SMTP2 et SMTP4 et contrôles sur l’instrument"
+          },
+          {
+            "type": "table",
+            "headers": [
+              "Série",
+              "Fonctions de la configuration",
+              "Contrôles sur l’instrument"
+            ],
+            "rows": [
+              [
+                "SMTP2 (capacité nominale de 1000 μL)",
+                "Entraînement et commande intégrés. Détection de niveau (pLLD / cLLD / hLLD), détection d’obstruction de l’embout (TPBD), détection de présence ou d’absence de l’embout (TPON / TPOFF) et éjection automatique de l’embout (ADTP).",
+                "Vérifier la référence de l’embout, le mode de détection et le déclenchement. Mesurer le volume délivré au premier cycle et lors des essais répétés."
+              ],
+              [
+                "SMTP4",
+                "L’intégrateur fournit l’électronique d’entraînement et la séquence de commande. L’éjection automatique de l’embout peut se faire en coordination avec les mouvements de l’instrument.",
+                "Vérifier les courses de montage et d’éjection. Configurer la détection de niveau et d’anomalies selon le projet. Contrôler la vitesse, la cadence et le volume délivré."
+              ]
+            ]
+          },
+          {
+            "type": "links",
+            "items": [
+              {
+                "label": "Voir les caractéristiques et le plan de l’embout SMTP2-510",
+                "href": "/products/pumps/pipetting-pumps/smtp2-programmable-pipetting-module/smtp2-510/"
+              },
+              {
+                "label": "Voir le montage et la configuration d’entraînement du SMTP4-100 μL",
+                "href": "/products/pumps/pipetting-pumps/smtp4-pipetting-module/smtp4-100ul/",
+                "prefix": " · "
+              }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Confirmez la capacité, la résolution et les fonctions de détection sur le modèle retenu. Mesurez l’exactitude volumétrique sur l’instrument complet. Vérifiez d’abord le montage de l’embout et le prémouillage pour le liquide prévu, puis répétez les essais avec les niveaux et l’orientation utilisés sur place. Ajustez la course ou la compensation une fois ces conditions stabilisées."
+          }
+        ]
+      }
+    ],
+    "faqTitle": "",
+    "faqItems": [],
+    "cta": {
+      "title": "Vérifier la configuration de la pompe et de l’embout",
+      "description": "Indiquez la référence de l’embout, le volume cible, les propriétés du liquide et l’écart observé pour vérifier la compatibilité et les conditions d’essai du poste.",
+      "contactLabel": "Contacter un ingénieur",
+      "productsLabel": "Voir les modèles de pompes de pipetage",
+      "productsHref": "/products/pumps/pipetting-pumps/"
+    }
+  },
+  "diagrams": {
+    "mechanism": {
+      "title": "Pipetage à déplacement d’air",
+      "ambientPressure": "Pression atmosphérique",
+      "pressureActsOn": "Agit sur la surface du liquide",
+      "piston": "Piston",
+      "retraction": "Recul du piston",
+      "airCushion": "Coussin d’air",
+      "adapter": "Adaptateur d’embout",
+      "liquidColumn": "Colonne de liquide",
+      "hydrostaticPressure": "Pression hydrostatique",
+      "sample": "Liquide à aspirer",
+      "causes": [
+        {
+          "title": "Étanchéité et géométrie",
+          "detail": "Ajustement du cône et volume d’air",
+          "effect": "Fuites ou résistance à l’aspiration"
+        },
+        {
+          "title": "Mouillage de l’embout",
+          "detail": "Évaporation et film résiduel",
+          "effect": "Écart initial ou gouttes"
+        },
+        {
+          "title": "Pression et hauteur",
+          "detail": "Pression ambiante et colonne de liquide",
+          "effect": "Variation du volume aspiré"
+        }
+      ],
+      "note": "Schéma de principe, cotes et proportions indicatives."
+    },
+    "interface": {
+      "title": "Interface de l’adaptateur LTE045",
+      "tipLength": "Longueur de l’embout",
+      "fitDiameter": "Diamètre d’ajustement",
+      "totalLength": "Longueur totale",
+      "reachNote": "Vérifier la portée avec le récipient, l’embout et la course de l’axe Z."
+    },
+    "posture": {
+      "title": "Orientation de l’embout et pression hydrostatique",
+      "legend": "Profondeur d’immersion identique",
+      "vertical": "Embout vertical",
+      "tilted": "Embout incliné",
+      "axialColumn": "Longueur de la colonne",
+      "verticalNote": "La colonne s’élève verticalement.",
+      "tiltedNote": "La hauteur verticale de la colonne diminue."
+    }
+  }
+}

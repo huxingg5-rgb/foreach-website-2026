@@ -15,6 +15,7 @@ export const fittingMaterialSelectionSlug = "fitting-material-selection-guide";
 export const femaleThreadAdaptersSlug = "female-thread-adapters-selection-guide";
 export const bulkheadBarbedFittingSlug = "what-is-a-bulkhead-barbed-fitting";
 export const samplingProbeSelectionSlug = "sampling-probe-selection-guide";
+export const pipettingPumpVolumeErrorSlug = "pipetting-pump-volume-error-troubleshooting";
 export const samplingProbeSectionIds = ["selection-inputs", "inner-diameter", "outer-diameter", "effective-length", "tip-geometry", "side-holes"] as const;
 
 // Locale-limited articles share this small registry with the header so the

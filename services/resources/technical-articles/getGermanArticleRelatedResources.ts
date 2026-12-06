@@ -6,7 +6,8 @@ import { virtualLeaksArticleSlug } from "@/data/resources/technical-articles/ins
 import type { TechnicalArticleItem } from "@/data/resources/technical-articles/technical-articles.types";
 import { getGermanArticleDestination } from "@/lib/i18n/german-article-link";
 import { samplingProbeProductNames } from "@/data/resources/technical-articles/sampling-probe-selection-locales";
-import { couplingSealLifeSlug, samplingProbeSelectionSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { couplingSealLifeSlug, pipettingPumpVolumeErrorSlug, samplingProbeSelectionSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { getPipettingPumpVolumeErrorDraftProductAlt } from "@/data/resources/technical-articles/pipetting-pump-volume-error-locales";
 import { getInstallationGuidePageData } from "@/services/resources/installation-guide/getInstallationGuidePageData";
 import { getArticleFooterResources } from "./getArticleFooterResources";
 import { getArticleRelatedProducts, type ArticleRelatedProduct } from "./getArticleRelatedProducts";
@@ -54,13 +55,15 @@ export function getGermanArticleRelatedResources(article: TechnicalArticleItem):
 } {
   const baseline = getArticleFooterResources(article, "en");
   const translatedVideos = new Map(getInstallationGuidePageData("de").guides.map((guide) => [guide.id, guide]));
-  const fittingArticle = article.slug === virtualLeaksArticleSlug || article.slug === couplingSealLifeSlug
+  const instrumentArticle = article.slug === virtualLeaksArticleSlug || article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug
     ? getInstrumentFluidicsArticle(article.slug, "en") : null;
-  const sidebar = fittingArticle?.sidebarProducts
+  const sidebar = instrumentArticle?.sidebarProducts
     ?? (article.slug === samplingProbeSelectionSlug ? baseline.products : getArticleRelatedProducts(article, "en"));
   const labels = germanBatchTechnicalArticleDictionaries[article.slug];
   const localizeProduct = (product: ArticleRelatedProduct) => germanProductCard(
-    article.slug === couplingSealLifeSlug ? { ...product, imageAlt: `FOREACH Schnellverschlusskupplung ${product.title}` } : product, labels,
+    article.slug === couplingSealLifeSlug ? { ...product, imageAlt: `FOREACH Schnellverschlusskupplung ${product.title}` }
+      : article.slug === pipettingPumpVolumeErrorSlug ? { ...product, imageAlt: getPipettingPumpVolumeErrorDraftProductAlt("de", product.title) }
+      : product, labels,
   );
   return {
     sidebar: sidebar.map(localizeProduct),

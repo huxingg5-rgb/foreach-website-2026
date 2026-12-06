@@ -1,0 +1,252 @@
+{
+  "copy": {
+    "metadata": {
+      "title": "Troubleshooting pipetting pump volume errors: tips, wetting and air pressure",
+      "seoTitle": "Pipetting pump volume errors: troubleshooting guide | FOREACH",
+      "seoDescription": "Find out why an air-displacement pipetting pump delivers the wrong volume. Check tip sealing, pre-wetting, air pressure and aspiration setup in order.",
+      "coverImage": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/cover.webp",
+      "coverAlt": "Vertical and tilted pipette tips illustrating how liquid-column height affects hydrostatic pressure"
+    },
+    "deck": "An air-displacement pipetting pump can run the programmed number of steps and still deliver an off-target volume. First check the tip seal, then compare the first transfer with subsequent cycles. Finally, check ambient pressure, immersion depth and tip alignment. Change one variable at a time and use measured delivery volumes to see whether the error decreases.",
+    "leadBlocks": [
+      {
+        "type": "paragraph",
+        "text": "When the problem starts helps narrow down its cause. If a tip change introduces bubbles or the pump aspirates air, start with tip loading and sealing. If the first transfer is the only outlier, test pre-wetting and the settling time. If several volume settings shift after relocating the instrument, record the local absolute air pressure and repeat the measurements in the actual installation."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Why can piston displacement and delivered volume differ in an air-displacement pipetting pump?",
+        "tocLabel": "Piston stroke and delivery volume",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "An air cushion transmits the motion of the piston to the liquid. As the piston retracts, the chamber expands and its pressure falls, so ambient pressure drives liquid into the tip. Distinguish the volume swept by the piston, the volume aspirated into the tip and the volume delivered to the reaction vessel. Air-cushion expansion accounts for part of the piston displacement during aspiration. Droplets and liquid left on the tip wall during dispensing can further reduce the delivered volume."
+          },
+          {
+            "type": "paragraph",
+            "text": "Assume the initial chamber pressure equals the ambient absolute pressure and ignore leakage, gas dissolution, evaporation and temperature change. An isothermal ideal-gas approximation then gives the volume difference during aspiration."
+          },
+          { "type": "formula", "expression": "pₐ × V_air = (pₐ − Δp) × (V_air + ΔVₚ − Vₗ)" },
+          { "type": "formula", "expression": "Vₗ = ΔVₚ − V_air × Δp / (pₐ − Δp)" },
+          {
+            "type": "list",
+            "items": [
+              "V_air is the air volume before aspiration. It depends on the chamber, adapter and tip geometry and the initial piston position. A leaking connection invalidates the sealed-chamber assumption.",
+              "pₐ is the absolute ambient pressure. Δp is the difference between ambient and chamber pressure during aspiration. It depends on liquid-column pressure, flow resistance and the aspiration conditions.",
+              "ΔVₚ is the increase in chamber volume as the piston retracts. Vₗ is the volume drawn into the tip at the aspiration state being evaluated."
+            ]
+          },
+          {
+            "type": "notice",
+            "label": "Order-of-magnitude example",
+            "text": "With V_air = 100 μL, pₐ = 101 kPa and Δp = 1 kPa, the air-cushion term is 1 μL. A 1 μL difference represents 1% of a 100 μL target or 10% of a 10 μL target. The air volume and pressure difference change with the setup and motion sequence. Determine any compensation under actual test conditions."
+          },
+          {
+            "type": "figure",
+            "src": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/air-displacement-errors.webp",
+            "alt": "Air-displacement pipetting cross section showing the piston, air cushion, tip interface, liquid column and ambient pressure",
+            "width": 1400,
+            "height": 1740,
+            "caption": "Tip sealing, wetting of the tip wall and pressure affect how the air cushion transmits motion and how much liquid reaches the vessel. Schematic, not to scale.",
+            "link": {
+              "label": "Enlarge the air-displacement diagram",
+              "href": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/air-displacement-errors.webp"
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              { "label": "How programmable air-displacement pipetting pumps work and what they monitor", "href": "/resources/technical-articles/what-is-a-programmable-pipetting-pump/" }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "How do you check tip sealing and geometry when a pipetting pump aspirates air after a tip change?",
+        "tocLabel": "Tip sealing and geometry",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Start with the tip part number, the mating taper, seating depth and coaxial alignment. A shallow fit can leave a gap at the taper, allowing air in and making successive transfers inconsistent. Seating the tip too far can deform it, increase ejection force and change sealing after repeated tip changes. Tips with the same nominal capacity can differ in taper, internal diameter and material, and different lots can behave differently. Confirm sealing and delivered volume before switching tips."
+          },
+          {
+            "type": "paragraph",
+            "text": "Once the seal is stable, check the effective air-cushion volume and flow resistance. If the target volume falls within the recommended range and the tip fits and aspirates reliably, compare whether a smaller compatible tip reduces the air cushion. A different internal diameter can also change flow resistance. Recheck aspiration speed and the settling time after changing tips."
+          },
+          {
+            "type": "links",
+            "items": [
+              { "label": "SMTP2-510 (LTE045, 45 mm)", "href": "/products/pumps/pipetting-pumps/smtp2-programmable-pipetting-module/smtp2-510/", "suffix": " has a mating diameter of Ø5.43 mm at the illustrated interface." }
+            ]
+          },
+          {
+            "type": "links",
+            "items": [
+              { "label": "SMTP2-500 (LTE008, 8 mm)", "href": "/products/pumps/pipetting-pumps/smtp2-programmable-pipetting-module/smtp2-500/", "suffix": " uses a short adapter. The adapter extension affects the mounting envelope. Both configurations have a nominal capacity of 1000 μL. Check accessible liquid depth against tip length, vessel geometry and instrument Z-axis travel." }
+            ]
+          },
+          {
+            "type": "figure",
+            "src": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/lte045-tip-interface.webp",
+            "alt": "LTE045 adapter diagram showing the 45 mm extension, Ø5.43 mm mating diameter, tip length and overall length",
+            "width": 542,
+            "height": 233,
+            "caption": "FOREACH LTE045 tip interface. Confirm the mating dimensions against the selected model drawing and the tip part number.",
+            "link": {
+              "label": "Enlarge the LTE045 tip interface diagram",
+              "href": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/lte045-tip-interface.webp"
+            }
+          },
+          {
+            "type": "paragraph",
+            "text": "As a comparative check, take 10 delivered-volume readings at a fixed target with tips from one lot and part number. Repeat with a different lot or part number. Keep the liquid, aspiration and dispense speeds, immersion depth and settling time constant. If the mean or spread changes noticeably, check for leakage, deformation and differences in seating before tuning pump settings."
+          }
+        ]
+      },
+      {
+        "title": "How can you test tip pre-wetting when the first transfer is off target or the tip drips?",
+        "tocLabel": "Pre-wetting and first-transfer error",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "The first aspiration with a dry tip changes vapor partial pressure as liquid evaporates into the air cushion. Expansion of that cushion can alter the aspirated volume or force liquid out of the tip in transit. A liquid film also starts to form on the tip wall, where residue can remain after dispensing. First-transfer error can go in either direction, depending on volatility, surface tension, tip material and action timing. Observe dripping outside the vessel and measure the volume that reaches it separately."
+          },
+          {
+            "type": "paragraph",
+            "text": "Pre-wet by aspirating and dispensing the same liquid before the actual transfer. Compare the first transfer with a fresh, dry tip, the first transfer after pre-wetting and the subsequent settled transfers. Vary the number of pre-wetting cycles while keeping the liquid, tip and instrument timing constant. Use the measured difference between the first and stable transfers to select the number of cycles. For liquids that cling to the wall, compare a low-retention tip. If evaporation-driven dripping remains hard to control, evaluate a positive-displacement setup."
+          }
+        ]
+      },
+      {
+        "title": "How do ambient pressure, tip immersion depth and alignment affect pipetted volume?",
+        "tocLabel": "Pressure, immersion depth and alignment",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "When Δp is much smaller than pₐ, this expression estimates the air-cushion volume difference relative to the aspirated volume. With the same tip and aspiration conditions, lower absolute ambient pressure generally increases the air-cushion effect. A given absolute difference accounts for a larger share of a smaller target volume."
+          },
+          {
+            "type": "formula",
+            "expression": "ΔV / Vₗ ≈ (V_air / Vₗ) × (Δp / pₐ)",
+            "note": "ΔV is the difference between piston displacement volume and actual aspirated volume. The approximation describes a trend."
+          },
+          {
+            "type": "paragraph",
+            "text": "On the same instrument, changing immersion depth changes hydrostatic pressure at the tip opening. Tilting the tip changes the vertical height of the liquid column inside it. Align the tip vertically for aspiration, track the immersion depth as the liquid level changes and test at high and low levels in the source vessel. Temperature changes can affect the air cushion, evaporation and the density of the liquid used in a gravimetric check."
+          },
+          {
+            "type": "figure",
+            "src": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/tip-immersion-angle.webp",
+            "alt": "Vertical and tilted aspiration positions showing tip immersion and the vertical component of the liquid column",
+            "width": 1600,
+            "height": 874,
+            "caption": "At equal immersion depth in this simplified hydrostatic model, tilt changes the vertical component of the liquid column. Actual aspiration also depends on the liquid, tip geometry and motion sequence.",
+            "link": {
+              "label": "Enlarge the tip alignment comparison",
+              "href": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/tip-immersion-angle.webp"
+            }
+          },
+          {
+            "type": "paragraph",
+            "text": "After moving equipment to another elevation, record absolute pressure and temperature at the point of use. Retest at the operating volumes against the required error limits. If the results exceed those limits, calibrate or compensate as the instrument design allows. Logging local pressure alongside measurements can also show whether weather-driven variation coincides with a drift in delivery volume."
+          }
+        ]
+      },
+      {
+        "title": "How do you troubleshoot pipetting pump volume errors by symptom?",
+        "tocLabel": "Symptoms and checks",
+        "blocks": [
+          { "type": "paragraph", "text": "Common air-displacement pipetting symptoms and checks" },
+          {
+            "type": "table",
+            "headers": ["Symptom", "Check first", "Verification"],
+            "rows": [
+              ["First transfer is off target, then readings settle", "Pre-wetting, settling time and evaporation", "Keep the liquid and timing fixed. Compare the first dry-tip transfer, first pre-wetted transfer and subsequent stable transfers."],
+              ["All transfers deviate in the same direction, with a relative error that changes with volume", "Tip sealing, geometry and air-cushion volume", "Fit a new tip of the same part number. Check seating depth, coaxial alignment and taper contact, then compare measurements at different target volumes."],
+              ["Visible bubbles or air intake during aspiration", "Air leak, damaged tip or insufficient immersion", "Replace the tip with an undamaged one of the same part number. Check tip-loading travel and the actual liquid level."],
+              ["Dripping during transfer, a droplet after dispensing or trailing liquid outside the vessel", "Evaporation, wall residue and dispense timing", "Observe dripping during transfer and residue after dispensing separately. Compare pre-wetting, dispense speeds or settling times after dispensing."],
+              ["Delivered volume is consistently low across several settings after moving to a higher elevation", "Local absolute pressure, temperature and tip differences", "Record pressure and retest at the point of use with the same tip configuration and liquid. Use the results to decide whether calibration or compensation is needed."],
+              ["Error changes with vessel liquid level or tip angle", "Hydrostatic head and immersion depth", "Keep the tip vertical. Repeat at high and low liquid levels and compare results at a fixed immersion depth."]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Verify using the selected tips, actual liquid and operating cycle time. For gravimetric verification, convert mass to volume using the liquid density at the measured temperature, and control weighing delays and evaporation. Record mean delivered-volume error and repeatability across minimum, routine and maximum operating volumes. If one aspiration supplies several dispenses, check the first, intermediate and last portions separately."
+          }
+        ]
+      },
+      {
+        "title": "How do you verify SMTP2 and SMTP4 pipetting pumps in an instrument?",
+        "tocLabel": "SMTP2 and SMTP4 checks",
+        "blocks": [
+          { "type": "paragraph", "text": "SMTP2 and SMTP4 configurations and integration checks" },
+          {
+            "type": "table",
+            "headers": ["Series", "Configuration", "Instrument-level checks"],
+            "rows": [
+              ["SMTP2 (nominal 1000 μL)", "Integrated drive and control. Supports pressure, capacitive and hybrid liquid-level detection (pLLD / cLLD / hLLD), tip-blockage detection (TPBD), tip-presence detection (TPON / TPOFF) and automatic tip ejection (ADTP).", "Confirm the tip part number, detection method and trigger logic. Measure the delivered volume on the first transfer and on repeat tests."],
+              ["SMTP4", "The host instrument supplies the drive circuit and sequence. Automatic tip ejection works in conjunction with instrument motion.", "Check tip-loading and ejection travel. Provide liquid-level and fault detection as required, and verify speeds, timing and delivered volume."]
+            ]
+          },
+          {
+            "type": "links",
+            "items": [
+              { "label": "View SMTP2-510 specifications and tip interface", "href": "/products/pumps/pipetting-pumps/smtp2-programmable-pipetting-module/smtp2-510/" },
+              { "label": "View SMTP4-100 μL mounting and drive requirements", "href": "/products/pumps/pipetting-pumps/smtp4-pipetting-module/smtp4-100ul/" }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Confirm capacity, resolution and detection features for the specific model, then measure whole-instrument pipetting accuracy. Verify the tip fit and establish a pre-wetting procedure for the actual liquid. Retest at the point of use with the intended alignment and liquid levels before changing the stroke or compensation parameters."
+          }
+        ]
+      }
+    ],
+    "faqTitle": "",
+    "faqItems": [],
+    "cta": {
+      "title": "Check your pipetting pump and tip configuration",
+      "description": "Share the tip part number, target volume, liquid properties and symptoms so we can review fit and verification conditions for your instrument.",
+      "contactLabel": "Contact an engineer",
+      "productsLabel": "View pipetting pump models",
+      "productsHref": "/products/pumps/pipetting-pumps/"
+    }
+  },
+  "diagrams": {
+    "mechanism": {
+      "title": "What affects air-displacement pipetting?",
+      "ambientPressure": "Ambient pressure",
+      "pressureActsOn": "Acts on the liquid surface",
+      "piston": "Piston",
+      "retraction": "Retracts for aspiration",
+      "airCushion": "Air cushion",
+      "adapter": "Tip interface",
+      "liquidColumn": "Liquid column",
+      "hydrostaticPressure": "Hydrostatic pressure",
+      "sample": "Liquid",
+      "causes": [
+        { "title": "Tip seal and geometry", "detail": "Taper fit and air volume", "effect": "Leaks or changes in flow resistance" },
+        { "title": "Wetting", "detail": "Vapor and film on the tip wall", "effect": "Dripping, residue or first-transfer error" },
+        { "title": "Ambient pressure and liquid head", "detail": "Air pressure, immersion and angle", "effect": "Changes in aspirated volume" }
+      ],
+      "note": "Schematic, not to scale."
+    },
+    "interface": {
+      "title": "LTE045 tip interface",
+      "tipLength": "Tip length",
+      "fitDiameter": "Mating diameter",
+      "totalLength": "Overall length",
+      "reachNote": "Check the actual reach with the selected tip and Z-axis travel."
+    },
+    "posture": {
+      "title": "Tip alignment during aspiration",
+      "legend": "Hydrostatic model at equal immersion depth",
+      "vertical": "Vertical tip",
+      "tilted": "Tilted tip",
+      "axialColumn": "Length along the tip",
+      "verticalNote": "The liquid column is vertical.",
+      "tiltedNote": "Its vertical component is shorter."
+    }
+  }
+}

@@ -7,7 +7,7 @@ import { fittingGroupIntrosZh } from "./fitting-group-intros.zh";
 import { localizeFittingCatalogueCardZh } from "./fitting-catalogue-card-copy.zh";
 import { FITTING_PUBLISHED_PRODUCTS } from "./fitting-publication.generated";
 import { getFittingGroupHref } from "./fitting-selection-paths";
-import { femaleThreadStructuresZh, getFemaleThreadSelectionHref } from "./female-thread-selection.zh";
+import { femaleThreadStructuresZh } from "./female-thread-selection.zh";
 import { isVisibleFittingSubgroup, toFittingSubgroupCard } from "./fitting-subgroups.zh";
 import { getHardTubeSeries } from "./hard-tube-series.zh";
 import {
@@ -271,27 +271,26 @@ export function getFittingTypeCatalogue(type: SelectionType): FittingCatalogueTy
         const products = getFittingGroupPage(type.id, group.slug)?.products ?? [];
         return getHardTubeSeries(group.slug, products)
           .filter(isVisibleFittingSubgroup)
-          .map(toFittingSubgroupCard);
+          .map(subgroup => toFittingSubgroupCard(type.id, group.slug, subgroup));
       }
 
       const key = type.id + "/" + group.slug;
       const intro = fittingGroupIntrosZh[key];
       const frame = typePhotoFrames[key];
       const image = getFittingGroupCardImage(type.id, group);
-      const usesFemaleThreadPreset = type.id === "female-thread-adapters" && femaleThreadStructuresZh.some(({ slug }) => slug === group.slug);
       const photoBackdrop = frame ? typePhotoFramePath + "/" + key.replace("/", "-") + "-backdrop.webp" : undefined;
 
-      return [{
+      return [localizeFittingCatalogueCardZh(type.id, {
         slug: group.slug,
         name: intro?.title ?? group.name,
-        href: usesFemaleThreadPreset ? getFemaleThreadSelectionHref(group.slug) : getFittingGroupHref(type.id, group.slug),
+        href: getFittingGroupHref(type.id, group.slug),
         description: intro?.paragraphs[0] ?? group.description,
         image: image && typeof frame === "string" ? { ...image, src: typePhotoFramePath + "/" + frame } : image,
         compactImage: group.compactImage,
         blackPhotoBackground: group.blackPhotoBackground,
         photoBackdrop,
-      }];
-    }).map(card => localizeFittingCatalogueCardZh(type.id, card)),
+      })];
+    }),
   };
 }
 

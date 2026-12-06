@@ -15,6 +15,7 @@ import {
 
 import ProductDetailClient, { type FittingSelectionPresentation } from "@/components/products/detail/ProductDetailClient";
 import { getBarbedSeriesSpecifications } from "@/data/products/configurator/barbed-series-specifications";
+import { BBL_CATALOGUE_CARD_TITLE_ZH } from "@/data/products/selection/fitting-subgroups.zh";
 import { loadStandaloneFittingSelection } from "@/data/products/configurator/standalone-fitting-selection";
 import { fittingLocale } from "@/data/products/detail/fitting-ui.intl";
 import QuickConnectDetailContent from "@/components/products/detail/QuickConnectDetailContent";
@@ -66,6 +67,7 @@ const ProductDetailView = ProductDetailClient as unknown as ComponentType<{
   afterContent?: ReactNode;
   germanDetail?: GermanProductDetailContent;
   localizedDetail?: ComponentProps<typeof ProductDetailClient>["localizedDetail"];
+  headingOverride?: ComponentProps<typeof ProductDetailClient>["headingOverride"];
   customerCategoryMode?: "fitting-zh";
   customerCategoryContent?: Partial<Record<"selection" | "delivery", ReactNode>>;
 }>;
@@ -153,6 +155,8 @@ export default async function BarbedFittingDetailPage({
     notFound();
   }
 
+  const headingOverride = !fittingSelection && !germanDetail && (localizedDetail?.locale ?? renderLocale) === "zh-CN"
+    && detail.slug === "bbl-16d-pp-n" ? BBL_CATALOGUE_CARD_TITLE_ZH : undefined;
   const scopedModels = fittingSelection?.selector?.models;
   const catalogueOptions = scopedModels?.length ? await loadStandaloneFittingSelection("barbed-fittings") : undefined;
   const allowedModels = new Set(scopedModels);
@@ -166,6 +170,7 @@ export default async function BarbedFittingDetailPage({
   return (
     <ProductDetailView
       fittingSelection={fittingSelection}
+      headingOverride={headingOverride}
       barbedConfiguration={barbedConfiguration}
       germanDetail={germanDetail}
       localizedDetail={localizedDetail}

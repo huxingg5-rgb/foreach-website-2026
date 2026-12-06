@@ -1365,6 +1365,7 @@ export const hindiLocalizedDraftPaths = new Set<string>([
   "/resources/technical-articles/what-is-a-ferrule-fitting/",
   "/resources/technical-articles/what-is-a-luer-fitting/",
   "/resources/technical-articles/what-is-a-programmable-pipetting-pump/",
+  "/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/",
   "/resources/technical-articles/what-is-a-programmable-syringe-pump/",
   "/resources/technical-articles/what-is-a-quick-disconnect-fitting/",
   "/resources/technical-articles/what-is-a-solenoid-valve/",

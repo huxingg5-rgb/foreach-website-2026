@@ -1,7 +1,7 @@
 import { getCouplingSealLifeCopy, couplingSealLifeAnchors, couplingSealLifeModels } from "./instrument-fluidics/coupling-seal-life-locales";
 import { couplingSealLifeSlug } from "./technical-article-availability";
 import { flowTranslations } from "./instrument-fluidics/flow-locales";
-import { isTechnicalArticleLocaleAvailable, samplingProbeSectionIds, samplingProbeSelectionSlug, tubingAssemblyConfiguratorSlug } from "./technical-article-availability";
+import { isTechnicalArticleLocaleAvailable, pipettingPumpVolumeErrorSlug, samplingProbeSectionIds, samplingProbeSelectionSlug, tubingAssemblyConfiguratorSlug } from "./technical-article-availability";
 import { probeIntrosZh } from "@/data/products/selection/probe-selection.zh";
 import { samplingProbeSelectionCopy } from "./sampling-probe-selection.zh";
 import { samplingProbeMentions, samplingProbeProductNames, samplingProbeTranslations } from "./sampling-probe-selection-locales";
@@ -28,9 +28,24 @@ import { copy as virtualLeaks, virtualLeaksArticleSlug } from "./instrument-flui
 import { virtualLeaksTranslations } from "./instrument-fluidics/virtual-leaks-locales";
 import { virtualLeaksMentions } from "./instrument-fluidics/virtual-leaks-locales/shared";
 import { getHardTubeGuideProducts } from "./hard-tube-fittings-related-products";
+import { getPipettingModelPath } from "@/data/products/selection/pipetting-pump-routes";
+import { pipettingPumpSelectionProducts } from "@/data/products/selection/pipetting-pump-selection.generated";
+import { pipettingPumpVolumeErrorModels } from "./pipetting-pump-volume-error-troubleshooting.zh";
+import { getPipettingPumpVolumeErrorCopy, pipettingPumpVolumeErrorAnchors } from "./pipetting-pump-volume-error-locales";
 
 // Model cards are configuration examples, not the unidentified catalogue test samples.
 const definitions = [
+  {
+    slug: pipettingPumpVolumeErrorSlug,
+    copy: getPipettingPumpVolumeErrorCopy("zh-CN"),
+    category: "pumps-valves",
+    series: "smtp2,smtp4",
+    date: "2026-12-06",
+    models: [],
+    pumpIds: [],
+    pipettingModels: pipettingPumpVolumeErrorModels,
+    anchors: pipettingPumpVolumeErrorAnchors,
+  },
   { slug: couplingSealLifeSlug, copy: getCouplingSealLifeCopy("zh-CN"), category: "fittings-tubing", series: "q20,q40,q60", date: "2026-11-30",
     models: couplingSealLifeModels, pumpIds: [], anchors: couplingSealLifeAnchors },
   {
@@ -110,9 +125,10 @@ const translatedArticles = {
 function definitionsForLocale(locale: TechnicalArticleLocale) {
   return definitions
     .filter(item => isTechnicalArticleLocaleAvailable(item.slug, locale))
-    .filter(item => locale === "zh-CN" || item.slug === couplingSealLifeSlug || item.slug in translatedArticles)
+    .filter(item => locale === "zh-CN" || item.slug === couplingSealLifeSlug || item.slug === pipettingPumpVolumeErrorSlug || item.slug in translatedArticles)
     .map(item => ({ ...item, copy: locale === "zh-CN" ? item.copy
       : item.slug === couplingSealLifeSlug ? getCouplingSealLifeCopy(locale)
+      : item.slug === pipettingPumpVolumeErrorSlug ? getPipettingPumpVolumeErrorCopy(locale)
       : translatedArticles[item.slug as keyof typeof translatedArticles]?.[locale] ?? item.copy }));
 }
 
@@ -186,11 +202,28 @@ export function getInstrumentFluidicsArticle(slug: string, locale: TechnicalArti
         };
       })
     : [];
+  const pipettingPumps: RelatedResourcesData["products"] = "pipettingModels" in article
+    ? article.pipettingModels.flatMap(model => {
+        const product = pipettingPumpSelectionProducts.find(item => item.detailSlug === model);
+        const href = getPipettingModelPath(locale, model);
+        if (!product?.imageCard || !href) return [];
+        const productLocale = locale === "zh-CN" ? "zh" : locale;
+        const title = product.cardTitle[productLocale];
+        return [{
+          id: product.productId,
+          title,
+          href,
+          imageSrc: product.imageCard,
+          imageAlt: product.imageAlt?.[productLocale] ?? title,
+          imageAspectRatio: 1,
+        }];
+      })
+    : [];
   const products = "assemblyMaterials" in article
     ? article.assemblyMaterials.map(material => tubingAssemblyCard(material, locale))
     : isVirtualLeaksArticle
       ? getHardTubeGuideProducts(locale).products.map(product => ({ ...product, imageAspectRatio: 1 }))
-      : [...fittings, ...pumps, ...probes];
+      : [...fittings, ...pumps, ...probes, ...pipettingPumps];
   const sidebarProducts = isVirtualLeaksArticle
     ? products.filter((_, index) => index === 0 || index === 2).map(product => ({ ...product, imageFill: true }))
     : products.slice(0, 2).map(product => article.slug === couplingSealLifeSlug ? { ...product, imageFill: true } : product);
@@ -216,6 +249,11 @@ export function getInstrumentFluidicsArticle(slug: string, locale: TechnicalArti
       : "assemblyMaterials" in article ? ["FEP", assemblyText("管组件", locale), assemblyText("选型图纸", locale)]
         : "probeIds" in article ? samplingProbeMentions[locale]
         : article.series ? article.series.toUpperCase().split(",") : pumpMentions[locale] },
-    navigation: copy.sections.map((section, index) => ({ id: article.anchors[index], label: article.slug === couplingSealLifeSlug ? section.tocLabel ?? section.title : section.title })),
+    navigation: copy.sections.map((section, index) => ({
+      id: article.anchors[index],
+      label: article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug
+        ? section.tocLabel ?? section.title
+        : section.title,
+    })),
   };
 }

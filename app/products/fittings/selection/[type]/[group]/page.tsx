@@ -4,14 +4,12 @@ import { LUER_PAIR_QUERY } from "@/data/products/configurator/luer-combination";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { femaleThreadPath, femaleThreadStructuresZh } from "@/data/products/selection/female-thread-selection.zh";
 import SitePageShell from "@/components/layout/SitePageShell";
 import ProductPageSkeleton from "@/components/common/ProductPageSkeleton";
 import FittingCatalogueDetail from "@/components/products/detail/FittingCatalogueDetail";
 import QuickConnectDetailPage from "@/components/products/detail/QuickConnectDetailPage";
 import { getQuickConnectSeriesDetailData } from "@/data/products/detail/getQuickConnectSeriesDetailData";
-import { getFittingSubgroups, isVisibleFittingSubgroup, toFittingSubgroupCard } from "@/data/products/selection/fitting-subgroups.zh";
-import { localizeFittingCatalogueCardZh } from "@/data/products/selection/fitting-catalogue-card-copy.zh";
+import { BBL_CATALOGUE_CARD_TITLE_ZH, getFittingSubgroups, isVisibleFittingSubgroup, toFittingSubgroupCard } from "@/data/products/selection/fitting-subgroups.zh";
 import { fittingGroupIntrosZh } from "@/data/products/selection/fitting-group-intros.zh";
 import { getEnglishFittingCataloguePage } from "@/data/products/selection/fitting-catalogue.en";
 import { getFittingSelectionRootBreadcrumbs, getFittingSelectionTypeBreadcrumbHref } from "@/lib/seo/fitting-breadcrumbs";
@@ -58,14 +56,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!page) notFound();
   const intro = fittingGroupIntrosZh[`${type}/${group}`];
   const path = getFittingGroupHref(type, group);
-  const canonical = type === "female-thread-adapters" && femaleThreadStructuresZh.some(({ slug }) => slug === group)
-    ? femaleThreadPath
-    : path;
-  const hasEnglishPage = canonical === path && getEnglishFittingCataloguePage(["fittings", "selection", type, group]);
+  const hasEnglishPage = getEnglishFittingCataloguePage(["fittings", "selection", type, group]);
   return {
     title: { absolute: `${intro?.title ?? `${page.group.name}选型`} | 恒永达` },
     description: intro?.paragraphs[0] ?? page.group.description,
-    alternates: { canonical, languages: hasEnglishPage ? { "zh-CN": path, "en-US": "/en" + path } : undefined },
+    alternates: { canonical: path, languages: hasEnglishPage ? { "zh-CN": path, "en-US": "/en" + path } : undefined },
   };
 }
 
@@ -87,14 +82,14 @@ export default async function FittingGroupPage({ params }: Props) {
   const barbedPlug = type.id === "barbed-fittings" && group.slug === "plugs" ? products[0] : undefined;
   const catalogueCards = barbedPlug
     ? [{
-        name: "BBL 系列倒刺堵头",
+        name: BBL_CATALOGUE_CARD_TITLE_ZH,
         description: "适配内径为 1.6、2.4 或 3.2 mm 的软管，本体可选 PP 或 PA。",
         href: barbedPlug.detailHref.replace(/\/?$/, "/"),
-        image: { src: barbedPlug.imageCard, alt: "BBL 系列倒刺堵头" },
+        image: { src: barbedPlug.imageCard, alt: BBL_CATALOGUE_CARD_TITLE_ZH },
       }]
     : getFittingSubgroups(page)
         .filter(isVisibleFittingSubgroup)
-        .map(subgroup => localizeFittingCatalogueCardZh(type.id, toFittingSubgroupCard(subgroup), group.slug));
+        .map(subgroup => toFittingSubgroupCard(type.id, group.slug, subgroup));
   if (catalogueCards.length > 0) {
     return (
       <Suspense fallback={<ProductPageSkeleton variant="selection" />}>
@@ -136,10 +131,13 @@ export default async function FittingGroupPage({ params }: Props) {
   }
 
   if (!group.hideFromCatalogue && modelLinks.length > 0 && (group.selector || group.luerPair)) {
-    const cardImage = group.luerPair ? getFittingTypeCatalogue(type).groups.find(card => card.slug === group.slug)?.image : undefined;
+    const href = getFittingGroupHref(type.id, group.slug);
+    const catalogueCard = getFittingTypeCatalogue(type).groups.find(card => card.href === href);
+    const cardImage = group.luerPair ? catalogueCard?.image : undefined;
     return (
       <FittingCatalogueDetail modelHref={modelLinks[0].href} fittingSelection={{
         title: configuredIntro?.title ?? group.name,
+        heading: group.luerPair ? undefined : catalogueCard?.name,
         description: intro.paragraphs[0],
         selector: group.selector ? { productTypeId: group.selector, models: modelLinks.map(model => model.name) } : undefined,
         luerPair: group.luerPair,

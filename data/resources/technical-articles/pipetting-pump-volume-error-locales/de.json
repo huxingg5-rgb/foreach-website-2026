@@ -1,0 +1,252 @@
+{
+  "copy": {
+    "metadata": {
+      "title": "Volumenfehler bei Pipettierpumpen beheben: Spitze, Benetzung und Luftdruck",
+      "seoTitle": "Volumenfehler bei Pipettierpumpen beheben | FOREACH",
+      "seoDescription": "Warum gibt eine Luftverdrängungs-Pipettierpumpe ein falsches Volumen ab? Prüfen Sie Spitzendichtheit, Vorbenetzung, Luftdruck und Eintauchtiefe.",
+      "coverImage": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/cover.webp",
+      "coverAlt": "Senkrechte und geneigte Pipettenspitzen im Vergleich mit der für den hydrostatischen Druck wirksamen Flüssigkeitssäule"
+    },
+    "deck": "Auch wenn eine Luftverdrängungs-Pipettierpumpe die programmierten Schritte ausführt, kann das abgegebene Volumen vom Sollwert abweichen. Prüfen Sie zuerst die Dichtheit der Spitze und vergleichen Sie anschließend die erste Abgabe mit den folgenden Zyklen. Kontrollieren Sie zuletzt Umgebungsdruck, Eintauchtiefe und Ausrichtung der Spitze. Ändern Sie jeweils nur eine Größe und messen Sie das tatsächlich abgegebene Volumen.",
+    "leadBlocks": [
+      {
+        "type": "paragraph",
+        "text": "Der Zeitpunkt des Fehlers hilft bei der Eingrenzung. Treten direkt nach einem Spitzenwechsel Blasen auf oder wird Luft mitangesaugt, prüfen Sie zuerst die Spitzenaufnahme und Dichtheit. Weicht nur die erste Abgabe ab, untersuchen Sie die Vorbenetzung und Wartezeit. Ändern sich nach dem Umsetzen des Geräts mehrere Abgabevolumina, erfassen Sie den absoluten Luftdruck und wiederholen Sie die Messungen am Einsatzort."
+      }
+    ],
+    "sections": [
+      {
+        "title": "Warum weicht das Abgabevolumen einer Luftverdrängungs-Pipettierpumpe vom Kolbenhubvolumen ab?",
+        "tocLabel": "Kolbenhub und Abgabevolumen",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Ein Luftpolster überträgt die Kolbenbewegung auf die Flüssigkeit. Zieht sich der Kolben zurück, vergrößert sich der Luftraum und der Druck darin fällt. Der Umgebungsdruck drückt Flüssigkeit in die Spitze. Dabei sind drei Volumina zu unterscheiden: das Hubvolumen des Kolbens, das in die Spitze aufgenommene Volumen und das in das Reaktionsgefäß abgegebene Volumen. Die Ausdehnung des Luftpolsters beansprucht beim Ansaugen einen Teil des Hubvolumens. Tropfen an der Spitze oder Flüssigkeitsreste an der Innenwand können die Abgabemenge weiter verringern."
+          },
+          {
+            "type": "paragraph",
+            "text": "Für eine Abschätzung lassen sich Leckagen, Gaslösung, Verdunstung und Temperaturänderungen vernachlässigen. Entspricht der anfängliche Kammerdruck dem absoluten Umgebungsdruck, lässt sich die Volumendifferenz beim Ansaugen mit einem isothermen idealen Gasmodell berechnen."
+          },
+          { "type": "formula", "expression": "pₐ × V_air = (pₐ − Δp) × (V_air + ΔVₚ − Vₗ)" },
+          { "type": "formula", "expression": "Vₗ = ΔVₚ − V_air × Δp / (pₐ − Δp)" },
+          {
+            "type": "list",
+            "items": [
+              "V_air ist das Luftvolumen vor dem Ansaugen. Es hängt von der Geometrie der Kammer, des Adapters und der Spitze sowie von der anfänglichen Kolbenstellung ab. Mit einem undichten Anschluss ist die Annahme eines geschlossenen Luftraums hinfällig.",
+              "pₐ ist der absolute Umgebungsdruck. Δp ist die Differenz zwischen Umgebungsdruck und Kammerdruck beim Ansaugen. Sie hängt vom hydrostatischen Druck der Flüssigkeitssäule, vom Strömungswiderstand und von den Ansaugbedingungen ab.",
+              "ΔVₚ ist die Volumenzunahme in der Kammer beim Zurückziehen des Kolbens. Vₗ ist das in die Spitze aufgenommene Volumen im betrachteten Ansaugzustand."
+            ]
+          },
+          {
+            "type": "notice",
+            "label": "Rechenbeispiel zur Größenordnung",
+            "text": "Bei V_air = 100 μL, pₐ = 101 kPa und Δp = 1 kPa beträgt der Luftpolsteranteil 1 μL. Eine Differenz von 1 μL entspricht bei einem Zielvolumen von 100 μL einem Anteil von 1 % und bei 10 μL einem Anteil von 10 %. Luftvolumen und Druckdifferenz ändern sich je nach Konfiguration und Bewegungsablauf. Bestimmen Sie eine etwaige Kompensation anhand von Messungen unter Einsatzbedingungen."
+          },
+          {
+            "type": "figure",
+            "src": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/air-displacement-errors.webp",
+            "alt": "Schnittbild zum Luftverdrängungsprinzip mit Kolben, Luftpolster, Spitzenanschluss, Flüssigkeitssäule und Umgebungsdruck",
+            "width": 1400,
+            "height": 1740,
+            "caption": "Spitzendichtheit, Benetzung der Innenwand und Druck beeinflussen die Kraftübertragung durch das Luftpolster und das abgegebene Volumen. Schematische Darstellung ohne Maßstab.",
+            "link": {
+              "label": "Schema zum Luftverdrängungsprinzip vergrößern",
+              "href": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/air-displacement-errors.webp"
+            }
+          },
+          {
+            "type": "links",
+            "items": [
+              { "label": "Funktionsweise und Überwachung bei programmierbaren Luftverdrängungs-Pipettierpumpen", "href": "/resources/technical-articles/what-is-a-programmable-pipetting-pump/" }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Wie prüft man Dichtheit und Geometrie, wenn die Pipettierpumpe nach dem Spitzenwechsel Luft ansaugt?",
+        "tocLabel": "Dichtheit und Geometrie der Spitze",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Prüfen Sie zuerst die Artikelnummer der Spitze, die Passung am Konus, die Aufstecktiefe und die Ausrichtung zur Adapterachse. Bei zu geringer Aufstecktiefe kann am Konus ein Spalt bleiben. Dann kann Luft eintreten und die Abgabe von Zyklus zu Zyklus schwanken. Zu tiefes Aufstecken kann die Spitze verformen und die Abwurfkraft erhöhen. Nach wiederholtem Wechsel kann sich dadurch auch die Dichtheit verändern. Spitzen mit gleichem Nennvolumen können sich bei Konus, Innendurchmesser oder Werkstoff unterscheiden. Vergleichen Sie deshalb auch unterschiedliche Chargen anhand von Dichtheit und Abgabevolumen."
+          },
+          {
+            "type": "paragraph",
+            "text": "Bei zuverlässig dichtem Sitz lassen sich Luftpolstervolumen und Strömungswiderstand prüfen. Liegt das Zielvolumen im empfohlenen Bereich und passt die Spitze, lässt sich im Vergleich bestimmen, ob eine kleinere geeignete Spitze das wirksame Luftpolster verringert. Ein anderer Innendurchmesser kann zugleich den Strömungswiderstand ändern. Prüfen Sie daher Ansauggeschwindigkeit und Wartezeit nach dem Ansaugen erneut."
+          },
+          {
+            "type": "links",
+            "items": [
+              { "label": "SMTP2-510 (LTE045, 45 mm)", "href": "/products/pumps/pipetting-pumps/smtp2-programmable-pipetting-module/smtp2-510/", "suffix": " hat an der dargestellten Schnittstelle einen Anschlussdurchmesser von Ø5,43 mm." }
+            ]
+          },
+          {
+            "type": "links",
+            "items": [
+              { "label": "SMTP2-500 (LTE008, 8 mm)", "href": "/products/pumps/pipetting-pumps/smtp2-programmable-pipetting-module/smtp2-500/", "suffix": " nutzt einen kürzeren Adapter. Der Adapterüberstand beeinflusst den Einbauraum. Beide Ausführungen haben ein Nennvolumen von 1000 μL. Die erreichbare Flüssigkeitstiefe ergibt sich aus Spitzenlänge, Gefäßgeometrie und Verfahrweg der Z-Achse." }
+            ]
+          },
+          {
+            "type": "figure",
+            "src": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/lte045-tip-interface.webp",
+            "alt": "LTE045-Adapter mit 45 mm Überstand, Ø5,43 mm Anschlussdurchmesser, Spitzenlänge und Gesamtlänge",
+            "width": 542,
+            "height": 233,
+            "caption": "Spitzenanschluss am FOREACH LTE045. Gleichen Sie die Anschlussmaße mit der Zeichnung des gewählten Modells und der Artikelnummer der Spitze ab.",
+            "link": {
+              "label": "Zeichnung des LTE045-Spitzenanschlusses vergrößern",
+              "href": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/lte045-tip-interface.webp"
+            }
+          },
+          {
+            "type": "paragraph",
+            "text": "Für einen Vergleich können Sie das Abgabevolumen bei festem Sollwert mit Spitzen aus derselben Charge und Artikelnummer zehnmal messen. Wiederholen Sie die Messreihe mit einer anderen Charge oder Artikelnummer. Halten Sie Flüssigkeit, Ansaug- und Abgabegeschwindigkeit, Eintauchtiefe und Wartezeit konstant. Ändern sich Mittelwert oder Streuung deutlich, schließen Sie zuerst Leckagen, Verformung und einen abweichenden Sitz aus und passen danach die Pumpeneinstellungen an."
+          }
+        ]
+      },
+      {
+        "title": "Wie prüft man die Vorbenetzung bei einer abweichenden ersten Abgabe oder einer tropfenden Spitze?",
+        "tocLabel": "Vorbenetzung und erste Abgabe",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Beim ersten Ansaugen mit trockener Spitze verdunstet Flüssigkeit in das Luftpolster und verändert den Dampfteildruck. Das Luftpolster kann sich ausdehnen, das Ansaugvolumen verändern oder während des Transfers Flüssigkeit aus der Spitze drücken. Gleichzeitig bildet sich ein Flüssigkeitsfilm an der Innenwand, der nach der Abgabe teilweise zurückbleiben kann. In welche Richtung die erste Abgabe abweicht, hängt von Flüchtigkeit, Oberflächenspannung, Spitzenwerkstoff und Ablaufzeiten ab. Beobachten Sie Tropfen außerhalb des Gefäßes getrennt vom tatsächlich abgegebenen Volumen."
+          },
+          {
+            "type": "paragraph",
+            "text": "Saugen Sie zur Vorbenetzung dieselbe Flüssigkeit an und geben Sie sie vor dem eigentlichen Transfer wieder ab. Vergleichen Sie die erste Abgabe mit frischer, trockener Spitze, die erste Abgabe nach der Vorbenetzung und die folgenden stabilen Abgaben. Variieren Sie die Anzahl der Vorbenetzungszyklen bei gleicher Flüssigkeit, Spitze und Zykluszeit. Wählen Sie die Anzahl anhand des gemessenen Unterschieds zwischen erster und stabiler Abgabe. Bei Flüssigkeiten, die an der Innenwand haften, lässt sich eine Spitze mit geringerer Flüssigkeitsanhaftung zum Vergleich prüfen. Bleibt das durch Verdunstung verursachte Tropfen bestehen, prüfen Sie eine direktverdrängende Lösung."
+          }
+        ]
+      },
+      {
+        "title": "Wie beeinflussen Luftdruck, Eintauchtiefe und Ausrichtung der Spitze das Pipettiervolumen?",
+        "tocLabel": "Luftdruck, Eintauchtiefe und Ausrichtung",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Wenn Δp deutlich kleiner ist als pₐ, beschreibt der folgende Ausdruck näherungsweise die luftpolsterbedingte Volumendifferenz im Verhältnis zum Ansaugvolumen. Bei gleicher Spitze und gleichen Ansaugbedingungen wirkt sich ein niedrigerer absoluter Umgebungsdruck meist stärker auf das Luftpolster aus. Dieselbe absolute Differenz fällt bei einem kleineren Zielvolumen prozentual stärker ins Gewicht."
+          },
+          {
+            "type": "formula",
+            "expression": "ΔV / Vₗ ≈ (V_air / Vₗ) × (Δp / pₐ)",
+            "note": "ΔV ist die Differenz zwischen Kolbenhubvolumen und tatsächlich aufgenommenem Volumen. Die Näherung beschreibt den Trend."
+          },
+          {
+            "type": "paragraph",
+            "text": "Eine andere Eintauchtiefe verändert den hydrostatischen Druck an der Spitzenöffnung. Wird die Spitze geneigt, ändert sich die senkrechte Höhe der Flüssigkeitssäule in der Spitze. Richten Sie die Spitze beim Ansaugen senkrecht aus, regeln Sie die Eintauchtiefe anhand des Flüssigkeitsstands und prüfen Sie das Ergebnis bei hohem und niedrigem Füllstand. Temperaturänderungen können das Luftpolster, die Verdunstung und die Flüssigkeitsdichte bei gravimetrischen Messungen beeinflussen."
+          },
+          {
+            "type": "figure",
+            "src": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/tip-immersion-angle.webp",
+            "alt": "Senkrechte und geneigte Spitze mit Eintauchtiefe und senkrechter Komponente der Flüssigkeitssäule",
+            "width": 1600,
+            "height": 874,
+            "caption": "Bei gleicher Eintauchtiefe verändert die Neigung in diesem vereinfachten hydrostatischen Modell die senkrechte Komponente der Flüssigkeitssäule. Das tatsächliche Ansaugvolumen hängt auch von Flüssigkeit, Spitzengeometrie und Bewegungsablauf ab.",
+            "link": {
+              "label": "Vergleich der Spitzenausrichtung vergrößern",
+              "href": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/tip-immersion-angle.webp"
+            }
+          },
+          {
+            "type": "paragraph",
+            "text": "Wird ein Gerät in eine andere Höhenlage verlegt, protokollieren Sie am Einsatzort absoluten Luftdruck und Temperatur. Prüfen Sie die tatsächlichen Arbeitsvolumina anhand ihrer zulässigen Abweichungen. Werden die Grenzwerte überschritten, kalibrieren oder kompensieren Sie entsprechend dem Gerätekonzept. Eine Aufzeichnung der örtlichen Luftdruckschwankungen kann zeigen, ob Wetteränderungen mit einem Drift des Abgabevolumens zusammenfallen."
+          }
+        ]
+      },
+      {
+        "title": "Wie grenzt man Volumenfehler einer Pipettierpumpe anhand der Symptome ein?",
+        "tocLabel": "Symptome und Prüfschritte",
+        "blocks": [
+          { "type": "paragraph", "text": "Typische Auffälligkeiten beim Pipettieren mit Luftverdrängung und passende Prüfungen" },
+          {
+            "type": "table",
+            "headers": ["Symptom", "Zuerst prüfen", "Prüfschritt"],
+            "rows": [
+              ["Die erste Abgabe weicht ab, danach stabilisieren sich die Werte", "Vorbenetzung, Wartezeit und Verdunstung", "Bei gleicher Flüssigkeit und Zykluszeit die erste Abgabe mit trockener und vorbenetzter Spitze sowie spätere stabile Abgaben vergleichen."],
+              ["Alle Abgaben weichen gleichgerichtet ab, der relative Fehler variiert mit dem Volumen", "Spitzendichtheit, Geometrie und Luftpolstervolumen", "Eine neue Spitze derselben Artikelnummer einsetzen. Aufstecktiefe, Ausrichtung zur Adapterachse und Konuspassung prüfen und mehrere Zielvolumina messen."],
+              ["Beim Ansaugen sind Blasen sichtbar oder es wird Luft angesaugt", "Undichter Anschluss, beschädigte Spitze oder zu geringe Eintauchtiefe", "Eine unbeschädigte Spitze derselben Artikelnummer einsetzen. Aufsteckweg und tatsächlichen Flüssigkeitsstand prüfen."],
+              ["Tropfen beim Transfer oder nach der Abgabe, Flüssigkeit außerhalb des Gefäßes", "Verdunstung, Flüssigkeitsfilm und Abgabeablauf", "Tropfen beim Transfer und Rückstände nach der Abgabe getrennt beobachten. Vorbenetzung, Abgabegeschwindigkeit oder Wartezeit nach der Abgabe vergleichen."],
+              ["Nach dem Wechsel in eine höhere Lage fallen mehrere Abgabevolumina zu niedrig aus", "Absoluter Luftdruck am Einsatzort, Temperatur und Unterschiede zwischen Spitzen", "Luftdruck protokollieren, Spitzenkonfiguration und Flüssigkeit beibehalten und vor Ort nachmessen. Anhand der Ergebnisse über Kalibrierung oder Kompensation entscheiden."],
+              ["Abweichung ändert sich mit Füllstand oder Spitzenneigung", "Hydrostatischer Druck und Eintauchtiefe", "Spitze senkrecht halten, bei hohem und niedrigem Füllstand nachmessen und die Ergebnisse bei gleichbleibender Eintauchtiefe vergleichen."]
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Prüfen Sie mit den vorgesehenen Spitzen, der tatsächlichen Flüssigkeit und den Einsatzzeiten. Bei der gravimetrischen Messung wird die Masse anhand der Dichte bei Messtemperatur in ein Volumen umgerechnet. Halten Sie Wartezeit beim Wiegen und Verdunstungsverluste unter Kontrolle. Erfassen Sie mittlere Abweichung und Wiederholbarkeit für das kleinste, übliche und größte Arbeitsvolumen. Liefert ein Ansaugvorgang mehrere Teilmengen, prüfen Sie jeweils die erste, mittlere und letzte Teilmenge."
+          }
+        ]
+      },
+      {
+        "title": "Wie prüft man die Pipettierpumpen SMTP2 und SMTP4 im eingebauten Gerät?",
+        "tocLabel": "SMTP2 und SMTP4 im Vergleich",
+        "blocks": [
+          { "type": "paragraph", "text": "Ausstattung und Integrationsprüfungen für SMTP2 und SMTP4" },
+          {
+            "type": "table",
+            "headers": ["Baureihe", "Ausstattung", "Prüfung am Gesamtgerät"],
+            "rows": [
+              ["SMTP2 (Nennvolumen 1000 μL)", "Antrieb und Steuerung sind integriert. Verfügbar sind druckbasierte, kapazitive und hybride Füllstandserkennung (pLLD / cLLD / hLLD), Erkennung blockierter Spitzen (TPBD), Erkennung aufgesteckter Spitzen (TPON / TPOFF) und automatischer Spitzenabwurf (ADTP).", "Artikelnummer der Spitze, Erkennungsverfahren und Auslöselogik prüfen. Abgabevolumen bei der ersten und bei wiederholter Abgabe messen."],
+              ["SMTP4", "Ansteuerelektronik und Ablaufsteuerung werden vom Gerätehersteller bereitgestellt. Der automatische Spitzenabwurf erfolgt im Zusammenspiel mit der Gerätebewegung.", "Aufsteck- und Abwurfweg kontrollieren. Füllstands- und Fehlererkennung nach Bedarf vorsehen. Geschwindigkeit, Zykluszeit und Abgabevolumen überprüfen."]
+            ]
+          },
+          {
+            "type": "links",
+            "items": [
+              { "label": "Technische Daten und Spitzenanschluss der SMTP2-510", "href": "/products/pumps/pipetting-pumps/smtp2-programmable-pipetting-module/smtp2-510/" },
+              { "label": "Einbau und Ansteuerung der SMTP4-100 μL", "href": "/products/pumps/pipetting-pumps/smtp4-pipetting-module/smtp4-100ul/" }
+            ]
+          },
+          {
+            "type": "paragraph",
+            "text": "Prüfen Sie Nennvolumen, Auflösung und Erkennungsfunktionen des gewählten Modells und messen Sie anschließend die Pipettiergenauigkeit im Gesamtgerät. Stellen Sie einen dichten Sitz der Spitze und eine für die Flüssigkeit geeignete Vorbenetzung sicher. Wiederholen Sie die Messung am Einsatzort bei vorgesehener Spitzenausrichtung und tatsächlichen Füllständen, bevor Sie Kolbenhub oder Kompensationsparameter ändern."
+          }
+        ]
+      }
+    ],
+    "faqTitle": "",
+    "faqItems": [],
+    "cta": {
+      "title": "Auswahl von Pipettierpumpe und Spitze prüfen",
+      "description": "Nennen Sie uns Spitzenartikelnummer, Zielvolumen, Flüssigkeitseigenschaften und Fehlerbild. So können wir die Passung und Prüfbedingungen für Ihr Gerät beurteilen.",
+      "contactLabel": "Technik-Team kontaktieren",
+      "productsLabel": "Pipettierpumpen ansehen",
+      "productsHref": "/products/pumps/pipetting-pumps/"
+    }
+  },
+  "diagrams": {
+    "mechanism": {
+      "title": "Einflüsse beim Pipettieren mit Luftverdrängung",
+      "ambientPressure": "Umgebungsdruck",
+      "pressureActsOn": "Wirkt auf die Flüssigkeitsoberfläche",
+      "piston": "Kolben",
+      "retraction": "Zieht sich beim Ansaugen zurück",
+      "airCushion": "Luftpolster",
+      "adapter": "Spitzenanschluss",
+      "liquidColumn": "Flüssigkeitssäule",
+      "hydrostaticPressure": "Hydrostatischer Druck",
+      "sample": "Flüssigkeit",
+      "causes": [
+        { "title": "Spitzendichtheit und Geometrie", "detail": "Konuspassung und Luftvolumen", "effect": "Leckage oder anderer Strömungswiderstand" },
+        { "title": "Benetzung", "detail": "Dampf und Flüssigkeitsfilm", "effect": "Tropfen, Rückstände oder erste Abweichung" },
+        { "title": "Luftdruck und Flüssigkeitssäule", "detail": "Luftdruck, Eintauchtiefe und Neigung", "effect": "Änderung des Ansaugvolumens" }
+      ],
+      "note": "Schematische Darstellung ohne Maßstab."
+    },
+    "interface": {
+      "title": "LTE045-Spitzenanschluss",
+      "tipLength": "Spitzenlänge",
+      "fitDiameter": "Anschlussdurchmesser",
+      "totalLength": "Gesamtlänge",
+      "reachNote": "Reichweite mit gewählter Spitze und Z-Achsen-Verfahrweg prüfen."
+    },
+    "posture": {
+      "title": "Ausrichtung der Spitze beim Ansaugen",
+      "legend": "Hydrostatisches Modell bei gleicher Eintauchtiefe",
+      "vertical": "Senkrechte Spitze",
+      "tilted": "Geneigte Spitze",
+      "axialColumn": "Länge entlang der Spitze",
+      "verticalNote": "Die Flüssigkeitssäule steht senkrecht.",
+      "tiltedNote": "Die senkrechte Komponente verkürzt sich."
+    }
+  }
+}

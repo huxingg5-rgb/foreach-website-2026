@@ -1,0 +1,16 @@
+{
+  "it": {
+    "title": "Errori di volume nel pipettaggio: puntale, preumettazione e pressione",
+    "subtitle": "Pompe / Pompe di pipettaggio · 2026-12-06",
+    "summary": "Una pompa per pipettaggio a spostamento d’aria può erogare un volume diverso da quello previsto anche quando esegue tutti i passi impostati. Verificare prima la tenuta del puntale, poi confrontare il primo trasferimento con quelli successivi e infine controllare la pressione ambiente, la profondità di immersione e l’orientamento del puntale. Modificare una sola variabile per volta e misurare il volume erogato per verificare se l’errore si riduce.",
+    "image": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/tip-immersion-angle.it.svg",
+    "keywords": "Corsa del pistone e volume erogato Tenuta e geometria del puntale Preumettazione e primo trasferimento Pressione, immersione e orientamento Sintomi e verifiche Confronto tra SMTP2 e SMTP4 SMTP2 SMTP4 LTE045 LTE008"
+  },
+  "hi": {
+    "title": "पाइपेटिंग पंप में आयतन की त्रुटि की जाँच: टिप, प्री-वेटिंग और वायुदाब",
+    "subtitle": "पंप / पिपेटिंग पंप · 2026-12-06",
+    "summary": "एयर-डिस्प्लेसमेंट पाइपेटिंग पंप में निर्धारित स्टेप पूरे होने पर भी अभिक्रिया पात्र में तय आयतन से कम या अधिक द्रव पहुँच सकता है। पहले टिप की सील जाँचें, फिर पहले चक्र और लगातार चक्रों की तुलना करें। इसके बाद स्थानीय वायुदाब, डुबाने की गहराई और टिप की स्थिति देखें। हर परीक्षण में एक ही कारक बदलें और पहुँचा हुआ आयतन मापें।",
+    "image": "/images/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/tip-immersion-angle.hi.svg",
+    "keywords": "स्ट्रोक और द्रव का आयतन टिप की सील और आकार प्री-वेटिंग और पहला चक्र वायुदाब, गहराई और कोण लक्षण और जाँच का क्रम SMTP2 और SMTP4 की तुलना SMTP2 SMTP4 LTE045 LTE008"
+  }
+}

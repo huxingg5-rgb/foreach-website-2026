@@ -21,6 +21,7 @@ import { getHindiTechnicalArticleEdition, getHindiTechnicalArticleFields, getHin
 import { getTechnicalArticlesPageData } from "@/services/resources/technical-articles/getTechnicalArticlesPageData";
 import { getGermanTechnicalArticlesPageData, type GermanTechnicalArticleCard } from "@/services/resources/technical-articles/getGermanTechnicalArticlesPageData";
 import { germanTechnicalArticleSlugs } from "@/data/resources/technical-articles/technical-article-slugs.de";
+import { pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getGermanTechnicalArticleCopy } from "@/services/resources/technical-articles/getGermanTechnicalArticleCopy";
 import { getHindiDraftLink, getItalianDraftLink, hindiEnglishFallbackSuffix, italianEnglishFallbackSuffix, languageDraftsEnabled } from "@/lib/i18n/draft-languages";
 import { getItalianArticleFields, getItalianTechnicalArticleEdition, getItalianTechnicalArticlesPageData, italianTechnicalArticleSlugs } from "@/services/resources/technical-articles/getItalianTechnicalArticlesPageData"; // Italian preview editions.
@@ -146,6 +147,10 @@ async function getPageMetadata({
   params,
 }: TechnicalArticleIntlDetailPageProps): Promise<Metadata> {
   const { locale, slug } = await params;
+  // Keep this article's translated previews out of the published index.
+  const translatedRobots: Metadata["robots"] = slug === pipettingPumpVolumeErrorSlug
+    ? "noindex, follow"
+    : { index: false, follow: true };
   if (locale === "de") {
     const german = getGermanArticle(slug);
     if (!german) return {};
@@ -159,7 +164,7 @@ async function getPageMetadata({
       title,
       description,
       alternates: { canonical },
-      robots: { index: false, follow: true },
+      robots: translatedRobots,
       openGraph: { type: "article", locale: "de_DE", url: canonical, title, description, images: [{ url: image, alt: article.coverAlt ?? article.title }] },
       twitter: { card: "summary_large_image", title, description, images: [image] },
     };
@@ -174,7 +179,7 @@ async function getPageMetadata({
     const canonical = "/it/resources/technical-articles/" + slug + "/";
     const image = new URL(article.coverImage ?? "/images/logo/foreach-logo-color.svg", "https://www.foreachtek.com").toString();
     return {
-      title, description, alternates: { canonical }, robots: { index: false, follow: true },
+      title, description, alternates: { canonical }, robots: translatedRobots,
       openGraph: { type: "article", locale: "it_IT", url: canonical, title, description, images: [{ url: image, alt: article.coverAlt ?? article.title }] },
       twitter: { card: "summary_large_image", title, description, images: [image] },
     };
@@ -188,7 +193,7 @@ async function getPageMetadata({
     const canonical = "/hi/resources/technical-articles/" + slug + "/";
     const image = new URL(article.coverImage, "https://www.foreachtek.com").toString();
     return {
-      title, description, alternates: { canonical }, robots: { index: false, follow: true },
+      title, description, alternates: { canonical }, robots: translatedRobots,
       openGraph: { type: "article", locale: "hi_IN", url: canonical, title, description, images: [{ url: image, alt: article.coverAlt ?? article.title }] },
       twitter: { card: "summary_large_image", title, description, images: [image] },
     };

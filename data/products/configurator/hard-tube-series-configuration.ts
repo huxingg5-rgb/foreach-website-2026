@@ -49,30 +49,43 @@ export function buildHardTubeSeriesDiameterSelection(series: string, config: Sta
 }
 
 const seriesSpecificationFields = [
-  ["tube", "Tube OD Options"],
-  ["thread", "Thread Options"],
-  ["bore", "Flow Bore"],
-  ["material", "Body Material Options"],
-  ["color", "Color Options"],
+  ["tube", "Tube OD Options", "适配硬管外径"],
+  ["thread", "Thread Options", "螺纹规格"],
+  ["bore", "Flow Bore", "流道内径"],
+  ["material", "Body Material Options", "主体材质"],
+  ["color", "Color Options", "颜色"],
 ] as const;
 
-export function getHardTubeSeriesSpecifications(series: string, config: StandaloneFittingSelection) {
+export function getHardTubeSeriesSpecifications(series: string, config: StandaloneFittingSelection, locale: "zh" | "en" = "en") {
   const { selection } = buildHardTubeSeriesDiameterSelection(series, config);
+  const isChinese = locale === "zh";
+  const separator = isChinese ? "、" : ", ";
   return [
-    { label: "Product Series", value: series + " Series" },
-    ...seriesSpecificationFields.flatMap(([key, label]) => {
+    { label: isChinese ? "产品系列" : "Product Series", value: series + (isChinese ? " 系列" : " Series") },
+    ...seriesSpecificationFields.flatMap(([key, englishLabel, chineseLabel]) => {
       const values = [...new Set(selection.options.map(option => {
         const flowBore = key === "bore" ? option.specs.find(spec => spec.label === "流道内径")?.value : undefined;
         const raw = (option.attributes[key] || flowBore || "").replace(/\s*（ID）$/, "").trim();
-        return key === "material" ? getHardTubeMaterialLabel(raw, "en") : fittingText(raw, "en");
-      }).filter(Boolean))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
+        return key === "material" ? getHardTubeMaterialLabel(raw, locale) : fittingText(raw, locale);
+      }).filter(Boolean))].sort((a, b) => a.localeCompare(b, locale, { numeric: true }));
       if (!values.length) return [];
       const value = values.every(option => /^\d+(?:\.\d+)? mm$/.test(option))
-        ? values.map(option => option.slice(0, -3)).join(", ") + " mm"
-        : values.join(", ");
-      return [{ label, value }];
+        ? values.map(option => option.slice(0, -3)).join(separator) + " mm"
+        : values.join(separator);
+      return [{ label: isChinese ? chineseLabel : englishLabel, value }];
     }),
   ];
+}
+
+export function getHardTubeSeriesPresentation(
+  series: string,
+  config: StandaloneFittingSelection,
+  models: readonly string[],
+  locale: "zh" | "en",
+) {
+  const allowedModels = new Set(models);
+  const seriesConfig = { ...config, options: config.options.filter(option => allowedModels.has(option.model)) };
+  return { series, config: seriesConfig, specifications: getHardTubeSeriesSpecifications(series, seriesConfig, locale) };
 }
 
 export function matchingHardTubeSeriesAccessories(config: SeriesAccessoryConfig | undefined, diameter: number | undefined) {

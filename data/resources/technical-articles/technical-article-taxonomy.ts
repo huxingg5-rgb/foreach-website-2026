@@ -8,6 +8,7 @@ import type {
 } from "./technical-articles.types";
 import { meteringPumpAccuracyRepeatabilitySlug } from "./metering-pump-accuracy-repeatability.article";
 import { rplSelectionArticleSlug, rplSelectionRelationKeys } from "./rpl-selection-links";
+import { pipettingPumpVolumeErrorSlug } from "./technical-article-availability";
 import { valvelessMeteringPumpOverviewSlug } from "./what-is-a-valveless-metering-pump.article";
 
 type LocalizedLabel = Record<TechnicalArticleLocale, string>;
@@ -326,6 +327,13 @@ const articleClassifications: Record<string, ArticleClassificationDefinition> = 
     relatedProducts: ["SMTP2-1000 μL"],
     relationKeys: ["series:smtp2", "category:pipetting-pumps"],
     relationPriority: 150,
+  },
+  [pipettingPumpVolumeErrorSlug]: {
+    primaryCategory: "pumps",
+    secondaryCategory: "pipetting-pumps",
+    tagKeys: ["precision", "troubleshooting", "testing-validation"],
+    localizedLiteralTags: { "zh-CN": ["吸头密封", "预润洗", "气压"], en: [], es: [], fr: [], ko: [], ru: [] },
+    relatedProducts: ["SMTP2", "SMTP4"],
   },
   [meteringPumpAccuracyRepeatabilitySlug]: {
     primaryCategory: "pumps",

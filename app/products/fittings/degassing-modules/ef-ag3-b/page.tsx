@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getDegassingModuleLanguageAlternates } from "@/data/products/detail/degassing-module-locales";
 import Image from "next/image";
 import ProductDetailClient from "@/components/products/detail/ProductDetailClient";
+import { localizeFittingCatalogueCardZh } from "@/data/products/selection/fitting-catalogue-card-copy.zh";
 import { DegassingModuleDelivery } from "@/components/products/detail/DegassingModuleContent";
 import { GuideBlock } from "@/components/products/detail/InstrumentGuideBlock";
 import selectionBase from "@/components/products/detail/EaPumpDetailContent.module.css";
@@ -14,6 +15,10 @@ import { buildProductSocialMetadata } from "@/lib/seo/product-social-metadata";
 import "../../../products.css";
 
 const [mainImage, ...additionalImages] = product.gallery;
+const catalogueCard = localizeFittingCatalogueCardZh(product.typeId, {
+  name: product.name,
+  description: product.typeDescription,
+});
 
 export const metadata: Metadata = {
   title: { absolute: `${product.title} | 恒永达` },
@@ -179,6 +184,7 @@ export default function DegassingModulePage() {
   return (
     <ProductDetailClient
       data={detail}
+      headingOverride={catalogueCard.name}
       customerCategoryMode="fitting-zh"
       customerCategoryContent={{
         selection: <DegassingModuleSelection key="selection" />,

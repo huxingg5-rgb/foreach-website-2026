@@ -1,6 +1,7 @@
 import type { DiaphragmPumpEngineeringArticleCopy, EngineeringArticleBlock } from "./diaphragm-pump-engineering-article.types";
 import type { TechnicalArticleItem, TechnicalArticleLocale } from "./technical-articles.types";
 import { getPipettingModelPath } from "@/data/products/selection/pipetting-pump-routes";
+import { pipettingPumpVolumeErrorSlug } from "./technical-article-availability";
 import zh from "./programmable-pipetting-pump-locales/zh-CN.json";
 import en from "./programmable-pipetting-pump-locales/en.json";
 import es from "./programmable-pipetting-pump-locales/es.json";
@@ -57,6 +58,17 @@ export function getProgrammablePipettingCopy(slug: string, locale: TechnicalArti
     height: locale === "zh-CN" ? 310 : 774,
     caption: text.figureCaptions[2],
   });
+  if (locale === "zh-CN") {
+    sections[4].blocks.push({
+      type: "links",
+      items: [{
+        prefix: "若步数正确而交付量仍偏，可按",
+        href: `/resources/technical-articles/${pipettingPumpVolumeErrorSlug}/`,
+        label: "移液泵计量误差排查指南",
+        suffix: "逐项检查吸头密封、预润洗和气压。",
+      }],
+    });
+  }
   sections[5].blocks.splice(1, 0, { type: "paragraph", text: tableCaptions[locale][1] }, { type: "table", headers: text.specHeaders, rows: text.specRows });
   sections[5].blocks.push({ type: "figure", src: `${imageRoot}/smtp2-product-outline.png`, alt: text.figureAlts[1], width: 1254, height: 1254, caption: text.figureCaptions[1] });
   return {

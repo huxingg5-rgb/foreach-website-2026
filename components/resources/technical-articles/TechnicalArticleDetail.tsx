@@ -3,7 +3,8 @@ import { samplingProbeMentions } from "@/data/resources/technical-articles/sampl
 import Link from "next/link";
 import { getFittingAssemblyLinks, withFittingArticleLinks } from "@/data/resources/technical-articles/fitting-article-relations";
 import { getTubingAssemblySelectionContent } from "@/data/products/tubing-assemblies/localized";
-import { couplingSealLifeSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { getPipettingPumpVolumeErrorDraftProductAlt } from "@/data/resources/technical-articles/pipetting-pump-volume-error-locales";
 import { getInstrumentFluidicsArticle } from "@/data/resources/technical-articles/instrument-fluidics-articles.article";
 import { getTubingMaterialArticle } from "@/data/resources/technical-articles/ptfe-tubing.article";
 import RelatedProducts from "@/components/common/related-resources/RelatedProducts";
@@ -657,6 +658,7 @@ export function ItalianTechnicalArticleDetail({
     const title = italianArticleCardTitles[item.title] ?? italianDiaphragmText(item.title);
     const translatedAlt = italianDiaphragmText(item.imageAlt).replace(/^FOREACH (\S+) diaphragm pump product photo$/, "Foto della pompa a membrana FOREACH $1");
     const imageAlt = article.slug === couplingSealLifeSlug ? `Innesto rapido FOREACH ${item.title}`
+      : article.slug === pipettingPumpVolumeErrorSlug ? getPipettingPumpVolumeErrorDraftProductAlt("it", item.title)
       : translatedAlt === item.imageAlt && title !== item.title ? title : translatedAlt;
     return { ...item, title, imageAlt, href: destination.href, destinationLanguage: destination.hrefLang };
   };
@@ -684,7 +686,8 @@ export function ItalianTechnicalArticleDetail({
   };
   const barbedTitles = selection?.copy.relatedProductTitles;
   const sidebarSource = selection?.sidebarProducts
-    ?? (article.slug === couplingSealLifeSlug ? getInstrumentFluidicsArticle(article.slug, "en")?.sidebarProducts : undefined)
+    ?? (article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug
+      ? getInstrumentFluidicsArticle(article.slug, "en")?.sidebarProducts : undefined)
     ?? (article.slug === barbedFittingSlug
     ? getBarbedFittingRelatedProducts("en").products
     : getArticleRelatedProducts(article, "en"));

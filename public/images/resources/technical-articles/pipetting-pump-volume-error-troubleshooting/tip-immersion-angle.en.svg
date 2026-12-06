@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="874" viewBox="0 0 1600 874" role="img" aria-labelledby="title description" lang="en" xml:lang="en">
+<title id="title">Tip alignment during aspiration</title>
+<desc id="description">Hydrostatic model at equal immersion depth</desc>
+<defs>
+  <linearGradient id="liquid" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+    <stop offset="0" stop-color="#b9e3f6"/><stop offset="1" stop-color="#73b8dc"/>
+  </linearGradient>
+
+  <clipPath id="vertical-tip"><path d="M-31 -295H31L6 0H-6Z" transform="translate(419 638)"/></clipPath>
+  <clipPath id="tilted-tip"><path d="M-31 -295H31L6 0H-6Z" transform="translate(1127 638) rotate(45)"/></clipPath>
+</defs>
+<rect width="1600" height="874" fill="#fff"/>
+<g font-family="Arial, Nirmala UI, 'Noto Sans Devanagari', 'Malgun Gothic', 'Noto Sans CJK SC', sans-serif">
+
+<path d="M64 79h44" fill="none" stroke="#1676a6" stroke-width="7" stroke-linecap="round"/>
+<text x="128" y="91" fill="#213649" font-size="49" font-weight="700" text-anchor="start"><tspan x="128" dy="0">Tip alignment during aspiration</tspan></text>
+<text x="64" y="139" fill="#496274" font-size="29" font-weight="400" text-anchor="start"><tspan x="64" dy="0">Hydrostatic model at equal immersion depth</tspan></text>
+<rect x="64" y="178" width="704" height="640" rx="26" fill="#f5f9fc" stroke="#c9dae5" stroke-width="2"/>
+<rect x="832" y="178" width="704" height="640" rx="26" fill="#f5f9fc" stroke="#c9dae5" stroke-width="2"/>
+<text x="100" y="233" fill="#213649" font-size="37" font-weight="700" text-anchor="start"><tspan x="100" dy="0">Vertical tip</tspan></text>
+<text x="730" y="233" fill="#1676a6" font-size="32" font-weight="700" text-anchor="end"><tspan x="730" dy="0">θ = 0°</tspan></text>
+<text x="868" y="233" fill="#213649" font-size="37" font-weight="700" text-anchor="start"><tspan x="868" dy="0">Tilted tip</tspan></text>
+<text x="1498" y="233" fill="#1676a6" font-size="32" font-weight="700" text-anchor="end"><tspan x="1498" dy="0">θ = 45°</tspan></text>
+
+<rect x="168" y="574" width="496" height="108" rx="20" fill="#e8f5fb" stroke="#a4c4d6" stroke-width="2"/>
+<path d="M178 619H654" fill="none" stroke="#71accb" stroke-width="3"/>
+<path d="M179 621H653V659Q651 672 639 673H193Q181 672 179 659Z" fill="url(#liquid)" fill-opacity=".45"/>
+<path d="M339 418h20m-10 0V638m-10 0h20M476 619h22m-11 0v19m-11 0h22" fill="none" stroke="#6d8698" stroke-width="2.5"/>
+<path d="M-31 -295H31L6 0H-6Z" transform="translate(419 638) rotate(0)" fill="#f9fcfe"/>
+<rect x="379" y="418" width="360" height="230" fill="url(#liquid)" clip-path="url(#vertical-tip)"/>
+<path d="M384 418h355" clip-path="url(#vertical-tip)" stroke="#1676a6" stroke-width="4"/>
+<path d="M-31 -295H31L6 0H-6Z" transform="translate(419 638) rotate(0)" fill="none" stroke="#6e8b9e" stroke-width="4" stroke-linejoin="round"/>
+<path d="M-42 -329H42L31 -295H-31Z" transform="translate(419 638) rotate(0)" fill="#b7c9d5" stroke="#6e8b9e" stroke-width="4" stroke-linejoin="round"/>
+<text x="327" y="526" fill="#496274" font-size="30" font-weight="400" text-anchor="end"><tspan x="327" dy="0">hᵢ</tspan></text>
+<text x="506" y="636" fill="#496274" font-size="27" font-weight="400" text-anchor="start"><tspan x="506" dy="0">d</tspan></text>
+<text x="476" y="386" fill="#213649" font-size="31" font-weight="400" text-anchor="start"><tspan x="476" dy="0">p_gas</tspan></text>
+<path d="M460 378h-13" stroke="#6d8698" stroke-width="2.5"/>
+<text x="570" y="602" fill="#213649" font-size="31" font-weight="400" text-anchor="start"><tspan x="570" dy="0">p_atm</tspan></text>
+
+<rect x="936" y="574" width="496" height="108" rx="20" fill="#e8f5fb" stroke="#a4c4d6" stroke-width="2"/>
+<path d="M946 619H1422" fill="none" stroke="#71accb" stroke-width="3"/>
+<path d="M947 621H1421V659Q1419 672 1407 673H961Q949 672 947 659Z" fill="url(#liquid)" fill-opacity=".45"/>
+<path d="M1127 638V445M1127 638H1283V482" fill="none" stroke="#6d8698" stroke-width="2.5" stroke-dasharray="8 6"/>
+<path d="M1059 619h22m-11 0v19m-11 0h22M1170 474h37l41 39" fill="none" stroke="#6d8698" stroke-width="2.5"/>
+<path d="M-31 -295H31L6 0H-6Z" transform="translate(1127 638) rotate(45)" fill="#f9fcfe"/>
+<rect x="1087" y="482" width="360" height="166" fill="url(#liquid)" clip-path="url(#tilted-tip)"/>
+<path d="M1092 482h355" clip-path="url(#tilted-tip)" stroke="#1676a6" stroke-width="4"/>
+<path d="M-31 -295H31L6 0H-6Z" transform="translate(1127 638) rotate(45)" fill="none" stroke="#6e8b9e" stroke-width="4" stroke-linejoin="round"/>
+<path d="M-42 -329H42L31 -295H-31Z" transform="translate(1127 638) rotate(45)" fill="#b7c9d5" stroke="#6e8b9e" stroke-width="4" stroke-linejoin="round"/>
+<path d="M1127 547a91 91 0 0 1 64 27" fill="none" stroke="#1676a6" stroke-width="3"/>
+<text x="1156" y="541" fill="#1676a6" font-size="26" font-weight="400" text-anchor="start"><tspan x="1156" dy="0">θ</tspan></text>
+<text x="1048" y="638" fill="#496274" font-size="27" font-weight="400" text-anchor="end"><tspan x="1048" dy="0">d</tspan></text>
+<text x="946" y="602" fill="#213649" font-size="31" font-weight="400" text-anchor="start"><tspan x="946" dy="0">p_atm</tspan></text>
+<text x="1390" y="422" fill="#213649" font-size="31" font-weight="400" text-anchor="start"><tspan x="1390" dy="0">p_gas</tspan></text>
+<path d="M1381 417h-42" stroke="#6d8698" stroke-width="2.5"/>
+<text x="868" y="469" fill="#496274" font-size="30" font-weight="400" text-anchor="start"><tspan x="868" dy="0">L · Length along</tspan>
+<tspan x="868" dy="38">the tip</tspan></text>
+<text x="1305" y="572" fill="#496274" font-size="29" font-weight="400" text-anchor="start"><tspan x="1305" dy="0">L·cosθ</tspan></text>
+
+<path d="M98 706H734M866 706H1502" stroke="#d3e2eb" stroke-width="2"/>
+<text x="100" y="755" fill="#213649" font-size="31" font-weight="700" text-anchor="start"><tspan x="100" dy="0">p_gas + ρg·hᵢ = p_atm + ρg·d</tspan></text>
+<text x="868" y="755" fill="#213649" font-size="31" font-weight="700" text-anchor="start"><tspan x="868" dy="0">p_gas + ρg·L·cosθ = p_atm + ρg·d</tspan></text>
+<text x="100" y="795" fill="#496274" font-size="26" font-weight="400" text-anchor="start"><tspan x="100" dy="0">The liquid column is vertical.</tspan></text>
+<text x="868" y="795" fill="#496274" font-size="26" font-weight="400" text-anchor="start"><tspan x="868" dy="0">Its vertical component is shorter.</tspan></text>
+</g>
+</svg>

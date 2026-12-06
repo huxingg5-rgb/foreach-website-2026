@@ -1,7 +1,10 @@
 import type { FittingCatalogueType } from "@/components/products/selection/FittingCatalogueZh";
 import { getBarbedDiameterGroups } from "./barbed-diameter-selection.zh";
+import { localizeFittingCatalogueCardZh } from "./fitting-catalogue-card-copy.zh";
 import { getHardTubeSeries } from "./hard-tube-series.zh";
 import type { getFittingGroupPage } from "./fitting-group-selection.zh";
+
+export const BBL_CATALOGUE_CARD_TITLE_ZH = "BBL 系列倒刺堵头";
 
 export function getFittingSubgroups({ type, group, products }: NonNullable<ReturnType<typeof getFittingGroupPage>>) {
   if (type.id === "hard-tube-fittings") return getHardTubeSeries(group.slug, products);
@@ -14,12 +17,14 @@ export function isVisibleFittingSubgroup(card: { slug: string; hideFromCatalogue
 }
 
 export function toFittingSubgroupCard(
+  typeId: string,
+  groupSlug: string,
   subgroup: ReturnType<typeof getFittingSubgroups>[number],
 ): FittingCatalogueType["groups"][number] {
   const { slug, name, description, href, image } = subgroup;
   const cardTitle = "cardTitle" in subgroup ? subgroup.cardTitle : undefined;
 
-  return {
+  return localizeFittingCatalogueCardZh(typeId, {
     slug,
     name: cardTitle ?? name,
     description,
@@ -28,5 +33,5 @@ export function toFittingSubgroupCard(
     compactImage: "compactImage" in subgroup ? subgroup.compactImage : undefined,
     photoBackdrop: "photoBackdrop" in subgroup ? subgroup.photoBackdrop : undefined,
     photoBackground: "photoBackground" in subgroup ? subgroup.photoBackground : undefined,
-  };
+  }, groupSlug);
 }

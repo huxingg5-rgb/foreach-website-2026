@@ -8,7 +8,8 @@ import type {
 import { getItalianDraftLink } from "@/lib/i18n/draft-languages";
 import itSelectionWhatIsACompressionRingFitting from "@/data/resources/technical-articles/selection-locales/it/what-is-a-compression-ring-fitting.json";
 import { getCouplingSealLifeEdition } from "@/data/resources/technical-articles/instrument-fluidics/coupling-seal-life-locales";
-import { couplingSealLifeSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { getPipettingPumpVolumeErrorEdition } from "@/data/resources/technical-articles/pipetting-pump-volume-error-locales";
+import { couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import itEngineeringWhiteInkCirculationPumpSelectionSedimentation from "@/data/resources/technical-articles/engineering-locales/it/white-ink-circulation-pump-selection-sedimentation.json";
 import itEngineeringInkCirculationSupplyReturnPumpDiaphragmPump from "@/data/resources/technical-articles/engineering-locales/it/ink-circulation-supply-return-pump-diaphragm-pump.json";
 import itSelectionWhatIsALuerFitting from "@/data/resources/technical-articles/selection-locales/it/what-is-a-luer-fitting.json";
@@ -191,6 +192,7 @@ type ItalianSelectionArticleEdition = {
 };
 
 const italianSelectionArticles = new Map<string, ItalianSelectionArticleEdition>([
+  [pipettingPumpVolumeErrorSlug, getPipettingPumpVolumeErrorEdition("it")],
   [couplingSealLifeSlug, getCouplingSealLifeEdition("it")],
   ["what-is-a-diaphragm-pump", itSelectionDiaphragmOverview as ItalianSelectionArticleEdition],
   ["virtual-leaks-causes-diagnosis-prevention", itSelectionVirtualLeaks as ItalianSelectionArticleEdition],

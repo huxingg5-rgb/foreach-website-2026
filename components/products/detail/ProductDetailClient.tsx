@@ -350,6 +350,7 @@ function ProductTabLabel({
 
 export type FittingSelectionPresentation = {
   title?: string;
+  heading?: string;
   description?: string;
   introductionParagraphs?: readonly string[];
   localizedIntroduction?: { locale: string; paragraphs: readonly string[] };
@@ -372,6 +373,7 @@ export type FittingSelectionPresentation = {
 
 type ProductDetailClientProps = {
   data: ProductDetailPageData & Record<string, any>;
+  headingOverride?: string;
   analyticsProductId?: string;
   beforeFaqContent?: ReactNode;
   afterContent?: ReactNode;
@@ -1675,6 +1677,7 @@ const ProductDetailVideos = dynamic(() => import("./ProductDetailVideos"));
 
 export default function ProductDetailClient({
   data: sourceData,
+  headingOverride,
   analyticsProductId: explicitAnalyticsProductId,
   beforeFaqContent,
   afterContent,
@@ -2369,6 +2372,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
   ) ?? null;
   const isDetailModelConfiguratorEnabled = Boolean(detailModelConfigurator);
   const hardTubeSeries = fittingSelection?.hardTubeSeries;
+  const hardTubeSeriesLocale = configuratorLocale === "zh" ? "zh" : "en";
   const isRingFittingSeries = hardTubeSeries?.series === "HSF6";
   const isRingKitSeries = hardTubeSeries?.series === "CL-1";
   const isRingSeries = isRingFittingSeries || isRingKitSeries;
@@ -2555,7 +2559,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
         : isQuickConnectSeriesDetail || !isCadRequestAvailable ? "model" : "support");
   const [editingFittingConfigurationId, setEditingFittingConfigurationId] = useState<string | null>(null);
   function resolveSeriesChoice(choice: HardTubeSeriesChoice) {
-    return hardTubeSeries && resolveHardTubeSeriesChoice(hardTubeSeries.series, hardTubeSeries.config, choice, isRingSeries ? configuratorLocale : "en");
+    return hardTubeSeries && resolveHardTubeSeriesChoice(hardTubeSeries.series, hardTubeSeries.config, choice, hardTubeSeriesLocale);
   }
   function findStandaloneOption(model: string) {
     return standaloneConfiguration?.options.find(option => option.model === model);
@@ -3876,7 +3880,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
           key={editingFittingConfigurationId ?? hardTubeSeries.series}
           series={hardTubeSeries.series}
           config={hardTubeSeries.config}
-          locale={isRingSeries && configuratorLocale === "zh" ? "zh" : "en"}
+          locale={hardTubeSeriesLocale}
           initialChoice={editingFittingConfiguration?.choice.kind === "hard-tube-series" ? editingFittingConfiguration.choice.choice : { model: baseModel, accessoryCode: null }}
           drawingTypes={editingFittingDrawings}
           isAdded={(choice, drawings) => sameDrawings(findHardTubeSeriesCartItem(choice), drawings)}
@@ -4270,7 +4274,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
           <div className={styles.productInfo}>
             <div className={styles.titleGroup}>
               <h1 className={styles.productModelTitle} lang={localizedFittingIntro ? "en" : undefined}>
-                {productHeading}
+                {headingOverride ?? fittingSelection?.heading ?? productHeading}
               </h1>
             </div>
 
@@ -4869,7 +4873,9 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                     ))}
                   </tbody>
                 </table>}
-                {hardTubeSeries && !isRingSeries ? <p className={styles.seriesOptionsNote}>Use the fitting selector to check available combinations.</p> : null}
+                {hardTubeSeries && !isRingSeries ? <p className={styles.seriesOptionsNote}>
+                  {hardTubeSeriesLocale === "zh" ? "请在选型窗口核对可用规格及组合。" : "Use the fitting selector to check available combinations."}
+                </p> : null}
                 {specificationNote}
                 {isTubingAssembly && data.tubingAssemblySizeTable ? (
                   <TubingAssemblySizeTable data={data.tubingAssemblySizeTable} copy={data.tubingAssemblyUi} />
@@ -4898,8 +4904,8 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
             <div className={styles.modelDrawingGroup}>
             {hardTubeSeries ? (
               <HardTubeSeriesResources active={showProductResourceTabs} analyticsProductId={analyticsProductId}
-                locale={isRingSeries ? configuratorLocale : "en"}
-                selection={{ label: isRingSeries && configuratorLocale === "zh" ? "已保存的配置" : "Saved configurations", value: activeSeriesConfiguration?.id ?? "",
+                locale={hardTubeSeriesLocale}
+                selection={{ label: hardTubeSeriesLocale === "zh" ? "已保存的配置" : "Saved configurations", value: activeSeriesConfiguration?.id ?? "",
                   options: workspaceConfigurations.map((item, index) => ({ value: item.id, label: workspaceCopy.configuration(index + 1) })),
                   onChange: selectFittingConfiguration }}
                 selected={activeSeriesResources || defaultRingResources} tubeOuterDiameter={activeSeriesChoice?.tubeOuterDiameter}
@@ -5158,7 +5164,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                         }
                       >
                         {hardTubeSeries
-                          ? isRingSeries && configuratorLocale === "zh" ? "如需二维尺寸图，可在选型时勾选二维尺寸图并加入清单。"
+                          ? hardTubeSeriesLocale === "zh" ? "如需二维尺寸图，可在选型时勾选二维尺寸图并加入清单。"
                             : "To request a 2D drawing, select 2D dimension drawing in the fitting selector and add the configuration to your list."
                           : copy.requestDrawing}
                       </p>

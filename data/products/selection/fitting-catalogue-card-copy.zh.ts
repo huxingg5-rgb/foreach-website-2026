@@ -1,3 +1,4 @@
+import { fittingGroupIntrosZh } from "./fitting-group-intros.zh";
 import { quickConnectCategoryDetailCopyZh } from "./quick-connect-category-detail-copy.zh";
 
 type CardCopy = { name: string; description: string };
@@ -153,23 +154,23 @@ const cards: Readonly<Record<string, CardCopy>> = {
     description: "SC 系列用于把带外螺纹的硬管接头转接到软管。1/4-28 UNF 内螺纹款可接 1.6、2.4 或 3.2 mm 内径软管，M6×1 内螺纹款可接 1.6 或 3.2 mm，接头材质为 PP。",
   },
   "luer-fittings/inline-integral": {
-    name: "直通公母鲁尔接头（锁紧式）",
+    name: fittingGroupIntrosZh["luer-fittings/inline-integral"]!.title,
     description: "LP 一体式公鲁尔与 LS 母鲁尔配合，用于两段软管的直通连接，锁紧时需给其中一端留出转动空间。两端软管内径可分别选 1.6、2.4 或 3.2 mm。LP 公端有本色 PP，以及白、黑、红、绿、蓝、橙、黄等 PA 款。LS 母端可选本色 PP 或白色 PA。",
   },
   "luer-fittings/inline-rotating": {
-    name: "公鲁尔接头（旋转锁圈）",
+    name: fittingGroupIntrosZh["luer-fittings/inline-rotating"]!.title,
     description: "LPR 公鲁尔与 LS 母鲁尔配合，锁圈可单独拧紧，便于保持软管原有走向。两端软管内径可分别选 1.6、2.4 或 3.2 mm。LPR 公端有本色、白、黑、红、绿、蓝、橙、黄，按规格可选 PP 或 PA。LS 母端可选本色 PP 或白色 PA。",
   },
   "luer-fittings/panel-rotating": {
-    name: "穿板鲁尔接头（旋转锁圈）",
+    name: fittingGroupIntrosZh["luer-fittings/panel-rotating"]!.title,
     description: "PMLS 母端固定在面板上，与 LPR 公端配合，适合外侧软管不便转动的场合。两端软管内径可分别选 1.6、2.4 或 3.2 mm。母端以 1/4-28 UNF 安装螺纹和螺母固定，配套板厚 ≤3.5 mm。LPR 公端有本色及白、黑、红、绿、蓝、橙、黄，按规格可选 PP 或 PA。PMLS 母端有本色 PP 和白色 PA，3.2 mm 母端为白色 PA。",
   },
   "luer-fittings/panel-fixed": {
-    name: "穿板鲁尔接头（固定锁圈）",
+    name: fittingGroupIntrosZh["luer-fittings/panel-fixed"]!.title,
     description: "PMLS 母端固定在面板上，与 LPS 公端配合，锁紧时公端本体与锁圈一起转动。两端软管内径可分别选 1.6、2.4 或 3.2 mm。母端以 1/4-28 UNF 安装螺纹和螺母固定，配套板厚 ≤3.5 mm。LPS 公端为 PP，有本色、白、黑、红、绿、蓝、橙、黄。PMLS 母端有本色 PP 和白色 PA，3.2 mm 母端为白色 PA。",
   },
   "luer-fittings/female-port-plug": {
-    name: "公鲁尔堵头（锁紧式）",
+    name: fittingGroupIntrosZh["luer-fittings/female-port-plug"]!.title,
     description: "LPBL 公鲁尔堵头用于封住备用或暂时停用的 LS 母鲁尔接口，尾端带拉环，便于拿取。堵头总长 14.65 mm，凸缘外径 Ø6.35 mm。可选本色 PP 或白色 PA。",
   },
   "quick-connect-fittings/overview": {
