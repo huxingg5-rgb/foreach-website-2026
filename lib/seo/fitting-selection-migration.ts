@@ -23,14 +23,32 @@ const draftPrefixes = Object.keys(draftLanguages).map(locale => "/" + locale);
 
 export function getLegacyFittingSelectionTarget(url: URL, includeDrafts = false) {
   const pathname = url.pathname.replace(/\/?$/, "/");
-  const prefix = (includeDrafts ? [...publicPrefixes, ...draftPrefixes] : publicPrefixes)
-    .find(candidate => pathname === candidate + FITTING_SELECTION_PATH);
-  const type = url.searchParams.get("productType");
-  if (prefix === undefined || !isFittingTypeSelectionId(type)) return;
+  const prefixes = includeDrafts ? [...publicPrefixes, ...draftPrefixes] : publicPrefixes;
+  const prefix = prefixes.find(candidate => pathname.startsWith(candidate + FITTINGS_PATH));
+  if (prefix === undefined) return;
 
+  if (pathname === prefix + FITTING_SELECTION_PATH) {
+    const type = url.searchParams.get("productType");
+    if (!isFittingTypeSelectionId(type)) return;
+    const target = new URL(url);
+    target.searchParams.delete("productType");
+    return prefix + getFittingTypeSelectionHref(type) + target.search + target.hash;
+  }
+
+  const [type, view, ...childSegments] = pathname.slice(prefix.length + FITTINGS_PATH.length, -1).split("/");
+  if (view !== "selection" || !isFittingTypeSelectionId(type)) return;
+
+  const childPath = childSegments.join("/");
+  if (childSegments.length) {
+    const legacyGroup = (prefix === "" || prefix === "/en") && selectionGroups.includes(type);
+    const legacyQuickConnectSeries = prefix === "" && type === "quick-connect-fittings"
+      && /^(?:q20|q40|q60)$/.test(childPath);
+    if ((!legacyGroup && !legacyQuickConnectSeries) || childSegments.some(segment => !segment)) return;
+  }
+
+  const suffix = childPath ? `${childPath}/` : "";
   const target = new URL(url);
-  target.pathname = prefix + getFittingTypeSelectionHref(type);
-  target.searchParams.delete("productType");
+  target.pathname = prefix + getFittingTypeSelectionHref(type) + suffix;
   return target.pathname + target.search + target.hash;
 }
 
