@@ -1,22 +1,30 @@
-import { registerFittingDetail } from "./fitting-detail-view";
+import { fittingDetailView, registerFittingDetail } from "./fitting-detail-view";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { BarbedModelCode, BarbedProfileComparison, BarbedStructureGuide } from "./BarbedFittingPresentation";
 import { getBarbedFittingPresentation, type BarbedDetail } from "@/data/products/detail/barbed-fitting-presentation";
+import { fittingDetailText } from "@/data/products/detail/fitting-detail-copy.intl";
+import { HardTubeDetailTable } from "./HardTubeSeriesZhContent";
 import styles from "./BarbedFittingSelectionContent.module.css";
+import localizedStyles from "./FittingLocalizedSelectionContent.module.css";
+import detailStyles from "./QuickConnectDetailContent.module.css";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return <div className="fx-sec" id={id}><h2>{title}</h2>{children}</div>;
 }
 
-function Table({ headers, rows }: { headers: string[]; rows: ReactNode[][] }) {
+function LegacyTable({ headers, rows }: { headers: string[]; rows: ReactNode[][] }) {
   return <div className="fx-tw"><table className={styles.table}>
     <thead><tr>{headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead>
     <tbody>{rows.map((row, i) => <tr key={i}>{row.map((cell, j) => <td key={j}>{cell}</td>)}</tr>)}</tbody>
   </table></div>;
 }
 
-export default function BarbedFittingSelectionContent({ data }: { data: BarbedDetail }) {
+export default function BarbedFittingSelectionContent({ data, sharedLayout = false }: {
+  data: BarbedDetail;
+  sharedLayout?: boolean;
+}) {
+  const Table = sharedLayout ? HardTubeDetailTable : LegacyTable;
   const { model, segments, family, structure, spec, tubeSpecs, tubeCodes, material, color,
     isPlug, isBranch, isReducing, profileFor, suffixFor, currentProfiles,
     hasUnspecifiedProfile, otherCodes, tubing } = getBarbedFittingPresentation(data);
@@ -100,5 +108,21 @@ export default function BarbedFittingSelectionContent({ data }: { data: BarbedDe
   </>;
 }
 
+export function BarbedFittingSelectionPanel({ data, locale }: { data: BarbedDetail; locale: "zh-CN" | "en" }) {
+  const panel = (
+    <section className={detailStyles.detail} data-section="selection" id="fx-detail-selection">
+      <BarbedFittingSelectionContent data={data} sharedLayout />
+    </section>
+  );
+
+  if (locale === "zh-CN") return panel;
+
+  return (
+    <div className={localizedStyles.content} lang="en" data-fitting-localized-selection="barbed-fittings" data-fitting-content-source="current-chinese-detail">
+      {fittingDetailView(panel, { locale, text: value => fittingDetailText(value, locale) })}
+    </div>
+  );
+}
+
 // Pure server content: resolve the same Chinese template before translating its presentation.
-registerFittingDetail(Section, Table, BarbedFittingSelectionContent);
+registerFittingDetail(Section, LegacyTable, BarbedFittingSelectionContent);

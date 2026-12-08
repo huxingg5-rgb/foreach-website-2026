@@ -14,6 +14,7 @@ import {
 } from "next/navigation";
 
 import ProductDetailClient, { type FittingSelectionPresentation } from "@/components/products/detail/ProductDetailClient";
+import { BarbedFittingSelectionPanel } from "@/components/products/detail/BarbedFittingSelectionContent";
 import { hasCompleteFittingCatalogue } from "@/lib/i18n/fitting-category-detail-paths";
 import { getFittingDetailHeroCopy } from "@/data/products/selection/fitting-detail-hero-copy";
 import { getBarbedSeriesSpecifications } from "@/data/products/configurator/barbed-series-specifications";
@@ -66,6 +67,7 @@ const ProductDetailView = ProductDetailClient as unknown as ComponentType<{
   data: Record<string, unknown>;
   fittingSelection?: FittingSelectionPresentation;
   barbedConfiguration?: ComponentProps<typeof ProductDetailClient>["barbedConfiguration"];
+  standaloneDetail?: ComponentProps<typeof ProductDetailClient>["standaloneDetail"];
   afterContent?: ReactNode;
   germanDetail?: GermanProductDetailContent;
   localizedDetail?: ComponentProps<typeof ProductDetailClient>["localizedDetail"];
@@ -159,18 +161,24 @@ export default async function BarbedFittingDetailPage({
 
   const headingOverride = !fittingSelection && !germanDetail && (localizedDetail?.locale ?? renderLocale) === "zh-CN"
     && detail.slug === "bbl-16d-pp-n" ? BBL_CATALOGUE_CARD_TITLE_ZH : undefined;
-  const scopedModels = fittingSelection?.selector?.models;
-  const catalogueOptions = scopedModels?.length ? await loadStandaloneFittingSelection("barbed-fittings") : undefined;
-  const allowedModels = new Set(scopedModels);
-  const options = catalogueOptions?.options.filter(option => allowedModels.has(option.model)) ?? [];
   const contentLocale = localizedDetail?.locale ?? (germanDetail ? "de" : renderLocale);
+  const useUpdatedDetail = contentLocale === "zh-CN" || contentLocale === "en";
+  const scopedModels = fittingSelection?.selector?.models;
+  const catalogueOptions = useUpdatedDetail || scopedModels?.length ? await loadStandaloneFittingSelection("barbed-fittings") : undefined;
+  const allowedModels = scopedModels && new Set(scopedModels);
+  const referenceOption = catalogueOptions?.options.find(option => option.model === detail.model);
+  const options = catalogueOptions?.options.filter(option => allowedModels
+    ? allowedModels.has(option.model)
+    : useUpdatedDetail && referenceOption !== undefined &&
+      option.attributes.family === referenceOption.attributes.family && option.attributes.ports === referenceOption.attributes.ports) ?? [];
   const reviewedTranslation = Boolean(fittingSelection?.localizedIntroduction) && hasCompleteFittingCatalogue(contentLocale);
-  const series = reviewedTranslation ? options.find(option => option.model === detail.model)?.attributes : undefined;
+  const series = (useUpdatedDetail ? referenceOption : reviewedTranslation ? options.find(option => option.model === detail.model) : undefined)?.attributes;
+  const introductionParagraphs = series ? getFittingDetailHeroCopy(`barbed:${series.family}:${series.ports}`, contentLocale) : undefined;
   const barbedConfiguration = catalogueOptions && options.length ? {
     ...catalogueOptions,
     options,
     specifications: getBarbedSeriesSpecifications(options, reviewedTranslation ? contentLocale : fittingLocale(contentLocale)),
-    introductionParagraphs: series ? getFittingDetailHeroCopy(`barbed:${series.family}:${series.ports}`, contentLocale) : undefined,
+    introductionParagraphs,
   } : undefined;
 
   return (
@@ -178,10 +186,13 @@ export default async function BarbedFittingDetailPage({
       fittingSelection={fittingSelection}
       headingOverride={headingOverride}
       barbedConfiguration={barbedConfiguration}
+      standaloneDetail={useUpdatedDetail && introductionParagraphs ? { introductionParagraphs } : undefined}
       germanDetail={germanDetail}
       localizedDetail={localizedDetail}
       customerCategoryMode="fitting-zh"
-      customerCategoryContent={renderLocale === "zh-CN" ? {
+      customerCategoryContent={useUpdatedDetail ? {
+        selection: <BarbedFittingSelectionPanel data={detail} locale={contentLocale} />,
+      } : renderLocale === "zh-CN" ? {
         selection: <QuickConnectDetailContent data={{ ...detail, productTypeId: "barbed-fittings" }} section="selection" variant="standalone-fitting" />,
         delivery: <QuickConnectDetailContent data={{ ...detail, productTypeId: "barbed-fittings" }} section="delivery" variant="standalone-fitting" />,
       } : { selection: <FittingLocalizedSelectionContent data={{ ...detail, productTypeId: "barbed-fittings" }} locale={renderLocale} germanDraft={!!germanDetail} contentLocale={localizedDetail?.locale} /> }}

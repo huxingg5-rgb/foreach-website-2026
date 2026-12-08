@@ -2584,6 +2584,8 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
   const fittingIntro = localizedStandaloneIntro ?? localizedFittingIntro?.paragraphs ?? standaloneDetail?.introductionParagraphs
     ?? barbedConfiguration?.introductionParagraphs ?? fittingSelection?.introductionParagraphs;
   const fittingModelLabelLocale = localizedStandaloneIntro ? fittingUiLocale : configuratorLocale;
+  const fittingReferenceLabel = fittingModelLabelLocale === "en" && !(fittingUiLocale === "en" && data.productTypeId === "barbed-fittings")
+    ? "参考 model" : fittingText("参考型号", fittingModelLabelLocale);
   const isFittingCombinationWorkspace = Boolean(hardTubeSeries || standaloneConfiguration) || isHardTubeConfiguratorEnabled || isLuerPairingEnabled || isQuickConnectPairingEnabled;
   const isFixedConfigurationWorkspace = !instrumentInquiryFamily && !isFittingCombinationWorkspace && !isEaInquiryEnabled && !isDetailModelConfiguratorEnabled
     && !isTubingConfiguratorEnabled && !isAssemblyConfigurator && !isAssemblyCustomerCategoryPage && !isProbeCustomerCategoryPage
@@ -4350,7 +4352,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                 {showStandaloneModelLabel ? <p aria-live="polite">
                   {activeStandaloneOption
                     ? fittingText("当前型号", fittingModelLabelLocale) + " " + activeStandaloneOption.model
-                    : (fittingModelLabelLocale === "en" ? "参考 model" : fittingText("参考型号", fittingModelLabelLocale)) + " " + baseModel}
+                    : fittingReferenceLabel + " " + baseModel}
                 </p> : !isLuerSeries && fittingSelection && configuratorLocale === "zh" && <p>当前型号 {data.foreachModel || data.model}</p>}
               </div>
             ) : fittingModelTopic ? (
