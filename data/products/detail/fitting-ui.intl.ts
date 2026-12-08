@@ -185,7 +185,7 @@ const rows: Row[] = [
   ["接头配置", "Fitting configurations", "Configuraciones del racor", "Configurations du raccord", "피팅 구성", "Конфигурации фитинга"],
   ["宝塔接头配置", "Barbed fitting configurations", "Configuraciones del racor de espiga", "Configurations du raccord cannelé", "바브 피팅 구성", "Конфигурации штуцера для шланга"],
   ["当前型号", "Selected model", "Modelo seleccionado", "Modèle sélectionné", "선택한 모델", "Выбранная модель"],
-  ["参考型号", "参考 model", "Modelo de referencia", "Modèle de référence", "참조 모델", "Модель для справки"],
+  ["参考型号", "Reference model", "Modelo de referencia", "Modèle de référence", "참조 모델", "Модель для справки"],
   ["安装螺纹", "Mounting thread", "Rosca de montaje", "Filetage de montage", "장착 나사 규격", "Монтажная резьба"],
   ["液路内螺纹", "Female port thread", "Rosca interna del puerto", "Filetage femelle de l’orifice", "유체 포트 암나사", "Внутренняя резьба порта"],
   ["过滤介质", "Filter media", "Medio filtrante", "Média filtrant", "필터 여재", "Фильтрующий материал"],

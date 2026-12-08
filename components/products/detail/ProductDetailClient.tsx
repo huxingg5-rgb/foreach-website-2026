@@ -4350,7 +4350,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                 {showStandaloneModelLabel ? <p aria-live="polite">
                   {activeStandaloneOption
                     ? fittingText("当前型号", fittingModelLabelLocale) + " " + activeStandaloneOption.model
-                    : fittingText("参考型号", fittingModelLabelLocale) + " " + baseModel}
+                    : (fittingModelLabelLocale === "en" ? "参考 model" : fittingText("参考型号", fittingModelLabelLocale)) + " " + baseModel}
                 </p> : !isLuerSeries && fittingSelection && configuratorLocale === "zh" && <p>当前型号 {data.foreachModel || data.model}</p>}
               </div>
             ) : fittingModelTopic ? (
