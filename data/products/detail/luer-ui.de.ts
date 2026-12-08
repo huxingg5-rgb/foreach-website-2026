@@ -32,7 +32,7 @@ const copy: Readonly<Record<string, string>> = {
   Nut: "Mutter",
   "Mounting nut": "Befestigungsmutter",
   "Matching collar": "Passender Verriegelungsring",
-  "Fixed-collar male Luer": "Luer-Stecker mit festem Verriegelungsring",
+  "Fixed-collar male Luer": "Luer-Stecker mit fest am Einsatz sitzendem Verriegelungsring",
   "Rotating-collar male Luer": "Luer-Stecker mit drehbarem Verriegelungsring",
   "One-piece male Luer": "Einteiliger Luer-Stecker",
   "Fixed male Luer insert": "Feststehender Luer-Steckeinsatz",
@@ -40,7 +40,7 @@ const copy: Readonly<Record<string, string>> = {
   "Inline female Luer": "Luer-Inline-Buchse",
   "Bulkhead female Luer": "Luer-Schottbuchse",
   "Luer locking collar": "Luer-Verriegelungsring",
-  "Male Luer plug": "Luer-Steckstopfen",
+  "Male Luer plug": "Männlicher Luer-Lock-Verschlussstopfen",
   "Inline female": "Inline-Buchse",
   "Bulkhead female": "Schottbuchse",
   "Fixed insert": "Feststehender Einsatz",
@@ -50,7 +50,7 @@ const copy: Readonly<Record<string, string>> = {
   "One-piece LP": "Einteiliger LP-Stecker",
   "Fixed insert LSL": "LSL mit feststehendem Einsatz",
   "Rotating insert LRL": "LRL mit drehbarem Einsatz",
-  "Luer plug LPBL": "Luer-Steckstopfen LPBL",
+  "Luer plug LPBL": "Luer-Lock-Verschlussstopfen LPBL",
   "Inline female LS": "Luer-Inline-Buchse LS",
   "Bulkhead female PMLS": "Luer-Schottbuchse PMLS",
   "Insert + collar": "Einsatz mit Verriegelungsring",
@@ -88,6 +88,7 @@ const copy: Readonly<Record<string, string>> = {
   "Confirm and request drawings": "Bestätigen und Zeichnungen anfragen",
   "Confirm selection": "Auswahl bestätigen",
   "Confirm assembly": "Kombination bestätigen",
+  "Save configuration": "Konfiguration speichern",
   "Close assembly selector": "Kombinationsauswahl schließen",
   "View drawing": "Zeichnung ansehen",
   "No published model matches these specifications. Contact us to check availability.":
@@ -105,7 +106,7 @@ const copy: Readonly<Record<string, string>> = {
   "LPBL closes a female Luer port and has no tubing end. Choose the female end’s tubing size for its connected tube.":
     "LPBL verschließt eine Luer-Buchse und hat keinen Schlauchanschluss. Wählen Sie die Buchse passend zum Innendurchmesser des anzuschließenden Schlauchs.",
   "Panel thickness ≤3.5 mm. Omit rings or nuts already available.":
-    "Plattenstärke ≤3.5 mm. Bereits vorhandene Kennzeichnungsringe oder Befestigungsmuttern können abgewählt werden.",
+    "Schalttafeldicke ≤ 3,5 mm. Bereits vorhandene Kennzeichnungsringe oder Befestigungsmuttern können abgewählt werden.",
   "Select only this insert if you already have its matching collar.":
     "Wählen Sie nur den Einsatz, wenn der passende Verriegelungsring bereits vorhanden ist.",
   "Only the current part is included; accessories are excluded.": "Die Auswahl umfasst nur das aktuelle Bauteil.",
@@ -123,13 +124,16 @@ export function germanLuerUiText(text: string): string {
   const value = text.trim();
   const direct = Object.hasOwn(copy, value) ? copy[value] : germanProductDetailText(value);
   if (direct !== value) return text.replace(value, direct);
+  if (/^\d+\.\d+ mm$/.test(value)) return text.replace(value, value.replace(".", ","));
+  const tubingSize = /^(\d+(?:\.\d+)?) mm ID tubing$/.exec(value);
+  if (tubingSize) return text.replace(value, `Schlauch mit ${tubingSize[1].replace(".", ",")} mm Innendurchmesser`);
   const structured = /^(Luer assembly:|Mating female:|e\.g\.) (.+)$/.exec(value);
   if (structured) {
     const labels = { "Luer assembly:": "Luer-Kombination:", "Mating female:": "Passende Buchse:", "e.g.": "z. B." };
     return text.replace(value, labels[structured[1] as keyof typeof labels] + " " + germanLuerUiText(structured[2]));
   }
   const model = /^(.+?) ([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+|\d+(?:\.\d+)? mm)$/.exec(value);
-  if (model) return text.replace(value, germanLuerUiText(model[1]) + " " + model[2]);
+  if (model) return text.replace(value, germanLuerUiText(model[1]) + " " + germanLuerUiText(model[2]));
   if (value.includes(" · ")) return value.split(" · ").map(germanLuerUiText).join(" · ");
   const count = /^(\d+) part types, one of each\. Adjust quantities in your list\.$/.exec(value);
   if (count) return count[1] + " unterschiedliche Bauteile mit je 1 Stück. Die Menge lässt sich in der Anfrageliste ändern.";

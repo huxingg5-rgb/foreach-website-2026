@@ -1,9 +1,10 @@
 import { withPublishedTranslationMetadata } from "@/lib/seo/published-translation-metadata";
 import { getFittingSelectionMetadata } from "@/lib/seo/fitting-selection-metadata";
 import { getFittingCatalogueIndexMetadata } from "@/lib/seo/fitting-catalogue-metadata";
-import { englishFittingCatalogueSegments, getEnglishFittingCataloguePage } from "@/data/products/selection/fitting-catalogue.en";
+import { englishFittingCatalogueSegments, getEnglishFittingCataloguePage, getEnglishFittingCatalogueParents } from "@/data/products/selection/fitting-catalogue.en";
+import { getCompleteFittingPageCopy } from "@/data/products/selection/fitting-catalogue.locales";
 import { getLocalizedFittingCategoryDetail } from "@/data/products/selection/fitting-category-detail-copy";
-import { fittingCategoryDetailDraftLocales, fittingCategoryDetailPublicLocales, fittingCategoryDetailSegments } from "@/lib/i18n/fitting-category-detail-paths";
+import { completeFittingCatalogueLocales, fittingCategoryDetailDraftLocales, fittingCategoryDetailPublicLocales, fittingCategoryDetailSegments, hasCompleteFittingCatalogue } from "@/lib/i18n/fitting-category-detail-paths";
 import EnglishFittingCataloguePage from "@/components/products/selection/EnglishFittingCataloguePage";
 import LocalizedFittingCataloguePage, {
   getLocalizedFittingCatalogueBreadcrumbs,
@@ -60,20 +61,21 @@ import { getGermanProductCategoryContent } from "@/components/products/selection
 import { getGermanProductDetailContent, getGermanProductDetailMetadata, type GermanProductDetailContent } from "@/data/products/detail/product-detail-content.de";
 import { germanFittingDraftFamilies, germanFittingDraftPathPattern } from "@/data/products/detail/german-fitting-draft-routes";
 import { isLocalizedGermanDraftPath, isLocalizedHindiDraftPath, isLocalizedItalianDraftPath, germanControlProductDraftPaths, germanProbeDetailDraftPaths, germanHpValveDraftPath, germanDiaphragmPumpDraftPaths, germanPistonPumpDraftPaths, germanValvelessPumpDraftPaths, germanSyringePumpDraftPaths, germanPipettingPumpDraftPaths, germanLocalizedProductSelectionPaths, languageDraftsEnabled } from "@/lib/i18n/draft-languages";
-import { getItalianQuickConnectFittingContent, italianQuickConnectFittingSlugs } from "@/data/products/detail/quick-connect-detail.it";
-import { getItalianFemaleAdapterContent, italianFemaleAdapterSlugs } from "@/data/products/detail/female-adapter-detail.it";
-import { getItalianCompactFittingContent, italianCompactFittingSlugs } from "@/data/products/detail/compact-fitting-detail.it";
+import { italianQuickConnectFittingSlugs } from "@/data/products/detail/quick-connect-detail.it";
+import { italianFemaleAdapterSlugs } from "@/data/products/detail/female-adapter-detail.it";
+import { italianCompactFittingSlugs } from "@/data/products/detail/compact-fitting-detail.it";
+import { getDraftFittingDetail } from "@/data/products/detail/fitting-draft-model-copy";
 import { getHindiPistonPumpMetadata } from "@/services/products/getHindiPistonPumpDetail";
 import { getItalianPistonPumpMetadata, italianPistonPumpSlugs } from "@/services/products/getItalianPistonPumpDetail";
-import { getItalianLuerFittingContent, italianLuerFittingSlugs } from "@/data/products/detail/luer-fitting-detail.it";
-import { getItalianThreadToBarbedFittingContent, italianThreadToBarbedFittingSlugs } from "@/data/products/detail/thread-to-barbed-fitting-detail.it";
-import { getHindiLuerFittingContent, hindiLuerFittingSlugs } from "@/data/products/detail/luer-fitting-detail.hi";
-import { getHindiQuickConnectFittingContent, hindiQuickConnectFittingSlugs } from "@/data/products/detail/quick-connect-detail.hi";
-import { getHindiFemaleAdapterContent, hindiFemaleAdapterSlugs } from "@/data/products/detail/female-adapter-detail.hi";
-import { getHindiCompactFittingContent, hindiCompactFittingSlugs } from "@/data/products/detail/compact-fitting-detail.hi";
-import { getHindiThreadToBarbedFittingContent, hindiThreadToBarbedFittingSlugs } from "@/data/products/detail/thread-to-barbed-fitting-detail.hi";
-import { getHindiBarbedFittingContent, hindiBarbedFittingSlugs } from "@/data/products/detail/barbed-fitting-detail.hi";
-import { getItalianBarbedFittingContent, italianBarbedFittingSlugs } from "@/data/products/detail/barbed-fitting-detail.it";
+import { italianLuerFittingSlugs } from "@/data/products/detail/luer-fitting-detail.it";
+import { italianThreadToBarbedFittingSlugs } from "@/data/products/detail/thread-to-barbed-fitting-detail.it";
+import { hindiLuerFittingSlugs } from "@/data/products/detail/luer-fitting-detail.hi";
+import { hindiQuickConnectFittingSlugs } from "@/data/products/detail/quick-connect-detail.hi";
+import { hindiFemaleAdapterSlugs } from "@/data/products/detail/female-adapter-detail.hi";
+import { hindiCompactFittingSlugs } from "@/data/products/detail/compact-fitting-detail.hi";
+import { hindiThreadToBarbedFittingSlugs } from "@/data/products/detail/thread-to-barbed-fitting-detail.hi";
+import { hindiBarbedFittingSlugs } from "@/data/products/detail/barbed-fitting-detail.hi";
+import { italianBarbedFittingSlugs } from "@/data/products/detail/barbed-fitting-detail.it";
 import { getHindiProbeTypeIntro, hindiProbeOverview, hindiProbeSelectionSegments } from "@/data/products/selection/probe-selection.hi";
 import { hindiProductSelectionIntros } from "@/data/products/selection/product-selection.hi";
 import { italianProductSelectionIntros } from "@/data/products/selection/product-selection.it";
@@ -253,7 +255,7 @@ export const dynamicParams = false;
 const INTERNATIONAL_PRODUCT_LOCALES: LocaleCode[] = ["en", "es", "fr", "ko", "ru"];
 const FITTING_CATEGORY_DETAIL_LOCALES = [
   ...fittingCategoryDetailPublicLocales,
-  ...(process.env.NODE_ENV === "development" ? fittingCategoryDetailDraftLocales : []),
+  ...(languageDraftsEnabled ? fittingCategoryDetailDraftLocales : []),
 ];
 
 function getLocalizedFittingCatalogueRoute(locale: string, path: string) {
@@ -349,6 +351,9 @@ function isTubingSelectionRoute(segments: string[]) {
 
 export function generateStaticParams() {
   return [
+    ...completeFittingCatalogueLocales.flatMap(locale => englishFittingCatalogueSegments.filter(segments => segments[1] === "selection" && segments.length > 3
+      && !fittingCategoryDetailSegments.some(existing => existing.join("/") === segments.join("/")))
+      .map(segments => ({ locale, segments }))),
     ...FITTING_CATEGORY_DETAIL_LOCALES.flatMap(locale => [...localizedFittingCatalogueSegments, ...fittingCategoryDetailSegments]
       .map(segments => ({ locale, segments }))),
     ...[...italianValvelessSelectionSegments, ...VALVELESS_PUMP_MODEL_SLUGS.map(slug => ["pumps", VALVELESS_PUMP_CATEGORY_SLUG_INTL, slug])]
@@ -688,30 +693,6 @@ function getItalianProductSelectionIntro(segments: string[]) {
   return segments.length <= 2 ? italianProductSelectionIntros[key] : undefined;
 }
 
-function getHindiFittingDetail(segments: string[]) {
-  const [category, type, model] = segments;
-  if (category !== "fittings" || segments.length !== 3) return;
-  if (type === "barbed-fittings") return getHindiBarbedFittingContent(model);
-  if (type === "thread-to-barbed-fittings") return getHindiThreadToBarbedFittingContent(model);
-  if (type === "female-thread-adapters") return getHindiFemaleAdapterContent(model);
-  if (type === "quick-connect-fittings") return getHindiQuickConnectFittingContent(model);
-  if (type === "luer-fittings") return getHindiLuerFittingContent(model);
-  return getHindiCompactFittingContent(type, model);
-}
-
-function getItalianFittingDetail(segments: string[]) {
-  const [category, type, model] = segments;
-  if (category !== "fittings" || segments.length !== 3) return;
-  switch (type) {
-    case "barbed-fittings": return getItalianBarbedFittingContent(model);
-    case "thread-to-barbed-fittings": return getItalianThreadToBarbedFittingContent(model);
-    case "luer-fittings": return getItalianLuerFittingContent(model);
-    case "female-thread-adapters": return getItalianFemaleAdapterContent(model);
-    case "quick-connect-fittings": return getItalianQuickConnectFittingContent(model);
-    default: return getItalianCompactFittingContent(type, model);
-  }
-}
-
 async function getPageMetadata({
   params,
 }: ProductLocaleRoutePageProps): Promise<Metadata> {
@@ -731,7 +712,7 @@ async function getPageMetadata({
     const path = `/products/${segments.join("/")}/`;
     const isDraft = fittingCategoryDetailDraftLocales.some(draft => draft === locale);
     return {
-      title: { absolute: `${localizedFitting.page.title} | FOREACH` },
+      title: { absolute: `${hasCompleteFittingCatalogue(locale) ? getCompleteFittingPageCopy(locale, segments)?.title ?? localizedFitting.page.title : localizedFitting.page.title} | FOREACH` },
       description: localizedFitting.localizedIntroduction.paragraphs[0],
       alternates: {
         canonical: `/${locale}${path}`,
@@ -742,6 +723,12 @@ async function getPageMetadata({
       },
       ...(isDraft ? { robots: { index: false, follow: true } } : {}),
     };
+  }
+  if (hasCompleteFittingCatalogue(locale) && segments[1] === "selection" && segments.length > 3 && getEnglishFittingCataloguePage(segments)) {
+    const copy = getCompleteFittingPageCopy(locale, segments);
+    if (copy) return { title: { absolute: `${copy.title} | FOREACH` }, description: copy.paragraphs[0],
+      alternates: { canonical: `/${locale}${cataloguePath}` },
+      ...(fittingCategoryDetailDraftLocales.some(draft => draft === locale) ? { robots: { index: false, follow: true } } : {}) };
   }
   const fittingCatalogue = locale === "en" && segments[0] === "fittings" ? getEnglishFittingCataloguePage(segments) : undefined;
   if (fittingCatalogue) {
@@ -843,7 +830,7 @@ async function getPageMetadata({
   if (locale === "hi" && segments[0] === "fittings" && segments.length === 3) {
     const path = "/hi/products/" + segments.join("/") + "/";
     if (!isLocalizedHindiDraftPath(path)) return {};
-    const copy = getHindiFittingDetail(segments);
+    const copy = getDraftFittingDetail("hi", segments);
     if (!copy) return {};
     const title = segments[2].toUpperCase() + " – " + copy.title + " | FOREACH";
     const description = copy.description;
@@ -948,7 +935,7 @@ async function getPageMetadata({
         robots: { index: false, follow: true },
         openGraph: { title: copy.seoTitle, description: copy.description, url, type: "website", locale: "it_IT" } };
     }
-    const model = getItalianFittingDetail(segments);
+    const model = getDraftFittingDetail("it", segments);
     const overview = getItalianProductSelectionIntro(segments);
     if (!model && !overview) return {};
     const title = (model ? segments[2].toUpperCase() + " – " + model.title : overview!.title) + " | FOREACH";
@@ -1257,6 +1244,27 @@ export default async function ProductLocaleRoutePage({
     return <LocalizedFittingCataloguePage locale={catalogueLocale} typeId={typeId} hasLocalizedHref={hasLocalizedHref} />;
   }
   const localizedFitting = getLocalizedFittingCategoryDetail(requestedLocale, segments);
+  if (hasCompleteFittingCatalogue(requestedLocale) && segments[0] === "fittings") {
+    const fittingPage = localizedFitting?.page ?? (segments[1] === "selection" && segments.length > 3 ? getEnglishFittingCataloguePage(segments) : undefined);
+    const copy = fittingPage && getCompleteFittingPageCopy(requestedLocale, segments);
+    if (fittingPage && copy) {
+      const parents = getEnglishFittingCatalogueParents(fittingPage);
+      if (!parents.length && fittingPage.type) {
+        const href = getFittingTypeSelectionHref(fittingPage.type);
+        if (href) parents.push({ href, label: getLocalizedFittingCatalogueIntro(requestedLocale, fittingPage.type)?.title ?? copy.title });
+      }
+      const breadcrumbs = getLocalizedFittingCatalogueBreadcrumbs(requestedLocale);
+      const breadcrumbsWithHref = breadcrumbs.map((item, index) => index === breadcrumbs.length - 1
+        ? { ...item, href: `/${requestedLocale}${FITTING_SELECTION_PATH}` } : item);
+      const localizedParents = parents.map(({ href, label }) => ({
+        href: `/${requestedLocale}${href}`,
+        label: getCompleteFittingPageCopy(requestedLocale, href.split("/").filter(Boolean).slice(1))?.title ?? label,
+      }));
+      return <EnglishFittingCataloguePage page={fittingPage} path={path} localizedPage={{ locale: requestedLocale, title: copy.title }}
+        localizedIntroduction={{ locale: requestedLocale, paragraphs: copy.paragraphs }}
+        localizedBreadcrumbs={[...breadcrumbsWithHref, ...localizedParents, { label: copy.title }]} />;
+    }
+  }
   if (localizedFitting) {
     const { locale } = localizedFitting.localizedIntroduction;
     const typeId = localizedFitting.page.fittingDetail?.selection.luerPair ? "luer-fittings" : undefined;
@@ -1353,8 +1361,8 @@ export default async function ProductLocaleRoutePage({
   const italianControl = italianApproved ? getDraftControlDetail(controlDetailSlug, "it") : undefined;
   const italianProbe = italianApproved && segments[0] === "probes" && segments.length === 2 && italianProbeDetailSlugs.includes(segments[1]);
   const italianPiston = italianApproved && segments.length === 3 && segments[0] === "pumps" && segments[1] === "piston-pump" && italianPistonPumpSlugs.includes(segments[2]);
-  const italianFitting = italianApproved ? getItalianFittingDetail(segments) : undefined;
-  const hindiFitting = requestedLocale === "hi" && isLocalizedHindiDraftPath("/hi" + path) ? getHindiFittingDetail(segments) : undefined;
+  const italianFitting = italianApproved ? getDraftFittingDetail("it", segments) : undefined;
+  const hindiFitting = requestedLocale === "hi" && isLocalizedHindiDraftPath("/hi" + path) ? getDraftFittingDetail("hi", segments) : undefined;
   const italianSyringe = italianApproved && segments.length === 4 && segments[0] === "pumps" && segments[1] === "syringe-pumps"
     && syringeModelRoutes.some(route => route.series === segments[2] && route.model === segments[3]);
   const italianPipetting = italianApproved && isPipettingModelRoute(segments);
@@ -1503,6 +1511,8 @@ export default async function ProductLocaleRoutePage({
 
   if (category === "fittings") {
     const detailParams = Promise.resolve({ slug: seriesSlug });
+    const headingOverride = hasCompleteFittingCatalogue(requestedLocale)
+      ? getCompleteFittingPageCopy(requestedLocale, segments)?.title : undefined;
 
     if (slug === "barbed-fittings") {
       return BarbedFittingDetailPage({ params: detailParams, renderLocale: locale, germanDetail,
@@ -1525,7 +1535,7 @@ export default async function ProductLocaleRoutePage({
     }
 
     if (slug === "check-valves") {
-      return CheckValveDetailPage({ params: detailParams, renderLocale: locale, germanDetail,
+      return CheckValveDetailPage({ params: detailParams, renderLocale: locale, germanDetail, headingOverride,
         localizedDetail: hindiFitting ? { locale: "hi", copy: hindiFitting } : italianFitting ? { locale: "it", copy: italianFitting } : undefined });
     }
   }
@@ -1534,6 +1544,8 @@ export default async function ProductLocaleRoutePage({
     params: Promise.resolve({ category, slug, seriesSlug }),
     renderLocale: locale,
     germanDetail,
+    headingOverride: category === "fittings" && hasCompleteFittingCatalogue(requestedLocale)
+      ? getCompleteFittingPageCopy(requestedLocale, segments)?.title : undefined,
     localizedDetail: hindiFitting ? { locale: "hi", copy: hindiFitting } : italianFitting ? { locale: "it", copy: italianFitting } : undefined,
   });
 }

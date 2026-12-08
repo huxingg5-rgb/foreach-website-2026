@@ -76,11 +76,18 @@ const ui: Record<string, string> = {
   "Delivery and after-sales support": "Lieferung und Service",
   Applications: "Anwendungen",
   Specifications: "Technische Daten",
+  Natural: "Naturfarben",
+  Black: "Schwarz",
+  White: "Weiß",
+  Yellow: "Gelb",
   "Technical specifications": "Technische Daten",
   "Product specifications": "Technische Daten",
   "Technical data": "Technische Daten",
   "2D drawing": "2D-Zeichnung",
   "2D drawings and 3D models": "2D-Zeichnungen und 3D-Modelle",
+  "Saved configurations": "Gespeicherte Konfigurationen",
+  "Reference model": "Referenzmodell",
+  "Selected model": "Ausgewähltes Modell",
   "3D model": "3D-Modell",
   "Choose “2D drawing” or “3D model” above to begin.": "Wählen Sie oben „2D-Zeichnung“ oder „3D-Modell“.",
   "Loading 2D drawing": "2D-Zeichnung wird geladen",
@@ -123,6 +130,54 @@ const ui: Record<string, string> = {
   "Select another model": "Anderes Modell auswählen",
   "Select a model": "Modell auswählen",
   "Add assembly to list": "Baugruppe zur Anfrageliste hinzufügen",
+  "Fitting selection": "Fitting auswählen",
+  "Barbed fitting selection": "Schlauchtülle auswählen",
+  "Thread-to-barb fitting selection": "Gewindeanschluss mit Schlauchtülle auswählen",
+  "Female-thread adapter selection": "Verbinder mit Innengewinde auswählen",
+  "Bulkhead barbed fitting selection": "Schott-Tülle auswählen",
+  "Filter selection": "Filter auswählen",
+  "Check valve selection": "Rückschlagventil auswählen",
+  "Barbed fitting": "Schlauchtülle",
+  "Thread-to-barb fitting": "Gewindeanschluss mit Schlauchtülle",
+  "Female-thread adapter": "Verbinder mit Innengewinde",
+  "Bulkhead barbed fitting": "Schott-Tülle",
+  "Check valve": "Rückschlagventil",
+  "Choose specifications": "Spezifikationen auswählen",
+  "Choose specifications here, view the matching model and add it to your list.": "Wählen Sie hier die Spezifikationen, prüfen Sie das passende Modell und fügen Sie es Ihrer Anfrageliste hinzu.",
+  "Choose the specifications and save them as a configuration. You can also add the matching model to your list.": "Wählen Sie die Spezifikationen und speichern Sie die Konfiguration. Sie können das passende Modell auch Ihrer Anfrageliste hinzufügen.",
+  "Choose a fitting size, then select a matching washer or continue with the fitting only.": "Wählen Sie die Fittinggröße und anschließend eine passende Stützscheibe. Sie können auch nur das Fitting auswählen.",
+  "Flat-Bottom Fitting Selection": "Flachboden-Fitting auswählen",
+  "Select Washer": "Stützscheibe auswählen",
+  "Fitting series": "Baureihe",
+  "Thread size": "Gewindegröße",
+  "Tubing ID": "Schlauchinnendurchmesser",
+  "Bore": "Durchlassdurchmesser",
+  "Material": "Werkstoff",
+  "Color": "Farbe",
+  "Port arrangement": "Anschlussanordnung",
+  "Mounting thread": "Montagegewinde",
+  "Female port thread": "Innengewinde des Fluidikanschlusses",
+  "3.4 tapered thread": "Kegeliges Gewinde 3.4",
+  "Fitting configurations": "Konfigurationen für Anschlussverbinder",
+  "Barbed fitting configurations": "Konfigurationen für Schlauchtüllen",
+  "Filter media": "Filtermedium",
+  "Filtration rating": "Filterfeinheit",
+  "Know the model or product code? Enter it here": "Modell oder Bestellnummer eingeben",
+  "Matching models": "Passende Modelle",
+  "Model found": "Modell gefunden",
+  "No matching model or code. Your selection is unchanged.": "Kein passendes Modell und keine passende Bestellnummer gefunden. Ihre Auswahl bleibt unverändert.",
+  "Loading specifications…": "Spezifikationen werden geladen …",
+  "Selection data could not load. Please retry.": "Die Spezifikationen konnten nicht geladen werden. Versuchen Sie es erneut.",
+  "Selection result": "Auswahlergebnis",
+  "Selection specifications": "Gewählte Spezifikationen",
+  "Model": "Modell",
+  "Product code": "Bestellnummer",
+  "One of each selected model. Adjust quantities in your list.": "Die Anfrageliste enthält ein Stück je ausgewähltem Modell. Die Mengen können Sie in der Liste ändern.",
+  "Save configuration": "Konfiguration speichern",
+  "Confirm selection": "Auswahl bestätigen",
+  "Close fitting selector": "Fitting-Auswahl schließen",
+  "Added": "Hinzugefügt",
+  "Update drawing request": "Zeichnungsanfrage aktualisieren",
 };
 
 const breadcrumbLabels: Record<string, string> = {
@@ -278,8 +333,22 @@ const specLabels: Record<string, string> = {
   "主体材质": "Grundkörperwerkstoff",
 };
 
+const selectionUiTemplates = [
+  [/^e\.g\. (.+)$/, "z. B. $1"],
+  [/^1 models available\. Later options follow the preceding specifications\.$/, "1 Modell verfügbar. Die nachfolgenden Optionen richten sich nach den zuvor gewählten Spezifikationen."],
+  [/^(\d+) models available\. Later options follow the preceding specifications\.$/, "$1 Modelle verfügbar. Die nachfolgenden Optionen richten sich nach den zuvor gewählten Spezifikationen."],
+  [/^1 matches\. Keep typing or choose a model\.$/, "1 Treffer. Geben Sie weitere Zeichen ein oder wählen Sie das Modell."],
+  [/^(\d+) matches\. Keep typing or choose a model\.$/, "$1 Treffer. Geben Sie weitere Zeichen ein oder wählen Sie ein Modell."],
+  [/^Updated to match: (.+)$/, "Passend zur Auswahl angepasst: $1"],
+  [/^Tubing ID (\d+)$/, "Schlauchinnendurchmesser $1"],
+] as const;
+
 export function germanProductDetailText(text: string) {
-  return Object.hasOwn(ui, text) ? ui[text] : text;
+  if (Object.hasOwn(ui, text)) return ui[text];
+  for (const [pattern, translation] of selectionUiTemplates) {
+    if (pattern.test(text)) return text.replace(pattern, translation);
+  }
+  return text;
 }
 
 export function germanProductBreadcrumbLabel(label: string) {

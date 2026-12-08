@@ -49,6 +49,9 @@ const copy: Readonly<Record<string, string>> = {
   "Selection mode": "चयन का तरीका",
   "Assembly specifications": "असेंबली के विनिर्देश",
   "Selected assembly": "चुनी गई असेंबली",
+  "Assembly preview is unavailable. Refer to the part images below.": "असेंबली का पूर्वावलोकन उपलब्ध नहीं है। नीचे पुर्जों के चित्र देखें।",
+  "Loading assembly preview…": "असेंबली का पूर्वावलोकन लोड हो रहा है…",
+  "Choose valid specifications to preview the assembly": "असेंबली का पूर्वावलोकन देखने के लिए उपयुक्त विनिर्देश चुनें",
   "Selection result": "चयन का परिणाम",
   "Matching accessories": "साथ लगने वाले पुर्जे",
   "Panel-mount accessories": "पैनल माउंटिंग के पुर्जे",
@@ -71,6 +74,7 @@ const copy: Readonly<Record<string, string>> = {
   "Confirm and request drawings": "पुष्टि करें और ड्रॉइंग माँगें",
   "Confirm selection": "चयन की पुष्टि करें",
   "Confirm assembly": "असेंबली की पुष्टि करें",
+  "Save configuration": "कॉन्फ़िगरेशन सहेजें",
   "Close assembly selector": "असेंबली चयन बंद करें",
   "View drawing": "ड्रॉइंग देखें",
   "No published model matches these specifications. Contact us to check availability.":
@@ -82,7 +86,7 @@ const copy: Readonly<Record<string, string>> = {
     "दोनों सिरों की ट्यूब का आंतरिक व्यास अलग-अलग चुनें। कटआउट और माउंटिंग की ज़रूरतें “चयन और उपयोग” में देखें।",
   "LPBL closes a female Luer port and has no tubing end. Choose the female end’s tubing size for its connected tube.":
     "LPBL फ़ीमेल लुअर पोर्ट बंद करता है। इसमें ट्यूब लगाने का सिरा नहीं है। फ़ीमेल सिरे का आकार उससे जुड़ी ट्यूब के अनुसार चुनें।",
-  "Panel thickness ≤3.5 mm. Omit rings or nuts already available.": "पैनल की मोटाई ≤3.5 mm। पहले से मौजूद रिंग या नट को चयन से हटा सकते हैं।",
+  "Panel thickness ≤3.5 mm. Omit rings or nuts already available.": "पैनल की मोटाई ≤ 3.5 mm। पहले से मौजूद रिंग या नट को चयन से हटा सकते हैं।",
   "Select only this insert if you already have its matching collar.": "उपयुक्त कॉलर पहले से है तो केवल यह इंसर्ट चुनें।",
   "Only the current part is included; accessories are excluded.": "केवल वर्तमान पुर्जा चुना गया है। साथ लगने वाले पुर्जे शामिल नहीं हैं।",
   "Only the current model is included, without mating fittings or accessories.": "केवल वर्तमान मॉडल चुना गया है। उससे जुड़ने वाली फिटिंग या सहायक पुर्जे शामिल नहीं हैं।",
@@ -97,6 +101,8 @@ export function hindiLuerUiText(text: string): string {
   const value = text.trim();
   const direct = copy[value] ?? hindiProductDetailText(value);
   if (direct !== value) return text.replace(value, direct);
+  const tubingSize = /^(\d+(?:\.\d+)?) mm ID tubing$/.exec(value);
+  if (tubingSize) return text.replace(value, `${tubingSize[1]} mm भीतरी व्यास वाली ट्यूब`);
   if (value.includes(" · ")) return value.split(" · ").map(hindiLuerUiText).join(" · ");
 
   const structured = /^(Luer assembly:|Mating female:|e\.g\.) (.+)$/.exec(value);

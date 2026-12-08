@@ -135,6 +135,7 @@ import type { GermanProductDetailContent } from "@/data/products/detail/product-
 import { resolveGermanDrawingFaq } from "@/data/products/detail/product-drawing-faq.de";
 import { germanProductBreadcrumbLabel, germanProductDetailCopy, germanProductDetailTabs, germanProductDetailText, germanProductSpecLabel, germanProductSpecValue } from "@/data/products/detail/product-detail-ui.de";
 import { useContentPathname } from "@/lib/i18n/use-content-pathname";
+import { hasCompleteFittingCatalogue } from "@/lib/i18n/fitting-category-detail-paths";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -211,6 +212,16 @@ import { isStandaloneFittingType, type StandaloneFittingFamily, type StandaloneF
 import { hardTubeSeriesAccessoryLabel, resolveHardTubeSeriesChoice, type HardTubeSeriesChoice } from "@/data/products/configurator/hard-tube-series-configuration";
 import { cl1KitImage } from "@/data/products/configurator/hard-tube-ring-series";
 import LuerAssemblyPreview from "@/components/products/configurator/LuerAssemblyPreview";
+import { getSpanishLuerPhotoAlt } from "@/data/products/detail/luer-fitting-gallery.es";
+import { getFrenchLuerPhotoAlt } from "@/data/products/detail/luer-fitting-gallery.fr";
+import { getKoreanLuerPhotoAlt } from "@/data/products/detail/luer-fitting-gallery.ko";
+import { getRussianLuerPhotoAlt } from "@/data/products/detail/luer-fitting-gallery.ru";
+import { getGermanLuerPhotoAlt } from "@/data/products/detail/luer-fitting-gallery.de";
+import { germanLuerUiText } from "@/data/products/detail/luer-ui.de";
+import { getItalianLuerPhotoAlt } from "@/data/products/detail/luer-fitting-gallery.it";
+import { italianLuerUiText } from "@/data/products/detail/luer-ui.it";
+import { getHindiLuerPhotoAlt } from "@/data/products/detail/luer-fitting-gallery.hi";
+import { hindiLuerUiText } from "@/data/products/detail/luer-ui.hi";
 import LuerCadViewer from "./LuerCadViewer";
 import FittingResourceViewer, { type FittingDrawing, type FittingModelSource } from "./FittingResourceViewer";
 import HardTubeSeriesResources from "./HardTubeSeriesResources";
@@ -1692,14 +1703,17 @@ export default function ProductDetailClient({
   localizedDetail,
 }: ProductDetailClientProps) {
   const pathname = useContentPathname();
-  const activeGermanDetail = isGermanProductDraftPath(usePathname()) ? germanDetail : undefined;
-  const isGermanProduct = Boolean(activeGermanDetail);
+  const isGermanDraftPath = isGermanProductDraftPath(usePathname());
+  const activeGermanDetail = isGermanDraftPath ? germanDetail : undefined;
+  const isGermanProduct = Boolean(activeGermanDetail || (isGermanDraftPath && fittingSelection?.localizedIntroduction?.locale === "de"));
   const italianDetail = localizedDetail?.locale === "it" ? localizedDetail.copy : undefined;
   const draftDetail = localizedDetail?.copy;
+  const fittingCatalogueLocale = fittingSelection?.localizedIntroduction?.locale;
+  const draftPresentationLocale = localizedDetail?.locale ?? (fittingCatalogueLocale === "it" || fittingCatalogueLocale === "hi" ? fittingCatalogueLocale : undefined);
   const hindiDetail = localizedDetail?.locale === "hi" ? localizedDetail.copy : undefined;
   const isHindiDiaphragm = Boolean(hindiDetail) && customerCategoryMode === "diaphragm-pump";
-  const draftDetailText = isHindiDiaphragm ? hindiDiaphragmText : hindiDetail ? hindiProductDetailText : italianProductDetailText;
-  const draftDetailLink = hindiDetail ? getHindiDraftLink : getItalianDraftLink;
+  const draftDetailText = isHindiDiaphragm ? hindiDiaphragmText : draftPresentationLocale === "hi" ? hindiProductDetailText : italianProductDetailText;
+  const draftDetailLink = draftPresentationLocale === "hi" ? getHindiDraftLink : getItalianDraftLink;
   const isItalianAuthoredValve = Boolean(italianDetail) && sourceData.__locale === "it" && Boolean(sourceData.mrv3AuthoredContent || sourceData.solenoidAuthoredContent || sourceData.hpAuthoredContent);
   const isHindiMrv3 = Boolean(hindiDetail) && sourceData.__locale === "hi" && Boolean(sourceData.mrv3AuthoredContent);
   const isHindiHp = Boolean(hindiDetail) && sourceData.__locale === "hi" && Boolean(sourceData.hpAuthoredContent);
@@ -1744,7 +1758,7 @@ export default function ProductDetailClient({
   const isTargetLanguage = Boolean(targetLocale);
   const isLocalizedDetail = isEnglish || isTargetLanguage;
   const resourceLocale = isProductDetailResourceLocale(pathnameLocale) ? pathnameLocale : "zh";
-  const resourceCopyLocale = isGermanProduct ? "de" : localizedDetail?.locale ?? resourceLocale;
+  const resourceCopyLocale = isGermanProduct ? "de" : draftPresentationLocale ?? resourceLocale;
   const resourceCopy = resourceLocale
     ? getProductDetailResourceCopy(resourceCopyLocale)
     : null;
@@ -1757,9 +1771,9 @@ export default function ProductDetailClient({
   const pistonPresentationLocale = isGermanPiston ? "de" : localizedDetail && customerCategoryMode === "piston-pump" ? localizedDetail.locale : configuratorLocale;
   const mobileTabLabels = isGermanProduct ? germanProductDetailTabs :
     MOBILE_PRODUCT_TAB_LABELS[
-      (localizedDetail?.locale ?? configuratorLocale) as ProductDetailTabLocale
+      (draftPresentationLocale ?? configuratorLocale) as ProductDetailTabLocale
     ] || MOBILE_PRODUCT_TAB_LABELS.zh;
-  const fittingUiLocale = isGermanProduct ? "de" : localizedDetail?.locale ?? configuratorLocale;
+  const fittingUiLocale = isGermanProduct ? "de" : draftPresentationLocale ?? configuratorLocale;
   const localePrefix = isEnglishPath
     ? "/en"
     : targetLocale
@@ -1964,7 +1978,7 @@ export default function ProductDetailClient({
       configuratorLocale as keyof typeof CUSTOM_PRODUCT_NOTICE_COPY
     ] || CUSTOM_PRODUCT_NOTICE_COPY.zh;
   const contactHref = localizeInternalHref("/contact", localePrefix);
-  const localizedContactHref = draftDetail ? draftDetailLink(contactHref).href : getDraftHrefForEnglish(contactHref, isGermanProduct ? "de" : undefined);
+  const localizedContactHref = draftPresentationLocale ? draftDetailLink(contactHref).href : getDraftHrefForEnglish(contactHref, isGermanProduct ? "de" : undefined);
 
 
 // ===== FOREACH TARGET PRODUCT DISPLAY TITLE START =====
@@ -2012,7 +2026,8 @@ export default function ProductDetailClient({
   const originalHeading = fittingHeading || (isHindiTubing || isHindiAssembly || isHindiInstrumentPump ? hindiDetail?.title : undefined) || (isItalianSyringe || isItalianTubing || isItalianAssembly ? italianDetail?.title : undefined) || formatProductHeading(controlDetailH1 || tubingDetailH1 || (inheritedDetailH1 ? `${data.solenoidAuthoredContent ? "" : "FOREACH "}${inheritedDetailH1.replace(/^FOREACH\s+/i, "")}` : displayProductTitle));
   const showsModelAsHeading = [data.model, data.foreachModel, data.modelDisplay, data.displayModel, data.modelCode]
     .some(model => model && String(model).trim() === originalHeading);
-  const productHeading = germanContent && (isGermanControl || isGermanTubing || !showsModelAsHeading) ? germanContent.title : originalHeading;
+  const hasGermanCatalogueHeading = fittingSelection?.localizedIntroduction?.locale === "de" && Boolean(fittingSelection.title);
+  const productHeading = germanContent && !hasGermanCatalogueHeading && (isGermanControl || isGermanTubing || !showsModelAsHeading) ? germanContent.title : originalHeading;
   // ===== FOREACH TARGET PRODUCT DISPLAY TITLE END =====
   const structuredData = useMemo(
     () => fittingSelection ? null : buildProductPageStructuredData(data, pathname || "/", germanContent, draftDetail, localizedDetail?.locale),
@@ -2372,7 +2387,8 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
   ) ?? null;
   const isDetailModelConfiguratorEnabled = Boolean(detailModelConfigurator);
   const hardTubeSeries = fittingSelection?.hardTubeSeries;
-  const hardTubeSeriesLocale = configuratorLocale === "zh" ? "zh" : "en";
+  const hardTubeSeriesLocale = fittingCatalogueLocale && hasCompleteFittingCatalogue(fittingCatalogueLocale)
+    ? fittingCatalogueLocale : configuratorLocale === "zh" ? "zh" : "en";
   const isRingFittingSeries = hardTubeSeries?.series === "HSF6";
   const isRingKitSeries = hardTubeSeries?.series === "CL-1";
   const isRingSeries = isRingFittingSeries || isRingKitSeries;
@@ -2380,6 +2396,34 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     title: isRingFittingSeries ? "卡环接头选型" : "卡环套件选型",
     description: isRingFittingSeries ? "先选接头的螺纹和材质，再按硬管外径搭配 CL-1S 卡环套件。" : "根据接头系列和硬管外径选择套件，也可一并选配接头。",
     action: isRingFittingSeries ? "选择卡环接头" : "选择卡环套件",
+  } : hardTubeSeriesLocale === "es" ? {
+    title: isRingFittingSeries ? "Selección de racores de anillo de compresión" : "Selección del kit de anillo de compresión",
+    description: isRingFittingSeries ? "Seleccione la rosca, el material y el diámetro exterior del tubo. Elija el kit CL-1S que corresponda al diámetro exterior." : "Seleccione el kit según el racor compatible y el diámetro exterior del tubo.",
+    action: isRingFittingSeries ? "Seleccionar el racor de anillo de compresión" : "Seleccionar el kit de anillo de compresión",
+  } : hardTubeSeriesLocale === "fr" ? {
+    title: isRingFittingSeries ? "Sélection du raccord à bague de compression" : "Sélection du kit de bague de compression",
+    description: isRingFittingSeries ? "Choisissez le filetage, le matériau et le diamètre extérieur du tube. Sélectionnez le kit CL-1S adapté à ce diamètre." : "Sélectionnez le kit selon le raccord compatible et le diamètre extérieur du tube.",
+    action: isRingFittingSeries ? "Sélectionner le raccord à bague de compression" : "Sélectionner le kit de bague de compression",
+  } : hardTubeSeriesLocale === "ko" ? {
+    title: isRingFittingSeries ? "압축 링 피팅 선택" : "압축 링 키트 선택",
+    description: isRingFittingSeries ? "피팅의 나사 규격, 재질 및 튜브 크기를 선택하세요. 튜브 외경에 맞는 CL-1S 키트를 사용하세요." : "호환 피팅과 튜브 외경에 맞는 CL-1 키트를 선택하세요.",
+    action: isRingFittingSeries ? "압축 링 피팅 선택" : "압축 링 키트 선택",
+  } : hardTubeSeriesLocale === "ru" ? {
+    title: isRingFittingSeries ? "Подбор фитинга с обжимным кольцом" : "Подбор комплекта обжимного кольца",
+    description: isRingFittingSeries ? "Выберите резьбу и материал фитинга, а также размер трубки. Подберите комплект CL-1S по наружному диаметру трубки." : "Подберите комплект CL-1 по ответному фитингу и наружному диаметру трубки.",
+    action: isRingFittingSeries ? "Выбрать фитинг с обжимным кольцом" : "Выбрать комплект обжимного кольца",
+  } : hardTubeSeriesLocale === "de" ? {
+    title: isRingFittingSeries ? "Klemmringverschraubung auswählen" : "Klemmringsatz auswählen",
+    description: isRingFittingSeries ? "Wählen Sie Gewinde, Werkstoff und Rohrgröße. Stimmen Sie den Satz CL-1S auf den Rohraußendurchmesser ab." : "Wählen Sie den Satz CL-1 nach der passenden Verschraubung und dem Rohraußendurchmesser.",
+    action: isRingFittingSeries ? "Klemmringverschraubung auswählen" : "Klemmringsatz auswählen",
+  } : hardTubeSeriesLocale === "it" ? {
+    title: isRingFittingSeries ? "Selezione del raccordo ad anello di compressione" : "Selezione del kit dell’anello di compressione",
+    description: isRingFittingSeries ? "Scegliete filettatura e materiale del raccordo e la misura del tubo. Abbinate il kit CL-1S al diametro esterno del tubo." : "Scegliete il kit CL-1 in base al raccordo abbinato e al diametro esterno del tubo.",
+    action: isRingFittingSeries ? "Seleziona il raccordo ad anello di compressione" : "Seleziona il kit dell’anello di compressione",
+  } : hardTubeSeriesLocale === "hi" ? {
+    title: isRingFittingSeries ? "कम्प्रेशन रिंग फिटिंग का चयन" : "कम्प्रेशन रिंग किट का चयन",
+    description: isRingFittingSeries ? "फिटिंग का थ्रेड, सामग्री और ट्यूब का आकार चुनें। ट्यूब के बाहरी व्यास के अनुसार CL-1S किट चुनें।" : "संगत फिटिंग और ट्यूब के बाहरी व्यास के मुताबिक CL-1 किट चुनें।",
+    action: isRingFittingSeries ? "कम्प्रेशन रिंग फिटिंग चुनें" : "कम्प्रेशन रिंग किट चुनें",
   } : {
     title: isRingFittingSeries ? "Compression ring fitting selection" : "Compression ring kit selection",
     description: isRingFittingSeries ? "Choose the fitting thread, material and tube size. Match the CL-1S kit to the tube OD." : "Select the CL-1 kit by mating fitting and tube OD.",
@@ -2533,8 +2577,13 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
 
   const isStandaloneSeries = Boolean(standaloneConfiguration && scopedFittingSelector);
   const localizedFittingIntro = fittingSelection?.localizedIntroduction;
-  const fittingIntro = localizedFittingIntro?.paragraphs ?? standaloneDetail?.introductionParagraphs
+  const localizedStandaloneIntro = localizedFittingIntro && scopedFittingSelector
+    ? standaloneDetail?.introductionParagraphs ?? barbedConfiguration?.introductionParagraphs : undefined;
+  const showStandaloneModelLabel = isStandaloneSeries
+    || Boolean(localizedStandaloneIntro && scopedFittingSelector && scopedFittingSelector.models.length > 1);
+  const fittingIntro = localizedStandaloneIntro ?? localizedFittingIntro?.paragraphs ?? standaloneDetail?.introductionParagraphs
     ?? barbedConfiguration?.introductionParagraphs ?? fittingSelection?.introductionParagraphs;
+  const fittingModelLabelLocale = localizedStandaloneIntro ? fittingUiLocale : configuratorLocale;
   const isFittingCombinationWorkspace = Boolean(hardTubeSeries || standaloneConfiguration) || isHardTubeConfiguratorEnabled || isLuerPairingEnabled || isQuickConnectPairingEnabled;
   const isFixedConfigurationWorkspace = !instrumentInquiryFamily && !isFittingCombinationWorkspace && !isEaInquiryEnabled && !isDetailModelConfiguratorEnabled
     && !isTubingConfiguratorEnabled && !isAssemblyConfigurator && !isAssemblyCustomerCategoryPage && !isProbeCustomerCategoryPage
@@ -2548,10 +2597,10 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     || isProbeCustomerCategoryPage || (data.showConfigurator && !isCustomProduct);
   const hasStandaloneProductActions = !instrumentInquiryFamily && !isAssemblyConfigurator && !isTubingConfiguratorEnabled;
   const workspacePresentation = isRingSeries ? ringCopy : isLuerSeries ? {
-    title: configuratorLocale === "zh" ? "鲁尔组合配置" : "Luer assembly configurations",
+    title: fittingUiLocale === "hi" ? "लुअर असेंबली के कॉन्फ़िगरेशन" : fittingUiLocale === "it" ? "Configurazioni degli assiemi Luer" : fittingUiLocale === "de" ? "Konfigurationen für Luer-Verbindungen" : configuratorLocale === "zh" ? "鲁尔组合配置" : configuratorLocale === "es" ? "Configuraciones del conjunto Luer" : configuratorLocale === "fr" ? "Configurations de l’assemblage Luer" : configuratorLocale === "ko" ? "루어 조립 구성" : configuratorLocale === "ru" ? "Конфигурации соединения Луер" : "Luer assembly configurations",
     description: workspaceCopy.empty,
   } : standaloneConfiguration ? {
-    title: fittingText(barbedConfiguration ? "宝塔接头配置" : "接头配置", configuratorLocale),
+    title: fittingText(barbedConfiguration ? "宝塔接头配置" : "接头配置", fittingUiLocale),
     description: workspaceCopy.empty,
   } : getSelectionWorkspacePresentation(fittingUiLocale,
     isFittingCombinationWorkspace ? "fittings"
@@ -2688,7 +2737,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
             ? getHardTubeMaterialLabel(accessory.material, configuratorLocale)
             : describeHardTubeAccessory(accessory, configuratorLocale)}`]);
         else if (!isRingKitSeries) rows.push([hardTubeCopy.pairing, hardTubeCopy.fittingOnly]);
-        if (matingFitting) rows.push([configuratorLocale === "zh" ? "配套接头型号" : "Mating fitting model",
+        if (matingFitting) rows.push([configuratorLocale === "zh" ? "配套接头型号" : hardTubeSeriesLocale === "hi" ? "संगत फिटिंग का मॉडल" : hardTubeSeriesLocale === "it" ? "Modello del raccordo abbinato" : hardTubeSeriesLocale === "de" ? "Modell der passenden Verschraubung" : hardTubeSeriesLocale === "ru" ? "Модель ответного фитинга" : hardTubeSeriesLocale === "ko" ? "호환 피팅 모델" : hardTubeSeriesLocale === "fr" ? "Modèle du raccord compatible" : hardTubeSeriesLocale === "es" ? "Modelo del racor compatible" : "Mating fitting model",
           matingFitting.model + " · " + matingFitting.productCode]);
         rows.push([getCadRequestCopy(configuratorLocale).quantity, "1"]);
       }
@@ -2696,11 +2745,15 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     }
     if (isLuerSeries && value.kind === "luer" && luerPairConfig) {
       const parts = resolveLuerPair(luerPairConfig, value.choice) ?? [];
+      const luerCadText = (text: string) => {
+        const localized = fittingText(text, configuratorLocale);
+        return fittingUiLocale === "de" ? germanLuerUiText(localized) : fittingUiLocale === "it" ? italianLuerUiText(localized) : fittingUiLocale === "hi" ? hindiLuerUiText(localized) : localized;
+      };
       const rows: CadRequestConfiguration["rows"] = parts.map(part => [
-        fittingText(part.name, configuratorLocale),
-        `${part.model} · ${workspaceCopy.productCode}: ${part.productCode} · ${part.material}${part.tube ? ` · ${fittingText(`${part.tube} mm 内径软管`, configuratorLocale)}` : ""}`,
+        luerCadText(part.name),
+        `${part.model} · ${workspaceCopy.productCode}: ${part.productCode} · ${part.material}${part.tube ? ` · ${luerCadText(`${part.tube} mm 内径软管`)}` : ""}`,
       ]);
-      rows.push([getCadRequestCopy(configuratorLocale).quantity, "1"]);
+      rows.push([getCadRequestCopy(fittingUiLocale === "de" || fittingUiLocale === "it" || fittingUiLocale === "hi" ? fittingUiLocale : configuratorLocale).quantity, "1"]);
       return { id, model: parts[0]?.model ?? "", rows, drawingTypes: normalizeDrawingTypes(drawingTypes) };
     }
     const rows = [...baseConfiguration.rows];
@@ -2737,7 +2790,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     : undefined;
   const activeStandaloneOption = isStandaloneFittingChoice(activeStandaloneConfiguration?.choice)
     ? findStandaloneOption(activeStandaloneConfiguration.choice.choice) : undefined;
-  const standaloneResourceSelectionLabel = fittingText("已保存的配置", configuratorLocale);
+  const standaloneResourceSelectionLabel = fittingText("已保存的配置", fittingUiLocale);
   const standaloneResourceSlug = activeStandaloneOption?.detailHref.split("/").filter(Boolean).at(-1);
   const standaloneResourceType = standaloneConfiguration?.productTypeId;
   const standaloneResourceAssets = standaloneResourceSlug && standaloneResourceType
@@ -2894,7 +2947,17 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
       if (image === galleryCover && fittingSelection?.galleryCoverAlt) return fittingSelection.galleryCoverAlt;
       const photoIndex = data.additionalImages.indexOf(image);
       const explicitAlt = additionalImageAlts[photoIndex];
-      const localizedAlt = explicitAlt && (localizedDetail ? draftDetailText(explicitAlt) : explicitAlt);
+      const localizedAlt = explicitAlt && (
+        localizedDetail ? draftDetailText(explicitAlt)
+          : configuratorLocale === "es" && luerSeriesPreset ? getSpanishLuerPhotoAlt(explicitAlt) ?? explicitAlt
+          : configuratorLocale === "fr" && luerSeriesPreset ? getFrenchLuerPhotoAlt(explicitAlt) ?? explicitAlt
+          : configuratorLocale === "ko" && luerSeriesPreset ? getKoreanLuerPhotoAlt(explicitAlt) ?? explicitAlt
+          : configuratorLocale === "ru" && luerSeriesPreset ? getRussianLuerPhotoAlt(explicitAlt) ?? explicitAlt
+          : fittingUiLocale === "de" && luerSeriesPreset ? getGermanLuerPhotoAlt(explicitAlt) ?? explicitAlt
+          : fittingUiLocale === "it" && luerSeriesPreset ? getItalianLuerPhotoAlt(explicitAlt) ?? explicitAlt
+          : fittingUiLocale === "hi" && luerSeriesPreset ? getHindiLuerPhotoAlt(explicitAlt) ?? explicitAlt
+          : explicitAlt
+      );
       if (localizedAlt && (configuratorLocale === "zh" || !/[\u3400-\u9fff]/.test(localizedAlt))) return localizedAlt;
       return getSharedFittingPhotoAlt(data.additionalImages, image, configuratorLocale) || galleryViewLabels[index] || copy.gallery;
     }
@@ -3910,7 +3973,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
       ) : null}
       {isStandaloneFittingSelectorOpen && standaloneFittingType ? (
         <StandaloneFittingSelector
-          locale={configuratorLocale}
+          locale={fittingUiLocale}
           key={`${standaloneFittingType}:${data.model}`}
           productTypeId={standaloneFittingType}
           model={isStandaloneFittingChoice(editingFittingConfiguration?.choice) ? editingFittingConfiguration.choice.choice : baseModel}
@@ -4273,7 +4336,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
 
           <div className={styles.productInfo}>
             <div className={styles.titleGroup}>
-              <h1 className={styles.productModelTitle} lang={localizedFittingIntro ? "en" : undefined}>
+              <h1 className={styles.productModelTitle} lang={localizedFittingIntro ? (hasCompleteFittingCatalogue(localizedFittingIntro.locale) ? localizedFittingIntro.locale : "en") : undefined}>
                 {headingOverride ?? fittingSelection?.heading ?? productHeading}
               </h1>
             </div>
@@ -4284,10 +4347,10 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                 {fittingIntro?.length
                   ? fittingIntro.map(paragraph => <p key={paragraph} lang={localizedFittingIntro?.locale}>{paragraph}</p>)
                   : <p>{germanContent?.description ?? fittingSelection?.description}</p>}
-                {isStandaloneSeries ? <p aria-live="polite">
+                {showStandaloneModelLabel ? <p aria-live="polite">
                   {activeStandaloneOption
-                    ? fittingText("当前型号", configuratorLocale) + " " + activeStandaloneOption.model
-                    : fittingText("参考型号", configuratorLocale) + " " + baseModel}
+                    ? fittingText("当前型号", fittingModelLabelLocale) + " " + activeStandaloneOption.model
+                    : fittingText("参考型号", fittingModelLabelLocale) + " " + baseModel}
                 </p> : !isLuerSeries && fittingSelection && configuratorLocale === "zh" && <p>当前型号 {data.foreachModel || data.model}</p>}
               </div>
             ) : fittingModelTopic ? (
@@ -4874,7 +4937,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                   </tbody>
                 </table>}
                 {hardTubeSeries && !isRingSeries ? <p className={styles.seriesOptionsNote}>
-                  {hardTubeSeriesLocale === "zh" ? "请在选型窗口核对可用规格及组合。" : "Use the fitting selector to check available combinations."}
+                  {hardTubeSeriesLocale === "zh" ? "请在选型窗口核对可用规格及组合。" : hardTubeSeriesLocale === "hi" ? "उपलब्ध संयोजन फिटिंग चयन विंडो में देखें।" : hardTubeSeriesLocale === "it" ? "Verificate le combinazioni disponibili nel selettore dei raccordi." : hardTubeSeriesLocale === "de" ? "Prüfen Sie die verfügbaren Kombinationen im Auswahlfenster." : hardTubeSeriesLocale === "ru" ? "Проверьте доступные сочетания в окне подбора фитинга." : hardTubeSeriesLocale === "ko" ? "피팅 선택 창에서 가능한 조합을 확인하세요." : hardTubeSeriesLocale === "fr" ? "Consultez les combinaisons disponibles dans le sélecteur de raccords." : hardTubeSeriesLocale === "es" ? "Consulte las combinaciones disponibles en el selector de racores." : "Use the fitting selector to check available combinations."}
                 </p> : null}
                 {specificationNote}
                 {isTubingAssembly && data.tubingAssemblySizeTable ? (
@@ -4905,7 +4968,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
             {hardTubeSeries ? (
               <HardTubeSeriesResources active={showProductResourceTabs} analyticsProductId={analyticsProductId}
                 locale={hardTubeSeriesLocale}
-                selection={{ label: hardTubeSeriesLocale === "zh" ? "已保存的配置" : "Saved configurations", value: activeSeriesConfiguration?.id ?? "",
+                selection={{ label: fittingText("已保存的配置", hardTubeSeriesLocale), value: activeSeriesConfiguration?.id ?? "",
                   options: workspaceConfigurations.map((item, index) => ({ value: item.id, label: workspaceCopy.configuration(index + 1) })),
                   onChange: selectFittingConfiguration }}
                 selected={activeSeriesResources || defaultRingResources} tubeOuterDiameter={activeSeriesChoice?.tubeOuterDiameter}
@@ -5017,9 +5080,9 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                     active={showFlatProductResources || activeTab === "model3d"}
                   />
                 ) : isLuerPairingEnabled && luerSelectedParts ? (
-                  <LuerCadViewer locale={isGermanProduct ? "de" : localizedDetail?.locale} parts={luerSelectedParts} active={showFlatProductResources || activeTab === "model3d"} />
+                  <LuerCadViewer locale={isGermanProduct ? "de" : configuratorLocale === "es" || configuratorLocale === "fr" || configuratorLocale === "ko" || configuratorLocale === "ru" ? configuratorLocale : localizedDetail?.locale} parts={luerSelectedParts} active={showFlatProductResources || activeTab === "model3d"} />
                 ) : luerCadAssets ? (
-                  <LuerCadViewer locale={isGermanProduct ? "de" : localizedDetail?.locale} parts={[luerCadAssets]} active={showFlatProductResources || activeTab === "model3d"} />
+                  <LuerCadViewer locale={isGermanProduct ? "de" : configuratorLocale === "es" || configuratorLocale === "fr" || configuratorLocale === "ko" || configuratorLocale === "ru" ? configuratorLocale : localizedDetail?.locale} parts={[luerCadAssets]} active={showFlatProductResources || activeTab === "model3d"} />
                 ) : hasOpenedModel || showFlatProductResources ? (data.solenoidAuthoredContent ? (
                   <SolenoidAssets slug={data.slug} locale={solenoidPresentationLocale} mode="3d" active={showFlatProductResources || activeTab === "model3d"} variant={solenoidVariant} onVariant={setSolenoidVariant} />
                 ) : cadAssets || showFlatProductResources ? (
@@ -5165,6 +5228,12 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                       >
                         {hardTubeSeries
                           ? hardTubeSeriesLocale === "zh" ? "如需二维尺寸图，可在选型时勾选二维尺寸图并加入清单。"
+                            : hardTubeSeriesLocale === "hi" ? "2D ड्रॉइंग का अनुरोध करने के लिए फिटिंग चयन विंडो में माप सहित 2D ड्रॉइंग चुनें और कॉन्फ़िगरेशन सूची में जोड़ें।"
+                            : hardTubeSeriesLocale === "it" ? "Per richiedere un disegno 2D, selezionate il disegno quotato 2D nel selettore e aggiungete la configurazione alla lista."
+                            : hardTubeSeriesLocale === "de" ? "Wählen Sie im Auswahlfenster die bemaßte 2D-Zeichnung und fügen Sie die Konfiguration Ihrer Liste hinzu, um die Zeichnung anzufragen."
+                            : hardTubeSeriesLocale === "ru" ? "Чтобы запросить 2D-чертёж, выберите габаритный чертёж в окне подбора фитинга и добавьте конфигурацию в список."
+                            : hardTubeSeriesLocale === "ko" ? "2D 도면이 필요하면 피팅 선택 창에서 2D 치수 도면을 선택하고 구성을 목록에 추가하세요."
+                            : hardTubeSeriesLocale === "fr" ? "Pour demander un plan coté 2D, sélectionnez cette option dans le sélecteur de raccords et ajoutez la configuration à votre liste."
                             : "To request a 2D drawing, select 2D dimension drawing in the fitting selector and add the configuration to your list."
                           : copy.requestDrawing}
                       </p>
@@ -5225,7 +5294,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                   : isPistonPumpCustomerCategoryPage || isInstrumentCustomerCategoryPage ? null : customerCategoryContent?.selection)
                 : null}
               {activeCustomerCategory === "delivery"
-                ? (probeGuide ? <ProbeDeliveryContent guide={probeGuide} locale={probePresentationLocale} /> : customerCategoryContent?.delivery ?? (showSharedFittingDelivery ? <FittingDeliveryZh locale={configuratorLocale} productModel={String(data.model || data.foreachModel || "")} germanDraft={!!germanContent} contentLocale={localizedDetail?.locale} /> : null))
+                ? (probeGuide ? <ProbeDeliveryContent guide={probeGuide} locale={probePresentationLocale} /> : customerCategoryContent?.delivery ?? (showSharedFittingDelivery ? <FittingDeliveryZh locale={configuratorLocale} productModel={String(data.model || data.foreachModel || "")} germanDraft={isGermanProduct} contentLocale={draftPresentationLocale} /> : null))
                 : null}
             </div>
           ) : null}
@@ -5330,8 +5399,8 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
         {configuratorLocale !== "zh" ? <ProductDetailVideos
           key={`${configuratorLocale}:${sourceData.slug}`}
           locale={configuratorLocale}
-          germanDraft={!!germanContent}
-          contentLocale={localizedDetail?.locale}
+          germanDraft={isGermanProduct}
+          contentLocale={draftPresentationLocale}
           pathname={pathname}
           identity={{ slug: sourceData.slug, model: sourceData.model, foreachModel: sourceData.foreachModel,
             productId: diaphragmReference?.slug || sourceData.productId, category: String(sourceData.category),
@@ -5404,17 +5473,17 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
           <PlungerPumpBottomCta data={data} localePrefix={germanContent || draftDetail ? "" : localePrefix} copy={draftDetail?.bottomCta ? {
             title: draftDetail.bottomCta.title, desc: draftDetail.bottomCta.description,
             button: draftDetail.bottomCta.buttonText, href: draftDetailLink(draftDetail.bottomCta.href).href,
-          } : germanContent && {
-            title: germanContent.bottomCta?.title ?? "Fittings für Serienbedarf und kundenspezifische Anwendungen",
-            desc: germanContent.bottomCta?.description ?? "FOREACH unterstützt Sie bei der Auswahl, Serienlieferung und Anpassung von Fittings anhand von Anschlussart, Leitungsgröße, Werkstoff, Dichtelement, Einbausituation und Einsatzbedingungen.",
-            button: germanContent.bottomCta?.buttonText ?? "Kontakt aufnehmen",
-            href: germanContent.bottomCta?.href ?? "/de/contact/",
-          }} />
+          } : isGermanProduct ? {
+            title: germanContent?.bottomCta?.title ?? "Fittings für Serienbedarf und kundenspezifische Anwendungen",
+            desc: germanContent?.bottomCta?.description ?? "FOREACH unterstützt Sie bei der Auswahl, Serienlieferung und Anpassung von Fittings anhand von Anschlussart, Leitungsgröße, Werkstoff, Dichtelement, Einbausituation und Einsatzbedingungen.",
+            button: germanContent?.bottomCta?.buttonText ?? "Kontakt aufnehmen",
+            href: germanContent?.bottomCta?.href ?? "/de/contact/",
+          } : undefined} />
         ) : null}
 
       </div>
     </main>
     </SitePageShell>
-</div>, (String(sourceData.category) === "fittings" || sourceData.categoryId === "fittings") ? fittingUiLocale : "zh", isGermanProduct ? germanProductDetailText : draftDetail ? draftDetailText : undefined)
+</div>, (String(sourceData.category) === "fittings" || sourceData.categoryId === "fittings") ? fittingUiLocale : "zh", isGermanProduct ? germanProductDetailText : draftPresentationLocale ? draftDetailText : undefined)
   );
 }

@@ -23,24 +23,24 @@ export type RemainingFittingPresentation = {
 };
 
 const summaryLabels: Record<string, readonly string[]> = {
-  series: ["产品系列", "Product Series", "Serie", "Série", "제품 시리즈", "Серия"],
-  thread: ["端口螺纹", "Port Thread Options", "Roscas de conexión", "Filetages de raccordement", "포트 나사 규격", "Резьба портов"],
-  femaleThread: ["液路内螺纹", "Female Port Thread Options", "Roscas internas de los puertos", "Filetages femelles des ports", "포트 암나사 규격", "Внутренняя резьба портов"],
-  mountingThread: ["安装螺纹", "Mounting Thread", "Rosca de montaje", "Filetage de montage", "장착 나사 규격", "Монтажная резьба"],
-  panel: ["最大面板厚度", "Maximum Panel Thickness", "Espesor máximo del panel", "Épaisseur maximale du panneau", "최대 패널 두께", "Максимальная толщина панели"],
-  seal: ["密封方式", "Sealing Method", "Tipo de sellado", "Mode d’étanchéité", "밀봉 방식", "Способ уплотнения"],
-  tube: ["适配软管内径", "Tubing ID Options", "Diámetros interiores de tubo compatibles", "Diamètres intérieurs de tuyau compatibles", "적용 튜브 내경", "Внутренний диаметр трубки"],
-  bore: ["内部通径", "Flow Bore", "Diámetro de paso", "Diamètre de passage", "유로 내경", "Диаметр проходного отверстия"],
-  material: ["本体材质", "Body Material Options", "Materiales del cuerpo", "Matériaux du corps", "본체 재질", "Материалы корпуса"],
-  color: ["颜色选项", "Color Options", "Colores", "Couleurs", "색상 옵션", "Цвета"],
-  medium: ["过滤介质", "Filter Media", "Medio filtrante", "Média filtrant", "필터 여재", "Фильтрующий материал"],
-  rating: ["过滤精度", "Filtration Rating", "Grado de filtración", "Seuil de filtration", "여과 정밀도", "Тонкость фильтрации"],
-  diaphragm: ["膜片材质", "Diaphragm Material", "Material de la membrana", "Matériau de la membrane", "다이어프램 재질", "Материал мембраны"],
+  series: ["产品系列", "Product Series", "Serie", "Série", "제품 시리즈", "Серия", "Baureihe", "Serie", "उत्पाद सीरीज़"],
+  thread: ["端口螺纹", "Port Thread Options", "Roscas de conexión", "Filetages de raccordement", "포트 나사 규격", "Резьба портов", "Anschlussgewinde", "Filettature di attacco", "पोर्ट थ्रेड के विकल्प"],
+  femaleThread: ["液路内螺纹", "Female Port Thread Options", "Roscas internas de los puertos", "Filetages femelles des ports", "포트 암나사 규격", "Внутренняя резьба портов", "Innengewinde der Anschlüsse", "Filettature femmina degli attacchi", "पोर्ट के अंदरूनी थ्रेड के विकल्प"],
+  mountingThread: ["安装螺纹", "Mounting Thread", "Rosca de montaje", "Filetage de montage", "장착 나사 규격", "Монтажная резьба", "Montagegewinde", "Filettatura di montaggio", "माउंटिंग थ्रेड"],
+  panel: ["最大面板厚度", "Maximum Panel Thickness", "Espesor máximo del panel", "Épaisseur maximale du panneau", "최대 패널 두께", "Максимальная толщина панели", "Maximale Plattendicke", "Spessore massimo del pannello", "पैनल की अधिकतम मोटाई"],
+  seal: ["密封方式", "Sealing Method", "Tipo de sellado", "Mode d’étanchéité", "밀봉 방식", "Способ уплотнения", "Dichtungsart", "Tipo di tenuta", "सीलिंग का तरीका"],
+  tube: ["适配软管内径", "Tubing ID Options", "Diámetros interiores de tubo compatibles", "Diamètres intérieurs de tuyau compatibles", "적용 튜브 내경", "Внутренний диаметр трубки", "Passende Schlauchinnendurchmesser", "Diametri interni dei tubi compatibili", "उपयुक्त ट्यूब के आंतरिक व्यास"],
+  bore: ["内部通径", "Flow Bore", "Diámetro de paso", "Diamètre de passage", "유로 내경", "Диаметр проходного отверстия", "Durchgangsdurchmesser", "Diametro di passaggio", "द्रव मार्ग का व्यास"],
+  material: ["本体材质", "Body Material Options", "Materiales del cuerpo", "Matériaux du corps", "본체 재질", "Материалы корпуса", "Gehäusewerkstoffe", "Materiali del corpo", "बॉडी की सामग्री के विकल्प"],
+  color: ["颜色选项", "Color Options", "Colores", "Couleurs", "색상 옵션", "Цвета", "Farben", "Colori", "रंगों के विकल्प"],
+  medium: ["过滤介质", "Filter Media", "Medio filtrante", "Média filtrant", "필터 여재", "Фильтрующий материал", "Filtermedium", "Mezzo filtrante", "फ़िल्टर माध्यम"],
+  rating: ["过滤精度", "Filtration Rating", "Grado de filtración", "Seuil de filtration", "여과 정밀도", "Тонкость фильтрации", "Filterfeinheit", "Grado di filtrazione", "फ़िल्ट्रेशन रेटिंग"],
+  diaphragm: ["膜片材质", "Diaphragm Material", "Material de la membrana", "Matériau de la membrane", "다이어프램 재질", "Материал мембраны", "Membranwerkstoff", "Materiale della membrana", "डायाफ्राम की सामग्री"],
 };
-const summaryLocale = ["zh-CN", "en", "es", "fr", "ko", "ru"];
+const summaryLocale = ["zh-CN", "en", "es", "fr", "ko", "ru", "de", "it", "hi"];
 const sealValues: Record<string, readonly string[]> = {
-  "螺纹密封": ["螺纹密封", "Thread seal", "Sellado en la rosca", "Étanchéité sur le filetage", "나사부 밀봉", "Уплотнение по резьбе"],
-  "底面密封": ["底面密封", "Flat-bottom seal", "Sellado en el fondo plano", "Étanchéité sur fond plat", "평저면 밀봉", "Уплотнение по плоскому дну"],
+  "螺纹密封": ["螺纹密封", "Thread seal", "Sellado en la rosca", "Étanchéité sur le filetage", "나사부 밀봉", "Уплотнение по резьбе", "Gewindeabdichtung", "Tenuta sul filetto", "थ्रेड पर सील"],
+  "底面密封": ["底面密封", "Flat-bottom seal", "Sellado en el fondo plano", "Étanchéité sur fond plat", "평저면 밀봉", "Уплотнение по плоскому дну", "Dichtung am flachen Grund", "Tenuta sul fondo piano", "सपाट तल पर सील"],
 };
 
 function getSpecifications(config: StandaloneFittingSelection, family: Family, group: string, locale: string): Specification[] {

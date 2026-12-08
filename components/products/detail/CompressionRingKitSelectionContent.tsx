@@ -3,6 +3,13 @@ import ringKits from "@/data/products/configurator/tubing-assembly-ring-kits.jso
 import { formatTubeDiameters } from "@/data/products/configurator/hard-tube-accessories";
 import { getHardTubeRingSeriesHref } from "@/data/products/configurator/hard-tube-ring-series";
 import { getFittingSubgroupHref } from "@/data/products/selection/fitting-selection-paths";
+import { spanishCompressionRingKitGuide } from "@/data/products/detail/compression-ring-kit-selection.es";
+import { frenchCompressionRingKitGuide } from "@/data/products/detail/compression-ring-kit-selection.fr";
+import { koreanCompressionRingKitGuide } from "@/data/products/detail/compression-ring-kit-selection.ko";
+import { russianCompressionRingKitGuide } from "@/data/products/detail/compression-ring-kit-selection.ru";
+import { germanCompressionRingKitGuide } from "@/data/products/detail/compression-ring-kit-selection.de";
+import { italianCompressionRingKitGuide } from "@/data/products/detail/compression-ring-kit-selection.it";
+import { hindiCompressionRingKitGuide } from "@/data/products/detail/compression-ring-kit-selection.hi";
 import { AssemblyGuideFigure } from "@/components/products/tubing-assemblies/TubingAssemblyDetailContent";
 import { HardTubeDetailSection as Section, HardTubeDetailTable as Table, HardTubeModelCode } from "./HardTubeSeriesZhContent";
 import styles from "./QuickConnectDetailContent.module.css";
@@ -154,10 +161,12 @@ const guide = {
   },
 };
 
-export default function CompressionRingKitSelectionContent({ locale }: { locale: "zh" | "en" }) {
-  const text = guide[locale];
-  const prefix = locale === "en" ? "/en" : "";
-  const figureLocale = locale === "en" ? "en" : "zh-CN";
+const compressionRingKitGuides = { ...guide, es: spanishCompressionRingKitGuide, fr: frenchCompressionRingKitGuide, ko: koreanCompressionRingKitGuide, ru: russianCompressionRingKitGuide, de: germanCompressionRingKitGuide, it: italianCompressionRingKitGuide, hi: hindiCompressionRingKitGuide };
+
+export default function CompressionRingKitSelectionContent({ locale }: { locale: keyof typeof compressionRingKitGuides }) {
+  const text = compressionRingKitGuides[locale];
+  const prefix = locale === "zh" ? "" : `/${locale}`;
+  const figureLocale = locale === "zh" ? "zh-CN" : locale;
   const kitRows = ringKits.map(kit => [
     kit.model,
     formatTubeDiameters(kit.tubeOuterDiameters),

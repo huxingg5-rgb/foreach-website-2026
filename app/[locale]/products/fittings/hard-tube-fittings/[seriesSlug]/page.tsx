@@ -414,7 +414,7 @@ export default async function LocalizedHardTubeDetailPage({
       localizedDetail={italianDetail ? { locale: "it", copy: italianDetail } : hindiDetail ? { locale: "hi", copy: hindiDetail } : undefined}
       customerCategoryMode="hard-tube-zh"
       customerCategoryContent={{selection:selectionContent ?? <FittingLocalizedSelectionContent data={{...detail,productTypeId:"hard-tube-fittings"}} locale={locale} germanDraft={!!germanDetail} contentLocale={contentLocale}/>}}
-      afterContent={<HardTubeFittingRelatedArticles model={detail.model} locale={locale} germanDraft={!!germanDetail} contentLocale={contentLocale} />}
+      afterContent={<HardTubeFittingRelatedArticles model={detail.model} locale={locale} fittingSelection={fittingSelection} germanDraft={!!germanDetail} contentLocale={contentLocale} />}
       data={
         toClientData(
           detail

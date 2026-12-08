@@ -29,9 +29,11 @@ export type QuickConnectCategoryPart = {
   cadViewerId: string | null;
 };
 
+export type QuickConnectCategoryLocale = "zh-CN" | "en" | "es" | "fr" | "ko" | "ru" | "de" | "it" | "hi";
+
 export type QuickConnectCategoryPairing = {
   category: QuickConnectCategory;
-  locale: "zh-CN" | "en";
+  locale: QuickConnectCategoryLocale;
   series: string[];
   options: QuickConnectCategoryPart[];
   defaultChoice: QuickConnectCategoryChoice;

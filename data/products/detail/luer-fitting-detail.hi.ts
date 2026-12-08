@@ -13,7 +13,7 @@ const series: Readonly<Record<string, { name: string; collar?: string; use?: str
   LPT: { name: "आंतरिक थ्रेड वाला लुअर लॉकिंग कॉलर", use: "यह LSL या LRL इंसर्ट का साथ लगने वाला भाग है।" },
   LCR: { name: "लुअर की रंगीन पहचान रिंग", use: "यह पैनल-माउंट फ़ीमेल लुअर पर द्रव लाइन की पहचान देती है।" },
   LNS: { name: "लुअर नर्ल्ड नट", use: "यह PMLS फ़ीमेल सिरे को पैनल पर कसता है।" },
-  LPBL: { name: "मेल लुअर प्लग", use: "यह उपयुक्त फ़ीमेल लुअर पोर्ट बंद करता है।" },
+  LPBL: { name: "मेल लुअर लॉक प्लग", use: "यह उपयुक्त फ़ीमेल लुअर पोर्ट बंद करता है।" },
 };
 
 const colors: Readonly<Record<string, string>> = {
@@ -37,7 +37,12 @@ const faqs = [
   { question: "लॉकिंग कॉलर और एक-टुकड़ा फिटिंग में क्या अंतर है?", answer: "लॉकिंग कॉलर को घुमाकर कनेक्शन कसते हैं। एक-टुकड़ा फिटिंग कम जगह लेती है। उपलब्ध जगह और लगाने की विधि देखकर तय करें।" },
   { question: "ट्यूब का आकार कैसे चुनें?", answer: "ट्यूब का आंतरिक व्यास देखें। लगाने के बाद सामग्री, कठोरता और वास्तविक फिट की भी जाँच करें।" },
   { question: "कौन-सी सामग्री चुनें?", answer: "द्रव की संगतता, तापमान, आवश्यक मजबूती और सफ़ाई के अनुसार PP, PA, PVDF या सूची में दी गई अन्य सामग्री चुनें।" },
-  { question: "कौन-से रंग उपलब्ध हैं?", answer: "मानक रंग उपलब्ध मॉडल के अनुसार हैं। कोई दूसरा रंग चाहिए तो पूछताछ सूची में लिखें।" },
+  { question: "क्या किसी दूसरे रंग का अनुरोध किया जा सकता है?", answer: "मानक रंग उपलब्ध मॉडल के अनुसार हैं। कोई दूसरा रंग चाहिए तो पूछताछ सूची में लिखें।" },
+];
+
+const plugFaqs = [
+  { question: "मेल लुअर लॉक प्लग किस पोर्ट को बंद करता है?", answer: "यह मेल खाने वाले फ़ीमेल लुअर पोर्ट को बंद करता है। इस्तेमाल से पहले दोनों हिस्सों के माप और जोड़ने के बाद उनकी फिट की जाँच करें।" },
+  { question: "कैटलॉग में कौन-सी सामग्री और पैक मात्रा दी गई हैं?", answer: "कैटलॉग में सफ़ेद PA और प्राकृतिक रंग के PP के विकल्प हैं। दोनों विकल्प 100 पीस के पैक में आते हैं।" },
 ];
 
 export function getHindiLuerFittingContent(slug: string): GermanProductDetailContent | undefined {
@@ -52,7 +57,7 @@ export function getHindiLuerFittingContent(slug: string): GermanProductDetailCon
     title: copy.name,
     description: model + " " + material + " से बना " + copy.name + " है" + threadCopy + size + "। " + use + assembly,
     imageAlt: [model, copy.name, thread, tubingId, material, color].filter(Boolean).join(", "),
-    faqs,
+    faqs: slug.startsWith("lpbl-") ? plugFaqs : faqs,
     bottomCta: {
       title: "बड़ी मात्रा के ऑर्डर और कस्टम उपयोग के लिए फिटिंग",
       description: "पोर्ट, ट्यूब, सामग्री, सील, माउंटिंग और काम की स्थितियों के अनुसार FOREACH फिटिंग चुनने, बड़ी मात्रा में आपूर्ति करने और कस्टम विकल्प तय करने में मदद कर सकता है।",

@@ -18,6 +18,7 @@ import {
   matchingHardTubeSeriesAccessories,
   pickHardTubeSeriesAccessory,
   type HardTubeSeriesChoice,
+  type HardTubeSeriesLocale,
 } from "@/data/products/configurator/hard-tube-series-configuration";
 import {
   getStandaloneDimensionValues,
@@ -41,7 +42,7 @@ import styles from "./HardTubeSeriesSelector.module.css";
 type Props = {
   series: string;
   config: StandaloneFittingSelection;
-  locale?: "zh" | "en";
+  locale?: HardTubeSeriesLocale;
   initialChoice: HardTubeSeriesChoice;
   drawingTypes: CadDrawingType[];
   isAdded: (choice: HardTubeSeriesChoice, drawings: CadDrawingType[]) => boolean;
@@ -121,6 +122,118 @@ const selectorCopy = {
     viewModel: "View 3D model", closeModel: "Back to rendered views",
     ringReference: "Exterior reference from the same PEEK series. See the selected model’s drawing for internal dimensions.", ferrulePreview: "Fitting shown. See the parts list for the matching ferrule.",
   },
+  es: {
+    title: (series: string, isKit: boolean) => (isKit ? "Selección del kit de anillo de compresión " : series === "HSF6" ? "Selección del racor de anillo de compresión " : "Selección de racores de la serie ") + series,
+    intro: (isKit: boolean) => isKit ? "Seleccione el kit según el racor compatible y el diámetro exterior del tubo." : "Seleccione las especificaciones del racor y los accesorios compatibles.",
+    close: "Cerrar selección de racores", adjust: "Ajuste las cantidades en su lista.", unavailable: "No hay modelos disponibles para esta serie.",
+    add: "Añadir a la lista", added: "Añadido a la lista", confirm: "Confirmar configuración", mode: "Modo de selección",
+    pair: (label: string) => "Racor con " + label.toLowerCase(), only: "Solo el racor",
+    kitPair: "Kit con racor", kitOnly: "Solo el kit", fittingOptions: "Rosca y material del racor compatible",
+    choose: (isKit: boolean) => isKit ? "Seleccionar las especificaciones del kit" : "Seleccionar las especificaciones del racor",
+    accessory: (label: string) => label + " compatible", accessoryMaterial: (label: string) => "Material del accesorio: " + label.toLowerCase(),
+    noAccessory: (label: string) => "No hay un accesorio compatible con este diámetro exterior de tubo: " + label.toLowerCase() + ".",
+    lookup: "¿Conoce el modelo o el código de producto?", example: "p. ej. ", matches: "Modelos coincidentes", noMatch: "Ningún modelo de esta serie coincide con su búsqueda.",
+    result: "Configuración seleccionada", selectedOd: "Diámetro exterior del tubo seleccionado", parts: "Piezas seleccionadas", part: "Pieza", model: "Modelo", code: "Código de producto",
+    fitting: "Racor", kit: "Kit de anillo de compresión",
+    viewModel: "Ver modelo 3D", closeModel: "Volver a las vistas del producto",
+    ringReference: "Referencia del exterior en PEEK de la misma serie. Consulte el plano del modelo seleccionado para conocer las dimensiones internas.", ferrulePreview: "La imagen muestra el racor. Consulte la lista de piezas para identificar la virola compatible.",
+  },
+  fr: {
+    title: (series: string, isKit: boolean) => (isKit ? "Sélection du kit de bague de compression " : series === "HSF6" ? "Sélection du raccord à bague de compression " : "Sélection des raccords de la série ") + series,
+    intro: (isKit: boolean) => isKit ? "Sélectionnez le kit selon le raccord compatible et le diamètre extérieur du tube." : "Sélectionnez les caractéristiques du raccord et les accessoires compatibles.",
+    close: "Fermer le sélecteur de raccords", adjust: "Modifiez les quantités dans votre liste.", unavailable: "Aucun modèle de raccord n’est disponible dans cette série.",
+    add: "Ajouter à la liste", added: "Ajouté à la liste", confirm: "Confirmer la configuration", mode: "Mode de sélection",
+    pair: (label: string) => "Raccord avec " + label.toLowerCase(), only: "Raccord seul",
+    kitPair: "Kit avec raccord", kitOnly: "Kit seul", fittingOptions: "Filetage et matériau du raccord compatible",
+    choose: (isKit: boolean) => isKit ? "Choisir les caractéristiques du kit" : "Choisir les caractéristiques du raccord",
+    accessory: (label: string) => label + " compatible", accessoryMaterial: (label: string) => "Matériau de l’accessoire : " + label.toLowerCase(),
+    noAccessory: (label: string) => "Aucun accessoire compatible avec ce diamètre extérieur de tube : " + label.toLowerCase() + ".",
+    lookup: "Vous connaissez le modèle ou le code produit ?", example: "p. ex. ", matches: "Modèles correspondants", noMatch: "Aucun modèle de cette série ne correspond à votre recherche.",
+    result: "Configuration sélectionnée", selectedOd: "Diamètre extérieur du tube sélectionné", parts: "Pièces sélectionnées", part: "Pièce", model: "Modèle", code: "Code produit",
+    fitting: "Raccord", kit: "Kit de bague de compression",
+    viewModel: "Voir le modèle 3D", closeModel: "Revenir aux vues du produit",
+    ringReference: "Vue extérieure de référence pour la même série en PEEK. Consultez le plan du modèle sélectionné pour les dimensions intérieures.", ferrulePreview: "Le raccord est illustré. Consultez la liste des pièces pour identifier la férule compatible.",
+  },
+  ko: {
+    title: (series: string, isKit: boolean) => series + (isKit ? " 압축 링 키트 선택" : series === "HSF6" ? " 압축 링 피팅 선택" : " 시리즈 피팅 선택"),
+    intro: (isKit: boolean) => isKit ? "호환 피팅과 튜브 외경에 맞는 키트를 선택하세요." : "피팅 규격과 함께 사용할 호환 부품을 선택하세요.",
+    close: "피팅 선택 창 닫기", adjust: "목록에서 수량을 조정할 수 있습니다.", unavailable: "이 시리즈에는 선택할 수 있는 피팅 모델이 없습니다.",
+    add: "목록에 추가", added: "목록에 추가됨", confirm: "구성 확정", mode: "선택 방식",
+    pair: (label: string) => "피팅과 " + label, only: "피팅만 선택",
+    kitPair: "키트와 피팅", kitOnly: "키트만 선택", fittingOptions: "호환 피팅의 나사 규격과 재질",
+    choose: (isKit: boolean) => isKit ? "키트 규격 선택" : "피팅 규격 선택",
+    accessory: (label: string) => "호환 " + label + " 선택", accessoryMaterial: (label: string) => label + " 재질",
+    noAccessory: (label: string) => "이 튜브 외경에 맞는 부품이 없습니다 (" + label + ").",
+    lookup: "피팅 모델명이나 제품 코드를 알고 계신가요?", example: "예: ", matches: "일치하는 모델", noMatch: "이 시리즈에서 검색 조건에 맞는 모델을 찾지 못했습니다.",
+    result: "선택한 구성", selectedOd: "선택한 튜브 외경", parts: "선택한 부품", part: "부품", model: "모델", code: "제품 코드",
+    fitting: "피팅", kit: "압축 링 키트",
+    viewModel: "3D 모델 보기", closeModel: "제품 이미지로 돌아가기",
+    ringReference: "동일 시리즈의 PEEK 제품 외관을 참고용으로 표시합니다. 내부 치수는 선택한 모델의 도면에서 확인하세요.", ferrulePreview: "이미지는 피팅을 보여 줍니다. 호환 페룰은 부품 목록에서 확인하세요.",
+  },
+  ru: {
+    title: (series: string, isKit: boolean) => (isKit ? "Подбор комплекта обжимного кольца " : series === "HSF6" ? "Подбор фитинга с обжимным кольцом " : "Подбор фитинга серии ") + series,
+    intro: (isKit: boolean) => isKit ? "Подберите комплект по ответному фитингу и наружному диаметру трубки." : "Выберите параметры фитинга и подходящие комплектующие.",
+    close: "Закрыть окно подбора фитинга", adjust: "Количество можно изменить в списке.", unavailable: "В этой серии нет доступных моделей фитингов.",
+    add: "Добавить в список", added: "Добавлено в список", confirm: "Подтвердить конфигурацию", mode: "Режим подбора",
+    pair: (label: string) => "Фитинг + " + label.toLowerCase(), only: "Только фитинг",
+    kitPair: "Комплект с фитингом", kitOnly: "Только комплект", fittingOptions: "Резьба и материал ответного фитинга",
+    choose: (isKit: boolean) => isKit ? "Выберите параметры комплекта" : "Выберите параметры фитинга",
+    accessory: (label: string) => "Подходящие комплектующие · " + label.toLowerCase(), accessoryMaterial: (label: string) => "Материал · " + label.toLowerCase(),
+    noAccessory: (label: string) => "Для выбранного наружного диаметра трубки нет подходящей детали (" + label.toLowerCase() + ").",
+    lookup: "Знаете модель или код изделия?", example: "например, ", matches: "Подходящие модели", noMatch: "В этой серии нет моделей, соответствующих запросу.",
+    result: "Выбранная конфигурация", selectedOd: "Выбранный наружный диаметр трубки", parts: "Выбранные детали", part: "Деталь", model: "Модель", code: "Код изделия",
+    fitting: "Фитинг", kit: "Комплект обжимного кольца",
+    viewModel: "Посмотреть 3D-модель", closeModel: "Вернуться к изображениям изделия",
+    ringReference: "Для справки показан внешний вид модели из PEEK той же серии. Внутренние размеры см. на чертеже выбранной модели.", ferrulePreview: "На изображении показан фитинг. Подходящую феррулу см. в списке деталей.",
+  },
+  de: {
+    title: (series: string, isKit: boolean) => isKit ? `Klemmringsatz ${series} auswählen` : series === "HSF6" ? `Klemmringverschraubung ${series} auswählen` : `Verschraubung der Baureihe ${series} auswählen`,
+    intro: (isKit: boolean) => isKit ? "Wählen Sie den Satz nach der passenden Verschraubung und dem Rohraußendurchmesser." : "Wählen Sie die Spezifikationen der Verschraubung und passendes Zubehör.",
+    close: "Auswahlfenster schließen", adjust: "Die Mengen lassen sich in der Liste ändern.", unavailable: "Für diese Baureihe sind keine Modelle verfügbar.",
+    add: "Zur Liste hinzufügen", added: "Zur Liste hinzugefügt", confirm: "Konfiguration bestätigen", mode: "Auswahlmodus",
+    pair: (label: string) => "Verschraubung mit " + label, only: "Nur Verschraubung",
+    kitPair: "Satz mit Verschraubung", kitOnly: "Nur Satz", fittingOptions: "Gewinde und Werkstoff der passenden Verschraubung",
+    choose: (isKit: boolean) => isKit ? "Spezifikationen des Satzes wählen" : "Spezifikationen der Verschraubung wählen",
+    accessory: (label: string) => "Passendes Zubehör wählen · " + label, accessoryMaterial: (label: string) => "Werkstoff · " + label,
+    noAccessory: (label: string) => "Für diesen Rohraußendurchmesser ist kein passendes Zubehör verfügbar (" + label + ").",
+    lookup: "Kennen Sie das Modell oder die Artikelnummer?", example: "z. B. ", matches: "Passende Modelle", noMatch: "Kein Modell dieser Baureihe entspricht Ihrer Suche.",
+    result: "Gewählte Konfiguration", selectedOd: "Gewählter Rohraußendurchmesser", parts: "Gewählte Teile", part: "Teil", model: "Modell", code: "Artikelnummer",
+    fitting: "Verschraubung", kit: "Klemmringsatz",
+    viewModel: "3D-Modell ansehen", closeModel: "Zurück zu den Produktansichten",
+    ringReference: "Die Außenansicht zeigt eine Ausführung aus PEEK derselben Baureihe. Die Innenmaße entnehmen Sie der Zeichnung des gewählten Modells.", ferrulePreview: "Abgebildet ist die Verschraubung. Den passenden Klemmkonus finden Sie in der Teileliste.",
+  },
+  it: {
+    title: (series: string, isKit: boolean) => (isKit ? "Selezione del kit dell’anello di compressione " : series === "HSF6" ? "Selezione del raccordo ad anello di compressione " : "Selezione del raccordo della serie ") + series,
+    intro: (isKit: boolean) => isKit ? "Scegliete il kit in base al raccordo abbinato e al diametro esterno del tubo." : "Scegliete le specifiche del raccordo e gli eventuali accessori compatibili.",
+    close: "Chiudi la selezione del raccordo", adjust: "Potete modificare le quantità nella lista.", unavailable: "Per questa serie non sono disponibili modelli di raccordo.",
+    add: "Aggiungi alla lista", added: "Aggiunto alla lista", confirm: "Conferma la configurazione", mode: "Modalità di selezione",
+    pair: (label: string) => "Raccordo con " + label.toLowerCase(), only: "Solo raccordo",
+    kitPair: "Kit con raccordo", kitOnly: "Solo kit", fittingOptions: "Filettatura e materiale del raccordo abbinato",
+    choose: (isKit: boolean) => isKit ? "Scegliete le specifiche del kit" : "Scegliete le specifiche del raccordo",
+    accessory: (label: string) => "Accessorio compatibile · " + label.toLowerCase(), accessoryMaterial: (label: string) => "Materiale · " + label.toLowerCase(),
+    noAccessory: (label: string) => "Per questo diametro esterno del tubo non è disponibile un accessorio compatibile (" + label.toLowerCase() + ").",
+    lookup: "Conoscete il modello o il codice articolo?", example: "ad es. ", matches: "Modelli corrispondenti", noMatch: "Nessun modello della serie corrisponde alla ricerca.",
+    result: "Configurazione selezionata", selectedOd: "Diametro esterno del tubo selezionato", parts: "Componenti selezionati", part: "Componente", model: "Modello", code: "Codice articolo",
+    fitting: "Raccordo", kit: "Kit dell’anello di compressione",
+    viewModel: "Visualizza il modello 3D", closeModel: "Torna alle viste del prodotto",
+    ringReference: "Vista esterna di riferimento di una versione in PEEK della stessa serie. Per le dimensioni interne consultate il disegno del modello selezionato.", ferrulePreview: "La vista mostra il raccordo. Consultate l’elenco dei componenti per l’ogiva compatibile.",
+  },
+  hi: {
+    title: (series: string, isKit: boolean) => series + (isKit ? " कम्प्रेशन रिंग किट का चयन" : series === "HSF6" ? " कम्प्रेशन रिंग फिटिंग का चयन" : " सीरीज़ की फिटिंग का चयन"),
+    intro: (isKit: boolean) => isKit ? "संगत फिटिंग और ट्यूब के बाहरी व्यास के अनुसार किट चुनें।" : "फिटिंग के विनिर्देश और संगत एक्सेसरी चुनें।",
+    close: "फिटिंग चयन बंद करें", adjust: "सूची में मात्रा बदल सकते हैं।", unavailable: "इस सीरीज़ में फिटिंग का कोई मॉडल उपलब्ध नहीं है।",
+    add: "सूची में जोड़ें", added: "सूची में जोड़ा गया", confirm: "कॉन्फ़िगरेशन की पुष्टि करें", mode: "चयन का तरीका",
+    pair: (label: string) => label + " के साथ फिटिंग", only: "केवल फिटिंग",
+    kitPair: "फिटिंग के साथ किट", kitOnly: "केवल किट", fittingOptions: "संगत फिटिंग का थ्रेड और सामग्री",
+    choose: (isKit: boolean) => isKit ? "किट के विनिर्देश चुनें" : "फिटिंग के विनिर्देश चुनें",
+    accessory: (label: string) => "संगत " + label + " चुनें", accessoryMaterial: (label: string) => label + " की सामग्री",
+    noAccessory: (label: string) => "ट्यूब के इस बाहरी व्यास के लिए संगत " + label + " उपलब्ध नहीं है।",
+    lookup: "फिटिंग का मॉडल या उत्पाद कोड पता है?", example: "जैसे ", matches: "मिलते-जुलते मॉडल", noMatch: "इस सीरीज़ में आपकी खोज से मेल खाने वाला कोई मॉडल नहीं मिला।",
+    result: "चुना हुआ कॉन्फ़िगरेशन", selectedOd: "ट्यूब का चुना हुआ बाहरी व्यास", parts: "चुने गए पुर्जे", part: "पुर्जा", model: "मॉडल", code: "उत्पाद कोड",
+    fitting: "फिटिंग", kit: "कम्प्रेशन रिंग किट",
+    viewModel: "3D मॉडल देखें", closeModel: "उत्पाद के चित्रों पर लौटें",
+    ringReference: "बाहरी रूप के संदर्भ के लिए इसी सीरीज़ का PEEK मॉडल दिखाया गया है। अंदरूनी माप के लिए चुने हुए मॉडल की ड्रॉइंग देखें।", ferrulePreview: "चित्र में फिटिंग दिखाई गई है। संगत फेरूल पुर्जों की सूची में देखें।",
+  },
 };
 
 type WasherView = readonly [endX: number, axisY: number, outerSpan: number];
@@ -165,7 +278,7 @@ function FittingPreview({ option, washer, fittingOnly, ringKitModel, locale }: {
   washer?: HardTubeAccessory;
   fittingOnly: boolean;
   ringKitModel?: string;
-  locale: "zh" | "en";
+  locale: HardTubeSeriesLocale;
 }) {
   const bodyWidth = fittingOnly ? getFerrulePreviewBodyWidth(option.imagePath) : undefined;
   const ferruleInset = bodyWidth !== undefined ? 100 - bodyWidth : 0;
@@ -180,8 +293,8 @@ function FittingPreview({ option, washer, fittingOnly, ringKitModel, locale }: {
   const ringImage = "/images/products/fittings/hard-tube-fittings/ring-preview/" + ringModel + ".webp";
   const previewClass = hasRingRender ? styles.renderedFitting : ferruleInset ? styles.fittingOnlyImage : "";
   const alt = isRingKit
-    ? option.model + (locale === "zh" ? " 外观与轴向剖面" : " side view and longitudinal section")
-    : showWasher ? option.model + (locale === "zh" ? " 与所选垫片 " : " and selected washer ") + washer.model
+    ? option.model + (locale === "zh" ? " 外观与轴向剖面" : locale === "hi" ? " का पार्श्व दृश्य और लंबाई का काट" : locale === "it" ? ", vista laterale e sezione longitudinale" : locale === "de" ? ", Seitenansicht und Längsschnitt" : locale === "ru" ? ", вид сбоку и продольный разрез" : locale === "ko" ? " 측면도 및 종단면도" : locale === "fr" ? ", vue latérale et coupe longitudinale" : locale === "es" ? ", vista lateral y sección longitudinal" : " side view and longitudinal section")
+    : showWasher ? option.model + (locale === "zh" ? " 与所选垫片 " : locale === "hi" ? " और चुना हुआ वॉशर " : locale === "it" ? " e rondella selezionata " : locale === "de" ? " und gewählte Scheibe " : locale === "ru" ? " и выбранная шайба " : locale === "ko" ? " 및 선택한 와셔 " : locale === "fr" ? " et rondelle sélectionnée " : locale === "es" ? " y arandela seleccionada " : " and selected washer ") + washer.model
     : ringKitModel ? option.model + " + " + ringKitModel : option.model;
   // eslint-disable-next-line @next/next/no-img-element
   const image = <img
@@ -339,7 +452,58 @@ export default function HardTubeSeriesSelector({
   const inlineCad = isHsf6 ? cad : undefined;
   const sharedTubeOds = compatible?.tubeOuterDiameters ?? [];
   let tubeOdNote = "";
-  if (locale === "en" && sharedTubeOds.length > 1) {
+  if (locale === "es" && sharedTubeOds.length > 1) {
+    const sizes = new Intl.ListFormat("es", { type: "disjunction" }).format(sharedTubeOds.map(size => formatTubeDiameters([size])));
+    const sharesAccessory = accessory && sharedTubeOds.every(size => accessory.tubeOuterDiameters.includes(size));
+    const part = accessoryLabel.toLowerCase();
+    tubeOdNote = sharesAccessory
+      ? `Los tubos con un diámetro exterior de ${sizes} usan el mismo racor y el mismo accesorio (${part}).`
+      : `Los tubos con un diámetro exterior de ${sizes} usan el mismo racor.`;
+    if (accessory && !sharesAccessory) tubeOdNote += ` El código del accesorio (${part}) cambia según el diámetro seleccionado.`;
+  } else if (locale === "fr" && sharedTubeOds.length > 1) {
+    const sizes = new Intl.ListFormat("fr", { type: "disjunction" }).format(sharedTubeOds.map(size => formatTubeDiameters([size])));
+    const sharesAccessory = accessory && sharedTubeOds.every(size => accessory.tubeOuterDiameters.includes(size));
+    const part = accessoryLabel.toLowerCase();
+    tubeOdNote = sharesAccessory
+      ? `Les tubes de diamètre extérieur ${sizes} utilisent le même raccord et le même accessoire (${part}).`
+      : `Les tubes de diamètre extérieur ${sizes} utilisent le même raccord.`;
+    if (accessory && !sharesAccessory) tubeOdNote += ` Le code de l’accessoire (${part}) varie selon le diamètre sélectionné.`;
+  } else if (locale === "ko" && sharedTubeOds.length > 1) {
+    const sizes = new Intl.ListFormat("ko", { type: "disjunction" }).format(sharedTubeOds.map(size => formatTubeDiameters([size])));
+    const sharesAccessory = accessory && sharedTubeOds.every(size => accessory.tubeOuterDiameters.includes(size));
+    tubeOdNote = sharesAccessory
+      ? `외경이 ${sizes}인 튜브에는 동일한 피팅과 호환 부품(${accessoryLabel})을 사용합니다. 두 부품의 모델 번호는 같습니다.`
+      : `외경이 ${sizes}인 튜브에는 동일한 피팅을 사용합니다.`;
+    if (accessory && !sharesAccessory) tubeOdNote += ` 호환 부품(${accessoryLabel})의 모델 번호는 선택한 튜브 외경에 따라 달라집니다.`;
+  } else if (locale === "ru" && sharedTubeOds.length > 1) {
+    const sizes = new Intl.ListFormat("ru", { type: "disjunction" }).format(sharedTubeOds.map(size => formatTubeDiameters([size])));
+    const sharesAccessory = accessory && sharedTubeOds.every(size => accessory.tubeOuterDiameters.includes(size));
+    tubeOdNote = sharesAccessory
+      ? `Для трубок с наружным диаметром ${sizes} используется тот же фитинг и та же дополнительная деталь (${accessoryLabel.toLowerCase()}). Номера обеих деталей совпадают.`
+      : `Для трубок с наружным диаметром ${sizes} используется один и тот же фитинг.`;
+    if (accessory && !sharesAccessory) tubeOdNote += ` Номер дополнительной детали (${accessoryLabel.toLowerCase()}) зависит от выбранного наружного диаметра трубки.`;
+  } else if (locale === "de" && sharedTubeOds.length > 1) {
+    const sizes = new Intl.ListFormat("de", { type: "disjunction" }).format(sharedTubeOds.map(size => formatTubeDiameters([size])));
+    const sharesAccessory = accessory && sharedTubeOds.every(size => accessory.tubeOuterDiameters.includes(size));
+    tubeOdNote = sharesAccessory
+      ? `Für Rohre mit ${sizes} Außendurchmesser eignen sich dieselbe Verschraubung und dasselbe Zubehör (${accessoryLabel}). Beide Teilenummern bleiben gleich.`
+      : `Für Rohre mit ${sizes} Außendurchmesser eignet sich dieselbe Verschraubung.`;
+    if (accessory && !sharesAccessory) tubeOdNote += ` Die Teilenummer des Zubehörs (${accessoryLabel}) richtet sich nach dem gewählten Rohraußendurchmesser.`;
+  } else if (locale === "it" && sharedTubeOds.length > 1) {
+    const sizes = new Intl.ListFormat("it", { type: "disjunction" }).format(sharedTubeOds.map(size => formatTubeDiameters([size])));
+    const sharesAccessory = accessory && sharedTubeOds.every(size => accessory.tubeOuterDiameters.includes(size));
+    tubeOdNote = sharesAccessory
+      ? `Per tubi con diametro esterno di ${sizes} si usano lo stesso raccordo e lo stesso accessorio (${accessoryLabel.toLowerCase()}). I codici di entrambi i componenti restano gli stessi.`
+      : `Per tubi con diametro esterno di ${sizes} si usa lo stesso raccordo.`;
+    if (accessory && !sharesAccessory) tubeOdNote += ` Il codice dell’accessorio (${accessoryLabel.toLowerCase()}) varia in base al diametro esterno del tubo selezionato.`;
+  } else if (locale === "hi" && sharedTubeOds.length > 1) {
+    const sizes = new Intl.ListFormat("hi", { type: "disjunction" }).format(sharedTubeOds.map(size => formatTubeDiameters([size])));
+    const sharesAccessory = accessory && sharedTubeOds.every(size => accessory.tubeOuterDiameters.includes(size));
+    tubeOdNote = sharesAccessory
+      ? `${sizes} बाहरी व्यास वाली ट्यूबों में वही फिटिंग और ${accessoryLabel} इस्तेमाल होते हैं। दोनों के पार्ट नंबर समान रहते हैं।`
+      : `${sizes} बाहरी व्यास वाली ट्यूबों में वही फिटिंग इस्तेमाल होती है।`;
+    if (accessory && !sharesAccessory) tubeOdNote += ` ट्यूब के चुने हुए बाहरी व्यास के साथ ${accessoryLabel} का पार्ट नंबर बदलता है।`;
+  } else if (locale === "en" && sharedTubeOds.length > 1) {
     const sizes = new Intl.ListFormat(locale, { type: "disjunction" }).format(sharedTubeOds.map(size => formatTubeDiameters([size])));
     const part = accessoryLabel.toLowerCase();
     const sharesAccessory = accessory && sharedTubeOds.every(size => accessory.tubeOuterDiameters.includes(size));

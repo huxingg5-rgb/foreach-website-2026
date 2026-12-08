@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Фитинги Люэра · 2D / 3D</title>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Фитинги Луер · 2D / 3D</title>
 <style>
 /* The embedded viewer has its own document; match site button shapes. */
 button{border-radius:0!important}
@@ -69,7 +69,7 @@ body{padding:0!important;background:#fff}.topbar,.side-tools{top:0}.stage{top:48
  .quick-connect-selector .fitting-selected-detail dd{font-size:12px;font-weight:600}
  .quick-connect-dimension-reference{font-size:10px;line-height:1.5;margin:6px 0 0}
  .has-quick-connect-selector .stage{left:0;top:274px;bottom:160px}
-
+ 
 }
 </style>
 <style>
@@ -121,8 +121,8 @@ body{padding:0!important;background:#fff}.topbar,.side-tools{top:0}.stage{top:48
 }
 </style></head><body>
 <main id="viewer" class="viewer has-quick-connect-selector" data-status="loading">
-  <div id="busy" class="loading" role="status" aria-live="polite" aria-busy="true"><div class="loading-inner"><span class="loading-spinner" aria-hidden="true"></span><strong id="busy-label">Загрузка модели Люэра…</strong><div class="loading-track" aria-hidden="true"><div class="loading-bar"></div></div><button id="retry" hidden>Повторить</button></div></div>
-  <div id="stage" class="stage" aria-label="Интерактивная 3D-модель Люэра"></div>
+  <div id="busy" class="loading" role="status" aria-live="polite" aria-busy="true"><div class="loading-inner"><span class="loading-spinner" aria-hidden="true"></span><strong id="busy-label">Загрузка модели Луер…</strong><div class="loading-track" aria-hidden="true"><div class="loading-bar"></div></div><button id="retry" hidden>Повторить</button></div></div>
+  <div id="stage" class="stage" aria-label="Интерактивная 3D-модель Луер"></div>
   <div class="topbar"><div id="tools" class="tools">
 <button id="home" class="iconbtn" aria-label="Сброс" title="Сброс · Home" data-icon="home"></button><button id="play" class="iconbtn" aria-label="Автовращение" aria-pressed="false" title="Автовращение" data-icon="play"></button><button id="fit" class="iconbtn" aria-label="Вписать" title="Вписать" data-icon="fit"></button><span class="divider"></span>
 <label class="toolgroup"><span data-icon="view"></span><select id="views" class="toolselect" aria-label="Вид"><option value="iso">Изометрия</option><option value="front">Спереди</option><option value="back">Сзади</option><option value="right">Справа</option><option value="left">Слева</option><option value="top">Сверху</option><option value="bottom">Снизу</option></select></label>
@@ -139,9 +139,9 @@ body{padding:0!important;background:#fff}.topbar,.side-tools{top:0}.stage{top:48
     <div id="choices" class="fitting-choices" role="radiogroup" aria-labelledby="choice-title"></div>
     <select id="mobile-choice" class="fitting-mobile-select" aria-label="Режим просмотра"></select>
     <div class="fitting-selected-detail"><h3 id="detail-heading">Состыкованный комплект · Габариты</h3><div id="selected-models" class="quick-connect-selected-models"></div><dl id="measurements"></dl><p class="quick-connect-dimension-reference">Габариты 3D-модели справочные; для монтажа используйте 2D-чертёж.</p>
-      <div id="panel-setting" class="luer-panel-setting" hidden><label>Толщина панели (mm)<input id="panel-thickness" type="number" min="0" max="3.5" step="0.1" value="2" aria-label="Толщина панели в миллиметрах"></label><p>0–3.5 mm; панель не показана.</p></div>
+      <div id="panel-setting" class="luer-panel-setting" hidden><label>Толщина панели (mm)<input id="panel-thickness" type="number" min="0" max="3.5" step="0.1" value="2" aria-label="Толщина панели в миллиметрах"></label><p>0–3,5 мм. Панель не показана.</p></div>
     </div>
   </aside>
   <div id="legend" class="luer-legend"></div>
-  <div id="drawing-wrap" class="drawing-wrap quick-connect-drawing" hidden><select id="luer-drawing-model" aria-label="Модель чертежа"></select><iframe id="drawing-frame" title="2D-чертёж текущей детали Люэра"></iframe></div>
-</main><script src="./viewer.js?v=fitting-locales-20261108-2"></script></body></html>
+  <div id="drawing-wrap" class="drawing-wrap quick-connect-drawing" hidden><select id="luer-drawing-model" aria-label="Модель чертежа"></select><iframe id="drawing-frame" title="2D-чертёж выбранной детали Луер"></iframe></div>
+</main><script src="./viewer.ru.js?v=fitting-locales-ru-20261208"></script></body></html>

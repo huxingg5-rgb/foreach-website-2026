@@ -2,6 +2,8 @@ import { withPublishedTranslationMetadata } from "@/lib/seo/published-translatio
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ProductDetailClient from "@/components/products/detail/ProductDetailClient";
+import { getFittingDetailHeroCopy } from "@/data/products/selection/fitting-detail-hero-copy";
+import FittingRelatedResources from "@/components/products/detail/FittingRelatedResources";
 import { DegassingModuleSelection, DegassingModuleDelivery } from "@/components/products/detail/DegassingModuleContent";
 import {
   degassingModuleLocales,
@@ -16,6 +18,7 @@ import {
 import { degassingModuleZh } from "@/data/products/detail/degassing-module.zh";
 import { buildProductSocialMetadata } from "@/lib/seo/product-social-metadata";
 import { languageDraftsEnabled } from "@/lib/i18n/draft-languages";
+import { hasCompleteFittingCatalogue } from "@/lib/i18n/fitting-category-detail-paths";
 import { getCanonicalUrl } from "@/lib/seo/site-url";
 import "@/app/products/products.css";
 
@@ -24,6 +27,8 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return [...degassingModuleLocales, ...(languageDraftsEnabled ? ["de"] : []), ...(isItalianDegassingModulePublished() ? ["it"] : []), ...(isHindiDegassingModulePublished() ? ["hi"] : [])].map(locale => ({ locale }));
 }
+
+export const generateMetadata = withPublishedTranslationMetadata("/products/fittings/degassing-modules/ef-ag3-b/", getPageMetadata);
 
 async function getPageMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
@@ -60,13 +65,15 @@ export default async function DegassingModuleLocalePage({ params }: Props) {
   };
   const germanDetail = locale === "de" ? localized : undefined;
   const draftDetail = locale === "it" || locale === "hi" ? { locale, copy: localized } as const : undefined;
+  const articleLocale = locale === "de" || locale === "it" || locale === "hi" ? "en" : locale;
   return (
     <ProductDetailClient data={getDegassingModulePageData(locale)} customerCategoryMode="fitting-zh" germanDetail={germanDetail} localizedDetail={draftDetail}
+      headingOverride={hasCompleteFittingCatalogue(locale) ? copy.title : undefined}
+      standaloneDetail={hasCompleteFittingCatalogue(locale) ? { introductionParagraphs: getFittingDetailHeroCopy("accessory:ef-ag3-b", locale) } : undefined}
+      afterContent={hasCompleteFittingCatalogue(locale) ? <FittingRelatedResources productTypeId="degassing-modules" model={degassingModuleZh.model} locale={articleLocale} germanDraft={!!germanDetail} contentLocale={draftDetail?.locale} /> : undefined}
       customerCategoryContent={{
         selection: <DegassingModuleSelection locale={locale} key="selection" />,
         delivery: <DegassingModuleDelivery locale={locale} key="delivery" />,
       }} />
   );
 }
-
-export const generateMetadata = withPublishedTranslationMetadata("/products/fittings/degassing-modules/ef-ag3-b/", getPageMetadata);

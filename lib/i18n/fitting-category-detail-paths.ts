@@ -1,5 +1,7 @@
 import type { LuerPairPreset } from "@/data/products/configurator/luer-combination";
 import type { QuickConnectCategory } from "@/data/products/selection/quick-connect-collections.zh";
+import { FITTING_SELECTION_PATH, getFittingCatalogueTypeFromPath, isFittingCatalogueGroupPath } from "../../data/products/selection/fitting-selection-paths";
+import { publishedTranslationBuild } from "./published-translations";
 
 const quickConnectCategories = {
   overview: true,
@@ -20,6 +22,16 @@ const luerCategories = {
 
 export const fittingCategoryDetailPublicLocales = ["es", "fr", "ko", "ru"] as const;
 export const fittingCategoryDetailDraftLocales = ["de", "it", "hi"] as const;
+export const completeFittingCatalogueLocales = [
+  ...fittingCategoryDetailPublicLocales,
+  ...(process.env.NODE_ENV === "development" || publishedTranslationBuild ? fittingCategoryDetailDraftLocales : []),
+] as const;
+export type CompleteFittingCatalogueLocale = (typeof completeFittingCatalogueLocales)[number];
+
+export function hasCompleteFittingCatalogue(locale: string): locale is CompleteFittingCatalogueLocale {
+  return completeFittingCatalogueLocales.some(language => language === locale);
+}
+
 export type FittingCategoryDetailLocale =
   | (typeof fittingCategoryDetailPublicLocales)[number]
   | (typeof fittingCategoryDetailDraftLocales)[number];
@@ -34,4 +46,11 @@ export function isFittingCategoryDetailPath(pathname: string) {
   if (root !== "products" || category !== "fittings" || !slug || remaining.length) return false;
   if (type === "quick-connect-fittings" && section === "options") return Object.hasOwn(quickConnectCategories, slug);
   return type === "selection" && section === "luer-fittings" && Object.hasOwn(luerCategories, slug);
+}
+
+export function isLocalizedFittingCataloguePath(pathname: string) {
+  return pathname === FITTING_SELECTION_PATH
+    || Boolean(getFittingCatalogueTypeFromPath(pathname))
+    || isFittingCatalogueGroupPath(pathname)
+    || isFittingCategoryDetailPath(pathname);
 }

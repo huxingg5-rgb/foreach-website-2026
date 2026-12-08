@@ -368,5 +368,47 @@
       "height": 869,
       "sha256": "5a6b8191fc53f0333dc33c31d74112b0162c926f6cb8f9e642bdad179e684275"
     }
+  },
+  "de": {
+    "ringPpsDimensions": {
+      "src": "/images/products/tubing-assemblies/detail-locales/de/ringPpsDimensions.webp",
+      "width": 1484,
+      "height": 729,
+      "sha256": "78baadae083f357dd9f3a195a339a333b7dc3bf63d28eee26de2ff38f4d74219"
+    },
+    "flatPort": {
+      "src": "/images/products/tubing-assemblies/detail-locales/de/flat-port.webp",
+      "width": 1484,
+      "height": 563,
+      "sha256": "4713f28e9b2f7e638f2506d48a47190c7dc5af30b4319e4f1af78a35ccb75412"
+    }
+  },
+  "it": {
+    "ringPpsDimensions": {
+      "src": "/images/products/tubing-assemblies/detail-locales/it/ringPpsDimensions.webp",
+      "width": 1484,
+      "height": 730,
+      "sha256": "8f8bfb33d35f2ebfc1857669692b8c1c534b813b94f971a853455aa8d8415824"
+    },
+    "flatPort": {
+      "src": "/images/products/tubing-assemblies/detail-locales/it/flat-port.webp",
+      "width": 1484,
+      "height": 563,
+      "sha256": "7b57e365247077852c5ac8c850b791f54ac113eeb5662e96b1e9f582aeeb329c"
+    }
+  },
+  "hi": {
+    "ringPpsDimensions": {
+      "src": "/images/products/tubing-assemblies/detail-locales/hi/ringPpsDimensions.webp",
+      "width": 1484,
+      "height": 734,
+      "sha256": "bc8609871eb5d7ff17c7835496d92551a20abc4a94750d673b0cb7d5b22d6c2a"
+    },
+    "flatPort": {
+      "src": "/images/products/tubing-assemblies/detail-locales/hi/flat-port.webp",
+      "width": 1484,
+      "height": 563,
+      "sha256": "f59acc3ecb97398fe718f278bc2505f1b5c34b7f01ebde97e6431345141e7d39"
+    }
   }
 }

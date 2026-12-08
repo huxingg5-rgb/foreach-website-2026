@@ -16,15 +16,15 @@ const copy: Readonly<Record<string, string>> = {
   Nut: "Dado",
   "Mounting nut": "Dado di montaggio",
   "Matching collar": "Ghiera compatibile",
-  "Fixed-collar male Luer": "Luer maschio con ghiera fissa",
+  "Fixed-collar male Luer": "Luer maschio con ghiera fissa sull’inserto",
   "Rotating-collar male Luer": "Luer maschio con ghiera girevole",
-  "One-piece male Luer": "Luer maschio monopezzo",
+  "One-piece male Luer": "Raccordo Luer maschio monoblocco",
   "Fixed male Luer insert": "Inserto Luer maschio fisso",
   "Rotating male Luer insert": "Inserto Luer maschio girevole",
   "Inline female Luer": "Luer femmina in linea",
   "Bulkhead female Luer": "Luer femmina passaparete",
   "Luer locking collar": "Ghiera di bloccaggio Luer",
-  "Male Luer plug": "Tappo Luer maschio",
+  "Male Luer plug": "Tappo Luer Lock maschio",
   "Inline female": "Femmina in linea",
   "Bulkhead female": "Femmina passaparete",
   "Fixed insert": "Inserto fisso",
@@ -34,7 +34,7 @@ const copy: Readonly<Record<string, string>> = {
   "One-piece LP": "LP monopezzo",
   "Fixed insert LSL": "Inserto fisso LSL",
   "Rotating insert LRL": "Inserto girevole LRL",
-  "Luer plug LPBL": "Tappo Luer LPBL",
+  "Luer plug LPBL": "Tappo Luer Lock LPBL",
   "Inline female LS": "Femmina in linea LS",
   "Bulkhead female PMLS": "Femmina passaparete PMLS",
   "Insert + collar": "Inserto + ghiera",
@@ -49,6 +49,9 @@ const copy: Readonly<Record<string, string>> = {
   "Selection mode": "Modalità di selezione",
   "Assembly specifications": "Specifiche dell’assemblaggio",
   "Selected assembly": "Assemblaggio selezionato",
+  "Choose valid specifications to preview the assembly": "Selezionate specifiche compatibili per visualizzare l’anteprima dell’insieme",
+  "Loading assembly preview…": "Caricamento dell’anteprima dell’insieme…",
+  "Assembly preview is unavailable. Refer to the part images below.": "L’anteprima dell’assieme non è disponibile. Consultate le immagini dei componenti qui sotto.",
   "Selection result": "Risultato della selezione",
   "Matching accessories": "Accessori compatibili",
   "Panel-mount accessories": "Accessori per montaggio a pannello",
@@ -71,6 +74,7 @@ const copy: Readonly<Record<string, string>> = {
   "Confirm and request drawings": "Conferma e richiedi i disegni",
   "Confirm selection": "Conferma la selezione",
   "Confirm assembly": "Conferma l’assemblaggio",
+  "Save configuration": "Salva configurazione",
   "Close assembly selector": "Chiudi il selettore dell’assemblaggio",
   "View drawing": "Vedi il disegno",
   "No published model matches these specifications. Contact us to check availability.":
@@ -82,7 +86,7 @@ const copy: Readonly<Record<string, string>> = {
     "Scegliete separatamente il diametro interno del tubo alle due estremità. Consultate «Scelta e utilizzo» per l’apertura e il montaggio.",
   "LPBL closes a female Luer port and has no tubing end. Choose the female end’s tubing size for its connected tube.":
     "LPBL chiude un attacco Luer femmina ed è privo di portagomma. Scegliete la misura lato femmina in base al tubo da collegare.",
-  "Panel thickness ≤3.5 mm. Omit rings or nuts already available.": "Spessore del pannello ≤3.5 mm. Escludete anelli o dadi già disponibili.",
+  "Panel thickness ≤3.5 mm. Omit rings or nuts already available.": "Spessore del pannello ≤ 3,5 mm. Escludete anelli o dadi già disponibili.",
   "Select only this insert if you already have its matching collar.": "Se avete già la ghiera compatibile, selezionate solo l’inserto.",
   "Only the current part is included; accessories are excluded.": "La selezione include solo il componente corrente, senza accessori.",
   "Only the current model is included, without mating fittings or accessories.": "La selezione include solo il modello corrente, senza raccordo di accoppiamento o accessori.",
@@ -97,6 +101,9 @@ export function italianLuerUiText(text: string): string {
   const value = text.trim();
   const direct = copy[value] ?? italianProductDetailText(value);
   if (direct !== value) return text.replace(value, direct);
+  if (/^\d+\.\d+ mm$/.test(value)) return text.replace(value, value.replace(".", ","));
+  const tubingSize = /^(\d+(?:\.\d+)?) mm ID tubing$/.exec(value);
+  if (tubingSize) return text.replace(value, `Tubo con diametro interno di ${tubingSize[1].replace(".", ",")} mm`);
   if (value.includes(" · ")) return value.split(" · ").map(italianLuerUiText).join(" · ");
 
   const structured = /^(Luer assembly:|Mating female:|e\.g\.) (.+)$/.exec(value);
@@ -105,7 +112,7 @@ export function italianLuerUiText(text: string): string {
     return text.replace(value, labels[structured[1]] + " " + italianLuerUiText(structured[2]));
   }
   const model = /^(.+?) ([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+|\d+(?:\.\d+)? mm)$/.exec(value);
-  if (model) return text.replace(value, italianLuerUiText(model[1]) + " " + model[2]);
+  if (model) return text.replace(value, italianLuerUiText(model[1]) + " " + italianLuerUiText(model[2]));
   const count = /^(\d+) part types, one of each\. Adjust quantities in your list\.$/.exec(value);
   if (count) return count[1] + " tipi di componente, uno per tipo. Le quantità sono modificabili nell’elenco.";
   const only = /^(.+) only$/.exec(value);

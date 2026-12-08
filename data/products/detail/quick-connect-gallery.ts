@@ -14,6 +14,9 @@ const supplementaryImageAlts: Record<string, string> = {
   fr: "Photo de la gamme de raccords rapides FOREACH : trois tailles et configurations",
   ko: "FOREACH 퀵 디스커넥트 피팅 제품군 사진: 크기와 형상이 다른 세 종류",
   ru: "Фото серии быстроразъёмных соединений FOREACH: три размера и конфигурации",
+  de: "FOREACH Schnellverschlusskupplungen in drei Größen und Ausführungen",
+  it: "Gamma di innesti rapidi FOREACH in tre misure e configurazioni",
+  hi: "FOREACH की क्विक-कनेक्ट कपलिंग के तीन आकार और कॉन्फ़िगरेशन",
 };
 
 export function getQuickConnectSupplementaryImageAlt(locale: string): string {

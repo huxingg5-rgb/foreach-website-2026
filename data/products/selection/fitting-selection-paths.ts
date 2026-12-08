@@ -37,6 +37,29 @@ export function getFittingCatalogueTypeFromPath(pathname: string) {
   return isFittingTypeSelectionId(type) ? type : undefined;
 }
 
+// The draft language menu needs route existence without importing the catalogue,
+// its product data, or its localized text into the site header.
+const fittingCatalogueGroups: Record<string, readonly string[]> = {
+  "hard-tube-fittings": [
+    "flat-bottom", "flat-bottom/hf", "flat-bottom/hfl", "flat-bottom/hf6", "flat-bottom/hfl6",
+    "ferrule", "ferrule/hn", "ferrule/hnf", "ferrule/hn6", "ferrule/hnf6", "ferrule/hne", "ferrule/hne6",
+    "retaining-ring", "retaining-ring/hsf6", "retaining-ring/hfl6-u40", "retaining-ring/cl-1",
+    "high-pressure", "high-pressure/pnc", "high-pressure/pnc6", "high-pressure/pnf", "high-pressure/pu", "high-pressure/put",
+    "plugs", "plugs/hbl", "plugs/hbl6", "plugs/hbl6x",
+  ],
+  "barbed-fittings": ["plugs", ...["straight", "elbow", "tee", "y"].flatMap(group => [group, `${group}/equal`, `${group}/reducing`])],
+  "thread-to-barbed-fittings": ["thread-seal", "bottom-seal", "elbow", "swivel", "female-thread"],
+  "female-thread-adapters": ["straight", "square", "tee", "y", "bulkhead"],
+  "bulkhead-barbed-fittings": ["pmb"],
+  filters: ["inline-filter", "diaphragm-check-valve"],
+};
+
+export function isFittingCatalogueGroupPath(pathname: string) {
+  if (!pathname.startsWith(FITTING_SELECTION_PATH)) return false;
+  const [type, ...group] = pathname.slice(FITTING_SELECTION_PATH.length).replace(/\/$/, "").split("/");
+  return Object.hasOwn(fittingCatalogueGroups, type) && fittingCatalogueGroups[type].includes(group.join("/"));
+}
+
 export function getFittingGroupHref(type: string, group: string) {
   return `${getFittingTypeSelectionHref(type)}${group}/`;
 }

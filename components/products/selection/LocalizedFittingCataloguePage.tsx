@@ -4,6 +4,7 @@ import { getDegassingModuleCopy } from "@/data/products/detail/degassing-module-
 import { getFittingCatalogueCardTitle } from "@/data/products/selection/fitting-catalogue-card-titles";
 import { getLocalizedFittingCategoryDetail } from "@/data/products/selection/fitting-category-detail-copy";
 import { getEnglishFittingCataloguePage } from "@/data/products/selection/fitting-catalogue.en";
+import { getLocalizedFittingGroupOptions, getCompleteFittingPageCopy, localizeFittingCards } from "@/data/products/selection/fitting-catalogue.locales";
 import { FITTING_SELECTION_PATH, FITTING_TYPE_SELECTION_IDS, type FittingTypeSelectionId } from "@/data/products/selection/fitting-selection-paths";
 import {
   fittingIntroductionLocales,
@@ -12,7 +13,7 @@ import {
 } from "@/data/products/selection/fitting-catalogue-introductions.locales";
 import { hindiProductSelectionIntros } from "@/data/products/selection/product-selection.hi";
 import { italianProductSelectionIntros } from "@/data/products/selection/product-selection.it";
-import type { FittingCategoryDetailLocale } from "@/lib/i18n/fitting-category-detail-paths";
+import { hasCompleteFittingCatalogue, type FittingCategoryDetailLocale } from "@/lib/i18n/fitting-category-detail-paths";
 import ProductSelectionClient from "./ProductSelectionClient";
 import { getGermanProductCategoryContent } from "./product-selection-content.de";
 
@@ -23,6 +24,11 @@ export const localizedFittingCatalogueSegments = [
 ];
 
 export function getLocalizedFittingCatalogueIntro(locale: FittingCategoryDetailLocale, typeId = "fittings") {
+  if (hasCompleteFittingCatalogue(locale)) {
+    const segments = typeId === "fittings" ? fittingCatalogueRootSegments : [...fittingCatalogueRootSegments, typeId];
+    const copy = getCompleteFittingPageCopy(locale, segments);
+    if (copy) return { title: copy.title, paragraphs: copy.paragraphs };
+  }
   const copy = locale === "de" ? getGermanProductCategoryContent("fittings", typeId === "fittings" ? undefined : typeId)
     : locale === "it" ? italianProductSelectionIntros[typeId]
       : locale === "hi" ? hindiProductSelectionIntros[typeId]
@@ -53,7 +59,7 @@ type Props = {
 export default function LocalizedFittingCataloguePage({ locale, typeId, hasLocalizedHref }: Props) {
   const catalogue = (getEnglishFittingCataloguePage(fittingCatalogueRootSegments)?.catalogue ?? [])
     .filter(type => !typeId || type.id === typeId);
-  const localizedCatalogue = catalogue.map(type => ({
+  const localizedCatalogue = hasCompleteFittingCatalogue(locale) ? localizeFittingCards(locale, catalogue, hasLocalizedHref) : catalogue.map(type => ({
     ...type,
     groups: type.groups.map(card => {
       const englishPath = card.href?.startsWith("/en/") ? card.href.slice(3) : undefined;
@@ -84,6 +90,8 @@ export default function LocalizedFittingCataloguePage({ locale, typeId, hasLocal
       };
     }),
   }));
+  const groupOptions = hasCompleteFittingCatalogue(locale) && typeId
+    ? getEnglishFittingCataloguePage([...fittingCatalogueRootSegments, typeId])?.groupOptions : undefined;
   const fittingCatalogueTypeIntros = Object.fromEntries(catalogue.map(({ id }) => [id, getLocalizedFittingCatalogueIntro(locale, id)]));
 
   return (
@@ -100,6 +108,7 @@ export default function LocalizedFittingCataloguePage({ locale, typeId, hasLocal
         fittingCataloguePage={typeId ? {
           intro: getLocalizedFittingCatalogueIntro(locale, typeId),
           breadcrumbs: getLocalizedFittingCatalogueBreadcrumbs(locale, typeId),
+          groupOptions: groupOptions && hasCompleteFittingCatalogue(locale) ? getLocalizedFittingGroupOptions(locale, typeId, groupOptions) : undefined,
         } : undefined}
       />
     </Suspense>

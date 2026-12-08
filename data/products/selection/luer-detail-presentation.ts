@@ -1,7 +1,15 @@
 import { LUER_PAIR_PRESETS, type LuerPairPreset } from "../configurator/luer-combination";
 import { getLuerPairConfig, getLuerSeriesPairConfig, LUER_COLOR_NAMES, type LuerPart } from "../configurator/luer-pairing";
+import { fittingCategoryDetailCopyEs } from "./fitting-category-detail-copy.es";
+import { fittingCategoryDetailCopyFr } from "./fitting-category-detail-copy.fr";
+import { fittingCategoryDetailCopyKo } from "./fitting-category-detail-copy.ko";
+import { fittingCategoryDetailCopyRu } from "./fitting-category-detail-copy.ru";
+import { fittingCategoryDetailCopyDe } from "./fitting-category-detail-copy.de";
+import { fittingCategoryDetailCopyIt } from "./fitting-category-detail-copy.it";
+import { fittingCategoryDetailCopyHi } from "./fitting-category-detail-copy.hi";
 
 type Language = "zh" | "en";
+type PresetLanguage = Language | "es" | "fr" | "ko" | "ru" | "de" | "it" | "hi";
 type Paragraphs = readonly [string, string, string];
 type Localized<T> = Record<Language, T>;
 type Specification = { label: string; value: string };
@@ -10,13 +18,41 @@ const colorsEn: Record<string, string> = {
   N: "natural", W: "white", B: "black", R: "red", G: "green", U: "blue", O: "orange", Y: "yellow",
 };
 
-const familyNames: Record<string, Localized<string>> = {
-  LP: { zh: "LP 一体式公鲁尔", en: "LP integral male Luer" },
-  LS: { zh: "LS 普通母鲁尔", en: "LS standard female Luer" },
-  LPR: { zh: "LPR 旋转锁圈公鲁尔", en: "LPR rotating-collar male Luer" },
-  LPS: { zh: "LPS 固定锁圈公鲁尔", en: "LPS fixed-collar male Luer" },
-  PMLS: { zh: "PMLS 穿板母鲁尔", en: "PMLS panel-mount female Luer" },
-  LPBL: { zh: "LPBL 公鲁尔堵头", en: "LPBL male Luer plug" },
+const colorsEs: Record<string, string> = {
+  N: "natural", W: "blanco", B: "negro", R: "rojo", G: "verde", U: "azul", O: "naranja", Y: "amarillo",
+};
+
+const colorsFr: Record<string, string> = {
+  N: "naturel", W: "blanc", B: "noir", R: "rouge", G: "vert", U: "bleu", O: "orange", Y: "jaune",
+};
+
+const colorsKo: Record<string, string> = {
+  N: "무착색", W: "흰색", B: "검정", R: "빨강", G: "초록", U: "파랑", O: "주황", Y: "노랑",
+};
+
+const colorsRu: Record<string, string> = {
+  N: "неокрашенный", W: "белый", B: "чёрный", R: "красный", G: "зелёный", U: "синий", O: "оранжевый", Y: "жёлтый",
+};
+
+const colorsDe: Record<string, string> = {
+  N: "natur", W: "weiß", B: "schwarz", R: "rot", G: "grün", U: "blau", O: "orange", Y: "gelb",
+};
+
+const colorsIt: Record<string, string> = {
+  N: "naturale", W: "bianco", B: "nero", R: "rosso", G: "verde", U: "blu", O: "arancione", Y: "giallo",
+};
+
+const colorsHi: Record<string, string> = {
+  N: "प्राकृतिक रंग", W: "सफ़ेद", B: "काला", R: "लाल", G: "हरा", U: "नीला", O: "नारंगी", Y: "पीला",
+};
+
+const familyNames: Record<string, Record<PresetLanguage, string>> = {
+  LP: { zh: "LP 一体式公鲁尔", en: "LP integral male Luer", es: "Racor Luer macho monobloque LP", fr: "Raccord Luer mâle monobloc LP", ko: "LP 일체형 수 루어", ru: "Цельный штекер Луер LP", de: "Einteiliger männlicher Luer-Verbinder LP", it: "Raccordo Luer maschio monoblocco LP", hi: "LP एक-टुकड़ा मेल लुअर" },
+  LS: { zh: "LS 普通母鲁尔", en: "LS standard female Luer", es: "Racor Luer hembra estándar LS", fr: "Raccord Luer femelle standard LS", ko: "LS 일반형 암 루어", ru: "Стандартное гнездо Луер LS", de: "Weiblicher Standard-Luer-Verbinder LS", it: "Raccordo Luer femmina standard LS", hi: "LS मानक फ़ीमेल लुअर" },
+  LPR: { zh: "LPR 旋转锁圈公鲁尔", en: "LPR rotating-collar male Luer", es: "Racor Luer macho LPR con anillo giratorio", fr: "Raccord Luer mâle LPR à bague tournante", ko: "LPR 회전식 잠금 링 수 루어", ru: "Штекер Луер LPR с поворотным кольцом", de: "Männlicher Luer-Verbinder LPR mit drehbarem Verriegelungsring", it: "Raccordo Luer maschio LPR con ghiera girevole", hi: "LPR घूमने वाले लॉकिंग कॉलर के साथ मेल लुअर" },
+  LPS: { zh: "LPS 固定锁圈公鲁尔", en: "LPS fixed-collar male Luer", es: "Racor Luer macho LPS con anillo fijo", fr: "Raccord Luer mâle LPS à bague fixe", ko: "LPS 고정식 잠금 링 수 루어", ru: "Штекер Луер LPS с кольцом, закреплённым на сердечнике", de: "Männlicher Luer-Verbinder LPS mit fest am Einsatz sitzendem Verriegelungsring", it: "Raccordo Luer maschio LPS con ghiera fissa sull’inserto", hi: "LPS स्टेम पर स्थिर लॉकिंग कॉलर के साथ मेल लुअर" },
+  PMLS: { zh: "PMLS 穿板母鲁尔", en: "PMLS panel-mount female Luer", es: "Racor Luer hembra PMLS para montaje en panel", fr: "Raccord Luer femelle traversant PMLS", ko: "PMLS 패널 관통형 암 루어", ru: "Гнездо Луер PMLS для монтажа на панели", de: "Weiblicher Luer-Verbinder PMLS zur Schalttafeldurchführung", it: "Raccordo Luer femmina passaparete PMLS", hi: "PMLS पैनल-माउंट फ़ीमेल लुअर" },
+  LPBL: { zh: "LPBL 公鲁尔堵头", en: "LPBL male Luer plug", es: "Tapón Luer macho LPBL", fr: "Bouchon Luer mâle LPBL", ko: "LPBL 수 루어 플러그", ru: "Штекерная заглушка Луер LPBL", de: "Männlicher Luer-Lock-Verschlussstopfen LPBL", it: "Tappo Luer Lock maschio LPBL", hi: "LPBL मेल लुअर लॉक प्लग" },
 };
 
 const presetIntroductions: Record<LuerPairPreset, Localized<Paragraphs>> = {
@@ -130,7 +166,7 @@ const singles: Record<string, Localized<SingleCopy>> = {
   },
 };
 
-function list(values: readonly string[], language: Language) {
+function list(values: readonly string[], language: PresetLanguage) {
   return values.join(language === "zh" ? "、" : ", ");
 }
 
@@ -138,8 +174,13 @@ function tubeIds(options: readonly LuerPart[]) {
   return [...new Set(options.map(({ tube }) => tube).filter(Boolean))].sort((a, b) => Number(a) - Number(b));
 }
 
-function materialAndColor(options: readonly LuerPart[], language: Language) {
-  const colorNames = language === "zh" ? LUER_COLOR_NAMES : colorsEn;
+function presetDimension(value: string, language: PresetLanguage) {
+  if (language === "ru") return value.replace(".", ",").replace("mm", "мм");
+  return language === "es" || language === "fr" || language === "de" || language === "it" ? value.replace(".", ",") : value;
+}
+
+function materialAndColor(options: readonly LuerPart[], language: PresetLanguage) {
+  const colorNames = ({ zh: LUER_COLOR_NAMES, en: colorsEn, es: colorsEs, fr: colorsFr, ko: colorsKo, ru: colorsRu, de: colorsDe, it: colorsIt, hi: colorsHi })[language];
   const allDiameters = tubeIds(options);
   const materials = [...new Set(options.map(option => option.material))].sort((a, b) => b.localeCompare(a));
   return materials.flatMap(material => {
@@ -155,33 +196,33 @@ function materialAndColor(options: readonly LuerPart[], language: Language) {
       byColors.set(colors, sizes);
     }
     return [...byColors].map(([colors, sizes]) => {
-      const sizeLabel = sizes.length === allDiameters.length ? "" : " " + list(sizes, language) + " mm";
+      const sizeLabel = sizes.length === allDiameters.length ? "" : " " + list(sizes.map(size => presetDimension(size, language)), language) + presetDimension(" mm", language);
       return language === "zh" ? material + sizeLabel + "（" + colors + "）" : material + sizeLabel + " (" + colors + ")";
     });
   }).join(language === "zh" ? "。" : ". ");
 }
 
-function presetSpecifications(preset: LuerPairPreset, language: Language, male: LuerPart[], female: LuerPart[]): Specification[] {
-  const isZh = language === "zh";
+function presetSpecifications(preset: LuerPairPreset, language: PresetLanguage, male: LuerPart[], female: LuerPart[]): Specification[] {
+  const copy = (zh: string, en: string, es: string, fr: string, ko: string, ru: string, de: string, it: string, hi: string) => ({ zh, en, es, fr, ko, ru, de, it, hi })[language];
   const family = LUER_PAIR_PRESETS[preset];
   const plug = preset === "female-port-plug";
   const panel = family.female === "PMLS";
-  const diameterRow = (options: LuerPart[]) => list(tubeIds(options), language) + " mm";
+  const diameterRow = (options: LuerPart[]) => list(tubeIds(options).map(size => presetDimension(size, language)), language) + presetDimension(" mm", language);
   return [
-    { label: isZh ? "公端" : "Male end", value: familyNames[family.male][language] },
-    { label: isZh ? "公端适配软管内径" : "Male-side tubing ID", value: plug ? (isZh ? "无接管端" : "No tubing connection") : diameterRow(male) },
-    { label: isZh ? "公端材质与颜色" : "Male-side materials and colors", value: materialAndColor(male, language) },
-    { label: isZh ? "母端" : "Female end", value: familyNames[family.female][language] },
-    { label: isZh ? "母端适配软管内径" : "Female-side tubing ID", value: diameterRow(female) },
-    { label: isZh ? "母端材质与颜色" : "Female-side materials and colors", value: materialAndColor(female, language) },
+    { label: copy("公端", "Male end", "Extremo macho", "Extrémité mâle", "수 루어", "Штекер", "Männlicher Anschluss", "Estremità maschio", "मेल सिरा"), value: familyNames[family.male][language] },
+    { label: copy("公端适配软管内径", "Male-side tubing ID", "Diámetro interior del tubo del lado macho", "Diamètre intérieur du tube côté mâle", "수 루어 쪽 튜브 내경", "Внутренний диаметр трубки со стороны штекера", "Schlauchinnendurchmesser am männlichen Anschluss", "Diametro interno del tubo lato maschio", "मेल सिरे की ट्यूब का भीतरी व्यास"), value: plug ? copy("无接管端", "No tubing connection", "Sin conexión para tubo", "Sans raccordement de tube", "튜브 연결부 없음", "Без подключения трубки", "Kein Schlauchanschluss", "Nessun attacco per il tubo", "ट्यूब कनेक्शन नहीं है") : diameterRow(male) },
+    { label: copy("公端材质与颜色", "Male-side materials and colors", "Materiales y colores del lado macho", "Matériaux et couleurs côté mâle", "수 루어 쪽 재질과 색상", "Материалы и цвета штекера", "Werkstoffe und Farben des männlichen Anschlusses", "Materiali e colori lato maschio", "मेल सिरे की सामग्री और रंग"), value: materialAndColor(male, language) },
+    { label: copy("母端", "Female end", "Extremo hembra", "Extrémité femelle", "암 루어", "Гнездо", "Weiblicher Anschluss", "Estremità femmina", "फ़ीमेल सिरा"), value: familyNames[family.female][language] },
+    { label: copy("母端适配软管内径", "Female-side tubing ID", "Diámetro interior del tubo del lado hembra", "Diamètre intérieur du tube côté femelle", "암 루어 쪽 튜브 내경", "Внутренний диаметр трубки со стороны гнезда", "Schlauchinnendurchmesser am weiblichen Anschluss", "Diametro interno del tubo lato femmina", "फ़ीमेल सिरे की ट्यूब का भीतरी व्यास"), value: diameterRow(female) },
+    { label: copy("母端材质与颜色", "Female-side materials and colors", "Materiales y colores del lado hembra", "Matériaux et couleurs côté femelle", "암 루어 쪽 재질과 색상", "Материалы и цвета гнезда", "Werkstoffe und Farben des weiblichen Anschlusses", "Materiali e colori lato femmina", "फ़ीमेल सिरे की सामग्री और रंग"), value: materialAndColor(female, language) },
     ...(plug ? [
-      { label: isZh ? "堵头总长" : "Plug overall length", value: "14.65 mm" },
-      { label: isZh ? "堵头凸缘外径" : "Plug flange OD", value: "Ø6.35 mm" },
+      { label: copy("堵头总长", "Plug overall length", "Longitud total del tapón", "Longueur hors tout du bouchon", "플러그 전체 길이", "Общая длина заглушки", "Gesamtlänge des Stopfens", "Lunghezza totale del tappo", "प्लग की कुल लंबाई"), value: presetDimension("14.65 mm", language) },
+      { label: copy("堵头凸缘外径", "Plug flange OD", "Diámetro exterior del reborde del tapón", "Diamètre extérieur de la collerette du bouchon", "플러그 플랜지 외경", "Наружный диаметр фланца заглушки", "Flanschaußendurchmesser des Stopfens", "Diametro esterno della flangia del tappo", "प्लग के फ़्लैंज का बाहरी व्यास"), value: presetDimension("Ø6.35 mm", language) },
     ] : []),
     ...(panel ? [
-      { label: isZh ? "穿板安装螺纹" : "Panel-mount thread", value: "1/4-28 UNF" },
-      { label: isZh ? "配套面板厚度" : "Panel thickness", value: "≤3.5 mm" },
-      { label: isZh ? "安装配件" : "Mounting accessories", value: isZh ? "LNS-U28 固定螺母，LCR 识别色环选配" : "LNS-U28 mounting nut and optional LCR identification ring" },
+      { label: copy("穿板安装螺纹", "Panel-mount thread", "Rosca de montaje en panel", "Filetage de montage sur panneau", "패널 장착 나사산", "Резьба для монтажа на панели", "Gewinde für die Schalttafelmontage", "Filettatura di montaggio a pannello", "पैनल-माउंट थ्रेड"), value: "1/4-28 UNF" },
+      { label: copy("配套面板厚度", "Panel thickness", "Espesor del panel", "Épaisseur du panneau", "패널 두께", "Толщина панели", "Schalttafeldicke", "Spessore del pannello", "पैनल की मोटाई"), value: presetDimension("≤3.5 mm", language) },
+      { label: copy("安装配件", "Mounting accessories", "Accesorios de montaje", "Accessoires de montage", "장착 부품", "Монтажные комплектующие", "Montagezubehör", "Accessori di montaggio", "माउंटिंग के सहायक हिस्से"), value: copy("LNS-U28 固定螺母，LCR 识别色环选配", "LNS-U28 mounting nut and optional LCR identification ring", "Tuerca de fijación LNS-U28 y anillo de identificación LCR opcional", "Écrou de fixation LNS-U28 et bague d’identification LCR en option", "LNS-U28 고정 너트 및 LCR 식별 링(선택)", "Крепёжная гайка LNS-U28 и маркировочное кольцо LCR по выбору", "Befestigungsmutter LNS-U28 und optionaler Kennzeichnungsring LCR", "Dado di fissaggio LNS-U28 e anello di identificazione LCR opzionale", "कसने के लिए LNS-U28 नट और वैकल्पिक LCR पहचान रिंग") },
     ] : []),
   ];
 }
@@ -197,21 +238,21 @@ function getSingleIntroduction(option: LuerPart, language: Language): Paragraphs
 }
 
 export function getLuerDetailPresentation(model: string, locale: string, preset?: LuerPairPreset): {
-  introductionParagraphs: Paragraphs;
+  introductionParagraphs: readonly string[];
   specifications?: Specification[];
 } | undefined {
   const language = locale === "zh-CN" ? "zh" : locale;
-  if (language !== "zh" && language !== "en") return undefined;
+  if (language !== "zh" && language !== "en" && !((language === "es" || language === "fr" || language === "ko" || language === "ru" || language === "de" || language === "it" || language === "hi") && preset)) return undefined;
   const productTypeId = "luer-fittings";
-  const option = getLuerPairConfig({ model, productTypeId }, language)?.base;
+  const option = getLuerPairConfig({ model, productTypeId }, language === "de" || language === "it" || language === "hi" ? "en" : language)?.base;
   if (!option || !singles[option.family]) return undefined;
 
   const selection = getLuerSeriesPairConfig({ productTypeId }, language, preset);
   if (preset && selection?.base.family === option.family) {
     return {
-      introductionParagraphs: presetIntroductions[preset][language],
+      introductionParagraphs: language === "es" ? fittingCategoryDetailCopyEs.luer[preset] : language === "fr" ? fittingCategoryDetailCopyFr.luer[preset] : language === "ko" ? fittingCategoryDetailCopyKo.luer[preset] : language === "ru" ? fittingCategoryDetailCopyRu.luer[preset] : language === "de" ? fittingCategoryDetailCopyDe.luer[preset] : language === "it" ? fittingCategoryDetailCopyIt.luer[preset] : language === "hi" ? fittingCategoryDetailCopyHi.luer[preset] : presetIntroductions[preset][language],
       specifications: presetSpecifications(preset, language, selection.males, selection.females),
     };
   }
-  return { introductionParagraphs: getSingleIntroduction(option, language) };
+  return language === "zh" || language === "en" ? { introductionParagraphs: getSingleIntroduction(option, language) } : undefined;
 }

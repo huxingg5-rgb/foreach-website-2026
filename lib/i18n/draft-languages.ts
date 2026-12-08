@@ -4,8 +4,7 @@ import { italianLocalizedDraftPaths } from "./italian-draft-paths";
 import { hindiLocalizedDraftPaths } from "./hindi-draft-paths";
 import { solenoidPageConfigurations } from "../../data/products/detail/solenoid-configurations";
 import { tubingMaterials } from "../../data/products/selection/tubing-selection-routes";
-import { FITTING_SELECTION_PATH, getFittingCatalogueTypeFromPath } from "../../data/products/selection/fitting-selection-paths";
-import { isFittingCategoryDetailPath } from "./fitting-category-detail-paths";
+import { isLocalizedFittingCataloguePath } from "./fitting-category-detail-paths";
 
 import { draftLanguages, type DraftLocale } from "./draft-language-identifiers";
 import { publishedTranslationBuild } from "./published-translations";
@@ -216,32 +215,24 @@ export const germanLocalizedDraftPaths = [
   "/search/",
 ];
 
-function isFittingCataloguePreviewPath(pathname: string) {
-  return process.env.NODE_ENV === "development" && (
-    pathname === FITTING_SELECTION_PATH
-    || Boolean(getFittingCatalogueTypeFromPath(pathname))
-    || isFittingCategoryDetailPath(pathname)
-  );
-}
-
 export function isLocalizedGermanDraftPath(pathname: string, fittingPathPattern?: string) {
   if (getDraftLocaleFromPath(pathname) !== "de") return false;
   const relativePath = pathname.slice(3).replace(/\/+$/, "") + "/";
   return germanLocalizedDraftPaths.includes(relativePath)
-    || isFittingCataloguePreviewPath(relativePath)
+    || isLocalizedFittingCataloguePath(relativePath)
     || (!!fittingPathPattern && new RegExp("^/(?:" + fittingPathPattern + ")/$").test(relativePath));
 }
 
 export function isLocalizedItalianDraftPath(pathname: string) {
   const relativePath = pathname.slice(3).replace(/\/+$/, "") + "/";
   return getDraftLocaleFromPath(pathname) === "it"
-    && (italianLocalizedDraftPaths.has(relativePath) || isFittingCataloguePreviewPath(relativePath));
+    && (italianLocalizedDraftPaths.has(relativePath) || isLocalizedFittingCataloguePath(relativePath));
 }
 
 export function isLocalizedHindiDraftPath(pathname: string) {
   const relativePath = pathname.slice(3).replace(/\/+$/, "") + "/";
   return getDraftLocaleFromPath(pathname) === "hi"
-    && (hindiLocalizedDraftPaths.has(relativePath) || isFittingCataloguePreviewPath(relativePath));
+    && (hindiLocalizedDraftPaths.has(relativePath) || isLocalizedFittingCataloguePath(relativePath));
 }
 
 export function getLocalizedDraftLocale(pathname: string, fittingPathPattern?: string) {

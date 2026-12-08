@@ -1,3 +1,4 @@
+import FittingRelatedResources from "@/components/products/detail/FittingRelatedResources";
 import FittingLocalizedSelectionContent from "@/components/products/detail/FittingLocalizedSelectionContent";
 import type { GermanProductDetailContent } from "@/data/products/detail/product-detail-content.de";
 import type {
@@ -42,6 +43,7 @@ type DetailRecord = {
 };
 
 type PageProps = {
+  headingOverride?: string;
   fittingSelection?: FittingSelectionPresentation;
   germanDetail?: GermanProductDetailContent;
   localizedDetail?: ComponentProps<typeof ProductDetailClient>["localizedDetail"];
@@ -61,6 +63,8 @@ const details =
 const ProductDetailView =
   ProductDetailClient as unknown as ComponentType<{ fittingSelection?: FittingSelectionPresentation; standaloneDetail?: ComponentProps<typeof ProductDetailClient>["standaloneDetail"];
     data: any;
+    headingOverride?: string;
+    afterContent?: ReactNode;
     germanDetail?: GermanProductDetailContent;
     localizedDetail?: ComponentProps<typeof ProductDetailClient>["localizedDetail"];
     customerCategoryMode?: "fitting-zh";
@@ -141,6 +145,7 @@ export default async function CheckValveDetailPage({
   params,
   renderLocale = "zh-CN",
   fittingSelection,
+  headingOverride,
   germanDetail,
   localizedDetail,
 }: PageProps) {
@@ -157,13 +162,16 @@ export default async function CheckValveDetailPage({
     notFound();
   }
 
-  const standaloneDetail = fittingSelection
+  const reviewedTranslation = Boolean(fittingSelection?.localizedIntroduction || headingOverride);
+  const standaloneDetail = fittingSelection || headingOverride
     ? await getRemainingFittingPresentation("check-valves", detail.model,
-        localizedDetail?.locale ?? (germanDetail ? "de" : renderLocale), fittingSelection.selector?.models)
+        localizedDetail?.locale ?? (germanDetail ? "de" : renderLocale), fittingSelection?.selector?.models)
     : undefined;
   return (
     <ProductDetailView
       fittingSelection={fittingSelection}
+      headingOverride={headingOverride}
+      afterContent={reviewedTranslation ? <FittingRelatedResources productTypeId="check-valves" model={detail.model} locale={renderLocale} germanDraft={!!germanDetail} contentLocale={localizedDetail?.locale} /> : undefined}
       standaloneDetail={standaloneDetail}
       germanDetail={germanDetail}
       localizedDetail={localizedDetail}

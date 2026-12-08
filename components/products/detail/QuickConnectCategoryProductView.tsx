@@ -1,5 +1,6 @@
 "use client";
 
+import type { QuickConnectCategoryLocale } from "@/data/products/configurator/quick-connect-category-pairing";
 import { useRef, useState, type ReactNode } from "react";
 import QuickConnectCategoryPairSelector from "@/components/products/configurator/QuickConnectCategoryPairSelector";
 import { useSelectionCart } from "@/components/selection-cart/SelectionCartProvider";
@@ -38,7 +39,7 @@ type Props = {
   title: string;
   paragraphs: readonly string[];
   introductionLocale?: string;
-  locale: "zh-CN" | "en";
+  locale: QuickConnectCategoryLocale;
   pairing: QuickConnectCategoryPairing;
   images: { src: string; alt: string }[];
   specifications: { label: string; value: string }[];
@@ -87,12 +88,13 @@ export default function QuickConnectCategoryProductView({
   title, paragraphs, introductionLocale, locale, pairing, images, specifications, selectionContent, deliveryContent, afterContent,
 }: Props) {
   const zh = locale === "zh-CN";
-  const language = zh ? "zh" : "en";
+  const language = zh ? "zh" : locale;
+  const text = (cn: string, en: string, es: string, fr: string, ko: string, ru: string, de: string, it: string, hi: string) => zh ? cn : locale === "es" ? es : locale === "fr" ? fr : locale === "ko" ? ko : locale === "ru" ? ru : locale === "de" ? de : locale === "it" ? it : locale === "hi" ? hi : en;
   const workspaceCopy = getSelectionWorkspaceCopy(language);
   const resourceCopy = getProductDetailResourceCopy(language);
-  const productType = zh ? "快插接头" : "Quick-disconnect couplings";
-  const sideLabels = zh ? ["公端", "母端"] : ["Male end", "Female end"];
-  const savedLabel = zh ? "已保存的配置" : "Saved configurations";
+  const productType = text("快插接头", "Quick-disconnect couplings", "Acoplamientos rápidos", "Raccords rapides", "퀵 커넥트 커플링", "Быстроразъёмные соединения", "Schnellverschlusskupplungen", "Innesti rapidi", "क्विक-कनेक्ट कपलिंग");
+  const sideLabels = [text("公端", "Male end", "Extremo macho", "Embout mâle", "수형 플러그", "Ниппель", "Stecker", "Innesto maschio", "मेल प्लग"), text("母端", "Female end", "Extremo hembra", "Embout femelle", "암형 소켓", "Муфта", "Buchse", "Presa femmina", "फ़ीमेल सॉकेट")];
+  const savedLabel = text("已保存的配置", "Saved configurations", "Configuraciones guardadas", "Configurations enregistrées", "저장된 구성", "Сохранённые конфигурации", "Gespeicherte Konfigurationen", "Configurazioni salvate", "सहेजे गए कॉन्फ़िगरेशन");
   const [panel, setPanel] = useState<Panel>("product");
   const [photoIndex, setPhotoIndex] = useState(0);
   const [isZooming, setIsZooming] = useState(false);
@@ -142,7 +144,7 @@ export default function QuickConnectCategoryProductView({
   function cartItem(part: QuickConnectCategoryPart, types: CadDrawingType[]): SelectionCartItemInput {
     return {
       sourceType,
-      sourceLabel: zh ? "产品详情页" : "Product Detail Page",
+      sourceLabel: text("产品详情页", "Product Detail Page", "Ficha del producto", "Fiche produit", "제품 상세 페이지", "Карточка изделия", "Produktdetailseite", "Scheda prodotto", "उत्पाद विवरण पृष्ठ"),
       productName: productType,
       productCode: part.productCode,
       foreachModel: part.model,
@@ -151,7 +153,7 @@ export default function QuickConnectCategoryProductView({
       needDrawing: types.length > 0,
       drawingTypes: types,
       imagePath: part.imagePath,
-      detailHref: (zh ? "" : "/en") + part.detailHref,
+      detailHref: (zh ? "" : "/" + locale) + part.detailHref,
     };
   }
 
@@ -215,23 +217,23 @@ export default function QuickConnectCategoryProductView({
   const editorItem = editor && saved.configurations.find(item => item.id === editor.id);
   const editorChoice = (editorItem && decodeChoice(editorItem.choice)) || pairing.defaultChoice;
   const navigation: { id: Panel; label: string }[] = [
-    { id: "product", label: zh ? "图纸与资料" : "Drawings and documentation" },
-    { id: "selection", label: zh ? "选型与使用" : "Selection and use" },
-    { id: "delivery", label: zh ? "交付与售后" : "Delivery and after-sales" },
+    { id: "product", label: text("图纸与资料", "Drawings and documentation", "Planos y documentación", "Plans et documentation", "도면 및 자료", "Чертежи и документация", "Zeichnungen und Unterlagen", "Disegni e documentazione", "ड्रॉइंग और दस्तावेज़") },
+    { id: "selection", label: text("选型与使用", "Selection and use", "Selección y uso", "Sélection et utilisation", "선정 및 사용", "Подбор и применение", "Auswahl und Verwendung", "Selezione e utilizzo", "चयन और उपयोग") },
+    { id: "delivery", label: text("交付与售后", "Delivery and after-sales", "Entrega y posventa", "Livraison et service après-vente", "배송 및 사후 지원", "Доставка и сервис", "Lieferung und Service", "Consegna e assistenza post-vendita", "डिलीवरी और बिक्री के बाद सहायता") },
   ];
 
   return (
     <main className={styles.page} data-product-detail-page="true" data-quick-connect-category-detail={pairing.category} lang={locale}>
       <div className={styles.container}>
         <section className={styles.productTop}>
-          <div className={styles.gallery} data-product-gallery="true" aria-label={zh ? "产品图片" : "Product images"}>
+          <div className={styles.gallery} data-product-gallery="true" aria-label={text("产品图片", "Product images", "Imágenes del producto", "Photos du produit", "제품 이미지", "Изображения изделия", "Produktbilder", "Immagini del prodotto", "उत्पाद की तस्वीरें")}>
             {preview && (
-              <div className={previewStyles.switch} role="group" aria-label={zh ? "产品预览方式" : "Product preview mode"}>
+              <div className={previewStyles.switch} role="group" aria-label={text("产品预览方式", "Product preview mode", "Modo de vista previa del producto", "Mode d’aperçu du produit", "제품 미리보기 방식", "Режим просмотра изделия", "Produktansicht", "Modalità di visualizzazione del prodotto", "उत्पाद देखने का तरीका")}>
                 <button type="button" aria-pressed={assemblyVisible} onClick={() => setShowAssembly(true)}>
-                  {zh ? "组合预览" : "Assembly preview"}
+                  {text("组合预览", "Assembly preview", "Vista previa del conjunto", "Aperçu de l’assemblage", "조립 미리보기", "Предпросмотр сборки", "Vorschau der Baugruppe", "Anteprima dell’innesto assemblato", "असेंबली का पूर्वावलोकन")}
                 </button>
                 <button type="button" aria-pressed={!assemblyVisible} onClick={() => setShowAssembly(false)}>
-                  {zh ? "产品图片" : "Product images"}
+                  {text("产品图片", "Product images", "Imágenes del producto", "Photos du produit", "제품 이미지", "Изображения изделия", "Produktbilder", "Immagini del prodotto", "उत्पाद की तस्वीरें")}
                 </button>
               </div>
             )}
@@ -257,7 +259,7 @@ export default function QuickConnectCategoryProductView({
             {images.length > 0 && (
               <div className={styles.thumbRow} data-product-thumb-row="true">
                 {images.length > 1 && <button type="button" className={styles.thumbArrow}
-                  aria-label={zh ? "上一张图片" : "Previous image"} onClick={() => selectPhoto(photoIndex - 1)}>‹</button>}
+                  aria-label={text("上一张图片", "Previous image", "Imagen anterior", "Image précédente", "이전 이미지", "Предыдущее изображение", "Vorheriges Bild", "Immagine precedente", "पिछली तस्वीर")} onClick={() => selectPhoto(photoIndex - 1)}>‹</button>}
                 <div className={styles.thumbViewport} ref={thumbViewport}>
                   {images.map((image, index) => (
                     <button key={image.src} type="button" data-product-thumb-index={index}
@@ -269,17 +271,17 @@ export default function QuickConnectCategoryProductView({
                   ))}
                 </div>
                 {images.length > 1 && <button type="button" className={styles.thumbArrow}
-                  aria-label={zh ? "下一张图片" : "Next image"} onClick={() => selectPhoto(photoIndex + 1)}>›</button>}
+                  aria-label={text("下一张图片", "Next image", "Imagen siguiente", "Image suivante", "다음 이미지", "Следующее изображение", "Nächstes Bild", "Immagine successiva", "अगली तस्वीर")} onClick={() => selectPhoto(photoIndex + 1)}>›</button>}
               </div>
             )}
           </div>
           <div className={styles.productInfo}>
-            <div className={styles.titleGroup}><h1 className={styles.productModelTitle} lang={introductionLocale ? "en" : undefined}>{title}</h1></div>
+            <div className={styles.titleGroup}><h1 className={styles.productModelTitle} lang={introductionLocale && locale === "en" ? "en" : undefined}>{title}</h1></div>
             <div className={styles.productDesc + " " + styles.productDescParagraphs} lang={introductionLocale}>
               {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
             </div>
             <div className={styles.operationArea}>
-              <DetailSelectionWorkspace locale={language} title={zh ? "快插组合配置" : "Quick-disconnect assembly configurations"}
+              <DetailSelectionWorkspace locale={language} title={text("快插组合配置", "Quick-disconnect assembly configurations", "Configuraciones de acoplamientos rápidos", "Configurations du raccord rapide", "퀵 커넥트 커플링 조합 구성", "Конфигурации быстроразъёмного соединения", "Konfigurationen der Schnellverschlusskupplung", "Configurazioni dell’innesto rapido", "क्विक-कनेक्ट कपलिंग के कॉन्फ़िगरेशन")}
                 activeConfigurationId={saved.activeId} configurations={configurations}
                 onNew={() => setEditor({ id: null, requestCadOnSave: false })}
                 onSelect={selectConfiguration}
@@ -302,7 +304,7 @@ export default function QuickConnectCategoryProductView({
         </section>
 
         <section id="product-detail-resources" className={styles.detailSection}>
-          <nav className={styles.customerCategoryNav + " " + categoryStyles.resourceNav} aria-label={zh ? "产品内容分类" : "Product information categories"}>
+          <nav className={styles.customerCategoryNav + " " + categoryStyles.resourceNav} aria-label={text("产品内容分类", "Product information categories", "Categorías de información del producto", "Rubriques d’information sur le produit", "제품 정보 분류", "Разделы информации об изделии", "Bereiche der Produktinformationen", "Sezioni delle informazioni sul prodotto", "उत्पाद जानकारी के अनुभाग")}>
             {navigation.map(item => (
               <button type="button" key={item.id} aria-pressed={panel === item.id}
                 className={styles.customerCategoryButton + (panel === item.id ? " " + styles.isActive : "")}
@@ -342,18 +344,18 @@ export default function QuickConnectCategoryProductView({
                     role: part.genderCode, model: part.model, label: sideLabels[index], url: part.drawingHref,
                   }))}
                   modelSource={modelSource}
-                  modelUnavailableMessage={zh ? "此组合暂未提供完整的公开 3D 模型，可申请 CAD 核对。" : "A complete public 3D assembly is unavailable for this pair. Request CAD to confirm availability."} />
+                  modelUnavailableMessage={text("此组合暂未提供完整的公开 3D 模型，可申请 CAD 核对。", "A complete public 3D assembly is unavailable for this pair. Request CAD to confirm availability.", "No hay un modelo 3D público completo para este conjunto. Solicite el CAD para confirmar su disponibilidad.", "Aucun assemblage 3D public complet n’est disponible pour cette paire. Faites une demande CAO pour confirmer sa disponibilité.", "이 조합의 전체 3D 모델은 공개되어 있지 않습니다. CAD 자료를 요청하여 제공 여부를 확인하세요.", "Открытая 3D-модель этой пары в сборе недоступна. Запросите CAD-файл, чтобы уточнить возможность его получения.", "Für dieses Paar ist kein vollständiges 3D-Modell öffentlich verfügbar. Fragen Sie CAD-Daten an, um die Verfügbarkeit zu klären.", "Per questa coppia non è disponibile un modello 3D pubblico dell’insieme. Richiedere i file CAD per verificarne la disponibilità.", "इस जोड़ी की पूरी असेंबली का 3D मॉडल सार्वजनिक रूप से उपलब्ध नहीं है। उपलब्धता की पुष्टि के लिए CAD फ़ाइल का अनुरोध करें।")} />
               </div>
             )}
           </div>
           {panel === "selection" && (
             <div className={styles.customerCategoryContent}>
               <section data-quick-connect-category-guide={pairing.category} lang={locale}
-                aria-label={zh ? "选型与使用" : "Selection and use"}
+                aria-label={text("选型与使用", "Selection and use", "Selección y uso", "Sélection et utilisation", "선정 및 사용", "Подбор и применение", "Auswahl und Verwendung", "Selezione e utilizzo", "चयन और उपयोग")}
                 className={selectionBase.content + " " + selectionStyles.guide + " " + selectionStyles.engineeringGuide}>
                 {selectionContent.configuration}
                 <section key="installation" className={selectionStyles.phase}>
-                  <h2>{zh ? "2 接口与安装" : "2 Connections and installation"}</h2>
+                  <h2>{text("2 接口与安装", "2 Connections and installation", "2 Conexiones e instalación", "2 Raccordement et installation", "2 연결 및 설치", "2 Подключение и монтаж", "2 Anschluss und Montage", "2 Collegamento e montaggio", "2 कनेक्शन और स्थापना")}</h2>
                   {selectionContent.installation}
                   {activePair && <QuickConnectSelectedPairUsage {...activePair} locale={locale} number="2.2" />}
                 </section>

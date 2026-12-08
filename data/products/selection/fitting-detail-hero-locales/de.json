@@ -20,7 +20,7 @@
     "Nach der Montage auf Knickstellen und seitlichen Zug in der Nähe des Winkelverbinders prüfen. Beim Ersatz eines vergleichbaren Verbinders eines internationalen Herstellers beide Anschlussgrößen, die Tüllenprofile und den Schlauchverlauf prüfen und die Passung mit dem vorgesehenen Schlauch kontrollieren."
   ],
   "barbed:BY:3通等径": [
-    "Die gleich großen BY-Y-Verbinder mit Schlauchtüllen haben einen gemeinsamen Anschluss und zwei schräge Abzweige. Sie können eine Zuleitung aufteilen oder zwei Rückleitungen zusammenführen.",
+    "Die gleich großen BY-Y-Verbinder mit Schlauchtüllen haben einen gemeinsamen Anschluss und zwei schräge Abzweige. Sie können eine Zuleitung in zwei Leitungen aufteilen oder zwei Rückleitungen zusammenführen.",
     "Alle drei Anschlüsse passen zum selben Schlauchinnendurchmesser. Verfügbar sind 1,6, 2,4, 3,2, 4,0, 4,8, 6,4, 9,5 und 12,7 mm. Je nach Größe besteht der Körper aus naturfarbenem PP oder weißem PA. Die Ausführung für 12,7 mm besteht aus naturfarbenem PP. Die Tüllenprofile F, D, V und X decken unterschiedliche Schlauchhärten und Montageanforderungen ab.",
     "Die Abzweigschläuche entlang der schrägen Anschlüsse verlegen und Raum für die Biegeradien beider Leitungen lassen. Beim Ersatz eines vergleichbaren Y-Verbinders eines internationalen Herstellers alle drei Anschlussgrößen, die Tüllenprofile und die Anordnung der Abzweige prüfen und die Passung kontrollieren."
   ],
@@ -65,14 +65,14 @@
     "Den Anschlussgrund und die Gewindetiefe prüfen und ausreichend Platz zum Drehen des Außenteils vorsehen. Nach dem Festziehen die Dichtheit der Flächendichtung und die Lage des Schlauchs prüfen."
   ],
   "thread-to-barbed:female-thread": [
-    "Die SC-Verbinder mit Innengewinde und Schlauchtülle verbinden ein passendes Bauteil mit Außengewinde mit einem flexiblen Schlauch. Typisch ist der Übergang von einer Rohrverschraubung auf eine flexible Schlauchleitung.",
+    "Die SC-Verbinder mit Innengewinde und Schlauchtülle verbinden ein passendes Bauteil mit Außengewinde mit einem flexiblen Schlauch. Typisch ist der Übergang von einem Verbinder für starre Rohre auf eine flexible Schlauchleitung.",
     "Die Ausführungen mit 1/4-28-UNF-Innengewinde haben Tüllenprofil D für 1,6, 2,4 oder 3,2 mm Schlauchinnendurchmesser. Ausführungen mit M6×1-Innengewinde passen zu 1,6 oder 3,2 mm. Alle Ausführungen bestehen aus naturfarbenem PP.",
     "Gewinde, Dichtfläche und Dichtelemente des Gegenstücks prüfen. Den Gewindeanschluss gemäß dessen Vorgaben montieren und anschließend den flexiblen Schlauch vollständig auf die Tülle schieben."
   ],
   "female-thread:straight": [
     "Die geraden Verbinder der U-Serie mit beidseitigem Innengewinde verbinden zwei Fluidleitungen in einer geraden Strecke. Sie eignen sich für Leitungsverbindungen in Analysegeräten und in der Laborautomation.",
     "Der Durchgang hat einen Durchmesser von 2,0 mm. Ausführungen mit M6×1-Innengewinde an beiden Anschlüssen bestehen aus naturfarbenem PP oder schwarzem POM. Die Ausführung mit beidseitigem 1/4-28-UNF-Innengewinde besteht aus naturfarbenem PP.",
-    "Vor der Montage die Gegenstücke auf passenden Gewindetyp, Einschraubtiefe und Dichtflächen prüfen. Den Verbinderkörper beim Anziehen abstützen und an beiden Enden ausreichend Platz für die Montage lassen."
+    "Vor der Montage die Gegenstücke auf passenden Gewindetyp, Einschraubtiefe und Dichtflächen prüfen. Den Verbinderkörper beim Anziehen abstützen und an beiden Enden ausreichend Platz zum Festziehen der Gegenstücke lassen."
   ],
   "female-thread:square": [
     "Die geraden Verbinder der US-Serie mit Vierkantkörper und Innengewinde verbinden zwei Fluidleitungen in Geräten. Bei gleicher Gehäuseform stehen mehrere Durchgangsdurchmesser für unterschiedliche Strömungsanforderungen zur Verfügung.",
@@ -85,7 +85,7 @@
     "Durchmesser und Abstand der beiden Befestigungsbohrungen anhand der Zeichnung prüfen. Genügend Platz zum Festziehen aller drei Gegenstücke lassen und die Dichtfläche an jedem Anschluss prüfen."
   ],
   "female-thread:y": [
-    "Die Y-Verbinder der UY-Serie mit Innengewinde haben einen gemeinsamen Anschluss und zwei schräge Abzweige. Sie können eine Zuleitung aufteilen oder zwei Rückleitungen zusammenführen.",
+    "Die Y-Verbinder der UY-Serie mit Innengewinde haben einen gemeinsamen Anschluss und zwei schräge Abzweige. Sie können eine Zuleitung in zwei Leitungen aufteilen oder zwei Rückleitungen zusammenführen.",
     "Alle drei Fluidanschlüsse haben ein 1/4-28-UNF-Innengewinde. Die Durchgangsdurchmesser betragen 1,0, 1,5 oder 2,0 mm. Der Körper besteht aus naturfarbenem PP.",
     "Die beiden Leitungen entlang der schrägen Anschlüsse verlegen und Platz zum Festziehen der Gegenstücke lassen. Lage und Maße der beiden Befestigungsbohrungen anhand der Zeichnung prüfen, bevor der Körper befestigt wird."
   ],

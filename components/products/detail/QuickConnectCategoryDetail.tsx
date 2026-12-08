@@ -1,7 +1,8 @@
 import SitePageShell from "@/components/layout/SitePageShell";
 import ProductSelectionStructuredData from "@/components/products/selection/ProductSelectionStructuredData";
-import { getQuickConnectCategoryPairing } from "@/data/products/configurator/quick-connect-category-pairing";
+import { getQuickConnectCategoryPairing, type QuickConnectCategoryLocale } from "@/data/products/configurator/quick-connect-category-pairing";
 import { getQuickConnectSupplementaryImageAlt, quickConnectSupplementaryImage } from "@/data/products/detail/quick-connect-gallery";
+import { getFittingCatalogueCardTitle } from "@/data/products/selection/fitting-catalogue-card-titles";
 import type { QuickConnectCategory } from "@/data/products/selection/quick-connect-collections.zh";
 import FittingDeliveryZh from "./FittingDeliveryZh";
 import QuickConnectCategoryProductView from "./QuickConnectCategoryProductView";
@@ -10,7 +11,7 @@ import { getQuickConnectCategorySpecifications, getQuickConnectSelectionGuideSec
 
 type Props = {
   category: QuickConnectCategory;
-  locale: "zh-CN" | "en";
+  locale: QuickConnectCategoryLocale;
   title: string;
   paragraphs: readonly string[];
   introductionLocale?: string;
@@ -18,17 +19,24 @@ type Props = {
   breadcrumbs: { label: string; href?: string }[];
 };
 
-export default function QuickConnectCategoryDetail({ category, locale, title, paragraphs, introductionLocale, cover, breadcrumbs }: Props) {
-  const language = locale === "en" ? "en" : "zh";
+export default function QuickConnectCategoryDetail({ category, locale: sourceLocale, title: sourceTitle, paragraphs, introductionLocale, cover, breadcrumbs }: Props) {
+  const locale: QuickConnectCategoryLocale = introductionLocale === "es" || introductionLocale === "fr" || introductionLocale === "ko" || introductionLocale === "ru" || introductionLocale === "de" || introductionLocale === "it" || introductionLocale === "hi" ? introductionLocale : sourceLocale;
+  const language = locale === "zh-CN" ? "zh" : locale;
+  const germanDraft = locale === "de";
+  const italianDraft = locale === "it";
+  const hindiDraft = locale === "hi";
+  const draftContentLocale = italianDraft ? "it" : hindiDraft ? "hi" : undefined;
+  const translated = locale !== "zh-CN" && locale !== "en";
+  const title = translated ? getFittingCatalogueCardTitle(locale, category) : sourceTitle;
   const images = [
-    ...(cover ? [cover] : []),
+    ...(cover ? [{ ...cover, alt: translated ? title : cover.alt }] : []),
     { src: quickConnectSupplementaryImage, alt: getQuickConnectSupplementaryImageAlt(language) },
   ];
 
   return (
     <>
       <ProductSelectionStructuredData locale={introductionLocale ?? language} usePublicPath={Boolean(introductionLocale)} name={title} breadcrumbs={breadcrumbs} />
-      <SitePageShell breadcrumbItems={breadcrumbs} breadcrumbAriaLabel={language === "zh" ? "面包屑导航" : "Breadcrumb"}>
+      <SitePageShell breadcrumbItems={breadcrumbs} breadcrumbAriaLabel={language === "zh" ? "面包屑导航" : language === "es" ? "Ruta de navegación" : language === "fr" ? "Fil d’Ariane" : language === "ko" ? "현재 위치" : language === "ru" ? "Навигационная цепочка" : germanDraft ? "Brotkrumennavigation" : italianDraft ? "Percorso di navigazione" : hindiDraft ? "नेविगेशन पथ" : "Breadcrumb"}>
         <QuickConnectCategoryProductView
           key={category}
           title={title}
@@ -39,8 +47,8 @@ export default function QuickConnectCategoryDetail({ category, locale, title, pa
           images={images}
           specifications={getQuickConnectCategorySpecifications(category, locale)}
           selectionContent={getQuickConnectSelectionGuideSections(category, locale)}
-          deliveryContent={<FittingDeliveryZh locale={language} />}
-          afterContent={<QuickConnectRelatedArticles locale={locale} />}
+          deliveryContent={<FittingDeliveryZh locale={germanDraft || italianDraft || hindiDraft ? "en" : language} germanDraft={germanDraft} contentLocale={draftContentLocale} />}
+          afterContent={<QuickConnectRelatedArticles locale={germanDraft || italianDraft || hindiDraft ? "en" : locale} germanDraft={germanDraft} contentLocale={draftContentLocale} />}
         />
       </SitePageShell>
     </>

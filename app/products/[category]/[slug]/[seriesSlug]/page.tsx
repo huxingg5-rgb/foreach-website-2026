@@ -58,6 +58,7 @@ type ProductsSeriesRoutePageProps = {
   localizedDetail?: ComponentProps<typeof ProductDetailClient>["localizedDetail"];
   fittingModelLinks?: ReactNode;
   fittingSelection?: FittingSelectionPresentation;
+  headingOverride?: string;
   selectionContent?: ReactNode;
   params: Promise<{
     category: string;
@@ -159,6 +160,7 @@ const ProductDetailView =
     afterContent?: ReactNode;
     customerCategoryMode?: "fitting-zh" | "luer-zh" | "hard-tube-zh";
     fittingSelection?: FittingSelectionPresentation;
+    headingOverride?: string;
     standaloneDetail?: ComponentProps<typeof ProductDetailClient>["standaloneDetail"];
     customerCategoryContent?: Partial<Record<"selection" | "delivery", ReactNode>>;
     germanDetail?: GermanProductDetailContent;
@@ -669,6 +671,7 @@ export default async function ProductsSeriesRoutePage({
   renderLocale = "zh-CN",
   fittingModelLinks,
   fittingSelection,
+  headingOverride,
   selectionContent,
   germanDetail,
   localizedDetail,
@@ -690,20 +693,25 @@ export default async function ProductsSeriesRoutePage({
     const { productTypeId, detail } = fittingDetail;
     const locale = localizedDetail?.locale ?? (germanDetail ? "de" : renderLocale);
     const model = String(detail.foreachModel || detail.model || "");
-    const standaloneDetail = fittingSelection
+    const reviewedTranslation = Boolean(fittingSelection?.localizedIntroduction || headingOverride);
+    const standaloneDetail = fittingSelection || headingOverride
       ? productTypeId === "luer-fittings"
-        ? getLuerDetailPresentation(model, locale, fittingSelection.luerPair)
-        : await getRemainingFittingPresentation(productTypeId, model, locale, fittingSelection.selector?.models)
+        ? getLuerDetailPresentation(model, locale, fittingSelection?.luerPair)
+        : await getRemainingFittingPresentation(productTypeId, model, locale, fittingSelection?.selector?.models)
       : undefined;
-    const luerSelection = fittingSelection?.luerPair && (renderLocale === "zh-CN" || renderLocale === "en")
+    const luerSelection = !reviewedTranslation && fittingSelection?.luerPair && (renderLocale === "zh-CN" || renderLocale === "en")
       ? <LuerSeriesSelectionContent preset={fittingSelection.luerPair} locale={renderLocale} />
       : undefined;
-    const catalogueSelection = selectionContent ?? luerSelection;
+    const catalogueSelection = selectionContent ?? luerSelection ?? (reviewedTranslation
+      ? <FittingLocalizedSelectionContent data={{...detail, productTypeId}} locale={renderLocale}
+          germanDraft={!!germanDetail} contentLocale={localizedDetail?.locale} luerPair={fittingSelection?.luerPair} />
+      : undefined);
 
     return (
         <ProductDetailView
         key={fittingSelection?.luerPair}
         fittingSelection={fittingSelection}
+        headingOverride={headingOverride}
         standaloneDetail={standaloneDetail}
         germanDetail={germanDetail}
         localizedDetail={localizedDetail}
@@ -722,7 +730,7 @@ export default async function ProductsSeriesRoutePage({
         } : { selection: <FittingLocalizedSelectionContent data={{ ...fittingDetail.detail, productTypeId: fittingDetail.productTypeId }} locale={renderLocale} germanDraft={!!germanDetail} contentLocale={localizedDetail?.locale} /> }}
         afterContent={fittingDetail.productTypeId === "hard-tube-fittings" ? (
           <HardTubeFittingRelatedArticles model={String(fittingDetail.detail.model || "")} locale={renderLocale} />
-        ) : fittingDetail.productTypeId === "luer-fittings" && localizedDetail?.locale !== "hi" ? (
+        ) : !reviewedTranslation && fittingDetail.productTypeId === "luer-fittings" && localizedDetail?.locale !== "hi" ? (
           <RelatedResources
             sourceType="product"
             sourceSlug={String(fittingDetail.detail.model || "").toLowerCase()}

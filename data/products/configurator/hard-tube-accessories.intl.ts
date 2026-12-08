@@ -1,4 +1,4 @@
-export const HARD_TUBE_ACCESSORY_LOCALES = ["zh", "en", "es", "fr", "ko", "ru"] as const;
+export const HARD_TUBE_ACCESSORY_LOCALES = ["zh", "en", "es", "fr", "ko", "ru", "de", "it", "hi"] as const;
 export type HardTubeAccessoryLocale = typeof HARD_TUBE_ACCESSORY_LOCALES[number];
 
 // Product names come from the localized detail data. These are interface labels.
@@ -31,6 +31,45 @@ const copies: Record<HardTubeAccessoryLocale, Copy> = {
     selected: "Selected Combination", copy: "Copy Selection", copied: "Copied", copyFailed: "Copy failed. Try again.", notIncluded: "Not Included", pendingCode: "To Be Confirmed",
     supportBefore: "For selection support, ", contact: "contact us", supportAfter: ". Our technical team can help you select a suitable fitting and {kind}.",
     add: "Add to List", added: "Added to List", confirm: "Confirm and Return", source: "Rigid Tube Fitting Accessory Selection", accessoryProduct: "{material} {kind} (for {model})",
+  },
+  de: {
+    washer: "Scheibe", ferrule: "Klemmkonus", fitting: "Verschraubung", natural: "Naturfarben", black: "Schwarz", yellow: "Gelb", steel: "SUS-Edelstahl",
+    configure: "Zubehör auswählen", reselect: "Auswahl ändern", option: "Option 1:", optional: "Passendes Zubehör verfügbar · {kind}", paired: "Passendes Zubehör · {kind}", without: "Ohne Zubehör ({kind})", fittingOnly: "Nur Verschraubung",
+    title: "Verschraubung für starre Rohre und Zubehör auswählen", description: "Wählen Sie pro Konfiguration ein passendes Zubehörteil aus. Bestätigen Sie die Auswahl und fügen Sie bei Bedarf weitere Konfigurationen hinzu.", close: "Auswahl schließen",
+    current: "Aktuelle Verschraubung", code: "Artikelnummer", thread: "Gewindegröße", tube: "Rohraußendurchmesser", bodyMaterial: "Grundkörperwerkstoff", bodyColor: "Farbe", material: "Werkstoff", color: "Farbe",
+    chooseMaterial: "Werkstoff für {kind} wählen", chooseOne: "Ein passendes Zubehörteil wählen ({kind})", noneThisTime: "Kein Zubehör ({kind}) enthalten", configuration: "Konfiguration", compatibility: "Passend für Gewinde {thread} und Rohraußendurchmesser {diameters}",
+    pairing: "Kombination", withAccessory: "Verschraubung mit {kind}", materialSingle: "Werkstoff für {kind} (Einfachauswahl)", fitsTube: "Für {diameters} Rohraußendurchmesser", tubeFit: "Passender Rohraußendurchmesser", specs: "Technische Daten · {kind}",
+    outer: "Außendurchmesser", inner: "Innendurchmesser", height: "Höhe", thickness: "Dicke", tubeOd: "Rohraußendurchmesser", dimensionsNote: "Die Maße hängen vom gewählten Modell ab.",
+    selectionNote: "Wählen Sie ein passendes Zubehörteil aus. Mit „Bestätigen und zurück“ speichern Sie die Konfiguration. Anschließend können Sie weitere Konfigurationen hinzufügen.", fittingOnlyNote: "Bei „Nur Verschraubung“ ist das Zubehör ({kind}) in dieser Auswahl nicht enthalten. Zur Montage ist weiterhin passendes Zubehör dieses Typs erforderlich.",
+    selected: "Gewählte Kombination", copy: "Auswahl kopieren", copied: "Kopiert", copyFailed: "Kopieren fehlgeschlagen. Versuchen Sie es erneut.", notIncluded: "Nicht enthalten", pendingCode: "Noch zu bestätigen",
+    supportBefore: "Benötigen Sie Hilfe bei der Auswahl? ", contact: "Kontaktieren Sie uns", supportAfter: ". Unser technisches Team unterstützt Sie bei der Auswahl der Verschraubung und des passenden Zubehörs ({kind}).",
+    add: "Zur Liste hinzufügen", added: "Zur Liste hinzugefügt", confirm: "Bestätigen und zurück", source: "Zubehörauswahl für Verschraubungen für starre Rohre", accessoryProduct: "{kind} aus {material} (für {model})",
+  },
+  hi: {
+    washer: "वॉशर", ferrule: "फेरूल", fitting: "फिटिंग", natural: "प्राकृतिक रंग", black: "काला", yellow: "पीला", steel: "SUS स्टेनलेस स्टील",
+    configure: "एक्सेसरीज़ चुनें", reselect: "चयन बदलें", option: "विकल्प 1:", optional: "मेल खाता घटक: {kind}", paired: "मेल खाता {kind}", without: "{kind} के बिना", fittingOnly: "केवल फिटिंग",
+    title: "कठोर ट्यूब फिटिंग और {kind} का चयन", description: "हर कॉन्फ़िगरेशन के लिए एक मेल खाता {kind} चुनें। पुष्टि करके सहेजें। ज़रूरत हो तो दूसरा कॉन्फ़िगरेशन जोड़ें।", close: "चयन बंद करें",
+    current: "वर्तमान फिटिंग", code: "उत्पाद कोड", thread: "थ्रेड का आकार", tube: "ट्यूब का बाहरी व्यास", bodyMaterial: "बॉडी की सामग्री", bodyColor: "रंग", material: "सामग्री", color: "रंग",
+    chooseMaterial: "{kind} की सामग्री चुनें", chooseOne: "एक मेल खाता {kind} चुनें", noneThisTime: "इस बार {kind} शामिल नहीं है", configuration: "कॉन्फ़िगरेशन", compatibility: "{thread} थ्रेड · {diameters} ट्यूब बाहरी व्यास के लिए",
+    pairing: "संयोजन", withAccessory: "फिटिंग + {kind}", materialSingle: "{kind} की सामग्री (एक विकल्प)", fitsTube: "{diameters} बाहरी व्यास वाली ट्यूब के लिए", tubeFit: "ट्यूब का संगत बाहरी व्यास", specs: "{kind} के विनिर्देश",
+    outer: "बाहरी व्यास", inner: "आंतरिक व्यास", height: "ऊँचाई", thickness: "मोटाई", tubeOd: "ट्यूब का बाहरी व्यास", dimensionsNote: "माप चुने गए मॉडल पर निर्भर हैं।",
+    selectionNote: "एक मेल खाता {kind} चुनें और सहेजने के लिए पुष्टि करके लौटें दबाएँ। बाद में दूसरे कॉन्फ़िगरेशन जोड़ सकते हैं।", fittingOnlyNote: "केवल फिटिंग चुनने पर इस सूची में {kind} शामिल नहीं होगा। असेंबली के लिए मेल खाता {kind} फिर भी आवश्यक है।",
+    selected: "चुना गया संयोजन", copy: "चयन कॉपी करें", copied: "कॉपी किया गया", copyFailed: "कॉपी नहीं हो सका। फिर से कोशिश करें।", notIncluded: "शामिल नहीं है", pendingCode: "पुष्टि बाकी",
+    supportBefore: "चयन में मदद के लिए ", contact: "हमसे संपर्क करें", supportAfter: "। हमारी तकनीकी टीम सही फिटिंग और {kind} चुनने में मदद कर सकती है।",
+    add: "सूची में जोड़ें", added: "सूची में जोड़ा गया", confirm: "पुष्टि करके लौटें", source: "कठोर ट्यूब फिटिंग की एक्सेसरीज़ का चयन", accessoryProduct: "{material} {kind} ({model} के लिए)",
+  },
+  it: {
+    washer: "Rondella", ferrule: "Ogiva", fitting: "Raccordo", natural: "Naturale", black: "Nero", yellow: "Giallo", steel: "Acciaio inossidabile SUS",
+    configure: "Scegli accessori", reselect: "Modifica scelta", option: "Opzione 1:", optional: "Accessorio compatibile: {kind}", paired: "Accessorio abbinato: {kind}", without: "Senza accessorio: {kind}", fittingOnly: "Solo raccordo",
+    title: "Scelta del raccordo per tubo rigido e dell'accessorio", description: "Scegliete un accessorio compatibile per ogni configurazione. Confermate per salvare e aggiungete un'altra configurazione se necessario.", close: "Chiudi selezione",
+    current: "Raccordo corrente", code: "Codice articolo", thread: "Filettatura", tube: "Diametro esterno del tubo", bodyMaterial: "Materiale del corpo", bodyColor: "Colore", material: "Materiale", color: "Colore",
+    chooseMaterial: "Scegli il materiale: {kind}", chooseOne: "Seleziona un accessorio compatibile: {kind}", noneThisTime: "Nessun accessorio incluso nella selezione", configuration: "Configurazione", compatibility: "Filettatura {thread} · tubo di diametro esterno {diameters}",
+    pairing: "Combinazione", withAccessory: "Raccordo + {kind}", materialSingle: "Materiale: {kind} (una scelta)", fitsTube: "Per tubo di diametro esterno {diameters}", tubeFit: "Diametro esterno del tubo compatibile", specs: "Dati tecnici: {kind}",
+    outer: "Diametro esterno", inner: "Diametro interno", height: "Altezza", thickness: "Spessore", tubeOd: "Diametro esterno del tubo", dimensionsNote: "Le dimensioni dipendono dal modello selezionato.",
+    selectionNote: "Scegliete un accessorio compatibile e selezionate «Conferma e torna» per salvare. Potete poi aggiungere altre configurazioni.", fittingOnlyNote: "Con «Solo raccordo», l'accessorio è escluso dalla selezione. Per il montaggio resta necessario un accessorio compatibile: {kind}.",
+    selected: "Combinazione selezionata", copy: "Copia selezione", copied: "Selezione copiata", copyFailed: "Impossibile copiare. Riprova.", notIncluded: "Non incluso", pendingCode: "Da confermare",
+    supportBefore: "Per assistenza nella scelta, ", contact: "contattateci", supportAfter: ". Il nostro team tecnico può aiutarvi a scegliere raccordo e accessorio compatibili.",
+    add: "Aggiungi alla lista", added: "Aggiunto alla lista", confirm: "Conferma e torna", source: "Scelta degli accessori per raccordi per tubi rigidi", accessoryProduct: "{kind} in {material} (per {model})",
   },
   es: {
     washer: "Arandela", ferrule: "Férula", fitting: "Racor", natural: "Natural", black: "Negro", yellow: "Amarillo", steel: "Acero inoxidable SUS",

@@ -1,4 +1,4 @@
-<svg xml:lang="de" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1355" viewBox="0 0 1000 1355" lang="en" role="img" aria-labelledby="title">
+<svg xml:lang="de" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1355" viewBox="0 0 1000 1355" lang="de" role="img" aria-labelledby="title">
 <title id="title">Q60 — Durchfluss-Druckverlust-Kennlinien</title>
 <!-- Original plot pixels and numeric ticks are preserved. Only surrounding labels are localized. -->
 <rect width="1000" height="1355" fill="white"/>
@@ -18,4 +18,4 @@
 <text transform="translate(35 991.06) rotate(-90)" text-anchor="middle" font-size="25">Druckverlust (bar)</text>
 <text x="570" y="1274.83" text-anchor="middle" font-size="26">Durchfluss (L/min)</text>
 </g>
-</svg>diff --git a/services/resources/technical-articles/getGermanBatchTechnicalArticleCopy.ts b/services/resources/technical-articles/getGermanBatchTechnicalArticleCopy.ts
+</svg>

@@ -2,7 +2,7 @@ import { isVideoGuideLocaleAvailable, getVideoGuideDetailLocales } from "@/data/
 import { localizeValvelessPumpCategoryPath } from "@/data/products/selection/valveless-pump-routes";
 import { getTubingLanguagePath } from "@/data/products/selection/tubing-selection-routes";
 import { FITTINGS_PATH, FITTING_SELECTION_PATH, getFittingCatalogueTypeFromPath, getFittingTypeSelectionHref, isFittingTypeSelectionId, normalizeFittingSelectionPath } from "@/data/products/selection/fitting-selection-paths";
-import { isFittingCategoryDetailPath } from "@/lib/i18n/fitting-category-detail-paths";
+import { hasCompleteFittingCatalogue, isFittingCategoryDetailPath, isLocalizedFittingCataloguePath } from "@/lib/i18n/fitting-category-detail-paths";
 import { getTechnicalArticleLanguagePath } from "@/data/resources/technical-articles/technical-article-availability";
 import type { LocaleCode } from "@/lib/i18n";
 import { getDraftHrefForEnglish, getDraftLocaleFromPath, getEnglishDraftSourcePath, isDraftLocale, isLocalizedGermanDraftPath, isLocalizedHindiDraftPath, isLocalizedItalianDraftPath, type DraftLocale } from "@/lib/i18n/draft-languages";
@@ -180,13 +180,15 @@ export function getLanguageHref(
     ?? fittingSource.match(/^\/products\/fittings\/([a-z0-9-]+)\/options(?:\/([a-z0-9-]+))?\/$/);
   const typeId = fittingGroup?.[1];
   const hasEnglishFittingGroup = fittingGroup && !["washers", "male", "female", "male-cores", "accessories", "q20", "q40", "q60"].includes(fittingGroup[2]);
+  const hasTranslatedFittingCatalogue = hasCompleteFittingCatalogue(locale) && isLocalizedFittingCataloguePath(fittingSource);
   const fittingSelectionBase = !fittingGroup || getFittingCatalogueTypeFromPath(fittingSource) || locale === "zh-CN"
-    || isFittingCategoryDetailPath(fittingSource) || (locale === "en" && hasEnglishFittingGroup) ? undefined
+    || isFittingCategoryDetailPath(fittingSource) || hasTranslatedFittingCatalogue || (locale === "en" && hasEnglishFittingGroup) ? undefined
     : isFittingTypeSelectionId(typeId) ? getFittingTypeSelectionHref(typeId) : undefined;
 
   if (isDraftLocale(locale)) {
     const draftSuffix = fittingSelectionBase ? new URL(pathname + suffix, "https://www.foreachtek.com").search : suffix;
-    if (process.env.NODE_ENV !== "development" && (fittingSource === FITTING_SELECTION_PATH || isFittingTypeSelectionId(typeId))) {
+    if (process.env.NODE_ENV !== "development" && !hasTranslatedFittingCatalogue
+      && (fittingSource === FITTING_SELECTION_PATH || isFittingTypeSelectionId(typeId))) {
       const search = new URL(pathname + suffix, "https://www.foreachtek.com").search;
       const modelPath = !typeId || typeId === "degassing-modules" ? FITTINGS_PATH : FITTINGS_PATH + typeId + "/";
       const modelUrl = new URL("/" + locale + modelPath + search, "https://www.foreachtek.com");

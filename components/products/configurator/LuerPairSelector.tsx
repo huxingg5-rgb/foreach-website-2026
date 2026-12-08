@@ -3,6 +3,10 @@
 import DrawingRequirements from "./DrawingRequirements";
 import { normalizeDrawingTypes, type CadDrawingType } from "@/data/products/detail/drawing-requirements";
 import { fittingView } from "@/components/products/detail/fitting-view";
+import { germanLuerUiText } from "@/data/products/detail/luer-ui.de";
+import { hindiLuerUiText } from "@/data/products/detail/luer-ui.hi";
+import { italianLuerUiText } from "@/data/products/detail/luer-ui.it";
+import { fittingText } from "@/data/products/detail/fitting-ui.intl";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { describeLuerPart, getLuerPlugChoice, resolveLuerPair, type LuerCombinationType, type LuerPairChoice, type LuerPairConfig, type LuerPart } from "@/data/products/configurator/luer-pairing";
@@ -26,14 +30,18 @@ type PairChoice = Extract<LuerPairChoice, {mode: "pair"}>;
 
 export default function LuerPairSelector({ locale = "zh", config, value, needDrawing, drawingTypes: initialDrawings, presentation = "standard", onClose, onConfirm, onAdd, isAdded }: Props) {
   const [drawings, setDrawings] = useState(() => normalizeDrawingTypes(initialDrawings, needDrawing));
+  const sourceLocale = locale === "de" || locale === "it" || locale === "hi" ? "en" : locale;
+  const translateUi = locale === "de" ? germanLuerUiText : locale === "it" ? italianLuerUiText : locale === "hi" ? hindiLuerUiText : undefined;
+  const compactGuideSection = ["es", "fr", "ko", "ru", "de", "it", "hi"].includes(locale) ? "图纸与资料" : "产品资料";
   const isCompact = presentation === "compact";
+  const isSeries = Boolean(config.seriesPreset);
   const coreSelection = config.allowCoreAssembly;
   const unified = config.unifiedSelection;
   const singleName = config.baseRole === "core" ? "鲁尔芯子" : config.base.name;
   const typeLabels: Record<LuerCombinationType, string> = {
     single: `单独${singleName}`, core: "芯子＋锁圈组合", panel: "穿板鲁尔组合", inline: "非穿板鲁尔组合", plug: "堵头封堵组合",
   };
-  const initial = value || config.defaultChoice;
+  const initial = value && (!isSeries || resolveLuerPair(config, value)) ? value : config.defaultChoice;
   const [mode, setMode] = useState(initial.mode);
   const [form, setForm] = useState<PairChoice>(() => initial.mode === "pair" ? initial : {
     ...config.defaultPairChoice,
@@ -88,6 +96,23 @@ export default function LuerPairSelector({ locale = "zh", config, value, needDra
     collarModel: needsCollar ? form.collarModel : null,
     ringModel: panel ? form.ringModel : null, nutModel: panel ? form.nutModel : null};
   const parts = resolveLuerPair(config, choice), added = isAdded(choice, drawings);
+  const tubingIdGuidance = locale === "en"
+    ? "Tubing size refers to the inner diameter of the tubing connected at each end. After pairing the fittings, check the materials on both sides, changes in the flow path, and installation clearance."
+    : locale === "es"
+      ? "La medida del tubo corresponde al diámetro interior del tubo conectado a cada extremo. Una vez elegida la pareja de racores, compruebe los materiales de ambos lados, los cambios en el paso del fluido y el espacio de montaje."
+    : locale === "fr"
+      ? "La dimension du tube correspond au diamètre intérieur du tube raccordé à chaque extrémité. Une fois les raccords choisis, vérifiez les matériaux des deux côtés, les changements dans le trajet du fluide et le dégagement nécessaire au montage."
+    : locale === "ko"
+      ? "튜브 규격은 각 끝단에 연결하는 튜브의 내경을 뜻합니다. 피팅 조합을 선택한 뒤 양쪽 재질, 유로의 변화, 장착에 필요한 공간을 확인합니다."
+    : locale === "ru"
+      ? "Размер трубки указан по её внутреннему диаметру на каждой стороне соединения. После подбора пары проверьте материалы обеих деталей, изменения проходного сечения и наличие места для монтажа."
+    : locale === "de"
+      ? "Die Schlauchgröße bezeichnet den Innendurchmesser des Schlauchs auf der jeweiligen Seite. Prüfen Sie nach Auswahl der Verbinder die Werkstoffe auf beiden Seiten, Änderungen im Strömungsquerschnitt und den nötigen Montageraum."
+    : locale === "it"
+      ? "La misura del tubo indica il diametro interno del tubo collegato a ciascuna estremità. Dopo aver scelto i raccordi da accoppiare, verificate i materiali sui due lati, le variazioni nel passaggio del fluido e lo spazio necessario per il montaggio."
+    : locale === "hi"
+      ? "ट्यूब का आकार हर सिरे से जुड़ी ट्यूब के भीतरी व्यास को दर्शाता है। फिटिंग की जोड़ी चुनने के बाद दोनों ओर की सामग्री, द्रव के रास्ते में बदलाव और माउंटिंग के लिए जगह जाँचें।"
+    : "管径指各端连接软管的内径。配对后核对两端材料、流道变化与安装空间。";
   const currentNote = config.baseRole === "core" ? "当前芯子 · 组合时需搭配锁圈"
     : config.baseRole === "male" && config.base.family !== "LP" ? "当前公端 · 已含锁圈"
     : config.baseRole === "plug" ? "当前堵头 · 用于母鲁尔口封堵" : "当前型号 · 组合中保留此零件";
@@ -116,7 +141,7 @@ export default function LuerPairSelector({ locale = "zh", config, value, needDra
     return <img src={part.imagePath} alt={`${part.name} ${part.model}`} />;
   }
   function accessory(label: string, key: "collarModel" | "ringModel" | "nutModel", options: LuerPart[], required = false) {
-    const fixed = options.some(p => p.model === config.base.model);
+    const fixed = !isSeries && options.some(p => p.model === config.base.model);
     const selected = form[key], defaultModel = key === "ringModel" ? config.defaultRing : key === "nutModel" ? config.defaultNut : options[0].model;
     const current = options.find(p => p.model === (selected || defaultModel)) || options[0];
     const colorOptions = fixed ? options.filter(p => p.model === config.base.model) : options;
@@ -157,29 +182,29 @@ export default function LuerPairSelector({ locale = "zh", config, value, needDra
         onClick={() => selectCombinationType(type)}>{typeLabels[type]}</button>)}
     </div>
   </div>;
-  const body = <div className={styles.body} data-luer-pair-selector="true" data-luer-selection-mode={mode} data-luer-combination-type={unified ? combinationType : undefined}>
-        {!isCompact && <div className={styles.baseStrip}><div className={styles.baseThumb}>{image(config.base)}</div><div className={styles.baseText}>
+  const body = <div className={styles.body} data-luer-pair-selector="true" data-luer-selection-mode={mode} data-luer-combination-type={unified || isSeries ? combinationType : undefined}>
+        {!isCompact && !isSeries && <div className={styles.baseStrip}><div className={styles.baseThumb}>{image(config.base)}</div><div className={styles.baseText}>
           <span className={styles.eyebrow}>{currentNote}</span><strong className={styles.baseModel}>{config.base.model}</strong>
           <p className={styles.baseMeta}>{describeLuerPart(config.base)}<span className={styles.baseCode}>商品编码：{config.base.productCode}</span></p>
         </div></div>}
-        {unified ? combinationSwitch : isCompact && modeSwitch}
+        {!isSeries && (unified ? combinationSwitch : isCompact && modeSwitch)}
         <div className={styles.columns}>
           <section className={styles.picker} aria-label="组合规格">
             {unified ? mode === "single" && <div className={local.flowHeading}>
               <h4>当前{singleName}</h4>
-            </div> : !isCompact && <><h3 className={styles.pickerTitle}>按规格选择</h3>{modeSwitch}</>}
+            </div> : !isCompact && <><h3 className={styles.pickerTitle}>按规格选择</h3>{!isSeries && modeSwitch}</>}
             {mode !== "single" ? <>
-              {maleOptions.length > 1 ? <LuerEndPicker locale={locale} key={sealing ? "plug" : "male"} compact={isCompact} label={sealing ? "堵头" : unified && config.baseRole === "collar" ? "芯子" : "公端"} parts={maleOptions} value={form.maleModel} onChange={maleModel => setForm(current => ({...current, maleModel}))} /> : null}
+              {(isSeries || maleOptions.length > 1) ? <LuerEndPicker locale={locale} seriesOnly={isSeries} key={sealing ? "plug" : "male"} compact={isCompact} label={sealing ? "堵头" : unified && config.baseRole === "collar" ? "芯子" : "公端"} parts={maleOptions} value={form.maleModel} onChange={maleModel => setForm(current => ({...current, maleModel}))} /> : null}
               {needsCollar && (!unified || mode === "core") ? <div className={unified ? local.entryCollar : local.accessories}>
                 {!unified && <><h4>芯子配套锁圈</h4><p className={styles.hint}>{config.baseRole === "core" ? `${config.base.model} 芯子搭配 LPT 锁圈组成${config.base.family === "LRL" ? "旋转" : "固定"}锁圈公端，两件分别列入清单。` : "LSL 与 LPT 组成固定锁圈结构，LRL 与 LPT 组成旋转锁圈结构；此处按分件加入清单。"}</p></>}
                 {accessory("配套锁圈", "collarModel", config.collars, true)}
               </div> : null}
               {mode === "pair" && <>
-              {config.females.length > 1 ? <LuerEndPicker locale={locale} key={unified ? femaleDraft.family : undefined} compact={isCompact} label="母端" parts={femaleOptions}
+              {(isSeries || config.females.length > 1) ? <LuerEndPicker locale={locale} seriesOnly={isSeries} key={unified ? femaleDraft.family : undefined} compact={isCompact} label="母端" parts={femaleOptions}
                 draftState={unified ? {value: femaleDraft, onChange: setFemaleDraft} : undefined}
                 value={form.femaleModel} onChange={femaleModel => setForm(current => ({...current, femaleModel}))}>{isCompact && pairAccessories}</LuerEndPicker> : <p className={styles.hint}>配合母端：{female?.model || "请选择有效母端"}</p>}
-              {(!isCompact || config.females.length <= 1) && pairAccessories}
-              <p className={styles.hint}>{sealing ? "LPBL 用于封堵母鲁尔接口，堵头无软管连接端；母端管径按所连接软管选择。" : isCompact ? "两端软管内径可分别选择；开孔与安装要求见「选型与使用」。" : "管径指各端连接软管的内径。配对后核对两端材料、流道变化与安装空间。"}</p>
+              {(!isCompact || (!isSeries && config.females.length <= 1)) && pairAccessories}
+              <p className={styles.hint}>{sealing ? "LPBL 用于封堵母鲁尔接口，堵头无软管连接端；母端管径按所连接软管选择。" : isCompact && (!isSeries || panel) ? "两端软管内径可分别选择；开孔与安装要求见「选型与使用」。" : tubingIdGuidance}</p>
               </>}
             </> : isCompact ? <>
               {!unified && <span className={styles.eyebrow}>{coreSelection ? "当前芯子" : "当前接头"}</span>}
@@ -192,7 +217,7 @@ export default function LuerPairSelector({ locale = "zh", config, value, needDra
             {parts ? isCompact ? <>
               <p className={local.previewNote}>{mode === "single" ? "单件示意；尺寸以对应零件图为准。" : "组合示意；尺寸以对应零件图为准。"}</p>
               <table className={local.partsTable} aria-label="选型零件明细"><thead><tr><th scope="col">零件</th><th scope="col">型号</th><th scope="col">商品编码</th></tr></thead>
-                <tbody>{parts.map(p => <tr key={p.model}><td>{p.name}</td><td>{p.model}</td><td>{p.productCode}</td></tr>)}</tbody>
+                <tbody>{parts.map(p => <tr key={p.model}><td>{translateUi ? translateUi(fittingText(p.name, sourceLocale)) : p.name}</td><td>{p.model}</td><td>{p.productCode}</td></tr>)}</tbody>
               </table>
             </> : <ul className={local.summary} aria-label="组合零件明细">{parts.map(p => <li key={p.model}>{image(p)}<div>
               <strong>{p.model}</strong><small>{p.name} · {p.material} · {p.color}</small><small>商品编码：{p.productCode}</small>
@@ -205,25 +230,25 @@ export default function LuerPairSelector({ locale = "zh", config, value, needDra
   if (isCompact) return fittingView(<ConfiguratorDialogFrame dialogRef={dialog} closeRef={closeButton} locale={locale}
     className={`${styles.compact} ${local.compact}`} titleId={`${id}-title`} descriptionId={`${id}-description`}
     title={!unified && mode === "single" ? "鲁尔接头选型" : "鲁尔接头组合选型"}
-    description={mode === "single" ? "确认选型后，可在「产品资料」中点击「3D 模型」，查看当前零件及尺寸。" : "确认组合后，可在「产品资料」中点击「3D 模型」，查看组合效果及尺寸。"}
+    description={mode === "single" ? `确认选型后，可在「${compactGuideSection}」中点击「3D 模型」，查看当前零件及尺寸。` : `确认组合后，可在「${compactGuideSection}」中点击「3D 模型」，查看组合效果及尺寸。`}
     closeLabel="关闭组合选型" onClose={onClose}
     notice={parts ? `本次包含 ${parts.length} 种零件，每种 1 件；数量可在清单调整。` : "未找到合适型号？可联系我们确认适配型号及供货情况。"}
     actions={<>
       <ConfiguratorButton variant="secondary" active={added} disabled={!parts || (added && !needDrawing)} onClick={() => { if (parts) onAdd(choice, drawings); }}>{needDrawing ? "加入清单并申请图纸" : added ? "已加入清单" : mode === "single" ? "加入清单" : "加入组合清单"}</ConfiguratorButton>
-      <ConfiguratorButton variant="primary" disabled={!parts} onClick={() => { if (parts) onConfirm(choice, drawings); }}>{needDrawing ? "确认并添加图纸" : mode === "single" ? "确认选型" : "确认组合"}</ConfiguratorButton>
-    </>}>{body}</ConfiguratorDialogFrame>, locale);
+      <ConfiguratorButton variant="primary" disabled={!parts} onClick={() => { if (parts) onConfirm(choice, drawings); }}>{needDrawing ? "确认并添加图纸" : mode === "single" ? "确认选型" : isSeries ? "保存配置" : "确认组合"}</ConfiguratorButton>
+    </>}>{body}</ConfiguratorDialogFrame>, sourceLocale, translateUi);
   return createPortal(fittingView(<div className={styles.overlay}>
     <section ref={dialog} className={`${styles.dialog} ${local.dialog}`} role="dialog" aria-modal="true" aria-labelledby={`${id}-title`} aria-describedby={`${id}-description`} lang="zh-CN">
       <header className={styles.header}><div><h2 id={`${id}-title`}>鲁尔接头组合选型</h2>
-        <p id={`${id}-description`}>为当前型号选择配合端和附件。两端软管内径可分别选择；穿板组合可继续配置色环与固定螺母。</p>
+        <p id={`${id}-description`}>{isSeries ? "在当前页面选择规格，查看对应型号并加入清单。" : "为当前型号选择配合端和附件。两端软管内径可分别选择；穿板组合可继续配置色环与固定螺母。"}</p>
       </div><button ref={closeButton} type="button" className={styles.close} aria-label="关闭组合选型" onClick={onClose}>×</button></header>
       {body}
       <footer className={styles.footer}><p>{parts ? `本次包含 ${parts.length} 种零件，每种 1 件；数量可在清单调整。` : "请先选定有效规格。"}介质、温度和使用压力需结合完整组合确认。</p>
         <div className={`${styles.actions} ${local.footActions}`}>
           <button className={styles.secondary} type="button" disabled={!parts || (added && !needDrawing)} onClick={() => { if (parts) onAdd(choice, drawings); }}>{needDrawing ? "加入清单并申请图纸" : added ? "已加入清单" : mode === "single" ? "加入单件清单" : "加入组合清单"}</button>
-          <button className={styles.primary} type="button" disabled={!parts} onClick={() => { if (parts) onConfirm(choice, drawings); }}>{needDrawing ? "确认并添加图纸" : mode === "single" ? "确认单件" : "确认组合"}</button>
+          <button className={styles.primary} type="button" disabled={!parts} onClick={() => { if (parts) onConfirm(choice, drawings); }}>{needDrawing ? "确认并添加图纸" : mode === "single" ? "确认单件" : isSeries ? "保存配置" : "确认组合"}</button>
         </div>
       </footer>
     </section>
-  </div>, locale), document.body);
+  </div>, sourceLocale, translateUi), document.body);
 }

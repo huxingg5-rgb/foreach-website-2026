@@ -44,6 +44,7 @@ import { hindiProductSelectionA11y, hindiProductSelectionIntros, hindiProductSel
 import { italianProductSelectionA11y, italianProductSelectionIntros, italianProductSelectionLabel, italianProductSelectionText } from "@/data/products/selection/product-selection.it";
 import { getHindiDraftLink, hindiEnglishFallbackSuffix, getItalianDraftLink, germanEnglishFallbackSuffix, getDraftHrefForEnglish, getGermanDraftLink, isLocalizedGermanDraftPath } from "@/lib/i18n/draft-languages";
 import { useContentPathname } from "@/lib/i18n/use-content-pathname";
+import { hasCompleteFittingCatalogue } from "@/lib/i18n/fitting-category-detail-paths";
 import { getChineseProductPageBreadcrumbs } from "@/lib/seo/chinese-product-breadcrumbs";
 import { getPipettingPath, pipettingSeriesFilters } from "@/data/products/selection/pipetting-pump-seo";
 import ResourceSearchBar from "@/components/resources/ResourceSearchBar";
@@ -3449,7 +3450,7 @@ export default function ProductSelectionClient({
   const fittingCatalogueGroupId = fittingCataloguePage?.groupId;
   const fittingLocale = isGermanDraft ? "de" : contentLocale ?? locale;
   const hasFittingCatalogueRoutes = process.env.NODE_ENV === "development"
-    || !["de", "it", "hi"].includes(fittingLocale);
+    || !["de", "it", "hi"].includes(fittingLocale) || hasCompleteFittingCatalogue(fittingLocale);
   const fittingLocalePrefix = fittingLocale === "zh" ? "" : `/${fittingLocale}`;
   const fittingSelectionPath = getFittingCatalogueBrowseHref(fittingLocale);
   const [querySelection, setQuerySelection] = useState<{
@@ -5940,8 +5941,8 @@ function isFilterOptionActive(
                 {selectionToolbar}
                 {fittingGroupOptions && (
                   <FittingCatalogueFilterRow
-                    locale={locale === "en" ? "en" : "zh"}
-                    label={locale === "en" ? "Fitting Style" : "接头类型"}
+                    locale={locale === "en" || hasCompleteFittingCatalogue(locale) ? "en" : "zh"}
+                    label={contentLocale === "hi" ? "फिटिंग का प्रकार" : contentLocale === "it" ? "Tipo di raccordo" : isGermanDraft ? "Bauform" : locale === "ru" ? "Тип фитинга" : locale === "ko" ? "피팅 유형" : locale === "fr" ? "Type de raccord" : locale === "es" ? "Tipo de racor" : locale === "en" ? "Fitting Style" : "接头类型"}
                     options={fittingGroupOptions}
                     selected={fittingCatalogueGroupId}
                     getOptionHref={groupId => fittingLocalePrefix + getFittingGroupHref(activeProductTypeId, groupId)}
@@ -5960,14 +5961,14 @@ function isFilterOptionActive(
               <header className="category-overview-heading category-overview-intro">
                 <ProductTypeIntroCopy
                   germanDraft={isGermanDraft}
-                  contentLanguage={localizedFittingCatalogueIntro ? fittingLocale : isGermanDraft ? (germanCategoryOverview ? "de" : "en") : categoryCopy && contentLocale ? contentLocale : undefined}
+                  contentLanguage={localizedFittingCatalogueIntro || (hasCompleteFittingCatalogue(fittingLocale) && isFittingCatalogueView && (fittingCataloguePage?.intro || productCollection)) ? fittingLocale : isGermanDraft ? (germanCategoryOverview ? "de" : "en") : categoryCopy && contentLocale ? contentLocale : undefined}
                   collapsedParagraphCount={productCollection ? undefined : 1}
                   isPrimaryHeading
                   key={productCollection?.title ?? (fittingCatalogueIntro ? fittingCatalogueGroupId ?? activeProductTypeId : `${activeCategoryId}-${locale}`)}
                   locale={locale}
                   onFilterAction={handleProductTypeIntroFilterAction}
                   fittingGroups={showFittingCatalogue ? fittingCataloguePage?.intro?.groups : undefined}
-                  paragraphs={localizedFittingCatalogueIntro?.paragraphs ?? categoryCopy?.paragraphs ?? categoryOverviewParagraphs}
+                  paragraphs={hasCompleteFittingCatalogue(fittingLocale) && isFittingCatalogueView ? categoryOverviewParagraphs : localizedFittingCatalogueIntro?.paragraphs ?? categoryCopy?.paragraphs ?? categoryOverviewParagraphs}
                   preserveCollapsedContentInDom
                   selectedFilters={selectedFilters}
                   title={productCollection?.title ?? localizedFittingCatalogueIntro?.title ?? categoryCopy?.title ?? categoryOverviewHeading}

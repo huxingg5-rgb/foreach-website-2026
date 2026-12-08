@@ -1,5 +1,6 @@
 "use client";
 
+import type { QuickConnectCategoryLocale } from "@/data/products/configurator/quick-connect-category-pairing";
 import { useEffect, useId, useRef, useState } from "react";
 import {
   getQuickConnectCategorySeriesChoice,
@@ -17,7 +18,7 @@ import layout from "./LuerPairSelector.module.css";
 
 type Props = {
   pairing: QuickConnectCategoryPairing;
-  locale: "zh-CN" | "en";
+  locale: QuickConnectCategoryLocale;
   initialChoice: QuickConnectCategoryChoice;
   drawingTypes?: CadDrawingType[];
   onClose: () => void;
@@ -66,6 +67,139 @@ const copy = {
     valve: { V: "Valved", X: "Non-valved" },
     shape: { S: "Straight", L: "Elbow" },
     invalidPair: "Choose a male and a female end from the same series.",
+  },
+  es: {
+    title: "Configure una pareja de acoplamiento rápido",
+    description: "Elija una serie de acoplamientos. Después, seleccione la terminación, el montaje, el cierre y los materiales de cada extremo.",
+    close: "Cerrar configuración",
+    series: "Serie de acoplamiento",
+    male: "Extremo macho",
+    female: "Extremo hembra",
+    result: "Piezas seleccionadas",
+    model: "Modelo",
+    code: "Código de producto",
+    save: "Guardar configuración",
+    add: "Añadir pareja a la lista",
+    notice: "Esta configuración incluye un extremo macho y un extremo hembra.",
+    dimension: { tubeOrThread: "Diámetro interior del tubo / rosca", panelCode: "Montaje", valvedCode: "Cierre", shapeCode: "Forma del cuerpo", bodyAndSeal: "Cuerpo / junta" },
+    panel: { M: "Montaje en panel", N: "Sin montaje en panel" },
+    valve: { V: "Con válvula", X: "Sin válvula" },
+    shape: { S: "Recto", L: "Codo" },
+    invalidPair: "Elija un extremo macho y uno hembra de la misma serie.",
+  },
+  fr: {
+    title: "Configurer une paire de raccords rapides",
+    description: "Choisissez une série, puis sélectionnez le type de raccordement, le montage, l’obturation et les matériaux de chaque embout.",
+    close: "Fermer la configuration",
+    series: "Série du raccord",
+    male: "Embout mâle",
+    female: "Embout femelle",
+    result: "Pièces sélectionnées",
+    model: "Modèle",
+    code: "Code produit",
+    save: "Enregistrer la configuration",
+    add: "Ajouter la paire à la liste",
+    notice: "Cette configuration comprend un embout mâle et un embout femelle.",
+    dimension: { tubeOrThread: "Diamètre intérieur du tube / filetage", panelCode: "Montage", valvedCode: "Obturation", shapeCode: "Forme du corps", bodyAndSeal: "Corps / joint" },
+    panel: { M: "Montage sur panneau", N: "Sans montage sur panneau" },
+    valve: { V: "Avec clapet", X: "Sans clapet" },
+    shape: { S: "Droit", L: "Coudé" },
+    invalidPair: "Choisissez un embout mâle et un embout femelle de la même série.",
+  },
+  ko: {
+    title: "퀵 커넥트 커플링 조합 구성",
+    description: "커플링 시리즈를 선택한 뒤 플러그와 소켓 각각의 연결 방식, 장착 방식, 차단 밸브 유무와 재질을 선택하세요.",
+    close: "구성 창 닫기",
+    series: "커플링 시리즈",
+    male: "수형 플러그",
+    female: "암형 소켓",
+    result: "선택한 부품",
+    model: "모델",
+    code: "제품 코드",
+    save: "구성 저장",
+    add: "조합을 목록에 추가",
+    notice: "이 구성에는 플러그와 소켓이 각각 1개씩 포함됩니다.",
+    dimension: { tubeOrThread: "튜브 내경 / 나사", panelCode: "장착 방식", valvedCode: "차단 밸브", shapeCode: "본체 형상", bodyAndSeal: "본체 / 씰" },
+    panel: { M: "패널 장착형", N: "비패널 장착형" },
+    valve: { V: "차단 밸브 있음", X: "차단 밸브 없음" },
+    shape: { S: "직선형", L: "엘보형" },
+    invalidPair: "같은 시리즈의 플러그와 소켓을 선택하세요.",
+  },
+  ru: {
+    title: "Подбор пары быстроразъёмного соединения",
+    description: "Выберите серию, а затем для каждой половины укажите тип присоединения, способ монтажа, наличие запорного клапана и материалы.",
+    close: "Закрыть окно подбора",
+    series: "Серия соединения",
+    male: "Ниппель",
+    female: "Муфта",
+    result: "Выбранные детали",
+    model: "Модель",
+    code: "Код изделия",
+    save: "Сохранить конфигурацию",
+    add: "Добавить пару в список",
+    notice: "В конфигурацию входят один ниппель и одна муфта.",
+    dimension: { tubeOrThread: "Внутренний диаметр трубки / резьба", panelCode: "Монтаж", valvedCode: "Запорный клапан", shapeCode: "Форма корпуса", bodyAndSeal: "Корпус / уплотнение" },
+    panel: { M: "Монтаж на панели", N: "Без панельного крепления" },
+    valve: { V: "С клапаном", X: "Без клапана" },
+    shape: { S: "Прямой", L: "Угловой" },
+    invalidPair: "Выберите ниппель и муфту одной серии.",
+  },
+  de: {
+    title: "Schnellverschlusskupplung konfigurieren",
+    description: "Wählen Sie eine Baureihe. Legen Sie danach Anschluss, Montageart, Absperrung und Werkstoffe für Stecker und Buchse fest.",
+    close: "Konfiguration schließen",
+    series: "Kupplungsbaureihe",
+    male: "Stecker",
+    female: "Buchse",
+    result: "Ausgewählte Bauteile",
+    model: "Modell",
+    code: "Bestellnummer",
+    save: "Konfiguration speichern",
+    add: "Kupplungspaar zur Anfrageliste hinzufügen",
+    notice: "Diese Konfiguration umfasst einen Stecker und eine Buchse.",
+    dimension: { tubeOrThread: "Schlauchinnendurchmesser / Gewinde", panelCode: "Montageart", valvedCode: "Absperrung", shapeCode: "Gehäuseform", bodyAndSeal: "Gehäuse / Dichtung" },
+    panel: { M: "Schottmontage", N: "Ohne Schottmontage" },
+    valve: { V: "Mit Absperrventil", X: "Ohne Absperrventil" },
+    shape: { S: "Gerade", L: "Gewinkelt" },
+    invalidPair: "Wählen Sie Stecker und Buchse aus derselben Baureihe.",
+  },
+  it: {
+    title: "Configura una coppia di innesti rapidi",
+    description: "Scegliete una serie, quindi selezionate il tipo di attacco, il montaggio, la presenza della valvola di intercettazione e i materiali per ciascuna parte.",
+    close: "Chiudi configurazione",
+    series: "Serie dell’innesto",
+    male: "Innesto maschio",
+    female: "Presa femmina",
+    result: "Componenti selezionati",
+    model: "Modello",
+    code: "Codice articolo",
+    save: "Salva configurazione",
+    add: "Aggiungi la coppia alla lista",
+    notice: "Questa configurazione comprende un innesto maschio e una presa femmina.",
+    dimension: { tubeOrThread: "Diametro interno del tubo / filettatura", panelCode: "Montaggio", valvedCode: "Valvola di intercettazione", shapeCode: "Forma del corpo", bodyAndSeal: "Corpo / guarnizione" },
+    panel: { M: "Montaggio a pannello", N: "Senza montaggio a pannello" },
+    valve: { V: "Con valvola", X: "Senza valvola" },
+    shape: { S: "Diritto", L: "A gomito" },
+    invalidPair: "Scegliete un innesto maschio e una presa femmina della stessa serie.",
+  },
+  hi: {
+    title: "क्विक-कनेक्ट कपलिंग की जोड़ी का कॉन्फ़िगरेशन",
+    description: "पहले कपलिंग की सीरीज़ चुनें। फिर हर सिरे का कनेक्शन, माउंटिंग, शट-ऑफ वाल्व और सामग्री चुनें।",
+    close: "कॉन्फ़िगरेशन बंद करें",
+    series: "कपलिंग की सीरीज़",
+    male: "मेल प्लग",
+    female: "फ़ीमेल सॉकेट",
+    result: "चुने गए पुर्ज़े",
+    model: "मॉडल",
+    code: "उत्पाद कोड",
+    save: "कॉन्फ़िगरेशन सहेजें",
+    add: "जोड़ी को पूछताछ सूची में जोड़ें",
+    notice: "इस कॉन्फ़िगरेशन में एक मेल प्लग और एक फ़ीमेल सॉकेट है।",
+    dimension: { tubeOrThread: "ट्यूब का आंतरिक व्यास / थ्रेड", panelCode: "माउंटिंग", valvedCode: "शट-ऑफ वाल्व", shapeCode: "बॉडी का आकार", bodyAndSeal: "बॉडी / सील" },
+    panel: { M: "पैनल-माउंट", N: "बिना पैनल माउंटिंग" },
+    valve: { V: "वाल्व के साथ", X: "बिना वाल्व" },
+    shape: { S: "सीधा", L: "एल्बो" },
+    invalidPair: "एक ही सीरीज़ से मेल प्लग और फ़ीमेल सॉकेट चुनें।",
   },
 };
 
@@ -153,7 +287,8 @@ export default function QuickConnectCategoryPairSelector({ pairing, locale, init
             <span id={dimensionId} className={styles.rowLabel}>{text.dimension[dimension]}</span>
             <div className={styles.chips}>{values.map(value => {
               const pressed = valueFor(current, dimension) === value;
-              const label = displayValue(text, dimension, value);
+              const display = displayValue(text, dimension, value);
+              const label = (locale === "es" || locale === "fr" || locale === "ru" || locale === "de" || locale === "it") && dimension === "tubeOrThread" ? display.replace(/(\d)\.(\d)/g, "$1,$2") : display;
               function selectValue() {
                 const matching = options.filter(part => valueFor(part, dimension) === value);
                 const score = (part: QuickConnectCategoryPart) =>

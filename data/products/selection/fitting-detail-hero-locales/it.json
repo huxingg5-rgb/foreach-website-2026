@@ -20,7 +20,7 @@
     "Dopo il montaggio, controllare che vicino al gomito i tubi non presentino pieghe strette o trazioni laterali. Per sostituire un raccordo analogo di un produttore internazionale, controllare le misure dei due attacchi, i profili portagomma e il percorso dei tubi, quindi provare l’accoppiamento con il tubo previsto."
   ],
   "barbed:BY:3通等径": [
-    "I raccordi portagomma a Y BY a diametro uguale hanno un attacco comune e due derivazioni oblique. Possono dividere una linea di alimentazione o riunire due linee di ritorno.",
+    "I raccordi portagomma a Y BY a diametro uguale hanno un attacco comune e due derivazioni oblique. Possono suddividere una linea di alimentazione in due o riunire due linee di ritorno.",
     "Tutti e tre gli attacchi sono adatti allo stesso diametro interno del tubo. Le misure disponibili sono 1,6, 2,4, 3,2, 4,0, 4,8, 6,4, 9,5 e 12,7 mm. A seconda della misura, il corpo è in PP naturale o PA bianca. La versione da 12,7 mm è in PP naturale. I profili portagomma F, D, V e X coprono diverse esigenze di durezza del tubo e di montaggio.",
     "Disporre i tubi delle derivazioni lungo gli attacchi obliqui e lasciare spazio per la curvatura di entrambi. Per sostituire un raccordo a Y analogo di un produttore internazionale, controllare la misura dei tre attacchi, i profili portagomma e la disposizione delle derivazioni, quindi verificare l’accoppiamento."
   ],
@@ -65,7 +65,7 @@
     "Controllare il fondo della porta e la profondità della filettatura, lasciando spazio per ruotare l’elemento esterno. Dopo il serraggio, verificare la tenuta sulla faccia e la posizione del tubo."
   ],
   "thread-to-barbed:female-thread": [
-    "I raccordi SC con filettatura femmina e attacco portagomma collegano un componente con filettatura maschio compatibile a un tubo flessibile. Si usano comunemente per raccordare un tubo rigido a una linea flessibile.",
+    "I raccordi SC con filettatura femmina e attacco portagomma collegano un componente con filettatura maschio compatibile a un tubo flessibile. Si usano comunemente per collegare un raccordo per tubo rigido a una linea flessibile.",
     "Le versioni con filettatura femmina 1/4-28 UNF hanno un profilo portagomma D per tubi con diametro interno di 1,6, 2,4 o 3,2 mm. Le versioni con filettatura femmina M6×1 sono adatte a tubi da 1,6 o 3,2 mm. Tutte le versioni hanno corpo in PP naturale.",
     "Verificare la filettatura, la faccia di tenuta e gli elementi di tenuta del componente da accoppiare. Montare il collegamento filettato secondo le indicazioni del componente compatibile, quindi calzare il tubo flessibile sul portagomma."
   ],
@@ -85,7 +85,7 @@
     "Consultare il disegno per verificare il diametro e l’interasse dei due fori di montaggio. Lasciare spazio per serrare i tre componenti di accoppiamento e verificare la faccia di tenuta di ogni attacco."
   ],
   "female-thread:y": [
-    "I raccordi a Y della serie UY, con filettatura femmina, hanno un attacco comune e due derivazioni oblique. Possono dividere una linea di alimentazione o riunire due linee di ritorno.",
+    "I raccordi a Y della serie UY, con filettatura femmina, hanno un attacco comune e due derivazioni oblique. Possono suddividere una linea di alimentazione in due o riunire due linee di ritorno.",
     "Tutti e tre gli attacchi fluidici hanno filettatura femmina 1/4-28 UNF. I diametri del foro interno sono 1,0, 1,5 e 2,0 mm. Il corpo è in PP naturale.",
     "Disporre le due derivazioni lungo gli attacchi obliqui e lasciare spazio per serrare ogni raccordo di accoppiamento. Prima di fissare il corpo, verificare sul disegno la posizione e le dimensioni dei due fori di montaggio."
   ],

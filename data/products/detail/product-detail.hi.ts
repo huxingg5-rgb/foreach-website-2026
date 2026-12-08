@@ -3,10 +3,72 @@ import { getHardTubePlugPresentation, isHardTubePlug } from "./hard-tube-plugs";
 import detailTexts from "./product-detail.hi.json";
 
 const copy: Readonly<Record<string, string>> = detailTexts;
+const fittingPickerCopy: Readonly<Record<string, string>> = {
+  "Saved configurations": "सेव किए गए कॉन्फ़िगरेशन",
+  "Reference model": "संदर्भ मॉडल",
+  "Selected model": "चुना हुआ मॉडल",
+  "Save configuration": "कॉन्फ़िगरेशन सेव करें",
+  "Thread-to-barb fitting selection": "थ्रेड वाली होज़ बार्ब फिटिंग का चयन",
+  "Female-thread adapter selection": "फ़ीमेल थ्रेड अडैप्टर का चयन",
+  "Barbed fitting selection": "होज़ बार्ब फिटिंग का चयन",
+  "Barbed fitting configurations": "होज़ बार्ब फिटिंग के कॉन्फ़िगरेशन",
+  "Fitting configurations": "फिटिंग के कॉन्फ़िगरेशन",
+  "Female port thread": "द्रव पोर्ट का आंतरिक थ्रेड",
+  "3.4 tapered thread": "3.4 टेपर थ्रेड",
+  "Bulkhead barbed fitting selection": "पैनल-माउंट होज़ बार्ब फिटिंग का चयन",
+  "Filter selection": "फ़िल्टर का चयन",
+  "Check valve selection": "चेक वाल्व का चयन",
+  "Choose specifications": "विनिर्देश चुनें",
+  "Fitting series": "फिटिंग की सीरीज़",
+  "Thread size": "थ्रेड का आकार",
+  "Tubing ID": "ट्यूब का आंतरिक व्यास",
+  Bore: "प्रवाह मार्ग का व्यास",
+  Material: "सामग्री",
+  Color: "रंग",
+  Natural: "प्राकृतिक रंग",
+  Black: "काला",
+  White: "सफ़ेद",
+  Yellow: "पीला",
+  "Black, Natural": "काला, प्राकृतिक रंग",
+  "Know the model or product code? Enter it here": "मॉडल या उत्पाद कोड पता है? यहाँ दर्ज करें",
+  "Selection result": "चयन का नतीजा",
+  Model: "मॉडल",
+  "Product code": "उत्पाद कोड",
+  "Add to list": "सूची में जोड़ें",
+  Added: "सूची में जोड़ा गया",
+  "One of each selected model. Adjust quantities in your list.": "हर चुने हुए मॉडल का एक पुर्जा। सूची में मात्रा बदल सकते हैं।",
+  "Confirm selection": "चयन की पुष्टि करें",
+  "Close fitting selector": "फिटिंग चयन बंद करें",
+  "Selection specifications": "चुने हुए विनिर्देश",
+  "Matching models": "मिलते-जुलते मॉडल",
+  "Model found": "मॉडल मिला",
+  "No matching model or code. Your selection is unchanged.": "कोई मेल खाता मॉडल या कोड नहीं मिला। मौजूदा चयन बरकरार है।",
+  "No published model matches these specifications. Contact us to check availability.": "सूचीबद्ध मॉडलों में इन विनिर्देशों से मेल खाने वाला मॉडल नहीं है। उपलब्धता जानने के लिए हमसे संपर्क करें।",
+  "Selection data could not load. Please retry.": "चयन का डेटा लोड नहीं हो सका। फिर से कोशिश करें।",
+  "Loading specifications…": "विनिर्देश लोड हो रहे हैं…",
+  "Choose specifications here, view the matching model and add it to your list.": "यहाँ विनिर्देश चुनें, उनसे मेल खाने वाला मॉडल देखें और उसे अपनी सूची में जोड़ें।",
+  "Choose the specifications and save them as a configuration. You can also add the matching model to your list.": "विनिर्देश चुनकर कॉन्फ़िगरेशन सेव करें। मेल खाने वाला मॉडल अपनी सूची में भी जोड़ सकते हैं।",
+  "Diaphragm Material": "डायफ़्राम की सामग्री",
+  "PNC and PNC6 PEEK fluidic fittings shown together for comparison of the knurled body and hexagonal base": "PNC और PNC6 की PEEK द्रव फिटिंग साथ दिखाई गई हैं, ताकि नर्ल्ड बॉडी और षट्कोणीय बेस की तुलना हो सके",
+  "HF standard flat-bottom connections for instrument fluidics, showing body variants and separate sealing washers": "उपकरणों के द्रव मार्ग के लिए स्टैंडर्ड HF सपाट तल कनेक्शन, जिनमें बॉडी के विकल्प और अलग सीलिंग वॉशर दिखाए गए हैं",
+  "Translucent tapered ferrule showing its bore and sealing profile": "अर्धपारदर्शी टेपर वाला फेरूल, जिसमें बोर और सीलिंग का आकार दिखता है",
+  "Ferrule variants in translucent and yellow finishes, shown together for shape comparison": "आकार की तुलना के लिए साथ दिखाए गए अर्धपारदर्शी और पीले फेरूल",
+  "C/D family equal-bore straight barbed fittings: six white PA and natural PP fittings on dark fabric; mixed-material family photo": "समान बोर वाली C/D सीरीज़ की सीधी होज़ बार्ब फिटिंग। गहरे रंग के कपड़े पर सफ़ेद PA और प्राकृतिक रंग के PP की कुल छह फिटिंग दिखाई गई हैं।",
+  "C/D family equal-bore straight barbed fittings: six white PA and natural PP fittings on blue fabric; mixed-material family photo": "समान बोर वाली C/D सीरीज़ की सीधी होज़ बार्ब फिटिंग। नीले कपड़े पर सफ़ेद PA और प्राकृतिक रंग के PP की कुल छह फिटिंग दिखाई गई हैं।",
+  "Straight reducing barbed fittings: nine white and translucent size-transition connectors on a plain black background": "सीधी रिड्यूसिंग होज़ बार्ब फिटिंग। सादी काली पृष्ठभूमि पर सफ़ेद और अर्धपारदर्शी रंग की नौ फिटिंग अलग-अलग आकार की ट्यूब जोड़ती हैं।",
+  "Straight reducing barbed fittings on black fabric: nine white and translucent connectors in diagonal groups": "काले कपड़े पर सफ़ेद और अर्धपारदर्शी नौ सीधी रिड्यूसिंग होज़ बार्ब फिटिंग तिरछे समूहों में रखी गई हैं",
+};
 
 export function hindiProductDetailText(value: string): string {
-  const direct = copy[value] ?? copy[value.trim()];
-  if (direct !== undefined) return value.replace(value.trim(), direct);
+  const label = value.trim();
+  const direct = copy[value] ?? copy[label] ?? fittingPickerCopy[label];
+  if (direct !== undefined) return value.replace(label, direct);
+  const available = /^(\d+) models available\. Later options follow the preceding specifications\.$/.exec(label);
+  if (available) return `${available[1]} मॉडल उपलब्ध हैं। आगे के विकल्प पहले चुने गए विनिर्देशों पर निर्भर हैं।`;
+  const matches = /^(\d+) matches\. Keep typing or choose a model\.$/.exec(label);
+  if (matches) return `${matches[1]} मॉडल मिले। आगे टाइप करें या कोई मॉडल चुनें।`;
+  if (label.startsWith("e.g. ")) return `जैसे ${label.slice(5)}`;
+  if (label.startsWith("Updated to match: ")) return `संगतता के लिए बदला गया: ${label.slice(18)}`;
   return hindiProductSelectionLabel(value);
 }
 

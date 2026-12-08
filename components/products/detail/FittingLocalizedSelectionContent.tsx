@@ -1,6 +1,8 @@
 import type { ComponentProps } from "react";
 import type { TechnicalArticleLocale } from "@/data/resources/technical-articles/technical-articles.types";
 import QuickConnectDetailContent from "./QuickConnectDetailContent";
+import type { LuerPairPreset } from "@/data/products/configurator/luer-combination";
+import LuerSeriesSelectionContent from "./LuerSeriesSelectionContent";
 import QuickConnectQ20ZhContent from "./QuickConnectQ20ZhContent";
 import QuickConnectModelZhContent from "./QuickConnectModelZhContent";
 import HardTubeDetailContent from "./HardTubeDetailContent";
@@ -59,8 +61,12 @@ export function fittingSelectionTemplate(data: Identity) {
 
 /** Server composition: only translated presentation is serialized to the page.
  * SKU lookup, source specs, component layout and engineering assets stay shared. */
-export default function FittingLocalizedSelectionContent({data,locale,germanDraft = false,contentLocale: requestedContentLocale}:{data:Identity;locale:TechnicalArticleLocale;germanDraft?: boolean;contentLocale?: "it" | "hi"}) {
+export default function FittingLocalizedSelectionContent({data,locale,germanDraft = false,contentLocale: requestedContentLocale, luerPair}: {data: Identity; locale: TechnicalArticleLocale; germanDraft?: boolean; contentLocale?: "it" | "hi"; luerPair?: LuerPairPreset}) {
   if (data.productTypeId === "hard-tube-fittings" && isHardTubePlug(data)) return <HardTubePlugDetailContent data={data} locale={requestedContentLocale ?? locale} germanDraft={germanDraft} />;
+  if (luerPair && data.productTypeId === "luer-fittings") {
+    const luerLocale = germanDraft ? "de" : requestedContentLocale ?? locale;
+    return <LuerSeriesSelectionContent preset={luerPair} locale={luerLocale} />;
+  }
   const content=fittingSelectionTemplate(data);
   if (locale === "zh-CN") return content;
   const germanText = germanDraft && data.productTypeId ? germanSelectionText[data.productTypeId] : undefined;

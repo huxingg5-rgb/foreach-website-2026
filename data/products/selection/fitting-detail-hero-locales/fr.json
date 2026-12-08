@@ -46,7 +46,7 @@
   ],
   "thread-to-barbed:thread-seal": [
     "Les raccords droits SA à filetage mâle et embout cannelé relient un orifice à filetage femelle d’une pompe, d’une vanne ou d’un collecteur à un tube souple. Côté appareil, l’étanchéité se fait au niveau du filetage. Le tube s’emmanche sur l’embout cannelé.",
-    "Les versions 1/4-28 UNF acceptent des tubes de 1,6, 2,4, 3,2, 4,0 ou 4,8 mm de diamètre intérieur. Les versions 10-32 UNF acceptent des tubes de 3,2 mm et celles à filetage conique X32 des tubes de 2,4 ou 3,2 mm. Le filetage X32 porte la désignation 3,4 dans le catalogue. Selon le modèle, le corps est en PP naturel ou en PA blanc et l’embout cannelé présente un profil F ou D.",
+    "Les versions 1/4-28 UNF acceptent des tubes de 1,6, 2,4, 3,2, 4,0 ou 4,8 mm de diamètre intérieur. Les versions 10-32 UNF acceptent des tubes de 3,2 mm et celles à filetage conique X32 des tubes de 2,4 ou 3,2 mm. Le filetage X32 porte la désignation « 3.4 » dans le catalogue. Selon le modèle, le corps est en PP naturel ou en PA blanc et l’embout cannelé présente un profil F ou D.",
     "Vérifiez d’abord le plan de l’orifice de l’appareil. Utilisez ensuite du ruban PTFE pour filetage ou un produit d’étanchéité compatible, selon les indications du modèle. Emmanchez le tube au-delà du sommet de la cannelure et vérifiez l’étanchéité aux deux extrémités dans les conditions de service prévues."
   ],
   "thread-to-barbed:bottom-seal": [
@@ -75,7 +75,7 @@
     "Avant la pose, vérifiez les filetages correspondants, la profondeur de vissage et les portées d’étanchéité. Maintenez le corps de l’union et prévoyez assez de place pour serrer les raccords aux deux extrémités."
   ],
   "female-thread:square": [
-    "Les unions à corps carré et filetage femelle de la série US raccordent en ligne deux circuits de fluide d’un instrument. Le même corps existe avec différents diamètres de passage pour s’adapter à plusieurs configurations d’écoulement.",
+    "Les unions à corps carré et filetage femelle de la série US raccordent en ligne deux circuits de fluide d’un instrument. Cette forme de corps est proposée avec différents diamètres de passage pour s’adapter à plusieurs configurations d’écoulement.",
     "Les deux orifices ont un filetage femelle M6×1. Les diamètres de passage internes sont de 0,5, 1,0 et 1,5 mm. Chaque diamètre de passage est disponible en PP naturel ou en POM noir.",
     "Choisissez le diamètre de passage en fonction du diamètre intérieur du tube et du débit requis. Avant le montage, contrôlez le dégagement autour du corps carré et vérifiez la portée d’étanchéité ainsi que l’accès pour serrer chaque raccord associé."
   ],
@@ -105,7 +105,7 @@
     "Lors du raccordement des tubes, suivez le plan du modèle et les repères de sens d’écoulement. Prévoyez assez d’espace pour remplacer le filtre. Mesurez la perte de charge initiale avec le fluide prévu au débit cible, puis fixez les critères d’entretien ou de remplacement selon la charge particulaire."
   ],
   "accessory:diaphragm-check-valve": [
-    "Le clapet anti-retour à membrane CV-BE limite le refoulement de liquide dans les circuits de fluide des instruments. La pression différentielle dans le sens de passage ouvre la membrane, tandis que la pression différentielle en sens inverse la ramène sur son siège.",
+    "Le clapet anti-retour à membrane CV-BE limite le reflux de liquide dans les circuits de fluide des instruments. La pression différentielle dans le sens de passage ouvre la membrane, tandis que la pression différentielle en sens inverse la ramène sur son siège.",
     "Le modèle répertorié CV-BE-32-PP-N comporte un corps en PP naturel et une membrane en EPDM. Les deux embouts cannelés acceptent des tubes de 3,2 mm de diamètre intérieur. Vérifiez la compatibilité des matériaux du corps et de la membrane avec les fluides de service et de nettoyage.",
     "Montez le clapet en orientant la flèche du corps dans le sens d’écoulement prévu. Vérifiez la pression d’ouverture, la perte de charge au débit cible, l’étanchéité en sens inverse et les deux raccordements de tube dans les conditions réelles de service."
   ],

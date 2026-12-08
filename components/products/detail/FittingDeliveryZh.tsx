@@ -32,6 +32,15 @@ type FittingDeliveryContent = {
   groups: readonly DeliveryGroup[];
   warranty: string;
   support: string;
+  replyTime?: string;
+};
+
+type DeliveryLabels = {
+  title: string;
+  warrantyTitle: string;
+  warrantyLabel: string;
+  email: string;
+  phone: string;
 };
 
 function fittingDeliveryGroups(isChinese: boolean): readonly DeliveryGroup[] {
@@ -83,6 +92,7 @@ export default function FittingDeliveryZh({
   content,
   germanDraft = false,
   contentLocale,
+  localizedLabels,
 }: {
   locale?: string;
   productModel?: string;
@@ -90,16 +100,26 @@ export default function FittingDeliveryZh({
   content?: FittingDeliveryContent;
   germanDraft?: boolean;
   contentLocale?: "it" | "hi";
+  localizedLabels?: DeliveryLabels;
 }) {
   const isChinese = fittingLocale(locale) === "zh";
   const region = isChinese ? "domestic" : "overseas";
   const market = isChinese ? "china" : "global";
   const imageRoot = content?.imageRoot ?? IMAGE_ROOT;
   const groups = content?.groups ?? fittingDeliveryGroups(isChinese);
+  const labels = localizedLabels ?? {
+    title: "交付与售后",
+    warrantyTitle: content ? "保修与售后" : "保修期",
+    warrantyLabel: "保修期限：",
+    email: "联系邮箱：",
+    phone: "联系电话：",
+  };
+  const labelSpace = localizedLabels ? " " : "";
+  const contactEnding = localizedLabels ? "" : isChinese ? "。" : ".";
 
-  return fittingView(
-    <section id={sectionId} className={`${styles.delivery} ${styles.plainDelivery}`} aria-label="交付与售后" lang={germanDraft ? "de" : contentLocale === "hi" ? "hi-IN" : contentLocale ?? locale} data-fitting-delivery-region={region} data-fitting-delivery-source={`${source.documentId}:${source.revision}`}>
-      <h2>交付与售后</h2>
+  const detail = (
+    <section id={sectionId} className={`${styles.delivery} ${styles.plainDelivery}`} aria-label={labels.title} lang={germanDraft ? "de" : contentLocale === "hi" ? "hi-IN" : contentLocale ?? locale} data-fitting-delivery-region={region} data-fitting-delivery-source={`${source.documentId}:${source.revision}`}>
+      <h2>{labels.title}</h2>
       <p>{content?.introduction ?? "从出厂检查、分类包装到装箱复核，按您的交付需求安排发货。"}</p>
 
       {groups.map(({ title, paragraphs, photos }, index) => (
@@ -122,15 +142,16 @@ export default function FittingDeliveryZh({
 
       <div className={`${styles.row} ${styles.singleRow}`}>
         <div>
-          <h3><span className={styles.number}>{String(groups.length + 1).padStart(2, "0")}</span>{content ? "保修与售后" : "保修期"}</h3>
-          <p><span>保修期限：</span>{content?.warranty ?? policy.warranty}</p>
-          <p>联系邮箱：<a className={styles.contactLink} href={siteFooterData.emailHref[market]}>{siteFooterData.email[market]}</a>{isChinese ? "。" : "."}</p>
-          <p>联系电话：<a className={styles.contactLink} href={siteFooterData.phoneHref[market]}>{siteFooterData.phone[market]}</a>{isChinese ? "。" : "."}</p>
+          <h3><span className={styles.number}>{String(groups.length + 1).padStart(2, "0")}</span>{labels.warrantyTitle}</h3>
+          <p><span>{labels.warrantyLabel}{labelSpace}</span>{content?.warranty ?? policy.warranty}</p>
+          <p>{labels.email}{labelSpace}<a className={styles.contactLink} href={siteFooterData.emailHref[market]}>{siteFooterData.email[market]}</a>{contactEnding}</p>
+          <p>{labels.phone}{labelSpace}<a className={styles.contactLink} href={siteFooterData.phoneHref[market]}>{siteFooterData.phone[market]}</a>{contactEnding}</p>
           <p>{content?.support ?? "售后对接：可通过上述邮箱或电话联系我们，我们会协助对接相应售后人员；也可联系您的业务负责人协助安排。"}</p>
-          <p>回复时间：工作日 08:30–18:00（北京时间）。可在线留言，我们会在24个工作小时内回复并跟进。</p>
+          <p>{content?.replyTime ?? "回复时间：工作日 08:30–18:00（北京时间）。可在线留言，我们会在24个工作小时内回复并跟进。"}</p>
         </div>
       </div>
       <FittingAfterSalesForm key={`${locale}:${productModel}`} productModel={productModel} locale={germanDraft ? "de" : contentLocale ?? locale} />
-    </section>, locale, germanDraft ? germanFittingDeliveryText : contentLocale === "it" ? italianProductDetailText : contentLocale === "hi" ? hindiProductDetailText : undefined
+    </section>
   );
+  return localizedLabels ? detail : fittingView(detail, locale, germanDraft ? germanFittingDeliveryText : contentLocale === "it" ? italianProductDetailText : contentLocale === "hi" ? hindiProductDetailText : undefined);
 }

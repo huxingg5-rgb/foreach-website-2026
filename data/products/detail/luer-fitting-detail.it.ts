@@ -7,13 +7,13 @@ const series = {
   LRL: { name: "inserto Luer maschio girevole", collar: "girevole" },
   LPR: { name: "raccordo Luer maschio con ghiera di bloccaggio girevole" },
   LPS: { name: "raccordo Luer maschio con ghiera di bloccaggio fissa" },
-  LP: { name: "raccordo Luer maschio monopezzo" },
+  LP: { name: "raccordo Luer maschio monoblocco" },
   LS: { name: "raccordo Luer femmina" },
   PMLS: { name: "raccordo Luer femmina passaparete" },
   LPT: { name: "ghiera Luer con filettatura interna" },
   LCR: { name: "anello di identificazione Luer" },
   LNS: { name: "dado zigrinato Luer" },
-  LPBL: { name: "tappo Luer maschio" },
+  LPBL: { name: "tappo Luer Lock maschio" },
 } satisfies Record<string, { name: string; collar?: string }>;
 
 const colors: Record<string, string> = {
@@ -34,11 +34,16 @@ export const italianLuerFittingSlugs: readonly string[] = [...models.keys()];
 
 const application = "nei sistemi microfluidici, nelle apparecchiature per IVD, nella strumentazione analitica e nell’automazione di laboratorio";
 const faqs = [
-  { question: "Come scelgo fra un connettore Luer maschio e uno femmina?", answer: "Scegliete il genere del Luer in base al raccordo di accoppiamento, poi verificate se serve una ghiera di bloccaggio." },
-  { question: "Che differenza c’è tra un raccordo con ghiera di bloccaggio e uno monopezzo?", answer: "La ghiera si serra per trattenere il collegamento. Un raccordo monopezzo è più compatto. Scegliete in base allo spazio e alla modalità di impiego." },
+  { question: "Come scelgo tra un raccordo Luer maschio e uno femmina?", answer: "Scegliete il raccordo maschio o femmina in base al raccordo con cui deve accoppiarsi e verificate se occorre una ghiera di bloccaggio." },
+  { question: "Che differenza c’è tra un raccordo con ghiera di bloccaggio e uno monoblocco?", answer: "Il serraggio della ghiera mantiene unite le parti. Il raccordo monoblocco è più compatto. Scegliete in base allo spazio di montaggio e alle modalità d’impiego." },
   { question: "Come scelgo la misura del tubo?", answer: "Usate il diametro interno del tubo, poi controllate il materiale, la durezza e l’accoppiamento effettivo dopo il montaggio." },
   { question: "Quale materiale devo scegliere?", answer: "Scegliete PP, PA, PVDF o un altro materiale indicato in funzione della compatibilità con il fluido, della temperatura, della resistenza e dei requisiti di pulizia." },
-  { question: "Quali colori sono disponibili?", answer: "I colori di serie sono quelli dei modelli disponibili. Indicate eventuali altri requisiti di colore nell’elenco della richiesta." },
+  { question: "Posso richiedere un colore diverso?", answer: "I colori di serie dipendono dai modelli disponibili. Indicate l’eventuale colore richiesto quando inviate l’elenco della richiesta." },
+];
+
+const plugFaqs = [
+  { question: "Quale attacco chiude un tappo Luer Lock maschio?", answer: "Chiude un attacco Luer femmina compatibile. Prima dell’uso, verificate le dimensioni di accoppiamento e il corretto innesto dopo il montaggio." },
+  { question: "Quali materiali e quantità per confezione indica il catalogo?", answer: "Il catalogo riporta versioni in PA bianca e PP naturale, entrambe in confezioni da 100 pezzi." },
 ];
 
 export function getItalianLuerFittingContent(slug: string): GermanProductDetailContent | undefined {
@@ -56,7 +61,7 @@ export function getItalianLuerFittingContent(slug: string): GermanProductDetailC
     title: copy.name.charAt(0).toUpperCase() + copy.name.slice(1),
     description,
     imageAlt: [model + ", " + copy.name + threadCopy + size, material, color].filter(Boolean).join(", "),
-    faqs,
+    faqs: slug.startsWith("lpbl-") ? plugFaqs : faqs,
     bottomCta: {
       title: "Raccordi per forniture in quantità e applicazioni su misura",
       description: "FOREACH può assistervi nella scelta dei raccordi, nella fornitura in quantità e nella personalizzazione in base al tipo di attacco, alle dimensioni del tubo, ai materiali, alla tenuta, al montaggio e alle condizioni d’impiego.",

@@ -14,6 +14,8 @@ import {
 } from "next/navigation";
 
 import ProductDetailClient, { type FittingSelectionPresentation } from "@/components/products/detail/ProductDetailClient";
+import { hasCompleteFittingCatalogue } from "@/lib/i18n/fitting-category-detail-paths";
+import { getFittingDetailHeroCopy } from "@/data/products/selection/fitting-detail-hero-copy";
 import { getBarbedSeriesSpecifications } from "@/data/products/configurator/barbed-series-specifications";
 import { BBL_CATALOGUE_CARD_TITLE_ZH } from "@/data/products/selection/fitting-subgroups.zh";
 import { loadStandaloneFittingSelection } from "@/data/products/configurator/standalone-fitting-selection";
@@ -161,10 +163,14 @@ export default async function BarbedFittingDetailPage({
   const catalogueOptions = scopedModels?.length ? await loadStandaloneFittingSelection("barbed-fittings") : undefined;
   const allowedModels = new Set(scopedModels);
   const options = catalogueOptions?.options.filter(option => allowedModels.has(option.model)) ?? [];
+  const contentLocale = localizedDetail?.locale ?? (germanDetail ? "de" : renderLocale);
+  const reviewedTranslation = Boolean(fittingSelection?.localizedIntroduction) && hasCompleteFittingCatalogue(contentLocale);
+  const series = reviewedTranslation ? options.find(option => option.model === detail.model)?.attributes : undefined;
   const barbedConfiguration = catalogueOptions && options.length ? {
     ...catalogueOptions,
     options,
-    specifications: getBarbedSeriesSpecifications(options, fittingLocale(localizedDetail?.locale ?? (germanDetail ? "de" : renderLocale))),
+    specifications: getBarbedSeriesSpecifications(options, reviewedTranslation ? contentLocale : fittingLocale(contentLocale)),
+    introductionParagraphs: series ? getFittingDetailHeroCopy(`barbed:${series.family}:${series.ports}`, contentLocale) : undefined,
   } : undefined;
 
   return (

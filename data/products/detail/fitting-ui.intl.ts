@@ -1,7 +1,11 @@
 import { isNewProductLocale, localizeFittingPresentation } from "./fitting-ui-new-locales";
 import { FITTING_DELIVERY_COPY } from "./fitting-delivery.intl";
+import { germanProductDetailText } from "./product-detail-ui.de";
+import { italianProductDetailText } from "./product-detail.it";
+import { hindiProductDetailText } from "./product-detail.hi";
 
 export type FittingLocale = "zh" | "en" | "es" | "fr" | "ko" | "ru";
+export type FittingSpecificationLocale = FittingLocale | "de" | "it" | "hi";
 export function fittingLocale(value: string): FittingLocale {
   return (["en", "es", "fr", "ko", "ru"] as const).find(locale => locale === value) || "zh";
 }
@@ -30,6 +34,8 @@ const rows: Row[] = [
   ["商品编码", "Product code", "Código de producto", "Code produit", "제품 코드", "Код товара"],
   ["零件", "Part", "Pieza", "Pièce", "부품", "Деталь"],
   ["材质", "Material", "Material", "Matériau", "재질", "Материал"],
+  ["主体材质", "Body Material", "Material del cuerpo", "Matériau du corps", "본체 재질", "Материал корпуса"],
+  ["接管外径", "Tube OD", "Diámetro exterior del tubo", "Diamètre extérieur du tube", "튜브 외경", "Наружный диаметр трубки"],
   ["颜色", "Color", "Color", "Couleur", "색상", "Цвет"],
   ["本色", "Natural", "Natural", "Naturel", "내추럴", "Натуральный"],
   ["白色", "White", "Blanco", "Blanc", "흰색", "Белый"],
@@ -43,22 +49,22 @@ const rows: Row[] = [
   ["母端", "Female end", "Extremo hembra", "Embout femelle", "암형", "Гнездо"],
   ["堵头", "Plug", "Tapón", "Bouchon", "플러그", "Заглушка"],
   ["芯子", "Insert", "Inserto", "Insert", "인서트", "Вставка"],
-  ["鲁尔芯子", "Luer insert", "Inserto Luer", "Insert Luer", "루어 인서트", "Вставка Люэра"],
+  ["鲁尔芯子", "Luer insert", "Inserto Luer", "Insert Luer", "루어 인서트", "Сердечник Луер"],
   ["锁圈", "Locking collar", "Anillo de bloqueo", "Bague de verrouillage", "잠금 링", "Фиксирующая муфта"],
   ["色环", "Identification ring", "Anillo identificador", "Anneau de repérage", "식별 링", "Маркировочное кольцо"],
   ["螺母", "Nut", "Tuerca", "Écrou", "너트", "Гайка"],
   ["识别色环", "Identification ring", "Anillo identificador", "Anneau de repérage", "식별 링", "Маркировочное кольцо"],
   ["固定螺母", "Mounting nut", "Tuerca de fijación", "Écrou de fixation", "고정 너트", "Крепёжная гайка"],
   ["配套锁圈", "Matching collar", "Anillo compatible", "Bague compatible", "호환 잠금 링", "Совместимая муфта"],
-  ["固定锁圈公鲁尔", "Fixed-collar male Luer", "Luer macho con anillo fijo", "Luer mâle à bague fixe", "고정 링 수형 루어", "Штекер Люэра с неподвижной муфтой"],
-  ["旋转锁圈公鲁尔", "Rotating-collar male Luer", "Luer macho con anillo giratorio", "Luer mâle à bague rotative", "회전 링 수형 루어", "Штекер Люэра с вращающейся муфтой"],
-  ["一体式公鲁尔", "One-piece male Luer", "Luer macho de una pieza", "Luer mâle monobloc", "일체형 수형 루어", "Цельный штекер Люэра"],
-  ["固定式公鲁尔芯子", "Fixed male Luer insert", "Inserto Luer macho fijo", "Insert Luer mâle fixe", "고정형 수형 루어 인서트", "Неподвижная вставка Люэра"],
-  ["旋转式公鲁尔芯子", "Rotating male Luer insert", "Inserto Luer macho giratorio", "Insert Luer mâle rotatif", "회전형 수형 루어 인서트", "Вращающаяся вставка Люэра"],
-  ["普通母鲁尔", "Inline female Luer", "Luer hembra en línea", "Luer femelle en ligne", "인라인 암형 루어", "Линейное гнездо Люэра"],
-  ["穿板母鲁尔", "Bulkhead female Luer", "Luer hembra pasamuros", "Luer femelle traversant", "벌크헤드 암형 루어", "Проходное гнездо Люэра"],
-  ["鲁尔锁圈", "Luer locking collar", "Anillo de bloqueo Luer", "Bague de verrouillage Luer", "루어 잠금 링", "Фиксирующая муфта Люэра"],
-  ["公鲁尔堵头", "Male Luer plug", "Tapón Luer macho", "Bouchon Luer mâle", "수형 루어 플러그", "Заглушка Люэра"],
+  ["固定锁圈公鲁尔", "Fixed-collar male Luer", "Luer macho con anillo fijo", "Luer mâle à bague fixe", "고정 링 수형 루어", "Штекер Луер с кольцом, закреплённым на сердечнике"],
+  ["旋转锁圈公鲁尔", "Rotating-collar male Luer", "Luer macho con anillo giratorio", "Luer mâle à bague rotative", "회전 링 수형 루어", "Штекер Луер с поворотным фиксирующим кольцом"],
+  ["一体式公鲁尔", "One-piece male Luer", "Luer macho de una pieza", "Luer mâle monobloc", "일체형 수형 루어", "Цельный штекер Луер"],
+  ["固定式公鲁尔芯子", "Fixed male Luer insert", "Inserto Luer macho fijo", "Insert Luer mâle fixe", "고정형 수형 루어 인서트", "Сердечник штекера Луер под закреплённое кольцо"],
+  ["旋转式公鲁尔芯子", "Rotating male Luer insert", "Inserto Luer macho giratorio", "Insert Luer mâle rotatif", "회전형 수형 루어 인서트", "Сердечник штекера Луер под поворотное кольцо"],
+  ["普通母鲁尔", "Inline female Luer", "Luer hembra en línea", "Luer femelle en ligne", "인라인 암형 루어", "Гнездо Луер для прямого соединения"],
+  ["穿板母鲁尔", "Bulkhead female Luer", "Luer hembra pasamuros", "Luer femelle traversant", "벌크헤드 암형 루어", "Гнездо Луер для монтажа на панели"],
+  ["鲁尔锁圈", "Luer locking collar", "Anillo de bloqueo Luer", "Bague de verrouillage Luer", "루어 잠금 링", "Фиксирующее кольцо Луер"],
+  ["公鲁尔堵头", "Male Luer plug", "Tapón Luer macho", "Bouchon Luer mâle", "수형 루어 플러그", "Штекерная заглушка Луер"],
   ["普通母端", "Inline female", "Hembra en línea", "Femelle en ligne", "인라인 암형", "Линейное гнездо"],
   ["穿板母端", "Bulkhead female", "Hembra pasamuros", "Femelle traversante", "벌크헤드 암형", "Проходное гнездо"],
   ["固定式芯子", "Fixed insert", "Inserto fijo", "Insert fixe", "고정형 인서트", "Неподвижная вставка"],
@@ -68,13 +74,13 @@ const rows: Row[] = [
   ["一体式 LP", "One-piece LP", "Una pieza LP", "Monobloc LP", "일체형 LP", "Цельный LP"],
   ["固定式芯子 LSL", "Fixed insert LSL", "Inserto fijo LSL", "Insert fixe LSL", "고정형 인서트 LSL", "Неподвижная вставка LSL"],
   ["旋转式芯子 LRL", "Rotating insert LRL", "Inserto giratorio LRL", "Insert rotatif LRL", "회전형 인서트 LRL", "Вращающаяся вставка LRL"],
-  ["鲁尔堵头 LPBL", "Luer plug LPBL", "Tapón Luer LPBL", "Bouchon Luer LPBL", "루어 플러그 LPBL", "Заглушка Люэра LPBL"],
+  ["鲁尔堵头 LPBL", "Luer plug LPBL", "Tapón Luer LPBL", "Bouchon Luer LPBL", "루어 플러그 LPBL", "Штекерная заглушка Луер LPBL"],
   ["普通母端 LS", "Inline female LS", "Hembra en línea LS", "Femelle en ligne LS", "인라인 암형 LS", "Линейное гнездо LS"],
   ["穿板母端 PMLS", "Bulkhead female PMLS", "Hembra pasamuros PMLS", "Femelle traversante PMLS", "벌크헤드 암형 PMLS", "Проходное гнездо PMLS"],
   ["单独{0}", "{0} only", "Solo {0}", "{0} seul", "{0} 단품", "Только {0}"],
   ["芯子＋锁圈组合", "Insert + collar", "Inserto + anillo", "Insert + bague", "인서트 + 잠금 링", "Вставка + муфта"],
-  ["穿板鲁尔组合", "Bulkhead Luer assembly", "Conjunto Luer pasamuros", "Ensemble Luer traversant", "벌크헤드 루어 조합", "Проходной комплект Люэра"],
-  ["非穿板鲁尔组合", "Inline Luer assembly", "Conjunto Luer en línea", "Ensemble Luer en ligne", "인라인 루어 조합", "Линейный комплект Люэра"],
+  ["穿板鲁尔组合", "Bulkhead Luer assembly", "Conjunto Luer pasamuros", "Ensemble Luer traversant", "벌크헤드 루어 조합", "Панельное соединение Луер"],
+  ["非穿板鲁尔组合", "Inline Luer assembly", "Conjunto Luer en línea", "Ensemble Luer en ligne", "인라인 루어 조합", "Прямое соединение Луер"],
   ["堵头封堵组合", "Plug closure assembly", "Conjunto con tapón", "Ensemble avec bouchon", "플러그 밀폐 조합", "Комплект с заглушкой"],
   ["公母端组合", "Male/female assembly", "Conjunto macho/hembra", "Ensemble mâle/femelle", "수형/암형 조합", "Комплект штекер/гнездо"],
   ["公母端配对", "Male/female pair", "Pareja macho/hembra", "Paire mâle/femelle", "수형/암형 조합", "Пара штекер/гнездо"],
@@ -107,10 +113,10 @@ const rows: Row[] = [
   ["{0}安装", "{0} mounting", "Montaje: {0}", "Montage : {0}", "{0} 장착", "Монтаж: {0}"],
   ["{0}选型", "{0} selection", "Selección de {0}", "Choix de {0}", "{0} 선정", "Подбор: {0}"],
   ["{0}型号", "{0} model", "Modelo: {0}", "Modèle : {0}", "{0} 모델", "Модель: {0}"],
-  ["鲁尔接头组合选型", "Luer assembly selector", "Selector de conjuntos Luer", "Sélection d’ensembles Luer", "루어 조합 선정", "Подбор комплекта Люэра"],
-  ["鲁尔接头选型", "Luer fitting selector", "Selector de racores Luer", "Sélection de raccords Luer", "루어 피팅 선정", "Подбор фитинга Люэра"],
+  ["鲁尔接头组合选型", "Luer assembly selector", "Selector de conjuntos Luer", "Sélection d’ensembles Luer", "루어 조합 선정", "Подбор соединения Луер"],
+  ["鲁尔接头选型", "Luer fitting selector", "Selector de racores Luer", "Sélection de raccords Luer", "루어 피팅 선정", "Подбор фитинга Луер"],
   ["在当前页面选择规格，查看对应型号并加入清单。", "Choose specifications here, view the matching model and add it to your list.", "Elija aquí las especificaciones, vea el modelo correspondiente y añádalo a la lista.", "Choisissez les caractéristiques ici, consultez le modèle correspondant et ajoutez-le à la liste.", "이 화면에서 사양을 선택하고 해당 모델을 확인하여 목록에 추가하세요.", "Выберите характеристики на этой странице, найдите подходящую модель и добавьте её в список."],
-  ["确认组合后，可在「产品资料」中点击「3D 模型」，查看组合效果及尺寸。", "After confirming, open “3D model” under “Product information” to inspect the assembly and dimensions.", "Tras confirmar, abra «Modelo 3D» en «Información del producto» para ver el conjunto y las dimensiones.", "Après confirmation, ouvrez « Modèle 3D » dans « Informations produit » pour examiner l’ensemble et ses dimensions.", "확인 후 ‘제품 자료’의 ‘3D 모델’에서 조합과 치수를 확인하세요.", "После подтверждения откройте «3D-модель» в разделе «Информация о продукте» для проверки комплекта и размеров."],
+  ["确认组合后，可在「{0}」中点击「3D 模型」，查看组合效果及尺寸。", "After confirming, open “3D model” under “{0}” to inspect the assembly and dimensions.", "Tras confirmar, abra «Modelo 3D» en «{0}» para ver el conjunto y las dimensiones.", "Après confirmation, ouvrez « Modèle 3D » dans « {0} » pour examiner l’ensemble et ses dimensions.", "확인 후 ‘{0}’의 ‘3D 모델’에서 조합과 치수를 확인하세요.", "После подтверждения откройте «3D-модель» в разделе «{0}» для проверки комплекта и размеров."],
   ["本次包含 {0} 种零件，每种 1 件；数量可在清单调整。", "{0} part types, one of each. Adjust quantities in your list.", "{0} tipos de piezas, una de cada uno. Ajuste las cantidades en la lista.", "{0} types de pièces, une de chaque. Modifiez les quantités dans la liste.", "부품 {0}종을 각 1개씩 포함합니다. 수량은 목록에서 조정하세요.", "{0} типов деталей, по одной каждого типа. Количество можно изменить в списке."],
   ["单件选购，每种型号 1 件；数量可在清单中调整。", "One of each selected model. Adjust quantities in your list.", "Una unidad de cada modelo. Ajuste las cantidades en la lista.", "Une unité par modèle. Modifiez les quantités dans la liste.", "모델별 각 1개입니다. 수량은 목록에서 조정하세요.", "По одной единице каждой модели. Количество можно изменить в списке."],
   ["加入清单", "Add to list", "Añadir a la lista", "Ajouter à la liste", "목록에 추가", "Добавить в список"],
@@ -124,6 +130,9 @@ const rows: Row[] = [
   ["确认配对", "Confirm pair", "Confirmar pareja", "Confirmer la paire", "조합 확인", "Подтвердить пару"],
   ["关闭组合选型", "Close assembly selector", "Cerrar selector de conjuntos", "Fermer la sélection d’ensembles", "조합 선정 닫기", "Закрыть подбор комплекта"],
   ["关闭接头选型", "Close fitting selector", "Cerrar selector de racores", "Fermer la sélection de raccords", "피팅 선정 닫기", "Закрыть подбор фитинга"],
+  ["平底接头选型", "Flat-Bottom Fitting Selection", "Selección de racores de fondo plano", "Sélection de raccords à fond plat", "평저 피팅 선택", "Подбор фитинга с плоским дном"],
+  ["先选择接头规格，再选配匹配的垫片或仅选择接头。", "Choose a fitting size, then select a matching washer or continue with the fitting only.", "Elija el tamaño del racor y después una arandela compatible o solo el racor.", "Choisissez la taille du raccord, puis une rondelle compatible ou le raccord seul.", "피팅 규격을 선택한 후 호환 와셔를 선택하거나 피팅만 선택하세요.", "Выберите размер фитинга, затем подходящую шайбу или продолжите с одним фитингом."],
+  ["选配垫片", "Select Washer", "Seleccionar arandela", "Choisir une rondelle", "와셔 선택", "Выбрать шайбу"],
   ["需要图纸", "Request drawings", "Solicitar planos", "Demander les plans", "도면 요청", "Запросить чертежи"],
   ["更新图纸需求", "Update drawing request", "Actualizar solicitud de planos", "Modifier la demande de plans", "도면 요청 수정", "Изменить запрос чертежей"],
   ["查看图纸", "View drawing", "Ver plano", "Voir le plan", "도면 보기", "Открыть чертёж"],
@@ -146,7 +155,7 @@ const rows: Row[] = [
   ["单件示意；尺寸以对应零件图为准。", "Single-part illustration; refer to its drawing for dimensions.", "Ilustración de una pieza; consulte su plano para las dimensiones.", "Illustration d’une pièce ; dimensions selon son plan.", "단품 예시입니다. 치수는 해당 부품 도면을 확인하세요.", "Иллюстрация детали; размеры приведены на её чертеже."],
   ["组合示意；尺寸以对应零件图为准。", "Assembly illustration; refer to the part drawings for dimensions.", "Ilustración del conjunto; dimensiones según los planos de las piezas.", "Illustration de l’ensemble ; dimensions selon les plans des pièces.", "조합 예시입니다. 치수는 각 부품 도면을 확인하세요.", "Иллюстрация комплекта; размеры приведены на чертежах деталей."],
   ["两端软管内径可分别选择；开孔与安装要求见「选型与使用」。", "Choose each end’s tubing ID independently. See “Selection and use” for cutout and installation requirements.", "Elija el DI del tubo de cada extremo por separado. Consulte «Selección y uso» para los taladros y el montaje.", "Choisissez séparément le DI du tube à chaque extrémité. Voir « Choix et utilisation » pour le perçage et le montage.", "양 끝의 튜브 내경은 각각 선택할 수 있습니다. 가공 홀과 장착 요건은 ‘선정 및 사용’을 참조하세요.", "Внутренний диаметр трубки выбирается отдельно для каждого конца. Отверстия и монтаж описаны в разделе «Подбор и применение»."],
-  ["LPBL 用于封堵母鲁尔接口，堵头无软管连接端；母端管径按所连接软管选择。", "LPBL closes a female Luer port and has no tubing end. Choose the female end’s tubing size for its connected tube.", "LPBL cierra un puerto Luer hembra y no conecta tubo. Elija el tamaño de tubo del extremo hembra según el tubo conectado.", "LPBL obture un port Luer femelle et n’a pas d’embout pour tube. Choisissez le diamètre du côté femelle selon le tube raccordé.", "LPBL은 암형 루어 포트를 막으며 튜브 연결부가 없습니다. 암형의 관경은 연결할 튜브에 맞추세요.", "LPBL закрывает гнездо Люэра и не имеет штуцера для трубки. Размер трубки со стороны гнезда выбирайте по подключаемой трубке."],
+  ["LPBL 用于封堵母鲁尔接口，堵头无软管连接端；母端管径按所连接软管选择。", "LPBL closes a female Luer port and has no tubing end. Choose the female end’s tubing size for its connected tube.", "LPBL cierra un puerto Luer hembra y no conecta tubo. Elija el tamaño de tubo del extremo hembra según el tubo conectado.", "LPBL obture un port Luer femelle et n’a pas d’embout pour tube. Choisissez le diamètre du côté femelle selon le tube raccordé.", "LPBL은 암형 루어 포트를 막으며 튜브 연결부가 없습니다. 암형의 관경은 연결할 튜브에 맞추세요.", "LPBL закрывает гнездо Луер и не имеет штуцера для трубки. Размер трубки со стороны гнезда выбирайте по подключаемой трубке."],
   ["面板厚度 ≤3.5 mm；已有色环或螺母时可取消选购。", "Panel thickness ≤3.5 mm. Omit rings or nuts already available.", "Espesor del panel ≤3.5 mm. Omita los anillos o tuercas que ya tenga.", "Épaisseur du panneau ≤3.5 mm. Décochez les anneaux ou écrous déjà disponibles.", "패널 두께 ≤3.5 mm. 이미 보유한 링 또는 너트는 구매에서 제외할 수 있습니다.", "Толщина панели ≤3.5 mm. Имеющиеся кольца и гайки можно исключить из заказа."],
   ["LSL 与 LPT 组成固定锁圈结构，LRL 与 LPT 组成旋转锁圈结构；此处按分件加入清单。", "LSL + LPT forms a fixed-collar assembly; LRL + LPT forms a rotating-collar assembly. Parts are listed separately.", "LSL + LPT forma un conjunto con anillo fijo; LRL + LPT, con anillo giratorio. Las piezas se añaden por separado.", "LSL + LPT forme un ensemble à bague fixe ; LRL + LPT, à bague rotative. Les pièces sont ajoutées séparément.", "LSL + LPT는 고정 링 구조, LRL + LPT는 회전 링 구조를 이룹니다. 목록에는 부품별로 추가됩니다.", "LSL + LPT образует узел с неподвижной муфтой, LRL + LPT — с вращающейся. Детали добавляются отдельно."],
   ["仅选择当前芯子，适用于已有配套锁圈的情况。", "Select only this insert if you already have its matching collar.", "Seleccione solo este inserto si ya tiene el anillo compatible.", "Choisissez cet insert seul si vous disposez déjà de sa bague compatible.", "호환 잠금 링을 이미 보유한 경우 현재 인서트만 선택하세요.", "Выберите только вставку, если совместимая муфта уже имеется."],
@@ -166,13 +175,23 @@ const rows: Row[] = [
   ["当前型号暂无公开 3D 模型，请以对应图纸核对结构与尺寸。", "No public 3D model is available. Check structure and dimensions against the corresponding drawing.", "No hay modelo 3D público. Compruebe estructura y dimensiones en el plano correspondiente.", "Aucun modèle 3D public. Vérifiez la structure et les dimensions sur le plan correspondant.", "공개 3D 모델이 없습니다. 해당 도면으로 구조와 치수를 확인하세요.", "Открытой 3D-модели нет. Проверьте конструкцию и размеры по соответствующему чертежу."],
   ["点击查看 3D 组合预览", "View 3D assembly", "Ver conjunto 3D", "Voir l’ensemble 3D", "3D 조합 보기", "Открыть 3D-комплект"],
   ["{0} 单件预览", "{0} part preview", "Vista de la pieza {0}", "Aperçu de la pièce {0}", "{0} 단품 미리보기", "Предпросмотр детали {0}"],
-  ["鲁尔装配组合：{0}", "Luer assembly: {0}", "Conjunto Luer: {0}", "Ensemble Luer : {0}", "루어 조합: {0}", "Комплект Люэра: {0}"],
+  ["鲁尔装配组合：{0}", "Luer assembly: {0}", "Conjunto Luer: {0}", "Ensemble Luer : {0}", "루어 조합: {0}", "Соединение Луер: {0}"],
   ["请选择有效规格以查看组合", "Choose valid specifications to preview the assembly", "Elija especificaciones válidas para ver el conjunto", "Choisissez des caractéristiques valides pour voir l’ensemble", "유효한 사양을 선택하여 조합을 확인하세요", "Выберите допустимые параметры для просмотра комплекта"],
   ["组合预览暂时无法加载，请查看下方零件图。", "Assembly preview is unavailable. Refer to the part images below.", "La vista del conjunto no está disponible. Consulte las imágenes inferiores.", "Aperçu indisponible. Consultez les images des pièces ci-dessous.", "조합 미리보기를 불러올 수 없습니다. 아래 부품 이미지를 확인하세요.", "Предпросмотр комплекта недоступен. См. изображения деталей ниже."],
   ["正在加载组合预览…", "Loading assembly preview…", "Cargando vista del conjunto…", "Chargement de l’aperçu…", "조합 미리보기 불러오는 중…", "Загрузка предпросмотра…"],
   ["仅当前零件；尺寸以对应零件图为准。", "Current part only; dimensions are given in its drawing.", "Solo la pieza actual; dimensiones según su plano.", "Pièce actuelle seule ; dimensions selon son plan.", "현재 부품만 표시합니다. 치수는 해당 도면을 확인하세요.", "Только текущая деталь; размеры см. на её чертеже."],
   ["组合示意，按所选零件联动展示；装配尺寸以零件图为准。", "Illustration updates with the selected parts; assembly dimensions follow the part drawings.", "La ilustración cambia con las piezas elegidas; dimensiones de montaje según sus planos.", "L’illustration suit les pièces choisies ; dimensions d’assemblage selon leurs plans.", "선택한 부품에 따라 표시되는 조합 예시입니다. 조립 치수는 부품 도면을 확인하세요.", "Иллюстрация меняется с выбранными деталями; размеры сборки указаны на чертежах деталей."],
   ["接头", "Fitting", "Racor", "Raccord", "피팅", "Фитинг"],
+  ["接头配置", "Fitting configurations", "Configuraciones del racor", "Configurations du raccord", "피팅 구성", "Конфигурации фитинга"],
+  ["宝塔接头配置", "Barbed fitting configurations", "Configuraciones del racor de espiga", "Configurations du raccord cannelé", "바브 피팅 구성", "Конфигурации штуцера для шланга"],
+  ["当前型号", "Selected model", "Modelo seleccionado", "Modèle sélectionné", "선택한 모델", "Выбранная модель"],
+  ["参考型号", "Reference model", "Modelo de referencia", "Modèle de référence", "참조 모델", "Модель для справки"],
+  ["安装螺纹", "Mounting thread", "Rosca de montaje", "Filetage de montage", "장착 나사 규격", "Монтажная резьба"],
+  ["液路内螺纹", "Female port thread", "Rosca interna del puerto", "Filetage femelle de l’orifice", "유체 포트 암나사", "Внутренняя резьба порта"],
+  ["过滤介质", "Filter media", "Medio filtrante", "Média filtrant", "필터 여재", "Фильтрующий материал"],
+  ["已保存的配置", "Saved configurations", "Configuraciones guardadas", "Configurations enregistrées", "저장된 구성", "Сохранённые конфигурации"],
+  ["保存配置", "Save configuration", "Guardar configuración", "Enregistrer la configuration", "구성 저장", "Сохранить конфигурацию"],
+  ["选择规格并保存为本页配置，也可将对应型号加入清单。", "Choose the specifications and save them as a configuration. You can also add the matching model to your list.", "Elija las especificaciones y guarde la configuración. También puede añadir el modelo correspondiente a su lista.", "Choisissez les caractéristiques et enregistrez la configuration. Vous pouvez aussi ajouter le modèle correspondant à votre liste.", "사양을 선택한 뒤 구성으로 저장하세요. 해당 모델을 목록에 추가할 수도 있습니다.", "Выберите параметры и сохраните конфигурацию. Подходящую модель также можно добавить в список."],
   ["倒刺接头", "Barbed fitting", "Racor de espiga", "Raccord cannelé", "바브 피팅", "Штуцер"],
   ["螺纹转倒刺接头", "Thread-to-barb fitting", "Racor de rosca a espiga", "Raccord filetage-cannelure", "나사-바브 피팅", "Переходник резьба–штуцер"],
   ["内螺纹互转接头", "Female-thread adapter", "Adaptador roscado hembra", "Adaptateur fileté femelle", "암나사 어댑터", "Адаптер с внутренней резьбой"],
@@ -216,9 +235,9 @@ rows.push(
  ["型号选择用于定位详情页和整理清单；实际介质兼容性、压力和温度请按具体型号资料确认。", "The selector locates model pages and prepares your list. Confirm fluid compatibility, pressure and temperature against the specific model information.", "El selector localiza fichas y prepara la lista. Confirme compatibilidad química, presión y temperatura en la documentación del modelo.", "Le sélecteur permet de trouver les fiches et de préparer la liste. Confirmez compatibilité des fluides, pression et température selon le modèle précis.", "모델 상세 페이지 검색과 목록 정리를 위한 선정입니다. 실제 유체 호환성, 압력 및 온도는 해당 모델 자료로 확인하세요.", "Подбор служит для поиска карточки и составления списка. Совместимость среды, давление и температуру уточняйте по документации конкретной модели."],
  ["返回", "Back", "Volver", "Retour", "뒤로", "Назад"],
  ["查看型号详情", "View model details", "Ver detalles del modelo", "Voir la fiche du modèle", "모델 상세 보기", "Открыть карточку модели"],
- ["搭配 LPT 锁圈，可组成{0}锁圈公鲁尔接头。", "With an LPT collar, it forms a {0} male Luer fitting.", "Con un anillo LPT forma un Luer macho de tipo {0}.", "Avec une bague LPT, il forme un Luer mâle de type {0}.", "LPT 잠금 링과 조합하면 {0} 링 수형 루어 피팅을 구성합니다.", "С муфтой LPT образует штекер Люэра типа «{0}»."],
- ["搭配 LPT 锁圈，可组成旋转锁圈公鲁尔接头。", "Combine with an LPT locking collar to form a male Luer lock fitting with a rotating collar.", "Combinado con un anillo de bloqueo LPT, forma un conector Luer macho con anillo giratorio.", "Associé à une bague de verrouillage LPT, cet insert forme un raccord Luer mâle à bague rotative.", "LPT 잠금 링과 조합하여 회전 링형 수형 루어 락 피팅을 구성합니다.", "В сочетании с муфтой LPT образует штекер Люэра с вращающейся фиксирующей муфтой."],
- ["搭配 LPT 锁圈，可组成固定锁圈公鲁尔接头。", "Combine with an LPT locking collar to form a male Luer lock fitting with a fixed collar.", "Combinado con un anillo de bloqueo LPT, forma un conector Luer macho con anillo fijo.", "Associé à une bague de verrouillage LPT, cet insert forme un raccord Luer mâle à bague fixe.", "LPT 잠금 링과 조합하여 고정 링형 수형 루어 락 피팅을 구성합니다.", "В сочетании с муфтой LPT образует штекер Люэра с неподвижной фиксирующей муфтой."],
+ ["搭配 LPT 锁圈，可组成{0}锁圈公鲁尔接头。", "With an LPT collar, it forms a {0} male Luer fitting.", "Con un anillo LPT forma un Luer macho de tipo {0}.", "Avec une bague LPT, il forme un Luer mâle de type {0}.", "LPT 잠금 링과 조합하면 {0} 링 수형 루어 피팅을 구성합니다.", "С фиксирующим кольцом LPT образует штекер Луер типа «{0}»."],
+ ["搭配 LPT 锁圈，可组成旋转锁圈公鲁尔接头。", "Combine with an LPT locking collar to form a male Luer lock fitting with a rotating collar.", "Combinado con un anillo de bloqueo LPT, forma un conector Luer macho con anillo giratorio.", "Associé à une bague de verrouillage LPT, cet insert forme un raccord Luer mâle à bague rotative.", "LPT 잠금 링과 조합하여 회전 링형 수형 루어 락 피팅을 구성합니다.", "В сочетании с кольцом LPT образует штекер Луер с поворотным фиксирующим кольцом."],
+ ["搭配 LPT 锁圈，可组成固定锁圈公鲁尔接头。", "Combine with an LPT locking collar to form a male Luer lock fitting with a fixed collar.", "Combinado con un anillo de bloqueo LPT, forma un conector Luer macho con anillo fijo.", "Associé à une bague de verrouillage LPT, cet insert forme un raccord Luer mâle à bague fixe.", "LPT 잠금 링과 조합하여 고정 링형 수형 루어 락 피팅을 구성합니다.", "В сочетании с кольцом LPT образует штекер Луер с фиксирующим кольцом, закреплённым на сердечнике."],
  ["仅选择当前型号，不包含配套{0}。", "Only the current model is included, without the mating {0}.", "Solo se incluye el modelo actual, sin {0} complementario.", "Seul le modèle actuel est inclus, sans {0} complémentaire.", "현재 모델만 포함하며 상대 {0}은 제외됩니다.", "Включена только текущая модель, без ответного элемента: {0}."],
  ["点击预览图纸", "Preview drawing", "Ver plano", "Voir le plan", "도면 미리보기", "Просмотреть чертёж"],
  ["图纸加载失败，请刷新页面后重试", "Unable to load the drawing. Refresh the page and try again.", "No se pudo cargar el plano. Actualice la página e inténtelo de nuevo.", "Impossible de charger le plan. Actualisez la page puis réessayez.", "도면을 불러오지 못했습니다. 페이지를 새로 고친 후 다시 시도하세요.", "Не удалось загрузить чертёж. Обновите страницу и повторите попытку."],
@@ -229,16 +248,16 @@ rows.push(
  ["产品详情页", "Product detail", "Detalle del producto", "Fiche produit", "제품 상세", "Карточка продукта"],
  ["{0}（必配）", "{0} (required)", "{0} (obligatorio)", "{0} (requis)", "{0} (필수)", "{0} (обязательно)"],
  ["{0}（当前型号）", "{0} (current model)", "{0} (modelo actual)", "{0} (modèle actuel)", "{0} (현재 모델)", "{0} (текущая модель)"],
- ["{0} 芯子搭配 LPT 锁圈组成{1}锁圈公端，两件分别列入清单。", "Insert {0} and an LPT collar form a {1} male Luer assembly. The two parts are listed separately.", "El inserto {0} y un anillo LPT forman un Luer macho de tipo {1}. Las piezas se añaden por separado.", "L’insert {0} et une bague LPT forment un Luer mâle de type {1}. Les pièces sont ajoutées séparément.", "인서트 {0}와 LPT 잠금 링은 {1} 링 수형 루어를 구성합니다. 두 부품은 각각 목록에 추가됩니다.", "Вставка {0} и муфта LPT образуют штекер Люэра типа «{1}». Две детали добавляются отдельно."],
+ ["{0} 芯子搭配 LPT 锁圈组成{1}锁圈公端，两件分别列入清单。", "Insert {0} and an LPT collar form a {1} male Luer assembly. The two parts are listed separately.", "El inserto {0} y un anillo LPT forman un Luer macho de tipo {1}. Las piezas se añaden por separado.", "L’insert {0} et une bague LPT forment un Luer mâle de type {1}. Les pièces sont ajoutées séparément.", "인서트 {0}와 LPT 잠금 링은 {1} 링 수형 루어를 구성합니다. 두 부품은 각각 목록에 추가됩니다.", "Сердечник {0} и фиксирующее кольцо LPT образуют штекер Луер типа «{1}». Две детали добавляются отдельно."],
  ["旋转", "rotating-collar", "anillo giratorio", "bague rotative", "회전", "вращающаяся муфта"],
  ["固定", "fixed-collar", "anillo fijo", "bague fixe", "고정", "неподвижная муфта"],
  ["{0}通异径", "{0}-way reducer", "Reductor de {0} vías", "Réduction à {0} voies", "{0}방향 이경", "{0}-ходовой переходной"],
  ["{0} mm 内径软管", "{0} mm ID tubing", "Tubo de DI {0} mm", "Tube de DI {0} mm", "내경 {0} mm 튜브", "Трубка с внутренним диаметром {0} mm"],
  ["{0} 公母端配对选型", "{0} male/female selector", "Selector macho/hembra {0}", "Sélection mâle/femelle {0}", "{0} 수형/암형 선정", "Подбор пары {0}"],
  ["{0} 接头选型", "{0} fitting selector", "Selector de racores {0}", "Sélection de raccords {0}", "{0} 피팅 선정", "Подбор фитинга {0}"],
- ["确认配对后，可在「产品资料」中点击「3D 模型」，查看公母端组合效果及尺寸。", "After confirming, open “3D model” under “Product information” to inspect the male/female assembly and dimensions.", "Tras confirmar, abra «Modelo 3D» en «Información del producto» para comprobar el conjunto macho/hembra y sus dimensiones.", "Après confirmation, ouvrez « Modèle 3D » dans « Informations produit » pour examiner l’ensemble mâle/femelle et ses dimensions.", "확인 후 ‘제품 자료’의 ‘3D 모델’에서 수형/암형 조합과 치수를 확인하세요.", "После подтверждения откройте «3D-модель» в разделе «Информация о продукте» для проверки пары и размеров."],
- ["确认选型后，可在「产品资料」中点击「3D 模型」，查看当前零件及尺寸。", "After confirming, open “3D model” under “Product information” to inspect this part and its dimensions.", "Tras confirmar, abra «Modelo 3D» en «Información del producto» para ver la pieza y sus dimensiones.", "Après confirmation, ouvrez « Modèle 3D » dans « Informations produit » pour examiner cette pièce et ses dimensions.", "확인 후 ‘제품 자료’의 ‘3D 모델’에서 현재 부품과 치수를 확인하세요.", "После подтверждения откройте «3D-модель» в разделе «Информация о продукте» для проверки детали и размеров."],
- ["确认选型后，可在「产品资料」中点击「3D 模型」，查看当前接头及尺寸。", "After confirming, open “3D model” under “Product information” to inspect this fitting and its dimensions.", "Tras confirmar, abra «Modelo 3D» en «Información del producto» para ver el racor y sus dimensiones.", "Après confirmation, ouvrez « Modèle 3D » dans « Informations produit » pour examiner le raccord et ses dimensions.", "확인 후 ‘제품 자료’의 ‘3D 모델’에서 현재 피팅과 치수를 확인하세요.", "После подтверждения откройте «3D-модель» в разделе «Информация о продукте» для проверки фитинга и размеров."],
+ ["确认配对后，可在「{0}」中点击「3D 模型」，查看公母端组合效果及尺寸。", "After confirming, open “3D model” under “{0}” to inspect the male/female assembly and dimensions.", "Tras confirmar, abra «Modelo 3D» en «{0}» para comprobar el conjunto macho/hembra y sus dimensiones.", "Après confirmation, ouvrez « Modèle 3D » dans « {0} » pour examiner l’ensemble mâle/femelle et ses dimensions.", "확인 후 ‘{0}’의 ‘3D 모델’에서 수형/암형 조합과 치수를 확인하세요.", "После подтверждения откройте «3D-модель» в разделе «{0}» для проверки пары и размеров."],
+ ["确认选型后，可在「{0}」中点击「3D 模型」，查看当前零件及尺寸。", "After confirming, open “3D model” under “{0}” to inspect this part and its dimensions.", "Tras confirmar, abra «Modelo 3D» en «{0}» para ver la pieza y sus dimensiones.", "Après confirmation, ouvrez « Modèle 3D » dans « {0} » pour examiner cette pièce et ses dimensions.", "확인 후 ‘{0}’의 ‘3D 모델’에서 현재 부품과 치수를 확인하세요.", "После подтверждения откройте «3D-модель» в разделе «{0}» для проверки детали и размеров."],
+ ["确认选型后，可在「{0}」中点击「3D 模型」，查看当前接头及尺寸。", "After confirming, open “3D model” under “{0}” to inspect this fitting and its dimensions.", "Tras confirmar, abra «Modelo 3D» en «{0}» para ver el racor y sus dimensiones.", "Après confirmation, ouvrez « Modèle 3D » dans « {0} » pour examiner le raccord et ses dimensions.", "확인 후 ‘{0}’의 ‘3D 모델’에서 현재 피팅과 치수를 확인하세요.", "После подтверждения откройте «3D-модель» в разделе «{0}» для проверки фитинга и размеров."],
  ["未找到合适型号？部分规格资料可能尚未展示，可联系我们确认适配型号及供货情况。", "Need another model? Some specifications may not be shown. Contact us to check compatibility and availability.", "¿Necesita otro modelo? Algunas especificaciones pueden no estar publicadas. Consúltenos compatibilidad y disponibilidad.", "Un autre modèle est nécessaire ? Certaines caractéristiques peuvent ne pas être publiées. Contactez-nous pour vérifier compatibilité et disponibilité.", "다른 모델이 필요하면 호환성과 공급 가능 여부를 문의하세요. 일부 사양은 아직 표시되지 않을 수 있습니다.", "Нужна другая модель? Некоторые характеристики могут быть не опубликованы. Уточните совместимость и наличие у нас."],
  ["管径", "Tubing ID", "DI del tubo", "DI du tube", "튜브 내경", "Внутренний диаметр трубки"],
  ["管径 / 螺纹", "Tubing ID / thread", "DI del tubo / rosca", "DI du tube / filetage", "튜브 내경 / 나사", "Диаметр трубки / резьба"],
@@ -281,11 +300,15 @@ rows.push(
  ["芯子预览", "Insert preview", "Vista del inserto", "Aperçu de l’insert", "인서트 미리보기", "Предпросмотр вставки"],
  ["产品图片", "Product images", "Imágenes del producto", "Images du produit", "제품 이미지", "Изображения продукта"],
  ["产品预览方式", "Preview mode", "Modo de vista previa", "Mode d’aperçu", "미리보기 방식", "Режим предпросмотра"],
- ["鲁尔组合 3D 模型加载中", "Loading Luer assembly 3D model", "Cargando modelo 3D del conjunto Luer", "Chargement du modèle 3D de l’ensemble Luer", "루어 조합 3D 모델 불러오는 중", "Загрузка 3D-модели комплекта Люэра"],
- ["鲁尔 3D 模型加载中", "Loading Luer 3D model", "Cargando modelo 3D Luer", "Chargement du modèle 3D Luer", "루어 3D 모델 불러오는 중", "Загрузка 3D-модели Люэра"],
- ["鲁尔 3D 模型加载失败，请重试。", "Luer 3D model could not load. Please retry.", "No se pudo cargar el modelo 3D Luer. Reintente.", "Impossible de charger le modèle 3D Luer. Réessayez.", "루어 3D 모델을 불러오지 못했습니다. 다시 시도하세요.", "Не удалось загрузить 3D-модель Люэра. Повторите попытку."],
- ["鲁尔接头组合 3D 模型与 2D 图纸", "Luer assembly 3D model and 2D drawings", "Modelo 3D y planos 2D del conjunto Luer", "Modèle 3D et plans 2D de l’ensemble Luer", "루어 조합 3D 모델 및 2D 도면", "3D-модель и 2D-чертежи комплекта Люэра"],
+ ["鲁尔组合 3D 模型加载中", "Loading Luer assembly 3D model", "Cargando modelo 3D del conjunto Luer", "Chargement du modèle 3D de l’ensemble Luer", "루어 조합 3D 모델 불러오는 중", "Загрузка 3D-модели соединения Луер"],
+ ["鲁尔 3D 模型加载中", "Loading Luer 3D model", "Cargando modelo 3D Luer", "Chargement du modèle 3D Luer", "루어 3D 모델 불러오는 중", "Загрузка 3D-модели Луер"],
+ ["鲁尔 3D 模型加载失败，请重试。", "Luer 3D model could not load. Please retry.", "No se pudo cargar el modelo 3D Luer. Reintente.", "Impossible de charger le modèle 3D Luer. Réessayez.", "루어 3D 모델을 불러오지 못했습니다. 다시 시도하세요.", "Не удалось загрузить 3D-модель Луер. Повторите попытку."],
+ ["鲁尔接头组合 3D 模型与 2D 图纸", "Luer assembly 3D model and 2D drawings", "Modelo 3D y planos 2D del conjunto Luer", "Modèle 3D et plans 2D de l’ensemble Luer", "루어 조합 3D 모델 및 2D 도면", "3D-модель и 2D-чертежи соединения Луер"],
  ["{0} 3D 模型与 2D 图纸", "{0} 3D model and 2D drawing", "Modelo 3D y plano 2D de {0}", "Modèle 3D et plan 2D de {0}", "{0} 3D 모델 및 2D 도면", "3D-модель и 2D-чертёж {0}"],
+  ["确认组合后，可在「产品资料」中点击「3D 模型」，查看组合效果及尺寸。", "After confirming, open “3D model” under “Product information” to inspect the assembly and dimensions.", "Tras confirmar, abra «Modelo 3D» en «Información del producto» para ver el conjunto y las dimensiones.", "Après confirmation, ouvrez « Modèle 3D » dans « Informations produit » pour examiner l’ensemble et ses dimensions.", "확인 후 ‘제품 자료’의 ‘3D 모델’에서 조합과 치수를 확인하세요.", "После подтверждения откройте «3D-модель» в разделе «Информация о продукте» для проверки комплекта и размеров."],
+ ["确认配对后，可在「产品资料」中点击「3D 模型」，查看公母端组合效果及尺寸。", "After confirming, open “3D model” under “Product information” to inspect the male/female assembly and dimensions.", "Tras confirmar, abra «Modelo 3D» en «Información del producto» para comprobar el conjunto macho/hembra y sus dimensiones.", "Après confirmation, ouvrez « Modèle 3D » dans « Informations produit » pour examiner l’ensemble mâle/femelle et ses dimensions.", "확인 후 ‘제품 자료’의 ‘3D 모델’에서 수형/암형 조합과 치수를 확인하세요.", "После подтверждения откройте «3D-модель» в разделе «Информация о продукте» для проверки пары и размеров."],
+ ["确认选型后，可在「产品资料」中点击「3D 模型」，查看当前零件及尺寸。", "After confirming, open “3D model” under “Product information” to inspect this part and its dimensions.", "Tras confirmar, abra «Modelo 3D» en «Información del producto» para ver la pieza y sus dimensiones.", "Après confirmation, ouvrez « Modèle 3D » dans « Informations produit » pour examiner cette pièce et ses dimensions.", "확인 후 ‘제품 자료’의 ‘3D 모델’에서 현재 부품과 치수를 확인하세요.", "После подтверждения откройте «3D-модель» в разделе «Информация о продукте» для проверки детали и размеров."],
+ ["确认选型后，可在「产品资料」中点击「3D 模型」，查看当前接头及尺寸。", "After confirming, open “3D model” under “Product information” to inspect this fitting and its dimensions.", "Tras confirmar, abra «Modelo 3D» en «Información del producto» para ver el racor y sus dimensiones.", "Après confirmation, ouvrez « Modèle 3D » dans « Informations produit » pour examiner le raccord et ses dimensions.", "확인 후 ‘제품 자료’의 ‘3D 모델’에서 현재 피팅과 치수를 확인하세요.", "После подтверждения откройте «3D-модель» в разделе «Информация о продукте» для проверки фитинга и размеров."],
 );
 const localeIndex: Record<FittingLocale, number> = {zh:0,en:1,es:2,fr:3,ko:4,ru:5};
 rows.push(...FITTING_DELIVERY_COPY);
@@ -293,10 +316,15 @@ const exact = new Map(rows.map(row => [row[0], row]));
 const templates = rows.filter(row => /\{\d+\}/.test(row[0])).sort((a,b)=>b[0].replace(/\{\d+\}/g,"").length-a[0].replace(/\{\d+\}/g,"").length).map(row => ({row,
   pattern: new RegExp("^" + row[0].split(/(\{\d+\})/).map(part => /^\{\d+\}$/.test(part) ? "(.+?)" : part.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("") + "$")
 }));
+
 export function fittingText(text: string, localeValue: string): string {
-  if (isNewProductLocale(localeValue)) {
+  const draftText = localeValue === "de" ? germanProductDetailText : localeValue === "it" ? italianProductDetailText : localeValue === "hi" ? hindiProductDetailText : undefined;
+  if (draftText) {
+    const direct = draftText(text);
+    if (direct !== text) return direct;
     const english = fittingText(text, "en");
-    return localizeFittingPresentation(english, localeValue);
+    const translated = draftText(english);
+    return translated === english && isNewProductLocale(localeValue) ? localizeFittingPresentation(english, localeValue) : translated;
   }
   const locale = fittingLocale(localeValue);
   if (locale === "zh" || !/[\u3400-\u9fff]/.test(text)) return text;
@@ -319,17 +347,17 @@ export function fittingText(text: string, localeValue: string): string {
   return text;
 }
 
-export const fittingUiRows = rows;
-
 export function formatFittingSpecificationValues(values: readonly string[], locale: string): string {
-  const language = fittingLocale(locale);
+  const language = locale === "de" || locale === "it" || locale === "hi" ? locale : fittingLocale(locale);
   const separator = language === "zh" ? "、" : ", ";
   if (!values.length || !values.every(value => /^\d+(?:\.\d+)? mm$/.test(value))) {
     return values.join(separator);
   }
 
-  const usesDecimalComma = language === "es" || language === "fr" || language === "ru";
+  const usesDecimalComma = language === "es" || language === "fr" || language === "ru" || language === "de" || language === "it";
   const numbers = values.map(value => value.slice(0, -3));
   const formatted = usesDecimalComma ? numbers.map(value => value.replace(".", ",")) : numbers;
   return formatted.join(usesDecimalComma ? " · " : separator) + " mm";
 }
+
+export const fittingUiRows = rows;

@@ -109,8 +109,12 @@ function CadFrame({ modelId, title, locale, active, drawingUrl, productFamily, h
   const selectionQuery = productSelection ? `&selection=${encodeURIComponent(JSON.stringify({
     label: productSelection.label, value: productSelection.value, options: productSelection.options,
   }))}` : "";
+  const localizedFitting = (productFamily === "fitting" || productFamily === "quick-connect") && locale !== "en" && locale !== "zh";
+  const viewer = localizedFitting
+    ? locale === "hi" ? "viewer.hi.html?v=cad-hi-fitting-20261208" : "viewer.fitting.html?v=fitting-en-es-fr-ko-ru-de-it-copy-20261208"
+    : "viewer.html?v=cad-viewer-locales-20261128-1";
   return <iframe ref={frame} key={viewerModelId}
-    src={`/models/valves/6010/viewer.html?v=cad-viewer-locales-20261128-1&loader=parent&model=${encodeURIComponent(viewerModelId)}&lang=${encodeURIComponent(locale)}${selectionQuery}${externalResourceTabs ? "&resources=external" : ""}${embeddedLayout ? `&layout=${embeddedLayout}` : ""}${placeholder ? "&placeholder=true" : ""}${drawingUrl ? `&drawing=${encodeURIComponent(drawingUrl)}` : ""}${initialMate ? `&mate=${encodeURIComponent(initialMate)}` : ""}${headMaterial ? `&head=${headMaterial}` : ""}${fittingFinish ? `&finish=${fittingFinish}` : ""}${fittingProduct ? `&product=${encodeURIComponent(fittingProduct)}` : ""}${lockFittingAccessory ? "&lockFittingAccessory=true" : ""}${initialAccessory ? `&accessory=${encodeURIComponent(initialAccessory)}` : ""}${attempt ? `&retry=${attempt}` : ""}`}
+    src={`/models/valves/6010/${viewer}&loader=parent&model=${encodeURIComponent(viewerModelId)}&lang=${encodeURIComponent(locale)}${selectionQuery}${externalResourceTabs ? "&resources=external" : ""}${embeddedLayout ? `&layout=${embeddedLayout}` : ""}${placeholder ? "&placeholder=true" : ""}${drawingUrl ? `&drawing=${encodeURIComponent(drawingUrl)}` : ""}${initialMate ? `&mate=${encodeURIComponent(initialMate)}` : ""}${headMaterial ? `&head=${headMaterial}` : ""}${fittingFinish ? `&finish=${fittingFinish}` : ""}${fittingProduct ? `&product=${encodeURIComponent(fittingProduct)}` : ""}${lockFittingAccessory ? "&lockFittingAccessory=true" : ""}${initialAccessory ? `&accessory=${encodeURIComponent(initialAccessory)}` : ""}${attempt ? `&retry=${attempt}` : ""}`}
     onError={() => onState?.("error")}
     title={`${title} 3D`} allow="fullscreen"
     style={{ display: "block", width: "100%", height: "min(680px, 75svh)", minHeight: isQuickConnect || !productFamily ? 640 : 440, border: 0, borderRadius: 12 }} />;

@@ -258,6 +258,8 @@ const text: Readonly<Record<string, string>> = {
   "Custom Wash Probes": "Sonde di lavaggio su disegno",
   "Custom Mixing Paddles": "Palette di agitazione su disegno",
   "Product information categories": "Sezioni del prodotto",
+  "Preview mode": "Modalità di anteprima",
+  "Assembly preview": "Anteprima dell’insieme",
   "Drawings and documentation": "Disegni e documentazione",
   "Selection and use": "Scelta e utilizzo",
   "Delivery and support": "Consegna e assistenza",
@@ -486,6 +488,42 @@ const text: Readonly<Record<string, string>> = {
   "Fittings and accessory selection": "Scelta dei raccordi e degli accessori",
   "Default configuration": "Configurazione predefinita",
   "Add configuration": "Aggiungi configurazione",
+  "Saved configurations": "Configurazioni salvate",
+  "Reference model": "Modello di riferimento",
+  "Selected model": "Modello selezionato",
+  "Save configuration": "Salva configurazione",
+  "Thread-to-barb fitting selection": "Selezione del raccordo filettato portagomma",
+  "Female-thread adapter selection": "Selezione del raccordo con filettatura femmina",
+  "Barbed fitting selection": "Selezione del raccordo portagomma",
+  "Barbed fitting configurations": "Configurazioni dei raccordi portagomma",
+  "Fitting configurations": "Configurazioni dei raccordi",
+  "Female port thread": "Filettatura femmina dell’attacco",
+  "Bulkhead barbed fitting selection": "Selezione del raccordo portagomma passaparete",
+  "Filter selection": "Selezione del filtro",
+  "Check valve selection": "Selezione della valvola di non ritorno",
+  "Choose specifications": "Scegliete le specifiche",
+  "Fitting series": "Serie del raccordo",
+  "Thread size": "Dimensione della filettatura",
+  Bore: "Diametro di passaggio",
+  Material: "Materiale",
+  Black: "Nero",
+  "Black, Natural": "Nero, naturale",
+  "Know the model or product code? Enter it here": "Conoscete il modello o il codice articolo? Inseritelo qui",
+  "Selection result": "Risultato della selezione",
+  "One of each selected model. Adjust quantities in your list.": "Un pezzo per modello selezionato. Potete modificare le quantità nella lista.",
+  "Confirm selection": "Conferma selezione",
+  "Add to list": "Aggiungi alla lista",
+  "Added": "Aggiunto alla lista",
+  "Close fitting selector": "Chiudi la selezione del raccordo",
+  "Selection specifications": "Specifiche selezionate",
+  "Matching models": "Modelli corrispondenti",
+  "Model found": "Modello trovato",
+  "No matching model or code. Your selection is unchanged.": "Nessun modello o codice corrispondente. La selezione resta invariata.",
+  "No published model matches these specifications. Contact us to check availability.": "Nessun modello pubblicato corrisponde alle specifiche. Contattateci per verificare la disponibilità.",
+  "Selection data could not load. Please retry.": "Impossibile caricare i dati di selezione. Riprovate.",
+  "Loading specifications…": "Caricamento delle specifiche…",
+  "Choose specifications here, view the matching model and add it to your list.": "Scegliete qui le specifiche, visualizzate il modello corrispondente e aggiungetelo alla lista.",
+  "Choose the specifications and save them as a configuration. You can also add the matching model to your list.": "Scegliete le specifiche e salvatele come configurazione. Potete anche aggiungere alla lista il modello corrispondente.",
   "Click Default configuration to add or remove it; hover to view details. Use Add configuration for other combinations.": "Fate clic su «Configurazione predefinita» per aggiungerla o rimuoverla. Passate il puntatore per vedere i dettagli. Per altre combinazioni, usate «Aggiungi configurazione».",
   "Download Resources": "Scarica la documentazione",
   "Product Datasheet": "Scheda tecnica del prodotto",
@@ -582,5 +620,14 @@ const italianLuerProductDetailText: Readonly<Record<string, string>> = {
 };
 
 export function italianProductDetailText(value: string) {
-  return text[value.trim()] ?? italianLuerProductDetailText[value.trim()] ?? italianProductSelectionLabel(value);
+  const label = value.trim();
+  const exact = text[label] ?? italianLuerProductDetailText[label];
+  if (exact) return exact;
+  const available = /^(\d+) models available\. Later options follow the preceding specifications\.$/.exec(label);
+  if (available) return `${available[1]} ${available[1] === "1" ? "modello disponibile" : "modelli disponibili"}. Le opzioni successive dipendono dalle specifiche già selezionate.`;
+  const matches = /^(\d+) matches\. Keep typing or choose a model\.$/.exec(label);
+  if (matches) return `${matches[1]} ${matches[1] === "1" ? "corrispondenza" : "corrispondenze"}. Continuate a digitare o scegliete un modello.`;
+  if (label.startsWith("e.g. ")) return `ad es. ${label.slice(5)}`;
+  if (label.startsWith("Updated to match: ")) return `Adeguato per la compatibilità: ${label.slice(18)}`;
+  return italianProductSelectionLabel(value);
 }

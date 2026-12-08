@@ -1,4 +1,8 @@
 import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
+import { quickDisconnectFittingSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { localizedFittingDiagramPath } from "@/data/products/detail/fitting-diagram-locales";
+import { germanFittingDraftPathPattern } from "@/data/products/detail/german-fitting-draft-routes";
+import { getHindiDraftLink, hindiEnglishFallbackSuffix, getItalianDraftLink, germanEnglishFallbackSuffix, getGermanDraftLink } from "@/lib/i18n/draft-languages";
 
 // This module belongs to the server-authored fitting detail content only.
 // Unlike fittingView (interactive selectors), it resolves an explicit registry
@@ -41,6 +45,19 @@ function richChildren(children:ReactNode,options:Options):ReactNode {
 function localHref(href: string, locale: string) {
   return locale !== "zh-CN" && /^\/(products|resources|contact)\//.test(href) ? `/${locale}${href}` : href;
 }
+function fittingDetailLink(href: string, locale: string): { href: string; hrefLang?: "de" | "it" | "hi" | "en"; title?: string } {
+  const diagram = localizedFittingDiagramPath(href, locale);
+  if (diagram !== href) return { href: diagram };
+  if (locale !== "de" && locale !== "it" && locale !== "hi") return { href: localHref(href, locale) };
+  const englishHref = localHref(href, "en");
+  const pressureGuide = /^\/en\/resources\/technical-articles\/quick-disconnect-coupling-pressure-rating\/?(\?[^#]*)?(?:#.*)?$/.exec(englishHref);
+  const target = pressureGuide
+    ? `/en/resources/technical-articles/${quickDisconnectFittingSlug}/${pressureGuide[1] ?? ""}#conditions`
+    : englishHref;
+  if (locale === "it") return getItalianDraftLink(target);
+  if (locale === "hi") return getHindiDraftLink(target);
+  return getGermanDraftLink(target, germanFittingDraftPathPattern);
+}
 // These are trusted, source-controlled static HTML fragments, never user HTML.
 // Preserve tags, inline markup, drawings and styles; translate text/accessible
 // labels and localize page links. HTML entities remain HTML entities.
@@ -49,7 +66,7 @@ function localHtml(html: string, {locale,text}: Options) {
     if (/^<style\b|^<!--/i.test(part)) return part;
     if (!part.startsWith("<")) return text(part).replace(/&(?!#\d+;|#x[\da-f]+;|[a-z][\da-z]+;)/gi,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
     return part.replace(/\b(alt|aria-label|title|href)="([^"]*)"/g, (_,key:string,value:string) => {
-      const next = key === "href" ? localHref(value,locale) : text(value);
+      const next = key === "href" ? fittingDetailLink(value, locale).href : text(value);
       return `${key}="${next.replace(/"/g,"&quot;")}"`;
     });
   }).join("");
@@ -77,7 +94,16 @@ export function fittingDetailView(node: ReactNode, options: Options): ReactNode 
     if (element.props[key] !== undefined) props[key]=key==="children"&&typeof element.type==="string"&&textContainers.has(element.type)
       ?richChildren(element.props[key] as ReactNode,options):fittingDetailView(element.props[key] as ReactNode,options);
   }
-  if (typeof element.props.href === "string") props.href=localHref(element.props.href,options.locale);
+  if (typeof element.props.src === "string") props.src = localizedFittingDiagramPath(element.props.src, options.locale);
+  if (typeof element.props.href === "string") {
+    const destination = fittingDetailLink(element.props.href, options.locale);
+    props.href = destination.href;
+    if (destination.hrefLang) props.hrefLang = destination.hrefLang;
+    if ((options.locale === "it" || options.locale === "hi") && destination.title) props.title = destination.title;
+    if (destination.hrefLang === "en") {
+      props.children = [...Children.toArray(props.children as ReactNode), options.locale === "it" ? " (in inglese)" : options.locale === "hi" ? hindiEnglishFallbackSuffix : germanEnglishFallbackSuffix];
+    }
+  }
   const raw=element.props.dangerouslySetInnerHTML as {__html?:string}|undefined;
   if (raw?.__html) props.dangerouslySetInnerHTML={__html:localHtml(raw.__html,options)};
   // Reviewed diagrams already have their own six-language copy and geometry.

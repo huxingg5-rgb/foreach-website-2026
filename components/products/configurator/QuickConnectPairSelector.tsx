@@ -85,6 +85,74 @@ const copy = {
     added: "已加入清单",
     confirm: "确认配对",
   },
+  hi: {
+    title: "क्विक-कनेक्ट की मेल और फ़ीमेल जोड़ी चुनें",
+    description: "ट्यूब के माप, माउंटिंग, वाल्व, आकार और सामग्री के अनुसार साथ लगने वाला सिरा चुनें।",
+    close: "जोड़ी का चयन बंद करें",
+    base: "वर्तमान सिरा",
+    code: "उत्पाद कोड",
+    mate: "साथ लगने वाला सिरा चुनें",
+    heading: "स्पेसिफिकेशन के अनुसार चुनें",
+    lookupLabel: "मॉडल कोड से खोजें",
+    lookupPlaceholder: "जैसे Q2002-SNV-LACN",
+    lookupFound: "मॉडल मिल गया",
+    lookupNotFound: "मेल खाने वाला मॉडल नहीं मिला। कोड जाँचें।",
+    lookupMore: (count: number) => count + " मॉडल मिले। खोज सीमित करने के लिए आगे लिखें।",
+    suggestions: "मेल खाने वाले मॉडल",
+    dimensions: { tube: "ट्यूब या थ्रेड", panel: "माउंटिंग", valve: "वाल्व", shape: "आकार", material: "सामग्री" },
+    values: { panel: { M: "पैनल-माउंट", N: "इनलाइन" }, valve: { V: "वाल्व वाला", X: "बिना वाल्व" }, shape: { S: "सीधा", L: "एल्बो" } },
+    unavailableTitle: "यह विकल्प वर्तमान संयोजन में उपलब्ध नहीं है। इसे चुनने पर दूसरे विकल्प समायोजित होंगे।",
+    hint: "टूटी रेखा वाले विकल्प चुनने पर संयोजन की एक या अधिक स्पेसिफिकेशन बदलेंगी।",
+    adjusted: "बदली गई स्पेसिफिकेशन: ",
+    separator: ", ",
+    result: "चुनी हुई जोड़ी",
+    male: "मेल",
+    female: "फ़ीमेल",
+    femaleModel: "साथ लगने वाला मॉडल",
+    specs: "स्पेसिफिकेशन",
+    drawing: "साथ लगने वाली फिटिंग की ड्रॉइंग देखें (अंग्रेज़ी में)",
+    drawingUnavailable: "साथ लगने वाली फिटिंग की ड्रॉइंग उपलब्ध नहीं है",
+    note: "इस्तेमाल से पहले दोनों सिरों की सामग्री के लिए द्रव अनुकूलता, दाब और तापमान जाँचें।",
+    add: "जोड़ी सूची में जोड़ें",
+    added: "सूची में जोड़ा गया",
+    confirm: "जोड़ी की पुष्टि करें",
+  },
+  it: {
+    title: "Selezione della coppia di innesti rapidi Q20",
+    description: "Scegliete gli attacchi in base a diametro del tubo, montaggio, valvola, forma e materiale. Il selettore individua il modello compatibile.",
+    close: "Chiudi la selezione della coppia",
+    base: "Attacco corrente",
+    code: "Codice articolo",
+    mate: "Scegli l’attacco complementare",
+    heading: "Scegli per specifica",
+    lookupLabel: "Cerca un modello per codice",
+    lookupPlaceholder: "Ad es. Q2002-SNV-LACN",
+    lookupFound: "Modello trovato",
+    lookupNotFound: "Nessun modello corrispondente. Controllate il codice.",
+    lookupMore: (count: number) => count === 1 ? "1 risultato" : count + " risultati. Continuate a digitare per restringere la ricerca.",
+    suggestions: "Modelli corrispondenti",
+    dimensions: { tube: "Tubo o filettatura", panel: "Montaggio", valve: "Valvola", shape: "Forma", material: "Materiale" },
+    values: {
+      panel: { M: "A pannello", N: "Senza montaggio a pannello" },
+      valve: { V: "Con valvola", X: "Senza valvola" },
+      shape: { S: "Diritto", L: "A gomito" },
+    },
+    unavailableTitle: "Opzione non disponibile con la combinazione attuale. Le altre opzioni si adatteranno.",
+    hint: "Le opzioni tratteggiate cambiano una o più specifiche della combinazione attuale.",
+    adjusted: "Specifiche aggiornate: ",
+    separator: ", ",
+    result: "Coppia selezionata",
+    male: "Maschio",
+    female: "Femmina",
+    femaleModel: "Modello complementare",
+    specs: "Specifiche",
+    drawing: "Vedi il disegno dell’attacco complementare (in inglese)",
+    drawingUnavailable: "Disegno dell’attacco complementare in preparazione",
+    note: "Verificate compatibilità con il fluido, pressione e temperatura per i materiali di entrambi gli attacchi.",
+    add: "Aggiungi la coppia alla lista",
+    added: "Aggiunto alla lista",
+    confirm: "Conferma la coppia",
+  },
   en: {
     title: "Q20 male/female mating selector",
     description: "Pick the female end by tube size, mounting, valve, shape and material; the model resolves automatically. Each side of the equipment can use different specs.",
@@ -164,13 +232,42 @@ export default function QuickConnectPairSelector({
 }: Props) {
   const [drawings, setDrawings] = useState(() => normalizeDrawingTypes(initialDrawings));
   const isCompact = presentation === "compact";
-  const originalCopy = copy[config.locale];
+  const isItalian = locale === "it";
+  const isHindi = locale === "hi";
+  const compactGuideSection = ["es", "fr", "ko", "ru", "de"].includes(locale) ? "图纸与资料" : "产品资料";
+  const originalCopy = copy[isItalian ? "it" : isHindi ? "hi" : config.locale];
   const isChinese = config.locale === "zh";
   const canSelectSingle = isCompact;
   const [singleOnly, setSingleOnly] = useState(canSelectSingle && value === "none");
   const baseRole = config.baseGender === "P" ? (isChinese ? "公端" : "male end") : (isChinese ? "母端" : "female end");
   const mateRole = config.baseGender === "P" ? (isChinese ? "母端" : "female end") : (isChinese ? "公端" : "male end");
-  const localeCopy = {
+  const italianBaseRole = config.baseGender === "P" ? "maschio" : "femmina";
+  const italianMateRole = config.baseGender === "P" ? "femmina" : "maschio";
+  const hindiBaseRole = config.baseGender === "P" ? "मेल" : "फ़ीमेल";
+  const hindiMateRole = config.baseGender === "P" ? "फ़ीमेल" : "मेल";
+  const localeCopy = isHindi ? {
+    ...originalCopy,
+    title: singleOnly ? `${config.series} फिटिंग चुनें` : `${config.series} मेल और फ़ीमेल जोड़ी चुनें`,
+    description: singleOnly ? "चयन की पुष्टि के बाद ड्रॉइंग और दस्तावेज़ में 3D मॉडल खोलें। वहाँ फिटिंग और माप देख सकते हैं।"
+      : isCompact ? "जोड़ी की पुष्टि के बाद ड्रॉइंग और दस्तावेज़ में 3D मॉडल खोलें। वहाँ असेंबली और माप देख सकते हैं।"
+      : `ट्यूब के माप, माउंटिंग, वाल्व, आकार और सामग्री से ${hindiMateRole} सिरा चुनें। दोनों ${config.series} सीरीज़ के हों।`,
+    base: `वर्तमान ${hindiBaseRole} सिरा`,
+    mate: `${hindiMateRole} सिरा चुनें`,
+    femaleModel: `साथ लगने वाले ${hindiMateRole} सिरे का मॉडल`,
+    lookupPlaceholder: config.options[0]?.model || originalCopy.lookupPlaceholder,
+  } : isItalian ? {
+    ...originalCopy,
+    title: singleOnly ? "Selezione dell’innesto rapido " + config.series : "Selezione della coppia di innesti rapidi " + config.series,
+    description: singleOnly
+      ? "Confermate la selezione e aprite il modello 3D in Disegni e documentazione per vedere il raccordo e le quote."
+      : isCompact
+        ? "Confermate la coppia e aprite il modello 3D in Disegni e documentazione per vedere l’assemblaggio e le quote."
+        : "Scegliete l’attacco " + italianMateRole + " per diametro del tubo, montaggio, valvola, forma e materiale. Entrambi gli attacchi appartengono alla serie " + config.series + ".",
+    base: "Attacco " + italianBaseRole + " corrente",
+    mate: "Scegli l’attacco " + italianMateRole,
+    femaleModel: "Modello dell’attacco " + italianMateRole,
+    lookupPlaceholder: config.options[0]?.model || originalCopy.lookupPlaceholder,
+  } : {
     ...originalCopy,
     note: isCompact && isChinese
       ? "未找到合适型号？部分规格资料可能尚未展示，可联系我们确认适配型号及供货情况。"
@@ -178,9 +275,9 @@ export default function QuickConnectPairSelector({
     dimensions: config.showModelGuidance ? { ...originalCopy.dimensions, tube: "管径 / 螺纹" } : originalCopy.dimensions,
     title: singleOnly ? `${config.series} 接头选型` : isChinese ? `${config.series} 公母端配对选型` : `${config.series} male/female mating selector`,
     description: singleOnly
-      ? "确认选型后，可在「产品资料」中点击「3D 模型」，查看当前接头及尺寸。"
+      ? `确认选型后，可在「${compactGuideSection}」中点击「3D 模型」，查看当前接头及尺寸。`
       : isCompact && isChinese
-      ? "确认配对后，可在「产品资料」中点击「3D 模型」，查看公母端组合效果及尺寸。"
+      ? `确认配对后，可在「${compactGuideSection}」中点击「3D 模型」，查看公母端组合效果及尺寸。`
       : config.showModelGuidance ? `保留当前${baseRole}，选择同系列 ${config.series} ${mateRole}。两侧管径或螺纹分别选择，断开状态与安装要求随组合更新。` : isChinese ? `按管径、安装方式、阀门、形状和材质逐项选择${mateRole}，型号自动确定；公母两端可按设备两侧分别选择。` : `Choose the ${mateRole} by tube size, mounting, valve, shape and material. Both ends belong to ${config.series}.`,
     base: isChinese ? `当前${baseRole}` : `Current ${baseRole}`,
     mate: isChinese ? `选择${mateRole}` : `Select ${mateRole}`,
@@ -334,6 +431,14 @@ export default function QuickConnectPairSelector({
       .join(localeCopy.separator)
     : "";
 
+  const baseDescription = isItalian ? config.baseDescription.split(" · ").map(value => {
+    const labels: Readonly<Record<string, string>> = {
+      Male: "Maschio", Female: "Femmina", "Panel mount": "A pannello", "Non-panel": "Senza montaggio a pannello",
+      Valved: "Con valvola", "Non-valved": "Senza valvola",
+    };
+    return labels[value] ?? value;
+  }).join(" · ") : config.baseDescription;
+  const selectionModeLabel = isHindi ? "चयन का तरीका" : isItalian ? "Modalità di selezione" : "选型方式";
   const body = (
     <div className={styles.body} data-quick-connect-selection-mode={singleOnly ? "single" : "pair"}>
       {!isCompact ? <div className={styles.baseStrip}>
@@ -344,28 +449,28 @@ export default function QuickConnectPairSelector({
           <span className={styles.eyebrow}>{localeCopy.base}</span>
           <strong className={styles.baseModel}>{config.baseModel}</strong>
           <p className={styles.baseMeta}>
-            {config.baseDescription}
+            {baseDescription}
             <span className={styles.baseCode}>{localeCopy.code}：{config.baseProductCode || "—"}</span>
           </p>
         </div>
       </div> : null}
 
-      {canSelectSingle && <div className={styles.selectionMode} role="group" aria-label="选型方式">
-        <span className={styles.rowLabel}>选型方式</span>
+      {canSelectSingle && <div className={styles.selectionMode} role="group" aria-label={selectionModeLabel}>
+        <span className={styles.rowLabel}>{selectionModeLabel}</span>
         <div className={styles.chips}>
-          <button type="button" className={singleOnly ? styles.chip : styles.chipActive} aria-pressed={!singleOnly} onClick={() => setSingleOnly(false)}>公母端配对</button>
-          <button type="button" className={singleOnly ? styles.chipActive : styles.chip} aria-pressed={singleOnly} onClick={() => setSingleOnly(true)}>仅选当前接头</button>
+          <button type="button" className={singleOnly ? styles.chip : styles.chipActive} aria-pressed={!singleOnly} onClick={() => setSingleOnly(false)}>{isHindi ? "मेल और फ़ीमेल की जोड़ी" : isItalian ? "Coppia maschio-femmina" : "公母端配对"}</button>
+          <button type="button" className={singleOnly ? styles.chipActive : styles.chip} aria-pressed={singleOnly} onClick={() => setSingleOnly(true)}>{isHindi ? "सिर्फ़ यह फिटिंग" : isItalian ? "Solo raccordo corrente" : "仅选当前接头"}</button>
         </div>
       </div>}
 
       <div className={styles.columns}>
         <section className={styles.picker} aria-labelledby={`${idPrefix}-picker`}>
-          <span id={isCompact ? `${idPrefix}-picker` : undefined} className={styles.eyebrow}>{singleOnly ? "当前接头" : localeCopy.mate}</span>
+          <span id={isCompact ? `${idPrefix}-picker` : undefined} className={styles.eyebrow}>{singleOnly ? (isHindi ? "वर्तमान फिटिंग" : isItalian ? "Raccordo corrente" : "当前接头") : localeCopy.mate}</span>
           {!isCompact ? <h3 id={`${idPrefix}-picker`} className={styles.pickerTitle}>{localeCopy.heading}</h3> : null}
 
           {singleOnly ? <div className={styles.singleChoice}>
             <p>{config.baseModel}</p>
-            <p>仅选择当前型号，不包含配套{mateRole}。</p>
+            <p>{isHindi ? "सिर्फ़ वर्तमान फिटिंग चुनी गई है।" : isItalian ? "Selezione del solo raccordo corrente." : <>仅选择当前型号，不包含配套{mateRole}。</>}</p>
           </div> : <>
           <div className={styles.rows}>
             {visibleDimensions.map(dimension => {
@@ -453,7 +558,7 @@ export default function QuickConnectPairSelector({
         </section>
 
         <section className={styles.result} aria-labelledby={`${idPrefix}-result`} aria-live="polite">
-          <span id={`${idPrefix}-result`} className={styles.eyebrow}>{singleOnly ? "选型结果" : localeCopy.result}</span>
+          <span id={`${idPrefix}-result`} className={styles.eyebrow}>{singleOnly ? (isHindi ? "चुनी हुई फिटिंग" : isItalian ? "Raccordo selezionato" : "选型结果") : localeCopy.result}</span>
           <div className={`${styles.pair} ${singleOnly ? styles.singlePart : ""}`}>
             {(["P", "S"] as const).filter(gender => !singleOnly || gender === config.baseGender).map((gender, index) => {
               const isBase = config.baseGender === gender;
@@ -468,7 +573,7 @@ export default function QuickConnectPairSelector({
           </div>
           <DrawingRequirements locale={locale} value={drawings} onChange={setDrawings} />
           <dl className={styles.details}>
-            <div><dt>{singleOnly ? "接头型号" : localeCopy.femaleModel}</dt><dd>{singleOnly ? config.baseModel : selected.option.model}</dd></div>
+            <div><dt>{singleOnly ? (isHindi ? "फिटिंग का मॉडल" : isItalian ? "Modello del raccordo" : "接头型号") : localeCopy.femaleModel}</dt><dd>{singleOnly ? config.baseModel : selected.option.model}</dd></div>
             <div><dt>{localeCopy.code}</dt><dd>{(singleOnly ? config.baseProductCode : selected.option.productCode) || "—"}</dd></div>
             {!isCompact ? <div><dt>{localeCopy.specs}</dt><dd>{specLine}</dd></div> : null}
             {!isCompact && config.showModelGuidance && <>
@@ -503,9 +608,9 @@ export default function QuickConnectPairSelector({
         notice={localeCopy.note}
         actions={<>
           <ConfiguratorButton variant="secondary" active={added} disabled={added} onClick={() => onAdd(selection, drawings)}>
-            {added ? localeCopy.added : singleOnly ? "加入清单" : localeCopy.add}
+            {added ? localeCopy.added : singleOnly ? (isHindi ? "सूची में जोड़ें" : isItalian ? "Aggiungi alla lista" : "加入清单") : localeCopy.add}
           </ConfiguratorButton>
-          <ConfiguratorButton variant="primary" onClick={() => onConfirm(selection, drawings)}>{singleOnly ? "确认选型" : localeCopy.confirm}</ConfiguratorButton>
+          <ConfiguratorButton variant="primary" onClick={() => onConfirm(selection, drawings)}>{singleOnly ? (isHindi ? "चयन की पुष्टि करें" : isItalian ? "Conferma la selezione" : "确认选型") : localeCopy.confirm}</ConfiguratorButton>
         </>}
       >
         {body}
@@ -518,7 +623,7 @@ export default function QuickConnectPairSelector({
       <section
         ref={dialogRef}
         className={styles.dialog}
-        lang={config.locale}
+        lang={isHindi ? "hi-IN" : isItalian ? "it" : config.locale}
         role="dialog"
         aria-modal="true"
         aria-labelledby={`${idPrefix}-title`}

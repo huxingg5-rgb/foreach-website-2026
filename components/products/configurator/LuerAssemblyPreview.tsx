@@ -1,6 +1,9 @@
 "use client";
 
 import { fittingView } from "@/components/products/detail/fitting-view";
+import { germanLuerUiText } from "@/data/products/detail/luer-ui.de";
+import { hindiLuerUiText } from "@/data/products/detail/luer-ui.hi";
+import { italianLuerUiText } from "@/data/products/detail/luer-ui.it";
 import { useEffect, useRef, useState } from "react";
 import type { LuerPart } from "@/data/products/configurator/luer-pairing";
 import FittingResourceViewer from "@/components/products/detail/FittingResourceViewer";
@@ -138,6 +141,7 @@ export default function LuerAssemblyPreview({ locale = "zh", parts, hero = false
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [renderedModels, setRenderedModels] = useState("");
   const models = parts?.map(p => p.model).join(" + ") || "";
+  const assemblyLabel = locale === "en" && !models ? "Luer assembly" : `鲁尔装配组合：${models}`;
   const imagePart = singleImage && parts?.length === 1 ? parts[0] : null;
   // The shared core/accessory flow composes the selected core's own side view
   // with its collar. Entries outside this flow retain their preview behaviour.
@@ -224,7 +228,7 @@ export default function LuerAssemblyPreview({ locale = "zh", parts, hero = false
         // eslint-disable-next-line @next/next/no-img-element
         <img className={styles.productImage} src={imagePart.imagePath} alt={`${imagePart.name} ${imagePart.model}`} />
       ) : useCad && parts ? <FittingResourceViewer locale={locale} drawings={[]} modelSource={{ kind: "luer", parts }} active preview /> : <>
-        <canvas ref={canvas} className={styles.canvas} role="img" aria-label={parts?.length === 1 ? `${models} 单件预览` : `鲁尔装配组合：${models}`} />
+        <canvas ref={canvas} className={styles.canvas} role="img" aria-label={parts?.length === 1 ? `${models} 单件预览` : assemblyLabel} />
         {!ready ? <div className={styles.status}>{!parts ? "请选择有效规格以查看组合" : status === "error" ? "组合预览暂时无法加载，请查看下方零件图。" : "正在加载组合预览…"}</div> : null}
       </>}
     </div>
@@ -232,5 +236,5 @@ export default function LuerAssemblyPreview({ locale = "zh", parts, hero = false
       {parts ? <div className={styles.legend}>{parts.map(part => <span className={styles.part} key={part.model} data-assembly-part={part.family} data-model={part.model} title={part.model}><i className={styles.dot} style={{ backgroundColor: color(part) }} />{role[part.family]}{part.tube ? ` ${part.tube} mm` : ` · ${part.color}`}</span>)}</div> : null}
       <p className={styles.note}>{imagePart ? "仅当前零件；尺寸以对应零件图为准。" : "组合示意，按所选零件联动展示；装配尺寸以零件图为准。"}</p>
     </figcaption>
-  </figure>, locale);
+  </figure>, locale === "de" || locale === "it" || locale === "hi" ? "en" : locale, locale === "de" ? germanLuerUiText : locale === "it" ? italianLuerUiText : locale === "hi" ? hindiLuerUiText : undefined);
 }

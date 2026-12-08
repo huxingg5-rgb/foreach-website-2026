@@ -7,10 +7,13 @@ import HardTubeRingSeriesDetail, { isHardTubeRingSeries } from "@/components/pro
 import HardTubeFittingRelatedArticles from "@/components/products/detail/HardTubeFittingRelatedArticles";
 import TubingAssemblyDetailContent from "@/components/products/tubing-assemblies/TubingAssemblyDetailContent";
 import { loadStandaloneFittingSelection } from "@/data/products/configurator/standalone-fitting-selection";
-import { getHardTubeSeriesSpecifications } from "@/data/products/configurator/hard-tube-series-configuration";
+import { getHardTubeSeriesPresentation, getHardTubeSeriesSpecifications } from "@/data/products/configurator/hard-tube-series-configuration";
 import { getHardTubeSeriesIntroduction } from "@/data/products/selection/hard-tube-series-detail-copy";
 import { quickConnectCategoryDetailParagraphsEn } from "@/data/products/selection/quick-connect-category-detail-copy.en";
 import { getEnglishFittingCatalogueParents, type getEnglishFittingCataloguePage } from "@/data/products/selection/fitting-catalogue.en";
+import { getLocalizedFittingGroupOptions, localizeFittingCards } from "@/data/products/selection/fitting-catalogue.locales";
+import type { CompleteFittingCatalogueLocale } from "@/lib/i18n/fitting-category-detail-paths";
+import { isDraftLocale } from "@/lib/i18n/draft-languages";
 import { getFittingGroupHref } from "@/data/products/selection/fitting-selection-paths";
 import { getFittingSelectionRootBreadcrumbs } from "@/lib/seo/fitting-breadcrumbs";
 import ProductSelectionClient from "./ProductSelectionClient";
@@ -21,10 +24,14 @@ type Props = {
   path: string;
   localizedIntroduction?: { locale: string; paragraphs: readonly string[] };
   localizedBreadcrumbs?: { label: string; href?: string }[];
+  localizedPage?: { locale: CompleteFittingCatalogueLocale; title: string };
 };
 
-export default async function EnglishFittingCataloguePage({ page, path, localizedIntroduction, localizedBreadcrumbs }: Props) {
-  const intro = { title: page.title, paragraphs: page.paragraphs };
+export default async function EnglishFittingCataloguePage({ page, path, localizedIntroduction, localizedBreadcrumbs, localizedPage }: Props) {
+  const locale = localizedPage?.locale ?? "en";
+  const title = localizedPage?.title ?? page.title;
+  const paragraphs = localizedPage && localizedIntroduction ? [...localizedIntroduction.paragraphs] : page.paragraphs;
+  const intro = { title, paragraphs };
   const breadcrumbs = localizedBreadcrumbs ?? [
     ...getFittingSelectionRootBreadcrumbs("en"),
     ...getEnglishFittingCatalogueParents(page).map(({ href, label }) => ({ label, href: "/en" + href })),
@@ -36,7 +43,7 @@ export default async function EnglishFittingCataloguePage({ page, path, localize
       <QuickConnectCategoryDetail
         category={page.quickConnectCategory}
         locale="en"
-        title={page.title}
+        title={title}
         paragraphs={localizedIntroduction?.paragraphs ?? quickConnectCategoryDetailParagraphsEn[page.quickConnectCategory]}
         introductionLocale={localizedIntroduction?.locale}
         cover={page.quickConnectCover}
@@ -48,17 +55,17 @@ export default async function EnglishFittingCataloguePage({ page, path, localize
   if (page.seriesOverviewImage) {
     const series = path.split("/").filter(Boolean).at(-1);
     if (series && isHardTubeRingSeries(series)) {
-      return <HardTubeRingSeriesDetail series={series} locale="en" title={page.title}
-        image={page.seriesOverviewImage} paragraphs={page.paragraphs} breadcrumbs={breadcrumbs} />;
+      return <HardTubeRingSeriesDetail series={series} locale={locale} title={title}
+        image={localizedPage ? { ...page.seriesOverviewImage, alt: title } : page.seriesOverviewImage} paragraphs={paragraphs} breadcrumbs={breadcrumbs} />;
     }
     return (
       <FittingSeriesOverview
-        locale="en"
-        title={page.title}
-        image={page.seriesOverviewImage}
-        paragraphs={page.paragraphs}
+        locale={locale}
+        title={title}
+        image={localizedPage ? { ...page.seriesOverviewImage, alt: title } : page.seriesOverviewImage}
+        paragraphs={paragraphs}
         breadcrumbs={breadcrumbs}
-        afterContent={series ? <HardTubeFittingRelatedArticles model={series.toUpperCase()} locale="en" /> : undefined}
+        afterContent={series ? <HardTubeFittingRelatedArticles model={series.toUpperCase()} locale={isDraftLocale(locale) ? "en" : locale} germanDraft={locale === "de"} contentLocale={locale === "it" || locale === "hi" ? locale : undefined} /> : undefined}
       />
     );
   }
@@ -74,15 +81,16 @@ export default async function EnglishFittingCataloguePage({ page, path, localize
     const isMiniatureRingFitting = series === "HFL6-U40" && page.parent?.href === getFittingGroupHref("hard-tube-fittings", "retaining-ring");
     return (
       <>
-        <ProductSelectionStructuredData locale="en" name={page.title} breadcrumbs={breadcrumbs} />
+        <ProductSelectionStructuredData locale={locale} name={title} breadcrumbs={breadcrumbs} />
         <HardTubeDetailPage
-          params={Promise.resolve({ locale: "en", seriesSlug: modelSlug })}
-          selectionContent={isMiniatureRingFitting ? <TubingAssemblyDetailContent family="retaining-ring-kits" section="selection" locale="en" /> : undefined}
+          params={Promise.resolve({ locale, seriesSlug: modelSlug })}
+          selectionContent={isMiniatureRingFitting ? <TubingAssemblyDetailContent family="retaining-ring-kits" section="selection" locale={locale} /> : undefined}
           fittingSelection={{
-            title: page.title,
-            description: page.paragraphs[0],
+            title,
+            description: paragraphs[0],
+            localizedIntroduction,
             introductionParagraphs: getHardTubeSeriesIntroduction(series, "en"),
-            hardTubeSeries: {
+            hardTubeSeries: localizedPage ? getHardTubeSeriesPresentation(series, config, models, locale) : {
               series,
               config: seriesConfig,
               specifications: getHardTubeSeriesSpecifications(series, seriesConfig),
@@ -97,11 +105,12 @@ export default async function EnglishFittingCataloguePage({ page, path, localize
   if (page.fittingDetail) {
     return (
       <FittingCatalogueDetail
-        locale="en"
+        locale={locale}
         modelHref={page.fittingDetail.modelHref}
         fittingSelection={{
           ...page.fittingDetail.selection,
-          title: page.title,
+          title,
+          galleryCoverAlt: localizedPage ? title : page.fittingDetail.selection.galleryCoverAlt,
           introductionParagraphs: page.paragraphs,
           localizedIntroduction,
           breadcrumbs,
@@ -114,12 +123,14 @@ export default async function EnglishFittingCataloguePage({ page, path, localize
     <Suspense fallback={<ProductPageSkeleton variant="selection" />}>
       <ProductSelectionClient
         key={path}
-        locale="en"
+        locale={isDraftLocale(locale) ? "en" : locale}
+        contentLocale={locale === "it" || locale === "hi" ? locale : undefined}
         initialCategoryId="fittings"
         initialProductTypeId={page.type}
-        fittingCatalogue={page.catalogue}
+        fittingCatalogue={localizedPage && page.catalogue ? localizeFittingCards(localizedPage.locale, page.catalogue, () => false) : page.catalogue}
         fittingCataloguePage={page.catalogue && page.type ? {
-          intro, breadcrumbs, groupId: page.group, groupOptions: page.groupOptions,
+          intro, breadcrumbs, groupId: page.group, groupOptions: localizedPage && page.groupOptions
+            ? getLocalizedFittingGroupOptions(localizedPage.locale, page.type, page.groupOptions) : page.groupOptions,
         } : undefined}
         productCollection={page.products ? { ...intro, breadcrumbs, products: page.products } : undefined}
       />
