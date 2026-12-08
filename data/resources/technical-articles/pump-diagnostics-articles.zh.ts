@@ -4,7 +4,7 @@ import type { DiaphragmPumpEngineeringArticleCopy } from "./diaphragm-pump-engin
 export const pumpDiagnosticsChineseArticles: readonly DiaphragmPumpEngineeringArticleCopy[] = [
   {
     "metadata": {
-      "title": "柱塞泵有气泡，为什么加液会延迟或偏量？从一针液体的完整过程排查",
+      "title": "气泡为什么会让柱塞泵出液延迟、加液量不准？",
       "seoTitle": "柱塞泵气泡引起的加液误差：压缩体积与排气验证",
       "seoDescription": "柱塞泵气泡会暂时吸收位移并引起延迟或尾液。通过压力、逐针称量和排气前后对照，区分残气、漏气、析气与液滴转移问题。",
       "coverImage": "/images/resources/technical-articles/pump-diagnostics/01.svg",
