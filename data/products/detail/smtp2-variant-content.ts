@@ -1,4 +1,132 @@
+import { getLocaleFromPathname, type LocaleCode } from "../../languages";
+import { draftLanguages, type DraftLocale } from "../../../lib/i18n/draft-language-identifiers";
 import catalog from "./smtp2-configurations.json";
+
+type Smtp2PageCopy = { heading: string; paragraph: string };
+
+const smtp2PageCopy: Partial<Record<LocaleCode | DraftLocale, Record<string, Smtp2PageCopy | undefined>>> = {
+  en: {
+    "smtp2-500": {
+      heading: "Compact Air Displacement Pipetting Module for Small Analyzers | SMTP2-500",
+      paragraph: "The SMTP2-500 has a nominal capacity of 1,000 μL and an LTE008 tip adapter with an 8 mm extension. The short adapter suits compact analyzers with limited space below the pump body. Built-in drive and control support automated aspiration and dispensing, liquid-level detection, tip-presence detection, and automatic tip ejection.",
+    },
+    "smtp2-510": {
+      heading: "Air Displacement Pipetting Module for Sample Dispensing | SMTP2-510",
+      paragraph: "The SMTP2-510 has a nominal capacity of 1,000 μL and an LTE045 tip adapter with a 45 mm extension for automated dispensing stations that need more clearance between the pump body and the vessel opening. It supports sample transfer and reagent addition, with programmable single dispensing or multiple dispenses from one aspiration.",
+    },
+    "smtp2-520": {
+      heading: "OEM Air Displacement Pipetting Module with a 72 mm Tip Adapter | SMTP2-520",
+      paragraph: "The SMTP2-520 has a nominal capacity of 1,000 μL and an LTE072 tip adapter with a 72 mm extension for OEM instruments that need to access deeper vessels or sample tubes in taller racks. Aspiration reach depends on the effective tip length, mounting position, vessel geometry, and Z-axis travel. The module supports liquid-level detection and automatic tip ejection and connects to the instrument controller via RS-232, RS-485, or CAN.",
+    },
+  },
+  es: {
+    "smtp2-500": {
+      heading: "Módulo compacto de pipeteo por desplazamiento de aire para analizadores pequeños | SMTP2-500",
+      paragraph: "El SMTP2-500 tiene una capacidad nominal de 1000 μL y un adaptador de punta LTE008 que sobresale 8 mm. El adaptador corto es adecuado para analizadores compactos con poco espacio bajo el cuerpo de la bomba. El accionamiento y el control integrados permiten la aspiración y la dispensación automáticas, la detección del nivel de líquido y de la presencia de la punta, y la expulsión automática de la punta.",
+    },
+    "smtp2-510": {
+      heading: "Módulo de pipeteo por desplazamiento de aire para dispensar muestras | SMTP2-510",
+      paragraph: "El SMTP2-510 tiene una capacidad nominal de 1000 μL y un adaptador de punta LTE045 que sobresale 45 mm. Está diseñado para estaciones de dispensación automática que necesitan más espacio entre el cuerpo de la bomba y la boca del recipiente. Para transferir muestras o añadir reactivos, admite una dispensación programable o varias dispensaciones tras una sola aspiración.",
+    },
+    "smtp2-520": {
+      heading: "Módulo OEM de pipeteo por desplazamiento de aire con adaptador de punta de 72 mm | SMTP2-520",
+      paragraph: "El SMTP2-520 tiene una capacidad nominal de 1000 μL y un adaptador de punta LTE072 que sobresale 72 mm, para instrumentos OEM que necesitan acceder a recipientes más profundos o a tubos de muestras en gradillas más altas. El alcance de aspiración depende de la longitud útil de la punta, la posición de montaje, la geometría del recipiente y el recorrido del eje Z. El módulo admite la detección del nivel de líquido y la expulsión automática de la punta, y se conecta al sistema de control del instrumento mediante RS-232, RS-485 o CAN.",
+    },
+  },
+  fr: {
+    "smtp2-500": {
+      heading: "Module compact de pipetage à déplacement d’air pour petits analyseurs | SMTP2-500",
+      paragraph: "Le SMTP2-500 a une capacité nominale de 1 000 μL et un adaptateur d’embout LTE008 avec une saillie de 8 mm. Cet adaptateur court convient aux analyseurs compacts dont l’espace sous le corps de pompe est limité. L’entraînement et la commande intégrés permettent l’aspiration et la distribution automatiques, la détection du niveau de liquide et de la présence de l’embout, ainsi que l’éjection automatique de l’embout.",
+    },
+    "smtp2-510": {
+      heading: "Module de pipetage à déplacement d’air pour la distribution d’échantillons | SMTP2-510",
+      paragraph: "Le SMTP2-510 a une capacité nominale de 1 000 μL et un adaptateur d’embout LTE045 avec une saillie de 45 mm. Il convient aux postes de distribution automatique qui nécessitent davantage d’espace entre le corps de pompe et l’ouverture du récipient. Il permet le transfert d’échantillons et l’ajout de réactifs, avec une distribution unique programmable ou plusieurs distributions après une seule aspiration.",
+    },
+    "smtp2-520": {
+      heading: "Module OEM de pipetage à déplacement d’air avec adaptateur d’embout de 72 mm | SMTP2-520",
+      paragraph: "Le SMTP2-520 a une capacité nominale de 1 000 μL et un adaptateur d’embout LTE072 avec une saillie de 72 mm pour les instruments OEM qui doivent accéder à des récipients plus profonds ou à des tubes d’échantillons placés dans des portoirs plus hauts. L’accès au point d’aspiration dépend de la longueur utile de l’embout, de la position de montage, de la géométrie du récipient et de la course de l’axe Z. Le module prend en charge la détection du niveau de liquide et l’éjection automatique de l’embout. Il se raccorde au système de commande de l’instrument via RS-232, RS-485 ou CAN.",
+    },
+  },
+  ko: {
+    "smtp2-500": {
+      heading: "소형 분석기용 컴팩트형 공기 치환식 피펫팅 모듈 | SMTP2-500",
+      paragraph: "SMTP2-500의 공칭 용량은 1,000 μL이며, 돌출 길이 8 mm의 LTE008 팁 어댑터를 사용합니다. 짧은 어댑터는 펌프 본체 아래 설치 공간이 제한된 소형 분석기에 적합합니다. 내장 구동부와 제어부는 자동 흡입 및 분주, 액면 감지, 팁 유무 감지, 자동 팁 배출을 지원합니다.",
+    },
+    "smtp2-510": {
+      heading: "시료 분주용 공기 치환식 피펫팅 모듈 | SMTP2-510",
+      paragraph: "SMTP2-510의 공칭 용량은 1,000 μL이며, 돌출 길이 45 mm의 LTE045 팁 어댑터를 사용합니다. 펌프 본체와 용기 입구 사이에 더 넓은 간격이 필요한 자동 분주 장치에 적합합니다. 시료 이송과 시약 첨가에 사용할 수 있으며, 단회 분주 또는 한 번 흡입한 액체의 다회 분주를 프로그래밍할 수 있습니다.",
+    },
+    "smtp2-520": {
+      heading: "72 mm 팁 어댑터를 갖춘 OEM 공기 치환식 피펫팅 모듈 | SMTP2-520",
+      paragraph: "SMTP2-520의 공칭 용량은 1,000 μL이며, 돌출 길이 72 mm의 LTE072 팁 어댑터를 사용합니다. 깊은 용기나 높은 튜브 랙에 놓인 시료 튜브에서 액체를 흡입해야 하는 OEM 장비에 적합합니다. 실제 흡입 가능 범위는 팁의 유효 길이, 장착 위치, 용기 형상 및 Z축 이동 거리에 따라 달라집니다. 액면 감지와 자동 팁 배출을 지원하며 RS-232, RS-485 또는 CAN을 통해 장비 제어기에 연결할 수 있습니다.",
+    },
+  },
+  ru: {
+    "smtp2-500": {
+      heading: "Компактный модуль пипетирования с воздушным вытеснением для малогабаритных анализаторов | SMTP2-500",
+      paragraph: "Номинальный объём SMTP2-500 составляет 1 000 мкл. Модуль оснащён адаптером наконечника LTE008 с вылетом 8 мм. Короткий адаптер подходит для компактных анализаторов с ограниченным пространством под корпусом насоса. Встроенные привод и управление обеспечивают автоматическую аспирацию и дозирование, обнаружение уровня жидкости, проверку наличия наконечника и его автоматический сброс.",
+    },
+    "smtp2-510": {
+      heading: "Модуль пипетирования с воздушным вытеснением для дозирования образцов | SMTP2-510",
+      paragraph: "Номинальный объём SMTP2-510 составляет 1 000 мкл. Модуль оснащён адаптером наконечника LTE045 с вылетом 45 мм. Он подходит для станций автоматического дозирования, где требуется больший зазор между корпусом насоса и горловиной ёмкости. Для переноса образцов и добавления реагентов можно программировать однократное дозирование или дозирование нескольких порций после одной аспирации.",
+    },
+    "smtp2-520": {
+      heading: "OEM-модуль пипетирования с воздушным вытеснением и адаптером наконечника 72 мм | SMTP2-520",
+      paragraph: "Номинальный объём SMTP2-520 составляет 1 000 мкл. Адаптер наконечника LTE072 с вылетом 72 мм предназначен для OEM-приборов, которым нужен доступ к более глубоким ёмкостям или пробиркам с образцами в более высоких штативах. Доступ к точке аспирации зависит от рабочей длины наконечника, монтажного положения, геометрии ёмкости и хода по оси Z. Модуль поддерживает обнаружение уровня жидкости и автоматический сброс наконечника. Он подключается к контроллеру прибора по RS-232, RS-485 или CAN.",
+    },
+  },
+  de: {
+    "smtp2-500": {
+      heading: "Kompaktes Pipettiermodul mit Luftverdrängung für kleine Analysegeräte | SMTP2-500",
+      paragraph: "Das SMTP2-500 hat ein Nennvolumen von 1.000 μL und einen Spitzenadapter LTE008 mit 8 mm Überstand. Der kurze Adapter eignet sich für kompakte Analysegeräte mit begrenztem Platz unter dem Pumpengehäuse. Der integrierte Antrieb und die integrierte Steuerung unterstützen das automatische Ansaugen und Dosieren, die Flüssigkeitsstandserkennung, die Erkennung der aufgesteckten Spitze und den automatischen Spitzenabwurf.",
+    },
+    "smtp2-510": {
+      heading: "Pipettiermodul mit Luftverdrängung zur Probendosierung | SMTP2-510",
+      paragraph: "Das SMTP2-510 hat ein Nennvolumen von 1.000 μL und einen Spitzenadapter LTE045 mit 45 mm Überstand. Es eignet sich für automatische Dosierstationen, die mehr Platz zwischen Pumpengehäuse und Gefäßöffnung benötigen. Für den Probentransfer und die Reagenzzugabe lassen sich eine einzelne Abgabe oder mehrere Abgaben nach einmaligem Ansaugen programmieren.",
+    },
+    "smtp2-520": {
+      heading: "OEM-Pipettiermodul mit Luftverdrängung und 72-mm-Spitzenadapter | SMTP2-520",
+      paragraph: "Das SMTP2-520 hat ein Nennvolumen von 1.000 μL und einen Spitzenadapter LTE072 mit 72 mm Überstand. Es eignet sich für OEM-Geräte, die tiefere Gefäße oder Probenröhrchen in höheren Röhrchenständern erreichen müssen. Die erreichbare Ansaugposition hängt von der wirksamen Spitzenlänge, der Einbauposition, der Gefäßgeometrie und dem Verfahrweg der Z-Achse ab. Das Modul unterstützt Flüssigkeitsstandserkennung und automatischen Spitzenabwurf. Der Anschluss an die Gerätesteuerung erfolgt über RS-232, RS-485 oder CAN.",
+    },
+  },
+  it: {
+    "smtp2-500": {
+      heading: "Modulo compatto di pipettaggio a spostamento d’aria per piccoli analizzatori | SMTP2-500",
+      paragraph: "Il modulo SMTP2-500 ha una capacità nominale di 1.000 μL e un adattatore per puntale LTE008 con una sporgenza di 8 mm. L’adattatore corto è adatto agli analizzatori compatti con poco spazio sotto il corpo della pompa. L’azionamento e il controllo integrati consentono l’aspirazione e l’erogazione automatiche, il rilevamento del livello del liquido e della presenza del puntale, nonché l’espulsione automatica del puntale.",
+    },
+    "smtp2-510": {
+      heading: "Modulo di pipettaggio a spostamento d’aria per l’erogazione di campioni | SMTP2-510",
+      paragraph: "Il modulo SMTP2-510 ha una capacità nominale di 1.000 μL e un adattatore per puntale LTE045 con una sporgenza di 45 mm. È adatto alle stazioni di erogazione automatica che richiedono più spazio tra il corpo della pompa e l’apertura del contenitore. Per trasferire campioni e aggiungere reagenti è possibile programmare una singola erogazione o più erogazioni dopo una sola aspirazione.",
+    },
+    "smtp2-520": {
+      heading: "Modulo OEM di pipettaggio a spostamento d’aria con adattatore da 72 mm | SMTP2-520",
+      paragraph: "Il modulo SMTP2-520 ha una capacità nominale di 1.000 μL e un adattatore per puntale LTE072 con una sporgenza di 72 mm, adatto agli strumenti OEM che devono accedere a contenitori più profondi o a provette in portaprovette più alti. Il punto di aspirazione raggiungibile dipende dalla lunghezza utile del puntale, dalla posizione di montaggio, dalla geometria del contenitore e dalla corsa dell’asse Z. Il modulo supporta il rilevamento del livello del liquido e l’espulsione automatica del puntale. Si collega al sistema di controllo dello strumento tramite RS-232, RS-485 o CAN.",
+    },
+  },
+  hi: {
+    "smtp2-500": {
+      heading: "छोटे विश्लेषण उपकरणों के लिए कॉम्पैक्ट एयर-डिस्प्लेसमेंट पिपेटिंग मॉड्यूल | SMTP2-500",
+      paragraph: "SMTP2-500 की नाममात्र क्षमता 1,000 μL है। इसमें LTE008 टिप अडैप्टर है, जिसका बाहर निकला हिस्सा 8 mm लंबा है। यह छोटा अडैप्टर उन कॉम्पैक्ट विश्लेषण उपकरणों के लिए उपयुक्त है जिनमें पंप के नीचे कम जगह होती है। एकीकृत ड्राइव और नियंत्रण स्वचालित रूप से तरल खींचने और डिस्पेंस करने, तरल स्तर और टिप की मौजूदगी का पता लगाने तथा टिप को स्वतः निकालने की सुविधा देते हैं।",
+    },
+    "smtp2-510": {
+      heading: "नमूनों की डिस्पेंसिंग के लिए एयर-डिस्प्लेसमेंट पिपेटिंग मॉड्यूल | SMTP2-510",
+      paragraph: "SMTP2-510 की नाममात्र क्षमता 1,000 μL है। इसमें LTE045 टिप अडैप्टर है, जिसका बाहर निकला हिस्सा 45 mm लंबा है। यह उन स्वचालित डिस्पेंसिंग स्टेशनों के लिए उपयुक्त है जहाँ पंप और पात्र के मुँह के बीच अधिक जगह चाहिए। नमूने स्थानांतरित करने और अभिकर्मक जोड़ने के लिए एक बार डिस्पेंस करना या एक बार तरल खींचकर कई बार डिस्पेंस करना प्रोग्राम किया जा सकता है।",
+    },
+    "smtp2-520": {
+      heading: "72 mm टिप अडैप्टर वाला OEM एयर-डिस्प्लेसमेंट पिपेटिंग मॉड्यूल | SMTP2-520",
+      paragraph: "SMTP2-520 की नाममात्र क्षमता 1,000 μL है। इसमें LTE072 टिप अडैप्टर है, जिसका बाहर निकला हिस्सा 72 mm लंबा है। यह उन OEM उपकरणों के लिए उपयुक्त है जिन्हें गहरे पात्रों या ऊँचे रैक में रखी नमूना ट्यूबों तक पहुँचना होता है। तरल खींचने की वास्तविक पहुँच टिप की प्रभावी लंबाई, माउंटिंग की स्थिति, पात्र की ज्यामिति और Z-अक्ष के उपलब्ध स्ट्रोक पर निर्भर करती है। मॉड्यूल तरल स्तर का पता लगाने और टिप को स्वतः निकालने की सुविधा देता है। इसे RS-232, RS-485 या CAN के ज़रिए उपकरण के नियंत्रक से जोड़ा जा सकता है।",
+    },
+  },
+};
+
+export function getSmtp2PageCopy(slug: string, pathname: string | null) {
+  const path = pathname ?? "";
+  const segment = path.split("/", 2)[1];
+  const locale = segment && Object.hasOwn(draftLanguages, segment)
+    ? segment as DraftLocale
+    : getLocaleFromPathname(path);
+  return smtp2PageCopy[locale]?.[slug];
+}
 
 export const smtp2Variants = catalog.variants.map(item => ({ ...item, slug: item.model.toLowerCase() }));
 export function getSmtp2Variant(slug: string) { return smtp2Variants.find(item => item.slug === slug); }

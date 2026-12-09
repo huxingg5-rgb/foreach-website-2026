@@ -18,7 +18,7 @@ import italianSyringeCopy from "@/data/products/detail/syringe-pump-content.it.j
 import { syringePumpCardsLocales } from "@/data/products/selection/syringe-pump-cards.locales";
 import { instrumentCardsZh } from "@/data/products/selection/instrument-fluidics-copy.zh";
 import { getPipettingCardCopy } from "@/data/products/selection/pipetting-pump-cards.locales";
-import { getSmtp2VariantCopy } from "@/data/products/detail/smtp2-variant-content";
+import { getSmtp2PageCopy, getSmtp2VariantCopy } from "@/data/products/detail/smtp2-variant-content";
 import { getValveCardCopy } from "@/data/products/selection/valve-card-copy";
 import { getMrv3Content } from "@/data/products/detail/mrv3-content";
 import { formatProductHeading } from "@/lib/format-product-heading";
@@ -323,7 +323,8 @@ export default function ProductSelectionCard({
     ? product.imageAlt
     : controlCard ? `FOREACH ${controlCard.model} ${controlCard.name}` : valveCard ? `FOREACH ${valveCard.model} ${valveCard.name}` : safeTitle);
   const valveHeading = contentLocale === "hi" && valveCard ? formatProductHeading(localizeCardCopy(valveCard.heading)) : valveCard?.heading;
-  const descriptionHeading = controlCard?.heading || valveHeading || ((isMrv3Configuration || product.seriesId === "6010") ? safeSubtitle : (authoredCard?.heading ? localizeCardCopy(authoredCard.heading) : undefined) || ((isDiaphragmPumpCard || product.productTypeId === "valveless-pump")
+  const smtp2Copy = getSmtp2PageCopy(slug, publicPathname);
+  const descriptionHeading = smtp2Copy?.heading || controlCard?.heading || valveHeading || ((isMrv3Configuration || product.seriesId === "6010") ? safeSubtitle : (authoredCard?.heading ? localizeCardCopy(authoredCard.heading) : undefined) || ((isDiaphragmPumpCard || product.productTypeId === "valveless-pump")
     ? safeSubtitle
     : plungerCardHeading));
   const usesDescriptionHeading = Boolean(descriptionHeading);
@@ -368,7 +369,7 @@ export default function ProductSelectionCard({
           </h3>
         ) : usesDescriptionHeading ? (
           <DescriptionHeading className="product-card-summary product-card-description-heading">
-            {formatProductHeading(localizeCardCopy(descriptionHeading || ""))}
+            {formatProductHeading(smtp2Copy?.heading ?? localizeCardCopy(descriptionHeading || ""))}
           </DescriptionHeading>
         ) : cardSpecs.length > 0 ? (
           <ul className="product-card-specs" aria-label={`${safeTitle} ${cardText.specsAriaSuffix}`}>
