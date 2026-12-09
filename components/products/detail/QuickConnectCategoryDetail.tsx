@@ -3,7 +3,8 @@ import ProductSelectionStructuredData from "@/components/products/selection/Prod
 import { getQuickConnectCategoryPairing, type QuickConnectCategoryLocale } from "@/data/products/configurator/quick-connect-category-pairing";
 import { getQuickConnectSupplementaryImageAlt, quickConnectSupplementaryImage } from "@/data/products/detail/quick-connect-gallery";
 import { getFittingCatalogueCardTitle } from "@/data/products/selection/fitting-catalogue-card-titles";
-import type { QuickConnectCategory } from "@/data/products/selection/quick-connect-collections.zh";
+import { getQuickConnectCollectionHref, type QuickConnectCategory } from "@/data/products/selection/quick-connect-collections.zh";
+import { getByTypeFittingDetailBreadcrumbs } from "@/lib/seo/by-type-fitting-detail-breadcrumbs";
 import FittingDeliveryZh from "./FittingDeliveryZh";
 import QuickConnectCategoryProductView from "./QuickConnectCategoryProductView";
 import QuickConnectRelatedArticles from "./QuickConnectRelatedArticles";
@@ -28,6 +29,9 @@ export default function QuickConnectCategoryDetail({ category, locale: sourceLoc
   const draftContentLocale = italianDraft ? "it" : hindiDraft ? "hi" : undefined;
   const translated = locale !== "zh-CN" && locale !== "en";
   const title = translated ? getFittingCatalogueCardTitle(locale, category) : sourceTitle;
+  const byTypeBreadcrumbs = translated ? null
+    : getByTypeFittingDetailBreadcrumbs((language === "en" ? "/en" : "") + getQuickConnectCollectionHref(category));
+  const breadcrumbItems = byTypeBreadcrumbs ?? breadcrumbs;
   const images = [
     ...(cover ? [{ ...cover, alt: translated ? title : cover.alt }] : []),
     { src: quickConnectSupplementaryImage, alt: getQuickConnectSupplementaryImageAlt(language) },
@@ -35,8 +39,9 @@ export default function QuickConnectCategoryDetail({ category, locale: sourceLoc
 
   return (
     <>
-      <ProductSelectionStructuredData locale={introductionLocale ?? language} usePublicPath={Boolean(introductionLocale)} name={title} breadcrumbs={breadcrumbs} />
-      <SitePageShell breadcrumbItems={breadcrumbs} breadcrumbAriaLabel={language === "zh" ? "面包屑导航" : language === "es" ? "Ruta de navegación" : language === "fr" ? "Fil d’Ariane" : language === "ko" ? "현재 위치" : language === "ru" ? "Навигационная цепочка" : germanDraft ? "Brotkrumennavigation" : italianDraft ? "Percorso di navigazione" : hindiDraft ? "नेविगेशन पथ" : "Breadcrumb"}>
+      <ProductSelectionStructuredData locale={introductionLocale ?? language} usePublicPath={Boolean(introductionLocale)} name={title} breadcrumbs={breadcrumbItems} />
+      <SitePageShell breadcrumbItems={breadcrumbItems} breadcrumbAriaLabel={language === "zh" ? "面包屑导航" : language === "es" ? "Ruta de navegación" : language === "fr" ? "Fil d’Ariane" : language === "ko" ? "현재 위치" : language === "ru" ? "Навигационная цепочка" : germanDraft ? "Brotkrumennavigation" : italianDraft ? "Percorso di navigazione" : hindiDraft ? "नेविगेशन पथ" : "Breadcrumb"}
+        compactBreadcrumb={byTypeBreadcrumbs ? { overflowLabel: language === "en" ? "Show earlier breadcrumb links" : "展开上级面包屑" } : undefined}>
         <QuickConnectCategoryProductView
           key={category}
           title={title}

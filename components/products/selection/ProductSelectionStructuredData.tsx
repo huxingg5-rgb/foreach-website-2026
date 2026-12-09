@@ -5,6 +5,7 @@ import { useContentPathname } from "@/lib/i18n/use-content-pathname";
 import { getSiteIdentity } from "@/lib/seo/site-identity";
 import { getCanonicalUrl } from "@/lib/seo/site-url";
 import { normalizeProductBreadcrumbLabel } from "@/lib/seo/product-breadcrumb-label";
+import { getByTypeFittingDetailBreadcrumbs } from "@/lib/seo/by-type-fitting-detail-breadcrumbs";
 
 type Props = {
   locale: string;
@@ -24,9 +25,11 @@ export default function ProductSelectionStructuredData({
 }: Props) {
   const publicPathname = usePathname();
   const contentPathname = useContentPathname();
-  const pathname = usePublicPath || locale === "de-DE" || locale === "it-IT" ? publicPathname : contentPathname;
+  const byTypeBreadcrumbs = getByTypeFittingDetailBreadcrumbs(publicPathname);
+  const pathname = byTypeBreadcrumbs || usePublicPath || locale === "de-DE" || locale === "it-IT" ? publicPathname : contentPathname;
   if (!pathname) return null;
 
+  const breadcrumbItems = byTypeBreadcrumbs ?? breadcrumbs;
   const url = getCanonicalUrl(pathname);
   const listId = `${url}#product-list`;
   const breadcrumbId = `${url}#breadcrumb`;
@@ -39,7 +42,7 @@ export default function ProductSelectionStructuredData({
         "@type": "CollectionPage",
         "@id": `${url}#webpage`,
         url,
-        name: isProductCenter ? normalizeProductBreadcrumbLabel(breadcrumbs[1].label, url) : name,
+        name: isProductCenter ? normalizeProductBreadcrumbLabel(breadcrumbItems[1].label, url) : name,
         inLanguage: locale === "zh" ? "zh-CN" : locale,
         isPartOf: { "@id": `${getCanonicalUrl("/")}#website` },
         breadcrumb: { "@id": breadcrumbId },
@@ -48,7 +51,7 @@ export default function ProductSelectionStructuredData({
       {
         "@type": "BreadcrumbList",
         "@id": breadcrumbId,
-        itemListElement: breadcrumbs.map((item, index) => ({
+        itemListElement: breadcrumbItems.map((item, index) => ({
           "@type": "ListItem",
           position: index + 1,
           name: normalizeProductBreadcrumbLabel(item.label, item.href || url),

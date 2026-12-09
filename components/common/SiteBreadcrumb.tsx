@@ -41,7 +41,7 @@ type SiteBreadcrumbProps = {
   ariaLabel?: string;
   variant?: SiteBreadcrumbVariant;
   className?: string;
-  singleLine?: { overflowLabel: string };
+  singleLine?: { overflowLabel: string; keepNearest?: boolean };
 };
 
 function isResourcesRootHref(href?: string) {
@@ -76,7 +76,7 @@ export default function SiteBreadcrumb({
     const isLast = index === items.length - 1;
     const content = item.href && !isResourcesRootHref(item.href) && (!isLast || item.linkCurrent) ? (
       <Link href={item.href} hrefLang={item.hrefLang} title={item.title} aria-current={isLast ? "page" : undefined}>{label}</Link>
-    ) : isLast ? <strong>{label}</strong> : <span>{label}</span>;
+    ) : isLast ? <strong aria-current={singleLine?.keepNearest ? "page" : undefined}>{label}</strong> : <span>{label}</span>;
 
     return { label, content };
   });
@@ -87,7 +87,7 @@ export default function SiteBreadcrumb({
       aria-label={navigationLabel}
     >
       {singleLine ? (
-        <SingleLineBreadcrumb items={entries} overflowLabel={singleLine.overflowLabel} />
+        <SingleLineBreadcrumb items={entries} overflowLabel={singleLine.overflowLabel} keepNearest={singleLine.keepNearest} />
       ) : (
         <div className={styles.inner}>
           {entries.map((item, index) => (

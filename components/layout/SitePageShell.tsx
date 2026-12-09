@@ -22,6 +22,7 @@ type SitePageShellProps = {
   children: ReactNode;
   breadcrumbItems: SiteBreadcrumbItem[];
   breadcrumbAriaLabel?: string;
+  compactBreadcrumb?: { overflowLabel: string };
   className?: string;
 };
 
@@ -29,6 +30,7 @@ export default function SitePageShell({
   children,
   breadcrumbItems,
   breadcrumbAriaLabel = "Breadcrumb",
+  compactBreadcrumb,
   className = "",
 }: SitePageShellProps) {
   return (
@@ -41,7 +43,8 @@ export default function SitePageShell({
         items={breadcrumbItems}
         ariaLabel={breadcrumbAriaLabel}
         variant="bar"
-        className={styles.shellBreadcrumb}
+        className={compactBreadcrumb ? `${styles.shellBreadcrumb} ${styles.compactBreadcrumb}` : styles.shellBreadcrumb}
+        singleLine={compactBreadcrumb && { ...compactBreadcrumb, keepNearest: true }}
       />
 
       <div className={styles.content}>{children}</div>

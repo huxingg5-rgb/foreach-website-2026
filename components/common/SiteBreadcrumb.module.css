@@ -91,6 +91,21 @@
   color: #173368;
 }
 
+.pendingMeasurement {
+  overflow: hidden;
+}
+
+.singleLine > .nearestParent {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.nearestParent > :first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .overflowToggle {
   display: grid;
   width: 28px;

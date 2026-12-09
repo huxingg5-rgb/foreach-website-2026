@@ -27,6 +27,7 @@ import { getPipettingModelBreadcrumbs } from "@/data/products/selection/pipettin
 import { normalizeProductBreadcrumbLabel } from "@/lib/seo/product-breadcrumb-label";
 import { getChineseProductPageBreadcrumbs } from "@/lib/seo/chinese-product-breadcrumbs";
 import { getFittingDetailBreadcrumbs } from "@/lib/seo/fitting-breadcrumbs";
+import { getByTypeFittingDetailBreadcrumbs } from "@/lib/seo/by-type-fitting-detail-breadcrumbs";
 import { getSiteIdentity, SITE_ORGANIZATION_ID, SITE_WEBSITE_ID } from "@/lib/seo/site-identity";
 import { normalizeSiteHref } from "@/lib/seo/site-url";
 import { buildProductSpecProperties } from "@/lib/seo/product-spec-properties";
@@ -1399,7 +1400,7 @@ function getDiaphragmPumpSchemaName(
   return `${productModel} ${cleanTitle}`.trim();
 }
 
-function buildProductPageStructuredData(data: any, pathname: string, germanCopy?: GermanProductDetailContent, draftCopy?: GermanProductDetailContent, draftLocale: "it" | "hi" = "it") {
+function buildProductPageStructuredData(data: any, pathname: string, germanCopy?: GermanProductDetailContent, draftCopy?: GermanProductDetailContent, draftLocale: "it" | "hi" = "it", breadcrumbOverride?: ProductDetailPageData["breadcrumbs"]) {
   const draftLink = draftLocale === "hi" ? getHindiDraftLink : getItalianDraftLink;
   const draftText = draftLocale === "hi" ? hindiProductDetailText : italianProductDetailText;
   const canonicalUrl = germanCopy
@@ -1523,9 +1524,9 @@ function buildProductPageStructuredData(data: any, pathname: string, germanCopy?
           item: canonicalUrl,
         },
       ];
-  const chineseBreadcrumbItems: ProductDetailPageData["breadcrumbs"] | null = getFittingDetailBreadcrumbs(pathname, locale, String(data.model || data.foreachModel || data.slug || "")) || data.breadcrumbs || getTubingDetailBreadcrumbs(pathname, locale) || getProbeControlBreadcrumbsEn(pathname) || getChineseProductPageBreadcrumbs(pathname, locale, legacyBreadcrumbItems.at(-1)?.name);
-  const breadcrumbItems = chineseBreadcrumbItems
-    ? chineseBreadcrumbItems.map((item) => ({ name: item.label, item: item.href ? toAbsoluteProductUrl(item.href) : canonicalUrl }))
+  const configuredBreadcrumbItems: ProductDetailPageData["breadcrumbs"] | null = breadcrumbOverride || getFittingDetailBreadcrumbs(pathname, locale, String(data.model || data.foreachModel || data.slug || "")) || data.breadcrumbs || getTubingDetailBreadcrumbs(pathname, locale) || getProbeControlBreadcrumbsEn(pathname) || getChineseProductPageBreadcrumbs(pathname, locale, legacyBreadcrumbItems.at(-1)?.name);
+  const breadcrumbItems = configuredBreadcrumbItems
+    ? configuredBreadcrumbItems.map((item) => ({ name: item.label, item: item.href ? toAbsoluteProductUrl(item.href) : canonicalUrl }))
     : legacyBreadcrumbItems;
   if (String(data.category) === "control" && data.slug === "abd-air-bubble-detector") {
     breadcrumbItems[breadcrumbItems.length - 1] = { ...breadcrumbItems[breadcrumbItems.length - 1], name: "ABD" };
@@ -1702,8 +1703,9 @@ export default function ProductDetailClient({
   germanDetail,
   localizedDetail,
 }: ProductDetailClientProps) {
+  const publicPathname = usePathname();
   const pathname = useContentPathname();
-  const isGermanDraftPath = isGermanProductDraftPath(usePathname());
+  const isGermanDraftPath = isGermanProductDraftPath(publicPathname);
   const activeGermanDetail = isGermanDraftPath ? germanDetail : undefined;
   const isGermanProduct = Boolean(activeGermanDetail || (isGermanDraftPath && fittingSelection?.localizedIntroduction?.locale === "de"));
   const italianDetail = localizedDetail?.locale === "it" ? localizedDetail.copy : undefined;
@@ -2029,9 +2031,10 @@ export default function ProductDetailClient({
   const hasGermanCatalogueHeading = fittingSelection?.localizedIntroduction?.locale === "de" && Boolean(fittingSelection.title);
   const productHeading = germanContent && !hasGermanCatalogueHeading && (isGermanControl || isGermanTubing || !showsModelAsHeading) ? germanContent.title : originalHeading;
   // ===== FOREACH TARGET PRODUCT DISPLAY TITLE END =====
+  const byTypeBreadcrumbs = useMemo(() => getByTypeFittingDetailBreadcrumbs(publicPathname), [publicPathname]);
   const structuredData = useMemo(
-    () => fittingSelection ? null : buildProductPageStructuredData(data, pathname || "/", germanContent, draftDetail, localizedDetail?.locale),
-    [data, pathname, fittingSelection, germanContent, draftDetail, localizedDetail?.locale]
+    () => fittingSelection ? null : buildProductPageStructuredData(data, pathname || "/", germanContent, draftDetail, localizedDetail?.locale, byTypeBreadcrumbs ?? undefined),
+    [data, pathname, fittingSelection, germanContent, draftDetail, localizedDetail?.locale, byTypeBreadcrumbs]
   );
   const copy = isGermanProduct ? germanProductDetailCopy : targetLocale
     ? HARD_TUBE_DETAIL_COPY[targetLocale]
@@ -2584,7 +2587,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
   const fittingIntro = localizedStandaloneIntro ?? localizedFittingIntro?.paragraphs ?? standaloneDetail?.introductionParagraphs
     ?? barbedConfiguration?.introductionParagraphs ?? fittingSelection?.introductionParagraphs;
   const fittingModelLabelLocale = localizedStandaloneIntro ? fittingUiLocale : configuratorLocale;
-  const fittingReferenceLabel = fittingModelLabelLocale === "en" && !(fittingUiLocale === "en" && data.productTypeId === "barbed-fittings")
+  const fittingReferenceLabel = !byTypeBreadcrumbs && fittingModelLabelLocale === "en" && !(fittingUiLocale === "en" && data.productTypeId === "barbed-fittings")
     ? "参考 model" : fittingText("参考型号", fittingModelLabelLocale);
   const isFittingCombinationWorkspace = Boolean(hardTubeSeries || standaloneConfiguration) || isHardTubeConfiguratorEnabled || isLuerPairingEnabled || isQuickConnectPairingEnabled;
   const isFixedConfigurationWorkspace = !instrumentInquiryFamily && !isFittingCombinationWorkspace && !isEaInquiryEnabled && !isDetailModelConfiguratorEnabled
@@ -4059,7 +4062,8 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
 
 <SitePageShell
       breadcrumbAriaLabel={draftDetail ? draftDetailText(copy.breadcrumb) : copy.breadcrumb}
-      breadcrumbItems={productBreadcrumbItems}
+      breadcrumbItems={byTypeBreadcrumbs ?? productBreadcrumbItems}
+      compactBreadcrumb={byTypeBreadcrumbs ? { overflowLabel: isEnglish ? "Show earlier breadcrumb links" : "展开上级面包屑" } : undefined}
     >
       <main
         className={`${styles.page}${isAssemblyCustomerCategoryPage ? ` ${assemblyHeadingStyles.page}` : ""}`}

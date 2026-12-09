@@ -53,12 +53,19 @@ export function FittingCatalogueFilterRow({ label, options, selected, onChange, 
   );
 }
 
-export default function FittingCatalogueZh({ types, modelCardTypography }: {
+export default function FittingCatalogueZh({ types, modelCardTypography, compactDesktopTypography }: {
   types: readonly FittingCatalogueType[];
   modelCardTypography?: boolean;
+  compactDesktopTypography?: boolean;
 }) {
+  const catalogueClass = [
+    styles.catalogue,
+    modelCardTypography && styles.modelCardTypography,
+    compactDesktopTypography && styles.compactDesktopTypography,
+  ].filter(Boolean).join(" ");
+
   return (
-    <ul className={modelCardTypography ? `${styles.catalogue} ${styles.modelCardTypography}` : styles.catalogue}>
+    <ul className={catalogueClass}>
       {types.flatMap(type => type.groups).map(group => {
         const { photoBackdrop, photoBackground } = group;
         const background = photoBackground ?? (photoBackdrop ? 'url("' + photoBackdrop + '")' : undefined);

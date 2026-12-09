@@ -41,7 +41,6 @@
 @media (max-width: 900px) {
   .shellBreadcrumb {
     min-width: 0 !important;
-    overflow: hidden !important;
   }
 
   .shellBreadcrumb > div {
@@ -54,24 +53,28 @@
     align-items: center !important;
     flex-wrap: nowrap !important;
     gap: 0 !important;
-    overflow: hidden !important;
     white-space: nowrap !important;
   }
 
-  .shellBreadcrumb > div > span {
+  .shellBreadcrumb:where(:not(.compactBreadcrumb)),
+  .shellBreadcrumb:where(:not(.compactBreadcrumb)) > div {
+    overflow: hidden !important;
+  }
+
+  .shellBreadcrumb:where(:not(.compactBreadcrumb)) > div > span {
     flex: 0 0 auto !important;
     min-width: 0 !important;
     white-space: nowrap !important;
   }
 
-  .shellBreadcrumb > div > span:last-child {
+  .shellBreadcrumb:where(:not(.compactBreadcrumb)) > div > span:last-child {
     flex: 1 1 auto !important;
     min-width: 0 !important;
     overflow: hidden !important;
     white-space: nowrap !important;
   }
 
-  .shellBreadcrumb > div > span:last-child > strong {
+  .shellBreadcrumb:where(:not(.compactBreadcrumb)) > div > span:last-child > strong {
     display: block !important;
     width: 100% !important;
     min-width: 0 !important;

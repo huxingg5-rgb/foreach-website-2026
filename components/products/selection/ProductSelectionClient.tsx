@@ -10,6 +10,7 @@ import { getItalianProbeControlTypeIntro, italianProbeControlOverview } from "@/
 import { getProbeControlBreadcrumbsEn } from "@/lib/seo/probe-control-breadcrumbs";
 import { getProductIntroductionParagraphsZh, productIntroductionsZh } from "@/data/products/selection/product-introductions.zh";
 import { getGermanFittingIntroductionGroups, getLocalizedFittingIntroduction, type LocalizedFittingIntroduction } from "@/data/products/selection/fitting-introductions.locales";
+import { getLocalizedFittingIntroduction as getLocalizedFittingCatalogueIntro } from "@/data/products/selection/fitting-catalogue-introductions.locales";
 import { productOverviewIntrosEn } from "@/data/products/selection/product-introductions.en";
 import { getProductOverviewHeading } from "@/data/products/selection/product-overview-headings";
 import { getTubingIntro, getTubingSeriesCopy, getTubingMaterialCopy } from "@/data/products/tubing/content";
@@ -3490,6 +3491,7 @@ export default function ProductSelectionClient({
     : contentLocale === "it" ? italianProductSelectionText : contentLocale === "hi" ? hindiProductSelectionText : PRODUCT_SELECTION_PAGE_TEXT[locale] || PRODUCT_SELECTION_PAGE_TEXT.zh;
   const targetLocaleA11yText = TARGET_LOCALE_A11Y_TEXT[locale];
   const displayA11yText = isGermanDraft ? germanSelectionA11y : contentLocale === "it" ? italianProductSelectionA11y : contentLocale === "hi" ? hindiProductSelectionA11y : targetLocaleA11yText;
+  const filterCurrentPrefix = locale === "en" && !isGermanDraft && !contentLocale ? "Current: " : displayA11yText?.currentPrefix;
 
   const categoryItems = useMemo(() => getCategoryItems(locale), [locale]);
 
@@ -4185,6 +4187,9 @@ export default function ProductSelectionClient({
       ?? (locale === "zh" ? fittingSelectionIntrosZh[activeProductTypeId] : undefined)
       ?? fittingIntroZh
       ?? (activeCategoryId === "fittings" && !activeProductTypeId ? fittingCatalogueRootIntro : undefined)
+    : undefined;
+  const englishFittingCatalogueHeading = showFittingCatalogue && fittingLocale === "en" && !activeProductTypeId
+    ? getLocalizedFittingCatalogueIntro("en")?.title
     : undefined;
   const categoryOverviewHeading = productCollection?.title ?? fittingCatalogueIntro?.title ?? (
     fittingCatalogue || !activeProductTypeId || (activeCategoryId === "tubing" && activeProductTypeId === "tubing")
@@ -5788,6 +5793,8 @@ function isFilterOptionActive(
     groups.flatMap(({ name, href }) => href ? [{ name, href }] : []),
   );
   const fittingGroupOptions = fittingCataloguePage?.groupOptions ?? (locale === "zh" ? fittingGroupOptionsByType[activeProductTypeId] : undefined);
+  const fittingTypeFilterLabel = fittingLocale === "zh" ? "产品类别" : pageText.productTypeLabel;
+  const fittingGroupFilterLabel = contentLocale === "hi" ? "फिटिंग का प्रकार" : contentLocale === "it" ? "Tipo di raccordo" : isGermanDraft ? "Bauform" : locale === "ru" ? "Тип фитинга" : locale === "ko" ? "피팅 유형" : locale === "fr" ? "Type de raccord" : locale === "es" ? "Tipo de racor" : locale === "en" ? "Fitting Style" : "接头类型";
   const visibleFilterGroups = activeProductTypeId === "hard-tube-fittings" && [...(selectedFilters.filter01 || [])].some(value => hardTubePlugCopy.zh.names.includes(value))
     ? filterGroups.filter(group => group.key !== "filter03")
     : filterGroups;
@@ -5836,10 +5843,17 @@ function isFilterOptionActive(
     />
   );
 
-  const selectionToolbar = (
+  function handleFittingGroupChange(groupId: string) {
+    const href = groupId === fittingCatalogueGroupId
+      ? getFittingTypeSelectionHref(activeProductTypeId)
+      : getFittingGroupHref(activeProductTypeId, groupId);
+    router.push(fittingLocalePrefix + href, { scroll: false });
+  }
+
+  const renderSelectionToolbar = (filterControls?: ReactNode) => (
     <ProductSelectionToolbar
       total={matchedProducts.length}
-      showResultSummary={!showProductTypeResultCount}
+      showResultSummary={!showFittingCatalogue && !showProductTypeResultCount}
       resultPrefix={
         matchedProducts.length === 1
           ? pageText.resultSingularPrefix || pageText.resultPrefix
@@ -5859,16 +5873,7 @@ function isFilterOptionActive(
             ? pageText.resultSingularSuffix || pageText.resultSuffix
             : pageText.resultSuffix
       }
-      filterControls={showFittingCatalogue ? (
-        <FittingCatalogueFilterRow
-          locale={fittingLocale === "zh" ? "zh" : "en"}
-          label={fittingLocale === "zh" ? "产品类别" : pageText.productTypeLabel}
-          options={fittingTypeOptions}
-          selected={activeProductTypeId}
-          onChange={handleProductTypeChange}
-          getOptionHref={typeId => getFittingCatalogueBrowseHref(fittingLocale, typeId)}
-        />
-      ) : undefined}
+      filterControls={filterControls}
       resetButtonText={pageText.resetFilters}
       selectedTags={isGermanDraft ? selectedTagItems.map((tag) => ({
         ...tag,
@@ -5878,6 +5883,14 @@ function isFilterOptionActive(
       onResetFilters={resetCurrentFilters}
     />
   );
+
+  const displayActiveCategory = {
+    ...activeCategory,
+    label: displayCategoryLabel,
+    description: typeof activeCategory.description === "string"
+      ? activeCategory.description
+      : getText(locale, activeCategory.description as any, ""),
+  };
 
   return (
     <div className="products-selection-page">
@@ -5938,20 +5951,24 @@ function isFilterOptionActive(
 
             {showFittingCatalogue && (
               <div className={fittingCatalogueStyles.typeFilterToolbar}>
-                {selectionToolbar}
+                {renderSelectionToolbar(
+                  <FittingCatalogueFilterRow
+                    locale={fittingLocale === "zh" ? "zh" : "en"}
+                    label={fittingTypeFilterLabel}
+                    options={fittingTypeOptions}
+                    selected={activeProductTypeId}
+                    onChange={handleProductTypeChange}
+                    getOptionHref={typeId => getFittingCatalogueBrowseHref(fittingLocale, typeId)}
+                  />
+                )}
                 {fittingGroupOptions && (
                   <FittingCatalogueFilterRow
                     locale={locale === "en" || hasCompleteFittingCatalogue(locale) ? "en" : "zh"}
-                    label={contentLocale === "hi" ? "फिटिंग का प्रकार" : contentLocale === "it" ? "Tipo di raccordo" : isGermanDraft ? "Bauform" : locale === "ru" ? "Тип фитинга" : locale === "ko" ? "피팅 유형" : locale === "fr" ? "Type de raccord" : locale === "es" ? "Tipo de racor" : locale === "en" ? "Fitting Style" : "接头类型"}
+                    label={fittingGroupFilterLabel}
                     options={fittingGroupOptions}
                     selected={fittingCatalogueGroupId}
                     getOptionHref={groupId => fittingLocalePrefix + getFittingGroupHref(activeProductTypeId, groupId)}
-                    onChange={groupId => {
-                      const href = groupId === fittingCatalogueGroupId
-                        ? getFittingTypeSelectionHref(activeProductTypeId)
-                        : getFittingGroupHref(activeProductTypeId, groupId);
-                      router.push(fittingLocalePrefix + href, { scroll: false });
-                    }}
+                    onChange={handleFittingGroupChange}
                   />
                 )}
               </div>
@@ -5971,7 +5988,7 @@ function isFilterOptionActive(
                   paragraphs={hasCompleteFittingCatalogue(fittingLocale) && isFittingCatalogueView ? categoryOverviewParagraphs : localizedFittingCatalogueIntro?.paragraphs ?? categoryCopy?.paragraphs ?? categoryOverviewParagraphs}
                   preserveCollapsedContentInDom
                   selectedFilters={selectedFilters}
-                  title={productCollection?.title ?? localizedFittingCatalogueIntro?.title ?? categoryCopy?.title ?? categoryOverviewHeading}
+                  title={englishFittingCatalogueHeading ?? productCollection?.title ?? localizedFittingCatalogueIntro?.title ?? categoryCopy?.title ?? categoryOverviewHeading}
                 />
                 {productCollection && productCollectionContent}
               </header>
@@ -6067,8 +6084,34 @@ function isFilterOptionActive(
               </section>
             ) : null}
         <section className="selection-section">
-          <div className={showFittingCatalogue ? undefined : "selection-layout"}>
-            {!showFittingCatalogue && (
+          <div className={showFittingCatalogue ? `selection-layout ${fittingCatalogueStyles.catalogueSelectionLayout}` : "selection-layout"}>
+            {showFittingCatalogue ? (
+              <div className={fittingCatalogueStyles.mobileCatalogueFilters}>
+                <ProductFilterPanel
+                  activeCategory={displayActiveCategory}
+                  activeProductTypeId={activeProductTypeId}
+                  productTypeResultCount={visibleFittingTypes?.reduce((total, type) => total + type.groups.length, 0)}
+                  filterGroups={[
+                    { key: "productType", title: fittingTypeFilterLabel, inputType: "single", options: fittingTypeOptions },
+                    ...(fittingGroupOptions?.length ? [{
+                      key: "filter01" as const,
+                      title: fittingGroupFilterLabel,
+                      inputType: "single" as const,
+                      options: fittingGroupOptions,
+                    }] : []),
+                  ]}
+                  mobileOpenFilterGroups={mobileOpenFilterGroups}
+                  currentPrefix={filterCurrentPrefix}
+                  onToggleMobileGroup={toggleMobileFilterGroup}
+                  isOptionActive={(group, value) => value === (group.key === "productType" ? activeProductTypeId : fittingCatalogueGroupId)}
+                  onFilterChange={(group, value) => {
+                    if (group.key === "productType") handleProductTypeChange(value);
+                    else handleFittingGroupChange(value);
+                  }}
+                  emptyText={pageText.filterEmpty}
+                />
+              </div>
+            ) : (
               <ProductFilterPanel
                 getOptionHref={(group, value) => {
                   if (!searchKeyword.trim() && group.key === "productType" && value === degassingModuleZh.typeId) {
@@ -6085,19 +6128,12 @@ function isFilterOptionActive(
                   const href = getSeriesHrefByFilterValue(activeCategoryId, activeProductTypeId, group.key, value);
                   return href ? draftHref(localizeProductDetailHref(href + "/")) : undefined;
                 }}
-                activeCategory={{
-                  ...activeCategory,
-                  label: displayCategoryLabel,
-                  description:
-                    typeof activeCategory.description === "string"
-                      ? activeCategory.description
-                      : getText(locale, activeCategory.description as any, ""),
-                }}
+                activeCategory={displayActiveCategory}
                 activeProductTypeId={activeProductTypeId}
                 productTypeResultCount={showProductTypeResultCount ? matchedProducts.length : undefined}
                 filterGroups={visibleFilterGroups}
                 mobileOpenFilterGroups={mobileOpenFilterGroups}
-                currentPrefix={locale === "en" && !isGermanDraft && !contentLocale ? "Current: " : displayA11yText?.currentPrefix}
+                currentPrefix={filterCurrentPrefix}
                 barbedPortLabel={displayA11yText?.barbedPortLabel}
                 getDisplayLabel={isGermanDraft ? getGermanSelectionLabel : contentLocale ? localizedSelectionLabel : undefined}
                 onToggleMobileGroup={toggleMobileFilterGroup}
@@ -6112,10 +6148,18 @@ function isFilterOptionActive(
               className="product-area"
               id="product-selection-results"
             >
-              {!showFittingCatalogue && selectionToolbar}
+              {showFittingCatalogue ? (
+                <div className={fittingCatalogueStyles.mobileCatalogueFilters}>
+                  {renderSelectionToolbar()}
+                </div>
+              ) : renderSelectionToolbar()}
 
               {visibleFittingTypes ? (
-                <FittingCatalogueZh types={visibleFittingTypes} modelCardTypography={locale === "en" && !contentLocale && !isGermanDraft} />
+                <FittingCatalogueZh
+                  types={visibleFittingTypes}
+                  modelCardTypography={locale === "en" && !contentLocale && !isGermanDraft}
+                  compactDesktopTypography={fittingLocale !== "zh"}
+                />
               ) : matchedProducts.length > 0 ? (
                 <>
                   {showFittingSearchResults && (

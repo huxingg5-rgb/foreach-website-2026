@@ -93,6 +93,14 @@
   margin-top: 12px;
 }
 
+:global(.products-selection-page) .catalogueSelectionLayout:global(.selection-layout) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.mobileCatalogueFilters {
+  display: none;
+}
+
 .typeFilterToolbar > div:global(.product-toolbar) {
   margin: 0;
   padding: 0;
@@ -192,6 +200,11 @@
 }
 
 .catalogue {
+  --fitting-catalogue-title-size: var(--product-card-title-size, 22px);
+  --fitting-catalogue-title-weight: var(--product-card-title-weight, 500);
+  --fitting-catalogue-title-line-height: var(--product-card-title-line-height, 1.25);
+  --fitting-catalogue-summary-size: var(--product-card-summary-size, 14px);
+  --fitting-catalogue-summary-line-height: var(--product-card-summary-line-height, 1.45);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
@@ -294,9 +307,9 @@ a.groupCard:focus-visible {
 
 .modelCardTypography .cardTitle {
   color: var(--brand-blue);
-  font-size: var(--product-card-title-size);
-  font-weight: var(--product-card-title-weight);
-  line-height: var(--product-card-title-line-height);
+  font-size: var(--fitting-catalogue-title-size);
+  font-weight: var(--fitting-catalogue-title-weight);
+  line-height: var(--fitting-catalogue-title-line-height);
 }
 
 .cardContent p {
@@ -308,9 +321,9 @@ a.groupCard:focus-visible {
 
 .modelCardTypography .cardContent p {
   color: var(--text-main);
-  font-size: var(--product-card-summary-size);
+  font-size: var(--fitting-catalogue-summary-size);
   font-weight: 400;
-  line-height: var(--product-card-summary-line-height);
+  line-height: var(--fitting-catalogue-summary-line-height);
 }
 
 @media (hover: hover) {
@@ -438,7 +451,43 @@ a.groupCard:focus-visible {
   color: #54647a;
 }
 
+@media (min-width: 901px) {
+  .compactDesktopTypography {
+    --fitting-card-english-title-size: 19px;
+    --fitting-card-summary-line-height: 1.35;
+  }
+
+  .compactDesktopTypography .cardTitle {
+    font-size: 17px;
+  }
+
+  .compactDesktopTypography.modelCardTypography .cardTitle {
+    font-size: var(--fitting-card-english-title-size);
+  }
+
+  .compactDesktopTypography:lang(ru) .cardTitle {
+    font-weight: var(--fitting-catalogue-title-weight);
+    line-height: calc(var(--fitting-card-english-title-size) * var(--fitting-catalogue-title-line-height));
+  }
+
+  .compactDesktopTypography .cardContent p {
+    line-height: var(--fitting-card-summary-line-height);
+  }
+
+  .compactDesktopTypography:lang(ru) .cardContent p {
+    line-height: calc(var(--fitting-catalogue-summary-size) * var(--fitting-card-summary-line-height));
+  }
+}
+
 @media (min-width: 901px) and (max-width: 1100px) {
+  .compactDesktopTypography {
+    --fitting-card-english-title-size: 17px;
+  }
+
+  .compactDesktopTypography .cardTitle {
+    font-size: 15px;
+  }
+
   .cardContent {
     padding: 9px 10px;
   }
@@ -468,27 +517,18 @@ a.groupCard:focus-visible {
 }
 
 @media (max-width: 760px) {
-  .typeFilterToolbar > div:global(.product-toolbar) {
-    position: relative;
-    display: flow-root;
+  .catalogue {
+    --fitting-catalogue-title-size: var(--product-card-title-size, 16px);
+    --fitting-catalogue-title-line-height: var(--product-card-title-line-height, 1.22);
+    --fitting-catalogue-summary-line-height: var(--product-card-summary-line-height, 1.75);
   }
 
-  .typeFilterToolbar > div:global(.product-toolbar) > .typeFilters {
+  .typeFilterToolbar {
+    display: none;
+  }
+
+  .mobileCatalogueFilters {
     display: block;
-  }
-
-  .typeFilterToolbar :global(.toolbar-reset) {
-    position: absolute;
-    top: 0;
-    right: 0;
-  }
-
-  .typeFilters {
-    gap: 12px;
-  }
-
-  .typeFilterOptions {
-    column-gap: 14px;
   }
 
   .page {
