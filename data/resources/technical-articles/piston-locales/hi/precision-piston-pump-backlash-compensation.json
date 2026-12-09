@@ -112,7 +112,7 @@
           "items": [
             {
               "prefix": "इकाई बदलने के लिए देखें: ",
-              "label": "सटीक पिस्टन पंप की स्टेपर मोटर की गणना और चयन",
+              "label": "सटीक पिस्टन पंप के लिए स्टेपर मोटर कैसे चुनें? पल्स आवृत्ति, माइक्रोस्टेप और लोड टॉर्क की गणना",
               "href": "/resources/technical-articles/stepper-motor-calculation-selection/",
               "suffix": "।"
             }

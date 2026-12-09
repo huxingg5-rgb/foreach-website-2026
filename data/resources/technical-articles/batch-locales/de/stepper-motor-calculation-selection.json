@@ -1,7 +1,7 @@
 {
-  "Precision Piston Pump Stepper Motor Calculation and Selection": "Schrittmotor für eine Präzisions-Kolbenpumpe berechnen und auswählen",
+  "Stepper Motor Selection for Precision Piston Pumps: Pulse Frequency, Microstepping, and Load Torque": "Schrittmotor für eine Präzisionskolbenpumpe auswählen – Impulsfrequenz, Mikroschritte und Lastmoment berechnen",
   "Calculate pulse frequency, microstepping, transmission ratio and load torque, then verify speed and dynamic torque with a 400 mm reciprocating-platform example.": "Berechnen Sie Impulsfrequenz, Mikroschritte, Übersetzung und Lastmoment. Prüfen Sie Drehzahl und dynamisches Drehmoment am Beispiel eines Schlittens mit 400 mm Hub.",
-  "Precision Piston Pump Stepper Motor Calculation Guide | Foreach Technology": "Schrittmotorauslegung für Präzisions-Kolbenpumpen | FOREACH",
+  "Stepper Motor Selection for Precision Piston Pumps | Foreach Technology": "Schrittmotor für Präzisionskolbenpumpen auswählen | FOREACH",
   "A practical guide to stepper pulse frequency, microsteps, transmission ratio, pulse equivalent, load torque and dynamic torque verification.": "Praxisleitfaden zu Impulsfrequenz, Mikroschrittbetrieb, Übersetzung, Weg pro Impuls, Lastmoment und Prüfung des dynamischen Drehmoments.",
   "Stepper motor calculation for a precision fluidic motion system": "Berechnung eines Schrittmotors für einen präzisen Fluidikantrieb",
   "A stepper driver converts pulse commands into discrete rotation. Pulse count plans displacement and pulse frequency plans speed, but command following still depends on the motor, driver, load and acceleration profile.": "Ein Schrittmotortreiber setzt Impulsbefehle in einzelne Drehschritte um. Die Impulszahl gibt den Verfahrweg vor, die Impulsfrequenz die Geschwindigkeit. Ob der Antrieb den Befehlen folgt, hängt von Motor, Treiber, Last und Beschleunigungsprofil ab.",

@@ -1,8 +1,8 @@
 {
   "slug": "stepper-motor-calculation-selection",
-  "title": "Calcolo e scelta del motore passo-passo per una pompa a pistone di precisione",
+  "title": "Come scegliere un motore passo-passo per pompe a pistone di precisione? Frequenza degli impulsi, micropassi e calcolo della coppia di carico",
   "summary": "Calcola frequenza degli impulsi, micropassi, rapporto di trasmissione e coppia di carico. Verifica poi velocità e coppia dinamica con l’esempio di una piattaforma a moto alternato da 400 mm.",
-  "seoTitle": "Guida al calcolo del motore passo-passo per pompe a pistone di precisione | FOREACH",
+  "seoTitle": "Scelta del motore passo-passo per pompe a pistone di precisione | FOREACH",
   "seoDescription": "Guida pratica a frequenza degli impulsi, micropassi, rapporto di trasmissione, spostamento per impulso, coppia di carico e verifica della coppia dinamica.",
   "date": "2026-09-06",
   "coverImage": "/images/resources/technical-articles/piston-pump/precision-piston-pump-stepper-motor-selection-cover.webp",

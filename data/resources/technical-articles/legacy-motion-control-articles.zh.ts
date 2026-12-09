@@ -160,7 +160,7 @@ export const legacyMotionArticles: MotionArticle[] = [
   },
   {
     "slug": "stepper-motor-calculation-selection",
-    "title": "精密柱塞泵步进电机计算与选型",
+    "title": "精密柱塞泵步进电机怎么选？步频、细分与负载转矩计算",
     "summary": "从脉冲频率、细分、传动比和负载转矩入手计算步进电机，并用400 mm往复平台示例核算速度、脉冲当量和动态转矩。",
     "sections": [
       {

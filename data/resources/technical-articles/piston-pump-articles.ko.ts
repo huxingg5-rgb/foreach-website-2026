@@ -197,7 +197,7 @@ export const pistonPumpArticlesKo: readonly PistonPumpArticleCopy[] = [
     intro: [p("스테퍼 모터는 모든 부하에서 정지 상태에서 목표 고속으로 즉시 전환할 수 없습니다. 피스톤 펌프 구동계는 마찰, 유압 부하와 관성을 극복하고 정지 전에 감속 행정을 확보해야 합니다.")],
     sections: [
       { title: "가감속 제어가 필요한 이유", parts: [p("실제 구동 전압, 전류, 드라이버 및 마이크로스텝 조건의 토크-속도 곡선을 기준으로 램프를 선택해야 합니다. 정지 토크만으로 고속 운전 토크를 판단할 수 없습니다.")] },
-      { title: "탈조와 진동을 구분하는 방법", parts: [p("가속도가 너무 크면 요구 토크가 해당 속도의 가용 토크를 넘어 탈조가 발생할 수 있습니다. 부하, 전원, 전류 설정, 공진 및 조립 상태도 영향을 줍니다."), p("가속도가 낮다고 탈조가 직접 발생하는 것은 아니지만 공진 구간을 천천히 통과하면 진동 시간이 길어질 수 있습니다."), { type: "links", items: [{ prefix: "펄스 주파수와 토크 계산은 ", label: "정밀 피스톤 펌프용 스테퍼 모터 계산 및 선정", href: "/resources/technical-articles/stepper-motor-calculation-selection/", suffix: "을 참조하십시오." }] }] },
+      { title: "탈조와 진동을 구분하는 방법", parts: [p("가속도가 너무 크면 요구 토크가 해당 속도의 가용 토크를 넘어 탈조가 발생할 수 있습니다. 부하, 전원, 전류 설정, 공진 및 조립 상태도 영향을 줍니다."), p("가속도가 낮다고 탈조가 직접 발생하는 것은 아니지만 공진 구간을 천천히 통과하면 진동 시간이 길어질 수 있습니다."), { type: "links", items: [{ prefix: "펄스 주파수와 토크 계산은 ", label: "정밀 피스톤 펌프용 스테퍼 모터는 어떻게 선정할까? 펄스 주파수·마이크로스텝·부하 토크 계산", href: "/resources/technical-articles/stepper-motor-calculation-selection/", suffix: "을 참조하십시오." }] }] },
       { title: "세 가지 대표 곡선", parts: [p("선형 속도 램프는 일정한 가속도를 사용해 구현이 간단하지만 전환점에서 가속도가 갑자기 바뀝니다. S자 곡선은 가속도를 점진적으로 변화시켜 충격을 줄입니다. 포물선 곡선은 속도 구간별 가속도를 비선형으로 조절합니다."), p("다음 그림은 곡선 형상을 설명하기 위한 것이며 특정 펌프에 바로 적용할 수 있는 파라미터가 아닙니다."), { type: "figures", items: [
         { src: "/images/resources/technical-articles/legacy-motion-control/acceleration-curve-1.png", alt: "피스톤 펌프 스테퍼 구동의 선형 가감속 곡선", caption: "선형 가감속 곡선", width: 1381, height: 510 },
         { src: "/images/resources/technical-articles/legacy-motion-control/acceleration-curve-2.png", alt: "피스톤 펌프 스테퍼 구동의 S자 가감속 곡선", caption: "S자 가감속 곡선", width: 1373, height: 494 },
@@ -232,7 +232,7 @@ export const pistonPumpArticlesKo: readonly PistonPumpArticleCopy[] = [
       { title: "방향 전환 백래시란", parts: [p("백래시는 설계, 조립, 예압 및 마모에 따라 달라집니다. 기계적 예압은 유격을 줄이고 소프트웨어는 측정된 공행정을 보정할 수 있습니다."), notice("경계: ", "백래시 보정은 기포 제거, 밸브 유지보수, 누설 수리 또는 교정을 대신하지 않습니다.")] },
       { title: "백래시 측정 방법", parts: [p("중량법과 광도법은 실제 액체 결과를 반영하지만 전체 유로의 영향을 포함합니다. 변위 측정은 기계적 회차를 더 직접적으로 분리할 수 있습니다."), p("충분한 분해능의 측정기를 사용하고 설치, 접촉력, 속도와 판독 방향을 일정하게 유지하십시오. 유효 행정 구간에서 한 방향으로 초기 유격을 제거하고 시작점을 기록한 다음 같은 양의 왕복 지령 후 차이를 측정합니다."), notice("예시 절차: ", "20회 반복하여 80% 행정을 흡입하고 100정스텝을 토출해 유격을 선취한 뒤 시작점을 기록합니다. 이어 50% 행정 토출, 50% 행정 흡입 후 끝점을 기록합니다. 리미트와 실제 유격 범위를 먼저 확인해야 합니다."), { type: "formula", expression: "백래시 크기 = |x₂ − x₁|", note: "평균, 최대값, 분산, 방향 및 시험 조건을 함께 보존하십시오." }] },
       { title: "20정스텝 보정 예시의 해석", parts: [p("아래 값은 보정 방법을 설명하기 위한 참고 예시이며 모든 모델의 공통 사양이나 출하 측정값이 아닙니다."), { type: "table", headers: ["펌프 용량", "행정 비율", "보정 참고값"], rows: [["100 μL", "1%", "20정스텝"], ["250 μL", "1%", "20정스텝"], ["500 μL", "1%", "20정스텝"], ["1,000 μL", "1%", "20정스텝"], ["2,500 μL", "1%", "20정스텝"], ["5,000 μL", "1%", "20정스텝"]] }] },
-      { title: "측정된 공행정을 보정 지령으로 환산", parts: [p("공행정 b(mm), 리드 스크루 리드 p(mm/rev), 회전당 정스텝 수 N일 때 정스텝 보정값은 b × N ÷ p로 추정합니다. 마이크로스텝 계수 m을 사용하면 입력 펄스는 b × N × m ÷ p이며 컨트롤러 단위에 맞춰 반올림하고 교정합니다."), { type: "formula", expression: "정스텝 ≈ b × N ÷ p; 펄스 ≈ b × N × m ÷ p", note: "16마이크로스텝에서 20정스텝이 320입력 펄스인 것은 컨트롤러가 마이크로스텝 펄스를 직접 계수할 때만 성립합니다." }, { type: "links", items: [{ prefix: "단위 환산은 ", label: "정밀 피스톤 펌프용 스테퍼 모터 계산 및 선정", href: "/resources/technical-articles/stepper-motor-calculation-selection/", suffix: "을 참조하십시오." }] }] },
+      { title: "측정된 공행정을 보정 지령으로 환산", parts: [p("공행정 b(mm), 리드 스크루 리드 p(mm/rev), 회전당 정스텝 수 N일 때 정스텝 보정값은 b × N ÷ p로 추정합니다. 마이크로스텝 계수 m을 사용하면 입력 펄스는 b × N × m ÷ p이며 컨트롤러 단위에 맞춰 반올림하고 교정합니다."), { type: "formula", expression: "정스텝 ≈ b × N ÷ p; 펄스 ≈ b × N × m ÷ p", note: "16마이크로스텝에서 20정스텝이 320입력 펄스인 것은 컨트롤러가 마이크로스텝 펄스를 직접 계수할 때만 성립합니다." }, { type: "links", items: [{ prefix: "단위 환산은 ", label: "정밀 피스톤 펌프용 스테퍼 모터는 어떻게 선정할까? 펄스 주파수·마이크로스텝·부하 토크 계산", href: "/resources/technical-articles/stepper-motor-calculation-selection/", suffix: "을 참조하십시오." }] }] },
       { title: "1회 흡입 X와 1회 토출 X", parts: [p("한 시퀀스는 원점 복귀 후 보정 스텝을 먼저 흡입하고, 니들을 시약에 담근 상태에서 목표량 X를 흡입한 다음 목적지에서 목표 토출량과 보정 행정을 함께 지령합니다."), p("니들 위치, 공기 간격, 밸브 상태와 남은 행정을 확인하고 보정 선행 동작이 추가 흡입, 공기 유입 또는 편향을 만들지 않는지 실제 유로에서 시험해야 합니다."), { type: "links", items: [{ prefix: "부드러운 구동은 ", label: "피스톤 펌프 가감속 곡선", href: "/resources/technical-articles/piston-pump-acceleration-deceleration-curves/", suffix: "을 참조하십시오." }] }] },
       { title: "1회 흡입 후 분할 토출: X = Y + Z", parts: [p("분할 분주에서는 흡입 전에 유격을 선취하고 X를 흡입한 뒤 보정량을 추가 흡입할 수 있습니다. 방향 전환 후 보정 스텝을 먼저 토출하고 Y와 Z를 순차 토출합니다."), p("추가 흡입량과 잔류량이 생길 수 있으므로 첫 번째, 중간, 마지막 분주와 최종 잔류량을 각각 측정해야 합니다. 동일 방향으로 계속 토출하는 각 분주마다 보정을 반복할 필요는 일반적으로 없습니다."), p("전환 밸브, 공기 간격 또는 다중 샘플링 유로에서는 보정 시퀀스를 밸브 동작과 함께 설계하고 실제 액량, 유체와 배압에서 교정해야 합니다.")] },
     ],
@@ -242,9 +242,9 @@ export const pistonPumpArticlesKo: readonly PistonPumpArticleCopy[] = [
   },
   {
     slug: "stepper-motor-calculation-selection",
-    title: "정밀 피스톤 펌프용 스테퍼 모터 계산 및 선정",
+    title: "정밀 피스톤 펌프용 스테퍼 모터는 어떻게 선정할까? 펄스 주파수·마이크로스텝·부하 토크 계산",
     summary: "펄스 주파수, 마이크로스텝, 전송비와 부하 토크를 계산하고 400 mm 왕복 플랫폼 예제로 속도와 동적 토크를 검토합니다.",
-    seoTitle: "정밀 피스톤 펌프 스테퍼 모터 계산 및 선정 | Foreach Technology",
+    seoTitle: "정밀 피스톤 펌프용 스테퍼 모터 선정과 부하 토크 계산 | Foreach Technology",
     seoDescription: "정밀 피스톤 펌프용 스테퍼 모터의 펄스 주파수, 마이크로스텝, 전송비, 펄스 환산값과 동적 토크 계산 방법입니다.",
     date: "2026-09-06",
     coverImage: "/images/resources/technical-articles/piston-pump/precision-piston-pump-stepper-motor-selection-cover.webp",

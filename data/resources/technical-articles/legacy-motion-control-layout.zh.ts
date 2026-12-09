@@ -3,7 +3,7 @@ export const motionReadingLinks: Record<string, { after: string; target: string;
     {
       "after": "失步与振动：先区分原因",
       "target": "stepper-motor-calculation-selection",
-      "label": "精密柱塞泵步进电机计算与选型",
+      "label": "精密柱塞泵步进电机怎么选？步频、细分与负载转矩计算",
       "prefix": "计算脉冲频率、负载转矩和传动比时，可结合《",
       "suffix": "》核对工作点。"
     },
@@ -26,7 +26,7 @@ export const motionReadingLinks: Record<string, { after: string; target: string;
     {
       "after": "把测得的空行程换成补偿指令",
       "target": "stepper-motor-calculation-selection",
-      "label": "精密柱塞泵步进电机计算与选型",
+      "label": "精密柱塞泵步进电机怎么选？步频、细分与负载转矩计算",
       "prefix": "整步数、细分数和输入脉冲的换算方法见《",
       "suffix": "》。"
     },
@@ -72,7 +72,7 @@ export const motionReadingLinks: Record<string, { after: string; target: string;
     {
       "after": "功能码与寄存器表需要一起看",
       "target": "stepper-motor-calculation-selection",
-      "label": "精密柱塞泵步进电机计算与选型",
+      "label": "精密柱塞泵步进电机怎么选？步频、细分与负载转矩计算",
       "prefix": "当寄存器涉及速度、步数或细分时，可用《",
       "suffix": "》核对单位换算。"
     },

@@ -156,7 +156,7 @@ export const germanPumpArticleCards = {
     "Erfahren Sie, wie Sie Umkehrspiel messen, den Zeitpunkt der Kompensation bestimmen und mechanisches Spiel vom tatsächlich angesaugten oder dosierten Volumen unterscheiden.",
   ],
   "stepper-motor-calculation-selection": [
-    "Schrittmotoren für Präzisionskolbenpumpen berechnen und auswählen",
+    "Schrittmotor für eine Präzisionskolbenpumpe auswählen – Impulsfrequenz, Mikroschritte und Lastmoment berechnen",
     "Berechnen Sie Impulsfrequenz, Mikroschrittauflösung, Übersetzung und Lastmoment. Das Beispiel einer Hubplattform mit 400 mm Verfahrweg zeigt die Prüfung von Drehzahl und dynamischem Drehmoment.",
   ],
   "modbus-protocol-fluid-control": [

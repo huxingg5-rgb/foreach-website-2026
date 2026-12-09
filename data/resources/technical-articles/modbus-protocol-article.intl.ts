@@ -122,7 +122,7 @@ export const modbusProtocolArticles = {
             type: "links",
             items: [
               {
-                label: "Stepper motor calculations and selection",
+                label: "Stepper motor selection for precision piston pumps",
                 href: "/resources/technical-articles/stepper-motor-calculation-selection/",
               },
             ],
@@ -309,7 +309,7 @@ export const modbusProtocolArticles = {
             type: "links",
             items: [
               {
-                label: "Cálculo y selección del motor paso a paso",
+                label: "Selección de motores paso a paso para bombas de pistón de precisión",
                 href: "/resources/technical-articles/stepper-motor-calculation-selection/",
               },
             ],
@@ -497,7 +497,7 @@ export const modbusProtocolArticles = {
             type: "links",
             items: [
               {
-                label: "Calcul et sélection d’un moteur pas à pas",
+                label: "Choix d’un moteur pas à pas pour une pompe à piston de précision",
                 href: "/resources/technical-articles/stepper-motor-calculation-selection/",
               },
             ],
@@ -681,7 +681,7 @@ export const modbusProtocolArticles = {
             type: "links",
             items: [
               {
-                label: "스테퍼 모터 계산과 선정",
+                label: "정밀 피스톤 펌프용 스테퍼 모터 선정",
                 href: "/resources/technical-articles/stepper-motor-calculation-selection/",
               },
             ],
@@ -860,7 +860,7 @@ export const modbusProtocolArticles = {
             type: "links",
             items: [
               {
-                label: "Расчёт и выбор шагового двигателя",
+                label: "Подбор шагового двигателя для прецизионного поршневого насоса",
                 href: "/resources/technical-articles/stepper-motor-calculation-selection/",
               },
             ],

@@ -141,7 +141,7 @@
           "type": "links",
           "items": [
             {
-              "label": "Calcolo e scelta del motore passo-passo",
+              "label": "Scelta del motore passo-passo per pompe a pistone di precisione",
               "href": "/resources/technical-articles/stepper-motor-calculation-selection/"
             }
           ]

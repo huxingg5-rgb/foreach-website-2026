@@ -112,7 +112,7 @@
           "items": [
             {
               "prefix": "Per la conversione delle unità, consulta ",
-              "label": "Calcolo e scelta del motore passo-passo per una pompa a pistone di precisione",
+              "label": "Come scegliere un motore passo-passo per pompe a pistone di precisione? Frequenza degli impulsi, micropassi e calcolo della coppia di carico",
               "href": "/resources/technical-articles/stepper-motor-calculation-selection/",
               "suffix": "."
             }

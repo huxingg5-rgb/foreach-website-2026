@@ -1,8 +1,8 @@
 {
   "slug": "stepper-motor-calculation-selection",
-  "title": "सटीक पिस्टन पंप की स्टेपर मोटर की गणना और चयन",
+  "title": "सटीक पिस्टन पंप के लिए स्टेपर मोटर कैसे चुनें? पल्स आवृत्ति, माइक्रोस्टेप और लोड टॉर्क की गणना",
   "summary": "पल्स आवृत्ति, माइक्रोस्टेप, ट्रांसमिशन अनुपात और लोड टॉर्क की गणना करें। फिर 400 mm आगे-पीछे चलने वाले प्लेटफ़ॉर्म के उदाहरण से गति और चलते समय का टॉर्क सत्यापित करें।",
-  "seoTitle": "सटीक पिस्टन पंप की स्टेपर मोटर की गणना | Foreach Technology",
+  "seoTitle": "सटीक पिस्टन पंप के लिए स्टेपर मोटर का चयन | Foreach Technology",
   "seoDescription": "स्टेपर पल्स आवृत्ति, माइक्रोस्टेप, ट्रांसमिशन अनुपात, हर पल्स पर दूरी, लोड टॉर्क और चलते समय टॉर्क की जाँच के लिए गाइड।",
   "date": "2026-09-06",
   "coverImage": "/images/resources/technical-articles/piston-pump/precision-piston-pump-stepper-motor-selection-cover.webp",
