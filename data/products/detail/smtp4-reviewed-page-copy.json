@@ -1,0 +1,164 @@
+{
+  "zh": {
+    "smtp4-100ul": {
+      "model": "SMTP4-100",
+      "heading": "小体积样本转移用气体置换式移液模块 | SMTP4-100",
+      "paragraphs": [
+        "SMTP4-100 是一款用于小体积样本转移的气体置换式移液模块，可将采样管中的样本转移到反应杯、反应管或微孔板。模块标称容量为 100 µL，步进分辨率为 0.05 µL/步。样本通过一次性吸头吸取和排出，换样时可自动脱下用过的吸头，有助于降低不同样本之间的交叉污染风险。",
+        "模块结构紧凑，采用免维护设计，装入小型分析仪器时无需布置系统液管路，也无需预先灌注。标准配置适配 Tecan 一次性吸头，提供 8、45 和 72 mm 三种长度的吸头适配器，可根据采样管深度和仪器安装空间选配。恒永达支持 OEM 定制，可按客户现用吸头的品牌和料号匹配适配器。"
+      ]
+    },
+    "smtp4-250ul": {
+      "model": "SMTP4-250",
+      "heading": "OEM 集成的气体置换式移液模块，用于自动化移液 | SMTP4-250",
+      "paragraphs": [
+        "SMTP4-250 是一款用于自动分析仪 OEM 集成的气体置换式移液模块，可从试剂瓶中吸取检测试剂或缓冲液，按仪器设定的体积加入反应杯或微孔板。模块标称容量为 250 µL，步进分辨率为 0.125 µL/步。仪器可按检测流程安排加液顺序，并在切换试剂时自动脱下吸头，减少上一种试剂带入下一步反应的风险。",
+        "模块采用紧凑、免维护设计，无需配置系统液管路或预灌注。标准配置适配 Tecan 一次性吸头，吸头适配器可选 8、45 或 72 mm。对于试剂瓶和反应杯高度不同的设备，恒永达可结合容器深度、Z 轴行程和客户指定的吸头料号，提供 OEM 选配与定制。"
+      ]
+    }
+  },
+  "en": {
+    "smtp4-100ul": {
+      "model": "SMTP4-100",
+      "heading": "Air Displacement Pipetting Module for Small-Volume Sample Transfer | SMTP4-100",
+      "paragraphs": [
+        "The SMTP4-100 transfers small sample volumes from collection tubes into reaction cups, reaction tubes or microplate wells. The air displacement module has a nominal capacity of 100 µL and a drive resolution of 0.05 µL per step. It aspirates and dispenses through a disposable tip and can eject the used tip automatically between samples to reduce the risk of cross-contamination.",
+        "The compact, maintenance-free design fits small analyzers and requires no system liquid tubing or priming. The standard configuration accepts Tecan disposable tips. Tip adapters come in lengths of 8, 45 and 72 mm to suit the depth of the collection tube and the space available in the instrument. For OEM designs, FOREACH can match the adapter to the brand and part number of the tip you already use."
+      ]
+    },
+    "smtp4-250ul": {
+      "model": "SMTP4-250",
+      "heading": "OEM Air Displacement Pipetting Module for Automated Pipetting | SMTP4-250",
+      "paragraphs": [
+        "The SMTP4-250 is an air displacement pipetting module for OEM integration into automated analyzers. It aspirates assay reagents or buffers from reagent bottles and dispenses the volume set by the instrument into reaction cups or microplate wells. Its nominal capacity is 250 µL, with a drive resolution of 0.125 µL per step. The analyzer can control the order of additions and automatically eject the used tip when switching reagents to reduce carryover into the next reaction step.",
+        "The compact, maintenance-free module requires no system liquid tubing or priming. The standard configuration accepts Tecan disposable tips, with a choice of 8, 45 or 72 mm tip adapters. If your reagent bottles and reaction cups sit at different heights, FOREACH can select or customize an OEM adapter based on vessel depth, available Z-axis travel and the part number of your chosen tip."
+      ]
+    }
+  },
+  "ko": {
+    "smtp4-100ul": {
+      "model": "SMTP4-100",
+      "heading": "소량 시료 이송용 공기 치환식 피펫팅 모듈 | SMTP4-100",
+      "paragraphs": [
+        "SMTP4-100은 채취 튜브에 담긴 소량의 시료를 반응 컵, 반응 튜브 또는 마이크로플레이트의 웰로 옮기는 공기 치환식 피펫팅 모듈입니다. 공칭 용량은 100 µL이고 구동 분해능은 스텝당 0.05 µL입니다. 일회용 팁으로 시료를 흡입하고 분주하며, 시료를 바꿀 때 사용한 팁을 자동으로 배출해 시료 간 교차 오염 위험을 줄일 수 있습니다.",
+        "소형 분석기에 장착하기 쉬운 콤팩트한 구조로, 별도의 유지보수나 시스템액 배관, 프라이밍이 필요하지 않습니다. 기본 구성은 Tecan 일회용 팁과 호환됩니다. 팁 어댑터는 8, 45, 72 mm 세 가지 길이 중에서 채취 튜브의 깊이와 장비 내부 공간에 맞게 선택할 수 있습니다. FOREACH는 OEM 맞춤 제작을 지원하며, 현재 사용하는 팁의 브랜드와 품번에 맞춰 어댑터를 구성할 수 있습니다."
+      ]
+    },
+    "smtp4-250ul": {
+      "model": "SMTP4-250",
+      "heading": "자동 피펫팅용 OEM 공기 치환식 피펫팅 모듈 | SMTP4-250",
+      "paragraphs": [
+        "SMTP4-250은 자동 분석기에 OEM 방식으로 통합할 수 있는 공기 치환식 피펫팅 모듈입니다. 시약병에서 검사 시약이나 완충액을 흡입한 뒤, 장비에 설정된 양을 반응 컵이나 마이크로플레이트의 웰에 분주합니다. 공칭 용량은 250 µL이고 구동 분해능은 스텝당 0.125 µL입니다. 분석기는 검사 절차에 맞춰 시약 투입 순서를 제어하고, 시약을 바꿀 때 사용한 팁을 자동 배출해 이전 시약이 다음 반응 단계에 섞일 위험을 줄일 수 있습니다.",
+        "모듈은 별도의 유지보수가 필요 없는 콤팩트한 구조로, 시스템액 배관이나 프라이밍이 필요하지 않습니다. 기본 구성은 Tecan 일회용 팁과 호환되며 팁 어댑터 길이는 8, 45, 72 mm 중에서 선택할 수 있습니다. 시약병과 반응 컵의 높이가 다를 경우, FOREACH는 용기 깊이, 장비의 Z축 이동 거리, 지정한 팁의 품번을 바탕으로 OEM 어댑터를 선정하거나 맞춤 제작할 수 있습니다."
+      ]
+    }
+  },
+  "es": {
+    "smtp4-100ul": {
+      "model": "SMTP4-100",
+      "heading": "Módulo de pipeteo por desplazamiento de aire para transferir pequeños volúmenes de muestra | SMTP4-100",
+      "paragraphs": [
+        "El SMTP4-100 transfiere pequeños volúmenes de muestra desde tubos de recogida a cubetas o tubos de reacción, o a los pocillos de una microplaca. Este módulo de pipeteo por desplazamiento de aire tiene una capacidad nominal de 100 µL y una resolución de accionamiento de 0,05 µL por paso. Aspira y dispensa la muestra con una punta desechable. Al cambiar de muestra, puede expulsar automáticamente la punta usada para reducir el riesgo de contaminación cruzada.",
+        "Su diseño compacto y sin mantenimiento facilita la integración en analizadores pequeños. No requiere tubos para el líquido del sistema ni cebado. La configuración estándar admite puntas desechables Tecan. Los adaptadores de puntas están disponibles en longitudes de 8, 45 y 72 mm para ajustarse a la profundidad del tubo de recogida y al espacio disponible en el instrumento. Para proyectos OEM, FOREACH puede personalizar el adaptador a la marca y la referencia de las puntas que ya utiliza el cliente."
+      ]
+    },
+    "smtp4-250ul": {
+      "model": "SMTP4-250",
+      "heading": "Módulo OEM de pipeteo por desplazamiento de aire para pipeteo automatizado | SMTP4-250",
+      "paragraphs": [
+        "El SMTP4-250 es un módulo de pipeteo por desplazamiento de aire para integración OEM en analizadores automáticos. Aspira reactivos o soluciones tampón de los frascos y dispensa el volumen programado en cubetas de reacción o en los pocillos de una microplaca. Su capacidad nominal es de 250 µL y la resolución de accionamiento es de 0,125 µL por paso. El analizador puede controlar el orden de adición y expulsar automáticamente la punta al cambiar de reactivo para reducir el riesgo de arrastre a la siguiente etapa de la reacción.",
+        "El módulo es compacto, no precisa mantenimiento y funciona sin tubos para el líquido del sistema ni cebado. La configuración estándar admite puntas desechables Tecan y adaptadores de 8, 45 o 72 mm de longitud. Si los frascos de reactivo y las cubetas de reacción están a distintas alturas, FOREACH puede seleccionar o personalizar el adaptador OEM en función de la profundidad de los recipientes, el recorrido disponible del eje Z y la referencia de la punta elegida."
+      ]
+    }
+  },
+  "de": {
+    "smtp4-100ul": {
+      "model": "SMTP4-100",
+      "heading": "Luftpolster-Pipettiermodul für den Transfer kleiner Probenvolumina | SMTP4-100",
+      "paragraphs": [
+        "Das SMTP4-100 überträgt kleine Probenvolumina aus Entnahmeröhrchen in Reaktionsbecher, Reaktionsröhrchen oder die Vertiefungen einer Mikrotiterplatte. Das Modul arbeitet nach dem Luftpolsterprinzip. Sein Nennvolumen beträgt 100 µL, die Auflösung des Antriebs 0,05 µL pro Schritt. Es nimmt die Probe mit einer Einwegspitze auf und gibt sie über dieselbe Spitze ab. Beim Probenwechsel kann es die gebrauchte Spitze automatisch abwerfen und so das Risiko einer Kreuzkontamination verringern.",
+        "Das kompakte, wartungsfreie Modul lässt sich in kleine Analysegeräte integrieren. Leitungen für Systemflüssigkeit und deren Vorbefüllung entfallen. Die Standardausführung ist mit Einwegspitzen von Tecan kompatibel. Je nach Tiefe des Entnahmeröhrchens und verfügbarem Bauraum stehen Spitzenadapter in drei Längen zur Wahl: 8, 45 und 72 mm. Für OEM-Projekte kann FOREACH den Adapter auf Marke und Artikelnummer der bereits verwendeten Spitze abstimmen."
+      ]
+    },
+    "smtp4-250ul": {
+      "model": "SMTP4-250",
+      "heading": "OEM-Luftpolster-Pipettiermodul für automatisiertes Pipettieren | SMTP4-250",
+      "paragraphs": [
+        "Das SMTP4-250 ist ein Luftpolster-Pipettiermodul für die OEM-Integration in automatische Analysegeräte. Es nimmt Testreagenzien oder Puffer aus Reagenzflaschen auf und dosiert das vom Gerät vorgegebene Volumen in Reaktionsbecher oder die Vertiefungen einer Mikrotiterplatte. Das Nennvolumen beträgt 250 µL, die Auflösung des Antriebs 0,125 µL pro Schritt. Das Analysegerät kann die Reihenfolge der Zugaben steuern und beim Reagenzwechsel die gebrauchte Spitze automatisch abwerfen. So sinkt das Risiko, Reagenz in den nächsten Reaktionsschritt zu verschleppen.",
+        "Das kompakte Modul ist wartungsfrei und benötigt weder Leitungen für Systemflüssigkeit noch eine Vorbefüllung. Die Standardausführung ist mit Einwegspitzen von Tecan kompatibel. Die Spitzenadapter sind in 8, 45 und 72 mm Länge erhältlich. Bei unterschiedlichen Höhen von Reagenzflaschen und Reaktionsbechern kann FOREACH anhand der Gefäßtiefe, des verfügbaren Verfahrwegs der Z-Achse und der Artikelnummer der gewünschten Spitze einen passenden OEM-Adapter auswählen oder kundenspezifisch anpassen."
+      ]
+    }
+  },
+  "ru": {
+    "smtp4-100ul": {
+      "model": "SMTP4-100",
+      "heading": "Модуль пипетирования с воздушным вытеснением для переноса малых объёмов проб | SMTP4-100",
+      "paragraphs": [
+        "SMTP4-100 переносит небольшие объёмы проб из пробирок для сбора образцов в реакционные кюветы, пробирки или лунки микропланшета. Модуль работает по принципу воздушного вытеснения. Номинальный объём составляет 100 мкл, разрешение привода — 0,05 мкл на шаг. Модуль набирает и выдаёт жидкость через одноразовый наконечник. При смене пробы он может автоматически сбросить использованный наконечник, что снижает риск перекрёстного загрязнения образцов.",
+        "Компактный модуль подходит для установки в небольшие анализаторы и не требует технического обслуживания. Для работы не нужны магистрали системной жидкости и их предварительное заполнение. Стандартное исполнение совместимо с одноразовыми наконечниками Tecan. В зависимости от глубины пробирки и места в приборе можно выбрать адаптер длиной 8, 45 или 72 мм. Для OEM-проектов FOREACH может адаптировать конструкцию под марку и артикул уже используемого наконечника."
+      ]
+    },
+    "smtp4-250ul": {
+      "model": "SMTP4-250",
+      "heading": "OEM-модуль с воздушным вытеснением для автоматического пипетирования | SMTP4-250",
+      "paragraphs": [
+        "SMTP4-250 — модуль пипетирования с воздушным вытеснением для OEM-интеграции в автоматические анализаторы. Он набирает реагент или буферный раствор из флакона и выдаёт заданный прибором объём в реакционную кювету или лунку микропланшета. Номинальный объём составляет 250 мкл, разрешение привода — 0,125 мкл на шаг. Анализатор может задавать порядок внесения реагентов и автоматически сбрасывать наконечник при их смене, чтобы снизить риск переноса остатков реагента на следующий этап реакции.",
+        "Компактный модуль не требует технического обслуживания, магистралей системной жидкости и предварительного заполнения. Стандартное исполнение совместимо с одноразовыми наконечниками Tecan. Доступны адаптеры длиной 8, 45 и 72 мм. Если флаконы с реагентами и реакционные кюветы расположены на разной высоте, FOREACH может подобрать или изготовить OEM-адаптер с учётом глубины ёмкостей, доступного хода по оси Z и артикула выбранного наконечника."
+      ]
+    }
+  },
+  "fr": {
+    "smtp4-100ul": {
+      "model": "SMTP4-100",
+      "heading": "Module de pipetage à déplacement d’air pour le transfert de petits volumes d’échantillon | SMTP4-100",
+      "paragraphs": [
+        "Le SMTP4-100 transfère de petits volumes d’échantillon depuis un tube de prélèvement vers une cuvette de réaction, un tube à réaction ou un puits de microplaque. Ce module à déplacement d’air a un volume nominal de 100 µL et une résolution d’entraînement de 0,05 µL par pas. Il aspire et distribue l’échantillon à l’aide d’une pointe à usage unique. Entre deux échantillons, il peut éjecter automatiquement la pointe usagée pour limiter le risque de contamination croisée.",
+        "Compact et sans entretien, le module s’intègre dans les petits analyseurs et ne nécessite ni circuit de liquide système ni amorçage. La configuration standard accepte les pointes à usage unique Tecan. Trois longueurs d’adaptateur de pointe sont disponibles, 8, 45 et 72 mm, selon la profondeur du tube de prélèvement et l’espace disponible dans l’instrument. Pour les projets OEM, FOREACH peut adapter la pièce à la marque et à la référence de la pointe déjà utilisée."
+      ]
+    },
+    "smtp4-250ul": {
+      "model": "SMTP4-250",
+      "heading": "Module OEM à déplacement d’air pour le pipetage automatisé | SMTP4-250",
+      "paragraphs": [
+        "Le SMTP4-250 est un module de pipetage à déplacement d’air destiné à l’intégration OEM dans les analyseurs automatiques. Il aspire les réactifs ou les solutions tampons dans leurs flacons et distribue le volume programmé dans des cuvettes de réaction ou des puits de microplaque. Son volume nominal est de 250 µL et sa résolution d’entraînement de 0,125 µL par pas. L’analyseur peut commander l’ordre des ajouts et l’éjection automatique de la pointe à chaque changement de réactif, afin de limiter le transfert de résidus à l’étape suivante de la réaction.",
+        "Compact et sans entretien, le module ne nécessite ni circuit de liquide système ni amorçage. La configuration standard accepte les pointes à usage unique Tecan et offre un choix d’adaptateurs de 8, 45 ou 72 mm. Si les flacons de réactifs et les cuvettes de réaction se trouvent à des hauteurs différentes, FOREACH peut sélectionner ou personnaliser l’adaptateur OEM en fonction de la profondeur des récipients, de la course disponible sur l’axe Z et de la référence de la pointe choisie."
+      ]
+    }
+  },
+  "it": {
+    "smtp4-100ul": {
+      "model": "SMTP4-100",
+      "heading": "Modulo di pipettaggio a spostamento d’aria per il trasferimento di piccoli volumi di campione | SMTP4-100",
+      "paragraphs": [
+        "SMTP4-100 trasferisce piccoli volumi di campione dalle provette di prelievo alle cuvette di reazione, alle provette di reazione o ai pozzetti di una micropiastra. Il modulo funziona a spostamento d’aria, con una capacità nominale di 100 µL e una risoluzione di azionamento di 0,05 µL per passo. Aspira ed eroga il campione tramite un puntale monouso. Al cambio di campione può espellere automaticamente il puntale usato, riducendo il rischio di contaminazione crociata.",
+        "Il modulo è compatto, non richiede manutenzione e si integra in analizzatori di piccole dimensioni senza tubazioni per il liquido di sistema né adescamento. La configurazione standard è compatibile con i puntali monouso Tecan. Gli adattatori per puntali sono disponibili nelle lunghezze di 8, 45 e 72 mm, da scegliere in base alla profondità della provetta e allo spazio disponibile nello strumento. Per i progetti OEM, FOREACH può personalizzare l’adattatore in base alla marca e al codice del puntale già in uso."
+      ]
+    },
+    "smtp4-250ul": {
+      "model": "SMTP4-250",
+      "heading": "Modulo OEM a spostamento d’aria per il pipettaggio automatizzato | SMTP4-250",
+      "paragraphs": [
+        "SMTP4-250 è un modulo di pipettaggio a spostamento d’aria per l’integrazione OEM in analizzatori automatici. Aspira reagenti o soluzioni tampone dai flaconi ed eroga il volume impostato dallo strumento nelle cuvette di reazione o nei pozzetti di una micropiastra. La capacità nominale è di 250 µL e la risoluzione di azionamento è di 0,125 µL per passo. L’analizzatore può controllare la sequenza delle aggiunte ed espellere automaticamente il puntale al cambio di reagente, riducendo il rischio di trascinamento del reagente residuo nella fase successiva della reazione.",
+        "Il modulo è compatto, non richiede manutenzione e funziona senza tubazioni per il liquido di sistema né adescamento. La configurazione standard è compatibile con i puntali monouso Tecan e prevede adattatori lunghi 8, 45 o 72 mm. Se i flaconi dei reagenti e le cuvette di reazione si trovano ad altezze diverse, FOREACH può selezionare o personalizzare l’adattatore OEM in base alla profondità dei recipienti, alla corsa disponibile sull’asse Z e al codice del puntale scelto."
+      ]
+    }
+  },
+  "hi": {
+    "smtp4-100ul": {
+      "model": "SMTP4-100",
+      "heading": "नमूनों की छोटी मात्रा के स्थानांतरण के लिए वायु विस्थापन पिपेटिंग मॉड्यूल | SMTP4-100",
+      "paragraphs": [
+        "SMTP4-100 नमूना संग्रह ट्यूब से नमूने की छोटी मात्रा लेकर उसे रिएक्शन कप, रिएक्शन ट्यूब या माइक्रोप्लेट के वेल में डालता है। वायु विस्थापन पर काम करने वाले इस मॉड्यूल की नाममात्र क्षमता 100 µL है और ड्राइव का रिज़ॉल्यूशन 0.05 µL प्रति स्टेप है। नमूना खींचने और निकालने के लिए डिस्पोज़ेबल टिप का उपयोग होता है। नमूना बदलते समय मॉड्यूल इस्तेमाल की गई टिप को अपने आप हटा सकता है, जिससे एक नमूने से दूसरे में संदूषण का जोखिम कम होता है।",
+        "इस कॉम्पैक्ट मॉड्यूल को छोटे विश्लेषकों में लगाया जा सकता है। इसे नियमित रखरखाव, सिस्टम द्रव की ट्यूबिंग या प्राइमिंग की आवश्यकता नहीं होती। मानक कॉन्फ़िगरेशन Tecan की डिस्पोज़ेबल टिप के साथ काम करता है। संग्रह ट्यूब की गहराई और उपकरण में उपलब्ध जगह के अनुसार 8, 45 या 72 mm लंबा टिप अडैप्टर चुना जा सकता है। OEM परियोजनाओं के लिए FOREACH पहले से उपयोग की जा रही टिप के ब्रांड और पार्ट नंबर के अनुसार अडैप्टर को अनुकूलित कर सकता है।"
+      ]
+    },
+    "smtp4-250ul": {
+      "model": "SMTP4-250",
+      "heading": "स्वचालित पिपेटिंग के लिए OEM वायु विस्थापन पिपेटिंग मॉड्यूल | SMTP4-250",
+      "paragraphs": [
+        "SMTP4-250 एक वायु विस्थापन पिपेटिंग मॉड्यूल है जिसे OEM निर्माता स्वचालित विश्लेषकों में लगा सकते हैं। यह बोतल से परीक्षण अभिकर्मक या बफ़र खींचता है और उपकरण में निर्धारित मात्रा को रिएक्शन कप या माइक्रोप्लेट के वेल में डालता है। इसकी नाममात्र क्षमता 250 µL है और ड्राइव का रिज़ॉल्यूशन 0.125 µL प्रति स्टेप है। विश्लेषक अभिकर्मक डालने का क्रम नियंत्रित कर सकता है और अभिकर्मक बदलते समय इस्तेमाल की गई टिप को अपने आप हटा सकता है। इससे पिछले अभिकर्मक के अवशेष अगली प्रतिक्रिया में पहुँचने का जोखिम कम होता है।",
+        "इस कॉम्पैक्ट मॉड्यूल को नियमित रखरखाव, सिस्टम द्रव की ट्यूबिंग या प्राइमिंग की आवश्यकता नहीं होती। मानक कॉन्फ़िगरेशन Tecan की डिस्पोज़ेबल टिप के साथ काम करता है और इसके लिए 8, 45 या 72 mm लंबे टिप अडैप्टर उपलब्ध हैं। यदि अभिकर्मक की बोतलें और रिएक्शन कप अलग-अलग ऊँचाइयों पर हों, तो FOREACH पात्रों की गहराई, Z-अक्ष पर उपलब्ध गति की दूरी और चुनी गई टिप के पार्ट नंबर के आधार पर OEM अडैप्टर का चयन या अनुकूलन कर सकता है।"
+      ]
+    }
+  }
+}

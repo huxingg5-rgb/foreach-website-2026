@@ -23,6 +23,7 @@ import { getSyringeModelBreadcrumbs } from "@/data/products/selection/syringe-pu
 import { applySyringePumpDetailCopy } from "@/data/products/detail/syringe-pump-detail-copy";
 import { applyPipettingPumpIntroduction } from "@/data/products/detail/pipetting-pump-introductions.locales";
 import { getSmtp2PageCopy } from "@/data/products/detail/smtp2-variant-content";
+import { getReviewedSmtp4Copy } from "@/data/products/detail/smtp4-reviewed-copy";
 import { applyPipettingPumpFaq } from "@/data/products/detail/pipetting-pump-faq.locales";
 import { getPipettingModelBreadcrumbs } from "@/data/products/selection/pipetting-pump-breadcrumbs";
 import { normalizeProductBreadcrumbLabel } from "@/lib/seo/product-breadcrumb-label";
@@ -2004,7 +2005,8 @@ export default function ProductDetailClient({
     ? getControlModuleDetailHeading(String(data.slug || ""), isItalianControl ? "it" : isHindiControl ? "hi" : configuratorLocale)
     : undefined;
   const smtp2Copy = getSmtp2PageCopy(sourceData.slug, publicPathname);
-  const pipettingIntroductionParagraphs = smtp2Copy ? [smtp2Copy.paragraph] : data.pipettingIntroductionParagraphs;
+  const smtp4Copy = getReviewedSmtp4Copy(sourceData.slug, publicPathname);
+  const pipettingIntroductionParagraphs = smtp4Copy?.paragraphs ?? (smtp2Copy ? [smtp2Copy.paragraph] : data.pipettingIntroductionParagraphs);
   const displayProductTitle =
     reviewedProbe?.title || probeControlDetailCopy?.h1 || reviewedIntroductionEn?.title ||
     ((data.tubingAuthoredContent || data.mrv3AuthoredContent || data.solenoidAuthoredContent || data.smtp2Variant || data.smtp4AuthoredContent) ? data.h1Title : undefined) ||
@@ -4346,7 +4348,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
           <div className={styles.productInfo}>
             <div className={styles.titleGroup}>
               <h1 className={styles.productModelTitle} lang={localizedFittingIntro ? (hasCompleteFittingCatalogue(localizedFittingIntro.locale) ? localizedFittingIntro.locale : "en") : undefined}>
-                {headingOverride ?? smtp2Copy?.heading ?? fittingSelection?.heading ?? productHeading}
+                {smtp4Copy?.heading ?? headingOverride ?? smtp2Copy?.heading ?? fittingSelection?.heading ?? productHeading}
               </h1>
             </div>
 
