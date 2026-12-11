@@ -123,6 +123,7 @@ import {
 import {
   applyDiaphragmPumpReferenceCard,
 } from "@/data/products/detail/diaphragm-pump-reference-models";
+import { DPGL800_BS_HEADINGS } from "@/data/products/detail/dpgl800-bs-introductions";
 import { getDiaphragmPumpPath } from "@/data/products/detail/diaphragm-pump-routes";
 import {
   barbedFittingFilterLabels,
@@ -3450,6 +3451,10 @@ export default function ProductSelectionClient({
   );
   const fittingCatalogueGroupId = fittingCataloguePage?.groupId;
   const fittingLocale = isGermanDraft ? "de" : contentLocale ?? locale;
+  const dpgl800ListHeading =
+    pathname.replace(/\/$/, "") === getDiaphragmPumpPath(locale, undefined, { trailingSlash: false })
+      ? DPGL800_BS_HEADINGS[fittingLocale === "zh" ? "zh-CN" : fittingLocale]
+      : undefined;
   const hasFittingCatalogueRoutes = process.env.NODE_ENV === "development"
     || !["de", "it", "hi"].includes(fittingLocale) || hasCompleteFittingCatalogue(fittingLocale);
   const fittingLocalePrefix = fittingLocale === "zh" ? "" : `/${fittingLocale}`;
@@ -6182,15 +6187,18 @@ function isFilterOptionActive(
                         getText(locale, product.cardTitle, product.productId),
                       )
                     }
-                    getSubtitle={(product) =>
-                      contentLocale === "it" && (["needles", "control"].includes(activeCategoryId) || product.productTypeId === "valveless-pump" || ["MRV3", "6010"].includes(product.seriesId || "")) && typeof product.cardSubtitle?.it === "string"
+                    getSubtitle={(product) => {
+                      if (dpgl800ListHeading && product.detailSlug === "dpgl800-bs") {
+                        return dpgl800ListHeading;
+                      }
+                      return contentLocale === "it" && (["needles", "control"].includes(activeCategoryId) || product.productTypeId === "valveless-pump" || ["MRV3", "6010"].includes(product.seriesId || "")) && typeof product.cardSubtitle?.it === "string"
                         ? product.cardSubtitle.it
                         : localizeProductCardSubtitle(
-                        product,
-                        locale,
-                        getText(locale, product.cardSubtitle, ""),
-                      )
-                    }
+                            product,
+                            locale,
+                            getText(locale, product.cardSubtitle, ""),
+                          );
+                    }}
                     getDetailHref={(product) =>
                       localizeProductDetailHref(
                         normalizeFinalProductDetailHref(
