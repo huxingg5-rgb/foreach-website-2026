@@ -1,4 +1,4 @@
-﻿const fs = require("fs");
+const fs = require("fs");
 const path = require("path");
 const XLSX = require("xlsx");
 
@@ -49,6 +49,11 @@ if (rows.length !== expectedSlugs.length || expectedSlugs.some(slug => rows.filt
   throw new Error("移液泵选型卡片缺失或重复");
 }
 
+const cardImages = {
+  "smtp4-100ul": "/images/products/pumps/pipetting-pumps/foreach-smtp4-100ul-pipetting-pump-upright-card.webp",
+  "smtp4-250ul": "/images/products/pumps/pipetting-pumps/foreach-smtp4-250ul-pipetting-module-front-card.webp",
+};
+
 const productBlocks = rows
   .sort((a, b) => Number(a.sortOrder || 0) - Number(b.sortOrder || 0))
   .map((row) => {
@@ -90,7 +95,7 @@ const productBlocks = rows
       zh: ${q(`${row.cardLine1Zh}\n${row.cardLine2Zh}\n${row.cardLine3Zh}`)},
       en: ${q(`${row.cardLine1En}\n${row.cardLine2En}\n${row.cardLine3En}`)},
     },
-    imageCard: "",
+    imageCard: ${q(cardImages[row.detailSlug])},
     imageAlt: {
       zh: ${q(row.imageAltZh)},
       en: ${q(row.imageAltEn)},

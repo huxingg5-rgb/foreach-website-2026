@@ -415,17 +415,27 @@ const details = [
 
 // PS-130A-2507-00001_001_en, table 17: 250 μL, 0.125 μL/step.
 // The supplied 100 and 250 STEP files have identical exterior geometry.
-// Use the existing SMTP4 series photograph until a separate 250 photo is supplied.
+// The 250 main image is cropped from the left module in the pipetting pumps intro banner.
 const smtp4Base = details.find(item => item.slug === "smtp4-100ul");
 const smtp4250 = JSON.parse(JSON.stringify(smtp4Base).replace(/smtp4-100ul/g,"smtp4-250ul").replace(/SMTP4-100/g,"SMTP4-250").replace(/100(?=\s*μL)/g,"250").replace(/0\.05/g,"0.125"));
-smtp4250.mainImage = smtp4Base.mainImage;
+smtp4250.mainImage = resourceBase.imageDir + "/foreach-smtp4-250ul-pipetting-module-front-view.webp";
 smtp4250.additionalImages = smtp4Base.additionalImages;
-smtp4250.plannedFiles.mainImage = smtp4Base.plannedFiles.mainImage;
+smtp4250.plannedFiles.mainImage = "public" + smtp4250.mainImage;
 smtp4250.drawing2dUrl = smtp4250.drawingPdfUrl = "";
 smtp4250.resources.drawing2dUrl = smtp4250.resources.drawingPdfUrl = "";
 smtp4250.plannedFiles.drawing2d = "";
 smtp4250.specs = smtp4250.specs.map(row => row.label === "电源要求" ? spec(row.label,"24VDC") : row.label === "装吸头所需力" ? spec(row.label,"30 N") : row.label === "总体尺寸" ? spec(row.label,"28 × 28 × 161 mm") : row);
 details.splice(details.findIndex(item => item.slug === "smtp4-500ul"),0,buildDetail(smtp4250));
+
+const [smtp4HorizontalImage, smtp4UprightImage] = smtp4Base.additionalImages;
+const [smtp4HorizontalAlt, smtp4UprightAlt] = smtp4Base.additionalImageAlts;
+smtp4Base.additionalImages = [smtp4HorizontalImage];
+smtp4Base.additionalImageAlts = [smtp4HorizontalAlt];
+smtp4Base.mainImage = smtp4UprightImage;
+smtp4Base.imageAlt = smtp4Base.imageAltEn = smtp4Base.mainImageAlt = smtp4UprightAlt;
+smtp4Base.resources.imageAltEn = smtp4UprightAlt;
+smtp4Base.plannedFiles.mainImage = "public" + smtp4UprightImage;
+
 for (const detail of details.filter(item => item.slug.startsWith("smtp4-"))) {
   detail.model3dUrl = detail.resources.model3dUrl = resourceBase.modelDir + "/cad/" + detail.slug + ".fcad.gz";
   detail.plannedFiles.model3d = "public" + detail.model3dUrl;

@@ -1661,12 +1661,10 @@
       "紧凑型仪器集成"
     ],
     "additionalImages": [
-      "/images/products/pumps/pipetting-pumps/foreach-smtp4-100ul-pipetting-pump-horizontal-view.webp",
-      "/images/products/pumps/pipetting-pumps/foreach-smtp4-100ul-pipetting-pump-upright-view.webp"
+      "/images/products/pumps/pipetting-pumps/foreach-smtp4-100ul-pipetting-pump-horizontal-view.webp"
     ],
     "additionalImageAlts": [
-      "Foreach SMTP4-100 μL air displacement pipetting pump, horizontal view",
-      "Foreach SMTP4-100 μL air displacement pipetting pump, upright view"
+      "Foreach SMTP4-100 μL air displacement pipetting pump, horizontal view"
     ],
     "showConfigurator": false,
     "showDatasheetRequest": false,
@@ -1675,10 +1673,10 @@
     "detailHref": "/products/pumps/pipetting-pumps/smtp4-100ul",
     "selectionHref": "/products/pumps/pipetting-pumps",
     "specSeriesKey": "smtp4-100ul",
-    "mainImage": "/images/products/pumps/pipetting-pumps/foreach-smtp4-100ul-gas-displacement-pipetting-pump.webp",
-    "imageAltEn": "FOREACH SMTP4 100μL gas displacement pipetting pump for small-volume automated pipetting",
-    "imageAlt": "FOREACH SMTP4 100μL gas displacement pipetting pump for small-volume automated pipetting",
-    "mainImageAlt": "FOREACH SMTP4 100μL gas displacement pipetting pump for small-volume automated pipetting",
+    "mainImage": "/images/products/pumps/pipetting-pumps/foreach-smtp4-100ul-pipetting-pump-upright-view.webp",
+    "imageAltEn": "Foreach SMTP4-100 μL air displacement pipetting pump, upright view",
+    "imageAlt": "Foreach SMTP4-100 μL air displacement pipetting pump, upright view",
+    "mainImageAlt": "Foreach SMTP4-100 μL air displacement pipetting pump, upright view",
     "model3dUrl": "/models/products/pumps/pipetting-pumps/cad/smtp4-100ul.fcad.gz",
     "drawing2dUrl": "/documents/products/pumps/pipetting-pumps/2d-drawings/foreach-smtp4-100ul-gas-displacement-pipetting-pump-2d-drawing.pdf",
     "drawingPdfUrl": "/documents/products/pumps/pipetting-pumps/2d-drawings/foreach-smtp4-100ul-gas-displacement-pipetting-pump-2d-drawing.pdf",
@@ -1686,10 +1684,10 @@
       "model3dUrl": "/models/products/pumps/pipetting-pumps/cad/smtp4-100ul.fcad.gz",
       "drawing2dUrl": "/documents/products/pumps/pipetting-pumps/2d-drawings/foreach-smtp4-100ul-gas-displacement-pipetting-pump-2d-drawing.pdf",
       "drawingPdfUrl": "/documents/products/pumps/pipetting-pumps/2d-drawings/foreach-smtp4-100ul-gas-displacement-pipetting-pump-2d-drawing.pdf",
-      "imageAltEn": "FOREACH SMTP4 100μL gas displacement pipetting pump for small-volume automated pipetting"
+      "imageAltEn": "Foreach SMTP4-100 μL air displacement pipetting pump, upright view"
     },
     "plannedFiles": {
-      "mainImage": "public/images/products/pumps/pipetting-pumps/foreach-smtp4-100ul-gas-displacement-pipetting-pump.webp",
+      "mainImage": "public/images/products/pumps/pipetting-pumps/foreach-smtp4-100ul-pipetting-pump-upright-view.webp",
       "model3d": "public/models/products/pumps/pipetting-pumps/cad/smtp4-100ul.fcad.gz",
       "drawing2d": "public/documents/products/pumps/pipetting-pumps/2d-drawings/foreach-smtp4-100ul-gas-displacement-pipetting-pump-2d-drawing.pdf"
     },
@@ -2190,7 +2188,7 @@
     "detailHref": "/products/pumps/pipetting-pumps/smtp4-250ul",
     "selectionHref": "/products/pumps/pipetting-pumps",
     "specSeriesKey": "smtp4-250ul",
-    "mainImage": "/images/products/pumps/pipetting-pumps/foreach-smtp4-100ul-gas-displacement-pipetting-pump.webp",
+    "mainImage": "/images/products/pumps/pipetting-pumps/foreach-smtp4-250ul-pipetting-module-front-view.webp",
     "imageAltEn": "FOREACH SMTP4 250μL gas displacement pipetting pump for small-volume automated pipetting",
     "imageAlt": "FOREACH SMTP4 250μL gas displacement pipetting pump for small-volume automated pipetting",
     "mainImageAlt": "FOREACH SMTP4 250μL gas displacement pipetting pump for small-volume automated pipetting",
@@ -2204,7 +2202,7 @@
       "imageAltEn": "FOREACH SMTP4 250μL gas displacement pipetting pump for small-volume automated pipetting"
     },
     "plannedFiles": {
-      "mainImage": "public/images/products/pumps/pipetting-pumps/foreach-smtp4-100ul-gas-displacement-pipetting-pump.webp",
+      "mainImage": "public/images/products/pumps/pipetting-pumps/foreach-smtp4-250ul-pipetting-module-front-view.webp",
       "model3d": "public/models/products/pumps/pipetting-pumps/cad/smtp4-250ul.fcad.gz",
       "drawing2d": ""
     },
