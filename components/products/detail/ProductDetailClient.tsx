@@ -388,6 +388,7 @@ export type FittingSelectionPresentation = {
 type ProductDetailClientProps = {
   data: ProductDetailPageData & Record<string, any>;
   headingOverride?: string;
+  diaphragmIntroductionOverride?: readonly string[];
   analyticsProductId?: string;
   beforeFaqContent?: ReactNode;
   afterContent?: ReactNode;
@@ -1692,6 +1693,7 @@ const ProductDetailVideos = dynamic(() => import("./ProductDetailVideos"));
 export default function ProductDetailClient({
   data: sourceData,
   headingOverride,
+  diaphragmIntroductionOverride,
   analyticsProductId: explicitAnalyticsProductId,
   beforeFaqContent,
   afterContent,
@@ -1870,7 +1872,9 @@ export default function ProductDetailClient({
     },
     [configuratorLocale, fittingUiLocale, isEnglish, isGermanAssembly, isGermanControl, isGermanDiaphragm, isGermanAuthoredValve, isGermanProduct, isGermanPipetting, isGermanSyringe, isGermanTubing, isGermanValveless, isHindiTubing, isHindiDiaphragm, isHindiMrv3, isHindiSolenoid, isHindiHp, isHindiInstrumentPump, isHindiValveless, isHindiControl, isItalianAuthoredValve, isItalianControl, isItalianDiaphragm, isItalianPipetting, isItalianSyringe, isItalianTubing, isItalianValveless, pathname, probePresentationLocale, solenoidPresentationLocale, sourceData, targetLocale]
   );
-  const fittingSpecs = data.specs;
+  const fittingSpecs = data.slug === "dpgl800-bs" && (resourceCopyLocale === "zh" || resourceCopyLocale === "en")
+    ? data.specs.filter(row => !["产品类型", "介质温度", "Product Type", "Fluid Temperature"].includes(row.label))
+    : data.specs;
   const hasAuthoredPistonCopy = sourceData.eaDetailContent === true || sourceData.compactDetailContent === true;
   const useAuthoredPistonCopy = hasAuthoredPistonCopy &&
     sourceData.__locale === configuratorLocale;
@@ -1994,6 +1998,7 @@ export default function ProductDetailClient({
    */
   const sourceDiaphragmCopy = getDiaphragmPumpCopy(data, configuratorLocale);
   const diaphragmCopy = isHindiDiaphragm ? translateHindiDiaphragmCopy(sourceDiaphragmCopy) : isItalianDiaphragm ? translateItalianDiaphragmCopy(sourceDiaphragmCopy) : isGermanDiaphragm ? translateGermanDiaphragmCopy(sourceDiaphragmCopy) : sourceDiaphragmCopy;
+  const diaphragmIntroduction = diaphragmIntroductionOverride ?? diaphragmCopy?.introductionParagraphs;
   const reviewedIntroductionEn = !isGermanProbe && !isItalianProbe && !isHindiProbe && !isGermanControl && !isItalianControl && !isHindiControl && configuratorLocale === "en" &&
     ["probes", "control"].includes(String(data.category || ""))
     ? productDetailIntrosEn[String(data.slug || "")]
@@ -4366,9 +4371,9 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
               </div>
             ) : fittingModelTopic ? (
               <p className={styles.productDesc}>{fittingModelTopic.description}</p>
-            ) : diaphragmCopy?.introductionParagraphs ? (
+            ) : diaphragmIntroduction ? (
               <div className={`${styles.productDesc} ${styles.productDescParagraphs}`} data-diaphragm-description="true">
-                {diaphragmCopy.introductionParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+                {diaphragmIntroduction.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
               </div>
             ) : Array.isArray(data.abdIntroductionParagraphs) ? (
               <div className={`${styles.productDesc} ${styles.productDescParagraphs}`} data-abd-description="true">

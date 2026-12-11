@@ -53,6 +53,7 @@ export default function ProductDetailVideos({ locale, identity, pathname, german
     return title ? { ...video, title } : video;
   });
   return <QuickConnectVideoShowcase
+    hideNavigation={identity.slug === "dpgl800-bs"}
     title={ui.title}
     labels={ui}
     onPlay={video => trackResourceView({

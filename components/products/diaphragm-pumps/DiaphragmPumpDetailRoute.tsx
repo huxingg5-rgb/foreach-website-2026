@@ -4,6 +4,7 @@ import RelatedResources from "@/components/common/related-resources/RelatedResou
 import DiaphragmPumpSeriesOptions from "@/components/products/diaphragm-pumps/DiaphragmPumpSeriesOptions";
 import ProductDetailClient from "@/components/products/detail/ProductDetailClient";
 import { DiaphragmPumpSelectionContent, DiaphragmPumpDeliveryContent } from "./DiaphragmPumpDetailContent";
+import { DPGL800_BS_HEADINGS, DPGL800_BS_INTRODUCTIONS } from "@/data/products/detail/dpgl800-bs-introductions";
 import { getDiaphragmPumpGuide } from "@/data/products/detail/diaphragm-pump-guide";
 import { diaphragmText } from "@/data/products/detail/diaphragm-pump-ui.intl";
 import { PRODUCT_CENTER_BREADCRUMB_LABELS } from "@/lib/seo/product-breadcrumb-label";
@@ -124,6 +125,8 @@ const details = detailsJson as DiaphragmDetail[];
 
 const ProductDetailView = ProductDetailClient as unknown as ComponentType<{
   data: any;
+  headingOverride?: string;
+  diaphragmIntroductionOverride?: readonly string[];
   afterContent?: ReactNode;
   customerCategoryMode?: "diaphragm-pump";
   germanDetail?: GermanProductDetailContent;
@@ -1323,6 +1326,7 @@ export default async function DiaphragmPumpDetailPage({
 
   const guide = getDiaphragmPumpGuide(resolvedParams.slug);
   const presentationLocale = hindiDraft ? "hi" : italianDraft ? "it" : germanDraft ? "de" : locale;
+  const isDpgl800 = resolvedParams.slug === "dpgl800-bs";
   const hindiDetail = hindiDraft ? getHindiDiaphragmDetailContent(applyDiaphragmPumpDetailCopy(data, "en")) : undefined;
   const italianDetail = italianDraft ? getItalianDiaphragmDetailContent(applyDiaphragmPumpDetailCopy(data, "en")) : undefined;
   const germanDetail = germanDraft ? getGermanDiaphragmDetailContent(localizeGermanDiaphragmData(applyDiaphragmPumpDetailCopy(data, "en"))) : undefined;
@@ -1330,6 +1334,8 @@ export default async function DiaphragmPumpDetailPage({
   return (
     <ProductDetailView
       data={data}
+      headingOverride={isDpgl800 ? DPGL800_BS_HEADINGS[presentationLocale] : undefined}
+      diaphragmIntroductionOverride={isDpgl800 ? DPGL800_BS_INTRODUCTIONS[presentationLocale] : undefined}
       germanDetail={germanDetail}
       localizedDetail={hindiDetail ? { locale: "hi", copy: hindiDetail } : italianDetail ? { locale: "it", copy: italianDetail } : undefined}
       customerCategoryMode={guide ? "diaphragm-pump" : undefined}

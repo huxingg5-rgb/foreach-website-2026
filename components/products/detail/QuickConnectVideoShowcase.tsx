@@ -53,7 +53,8 @@ function withAutoplay(src: string) {
 
 type DragState = { pointerId: number; startX: number; startY: number; active: boolean };
 
-export default function QuickConnectVideoShowcase({ title, groups, labels = DEFAULT_LABELS, onPlay }: {
+export default function QuickConnectVideoShowcase({ title, groups, labels = DEFAULT_LABELS, onPlay, hideNavigation = false }: {
+  hideNavigation?: boolean;
   title: string; groups: ShowcaseGroup[]; labels?: ShowcaseLabels; onPlay?: (video: ShowcaseVideo) => void;
 }) {
   const sectionId = useId();
@@ -257,7 +258,7 @@ export default function QuickConnectVideoShowcase({ title, groups, labels = DEFA
           })}
         </div>
       </div>
-      {loop ? <div className={styles.navigation}>
+      {loop && !hideNavigation ? <div className={styles.navigation}>
         <button type="button" aria-label={labels.previous} onClick={() => go(-1)}>‹</button>
         <span aria-live="polite" aria-atomic="true">{((pos % count) + count) % count + 1} / {count}</span>
         <button type="button" aria-label={labels.next} onClick={() => go(1)}>›</button>
