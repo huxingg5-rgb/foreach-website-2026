@@ -39,7 +39,7 @@ const models = [
 
 export function getPipettingCardCopy(locale: SelectionLocale, slug: string) {
   const smtp4 = getSmtp4ModelCopy(slug, locale);
-  if (smtp4) return { model: smtp4.model, heading: smtp4.heading };
+  if (smtp4) return { model: slug === "smtp4-500ul" ? "SMTP4-500" : smtp4.model, heading: smtp4.heading };
   const variant = getSmtp2VariantCopy(slug, locale);
   if (variant) return { model: variant.model, heading: variant.heading };
   if (locale === "zh") return undefined;

@@ -9,6 +9,7 @@ import ru from "./degassing-module-locales/ru.json";
 import { degassingModuleZh } from "./degassing-module.zh";
 import type { ProductDetailPageData } from "./product-detail.types";
 import { isLocalizedHindiDraftPath, isLocalizedItalianDraftPath, languageDraftsEnabled } from "@/lib/i18n/draft-languages";
+import { FITTING_SELECTION_PATH } from "../selection/fitting-selection-paths";
 
 export const degassingModuleLocales = ["en", "es", "fr", "ko", "ru"] as const;
 export type DegassingModuleLocale = (typeof degassingModuleLocales)[number] | "de" | "it" | "hi";
@@ -92,8 +93,8 @@ export function getDegassingModulePageData(locale: DegassingModuleLocale): Produ
     breadcrumbs: [
       { label: copy.breadcrumbs[0], href: `${prefix}/` },
       { label: copy.breadcrumbs[1], href: `${prefix}/products/` },
-      { label: copy.breadcrumbs[2], href: `${prefix}/products/fittings/` },
-      { label: copy.name, href: `${prefix}${degassingModuleZh.modelListHref}` },
+      { label: copy.breadcrumbs[2], href: `${prefix}${locale === "en" ? FITTING_SELECTION_PATH : "/products/fittings/"}` },
+      { label: locale === "en" ? "Membrane Degassers" : copy.name, href: `${prefix}${locale === "en" ? degassingModuleZh.selectionListHref : degassingModuleZh.modelListHref}` },
       { label: degassingModuleZh.model },
     ],
     specs: [

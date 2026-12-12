@@ -183,5 +183,16 @@ export const fittingIntrosZh: Partial<Record<string, FittingIntroZh>> = {
     },
     "paragraphs": productIntroductionsZh["fittings:filters"],
     "features": []
+  },
+  "degassing-modules": {
+    "title": "工业喷墨用中空纤维脱气膜组件",
+    "image": {
+      "src": "/images/products/fittings/degassing-modules/ef-ag3-b/ef-ag3-b-reverse-angle.webp",
+      "alt": "EF-AG3-B 脱气膜组件斜视图",
+      "width": 1500,
+      "height": 1500
+    },
+    "paragraphs": productIntroductionsZh["fittings:degassing-modules"],
+    "features": []
   }
 };

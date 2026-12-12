@@ -2,6 +2,10 @@ import type { FittingCategoryDetailParagraphs } from "./fitting-category-detail-
 
 export const fittingCategoryDetailCopyDe = {
   quickConnect: {
+    elbow: [
+      "Eine 90°-Winkel-Schnellverschlusskupplung führt den Schlauch im rechten Winkel ab. Sie eignet sich zur Schlauchführung entlang einer Gerätewand oder bei begrenztem Platz vor der Verbindung. Der Stecker rastet in einer kompatiblen Buchse derselben Baureihe ein. Zum Trennen drücken Sie die Entriegelungstaste der Buchse; die Schläuche bleiben an ihren Kupplungshälften befestigt.",
+      "Wählen Sie jede Schlauchtülle nach dem tatsächlichen Schlauchinnendurchmesser der jeweiligen Seite und kombinieren Sie kompatible Stecker und Buchsen derselben Baureihe Q20, Q40 oder Q60. Wählen Sie je nach Einbaulage gerade oder gewinkelte Gegenstücke sowie Ausführungen für den Schalttafeleinbau. Prüfen Sie den Platz für Taste, Einstecken und Abziehen, Schlauchbiegung und Werkzeug zum Anziehen der Muttern. Legen Sie für jede Seite den Bedarf an einem Absperrventil fest und stimmen Sie medienberührte Werkstoffe und Dichtungen auf Fluid und Betriebsbedingungen ab.",
+    ],
     overview: [
       "Beim Einstecken rastet der Stecker in der Buchse ein. Drücken Sie zum Trennen die Entriegelungstaste an der Buchse. Der Schlauch oder Geräteanschluss auf jeder Seite bleibt mit der jeweiligen Kupplungshälfte verbunden.",
       "In Geräten für die In-vitro-Diagnostik und in Analysegeräten sitzen diese Schnellkupplungen an Stellen, an denen regelmäßig Reagenzflaschen gewechselt, Abfallbehälter entnommen oder Fluidikmodule zum Reinigen ausgebaut werden. Beim Flaschenwechsel trennen Sie die Kupplung auf der Flaschenseite. Die Zuleitung im Gerät bleibt an Ort und Stelle. Zum Reinigen eines Fluidikmoduls trennen Sie die Zu- und Rückleitung direkt am Modul und schließen sie nach der Reinigung wieder an.",
@@ -28,7 +32,7 @@ export const fittingCategoryDetailCopyDe = {
     ],
     "1-4-inch-hose-barb": [
       "Q20 und Q40 sind mit Schlauchtüllen für Schläuche mit 1/4 Zoll (6,4 mm) Innendurchmesser erhältlich. Für dieselbe Schlauchgröße beträgt die Nennbohrung bei Q20 1/8 Zoll und bei Q40 1/4 Zoll. Ist die Schlauchgröße festgelegt, wählen Sie die Baureihe nach dem benötigten Volumenstrom und dem zulässigen Druckverlust. Vergleichen Sie anhand der Kennlinien den Druckverlust der jeweiligen Ausführungen beim gleichen Volumenstrom.",
-      "Steht die Baureihe fest, wählen Sie Stecker und Buchse passend zur Schlauchführung und zum Einbauort. Für eine Schlauchführung entlang der Kupplungsachse eignet sich eine gerade Ausführung, für einen seitlichen Abgang eine 90°-Winkelausführung. Die Produktkarte zeigt einen Q40-Winkelstecker mit einer geraden Buchse. Bei Schottmontage der Buchse beträgt die maximale Plattenstärke 8,5 mm bei Q20 und 11,5 mm bei Q40.",
+      "Steht die Baureihe fest, wählen Sie Stecker und Buchse passend zur Schlauchführung und zum Einbauort. Für eine Schlauchführung entlang der Kupplungsachse eignet sich eine gerade Ausführung, für einen seitlichen Abgang eine 90°-Winkelausführung. Die Kombinationsskizze zeigt einen Q40-Winkelstecker mit einer geraden Buchse. Bei Schottmontage der Buchse beträgt die maximale Plattenstärke 8,5 mm bei Q20 und 11,5 mm bei Q40.",
     ],
   },
   luer: {

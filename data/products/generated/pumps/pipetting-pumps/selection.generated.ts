@@ -71,7 +71,7 @@ export const pipettingPumpSelectionCards: PipettingPumpSelectionCard[] = [
       "自动脱吸头",
     ],
     detailHref: "/products/pumps/pipetting-pumps/smtp4-500ul",
-    imagePath: "/images/products/pumps/pipetting-pumps/smtp4-500ul.webp",
+    imagePath: "/images/products/pumps/pipetting-pumps/foreach-smtp4-500ul-pipetting-module-upright-centered.webp",
     needDrawing: true,
     needModel3d: true,
   },

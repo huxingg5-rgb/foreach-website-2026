@@ -2,6 +2,10 @@ import type { FittingCategoryDetailParagraphs } from "./fitting-category-detail-
 
 export const fittingCategoryDetailCopyIt = {
   quickConnect: {
+    elbow: [
+      "Un innesto rapido a gomito a 90° orienta l’uscita del tubo ad angolo retto. È adatto a disporre i tubi lungo la parete laterale dello strumento o dove lo spazio davanti al collegamento è limitato. Il maschio si blocca in una femmina compatibile della stessa serie. Premete il pulsante della femmina per separare le due metà; i tubi rimangono collegati alle rispettive parti.",
+      "Scegliete ogni portagomma in base al diametro interno effettivo del tubo sul relativo lato e abbinate maschio e femmina compatibili della stessa serie Q20, Q40 o Q60. Selezionate parti diritte o a gomito e versioni passaparete in funzione del montaggio. Verificate gli spazi per il pulsante, l’inserimento e l’estrazione, la curvatura dei tubi e gli utensili per serrare i dadi. Definite separatamente quale lato richiede una valvola di intercettazione e scegliete materiali a contatto con il fluido e guarnizioni adatti al fluido e alle condizioni operative.",
+    ],
     overview: [
       "Il fermo blocca le due parti quando si inserisce il maschio nella femmina. Per scollegarle, premete il pulsante di sgancio sulla parte femmina. I tubi o gli attacchi dell’apparecchiatura restano collegati alle rispettive parti dell’innesto.",
       "Gli strumenti di diagnostica in vitro e gli analizzatori usano questi innesti nei punti in cui si sostituiscono regolarmente i flaconi dei reagenti, si rimuovono i contenitori dei liquidi di scarto o si smontano i moduli fluidici per la pulizia. Per sostituire un flacone, sganciate la parte sul lato del flacone e lasciate in sede la linea di alimentazione dello strumento. Per pulire un modulo fluidico, scollegate le linee di mandata e di ritorno direttamente dal modulo e ricollegatele dopo la pulizia.",
@@ -28,7 +32,7 @@ export const fittingCategoryDetailCopyIt = {
     ],
     "1-4-inch-hose-barb": [
       "Q20 e Q40 sono disponibili con attacchi portagomma per tubi da 1/4″ (6,4 mm) di diametro interno. A parità di tubo, il diametro nominale di passaggio è di 1/8″ per Q20 e di 1/4″ per Q40. Quando il diametro del tubo è già definito, scegliete la serie in base alla portata prevista e alla perdita di carico ammessa. Usate le curve per confrontare le perdite di carico delle configurazioni corrispondenti, a parità di portata.",
-      "Dopo aver scelto la serie, selezionate le parti maschio e femmina in funzione del percorso del tubo e del punto di montaggio. Scegliete un modello diritto per un’uscita lungo l’asse dell’innesto o un gomito da 90° per un’uscita laterale. La scheda di prodotto mostra un maschio Q40 a gomito accoppiato a una femmina diritta. Se la femmina è montata a pannello, lo spessore massimo è di 8,5 mm per Q20 e di 11,5 mm per Q40.",
+      "Dopo aver scelto la serie, selezionate le parti maschio e femmina in funzione del percorso del tubo e del punto di montaggio. Scegliete un modello diritto per un’uscita lungo l’asse dell’innesto o un gomito da 90° per un’uscita laterale. Lo schema di accoppiamento mostra un maschio Q40 a gomito accoppiato a una femmina diritta. Se la femmina è montata a pannello, lo spessore massimo è di 8,5 mm per Q20 e di 11,5 mm per Q40.",
     ],
   },
   luer: {

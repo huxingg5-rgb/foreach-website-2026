@@ -1,5 +1,14 @@
 import type { ProductApplicationsContent } from "./product-detail.types";
 
+import mainPhotos from "./smtp4-main-photos.json";
+
+export function getSmtp4MainPhotoAlt(slug: string, src: string | undefined, locale: string) {
+  const photo = mainPhotos[slug as keyof typeof mainPhotos];
+  if (!photo || src !== `/images/products/pumps/pipetting-pumps/${photo.filename}`) return undefined;
+  const language = locale === "zh-CN" ? "zh" : locale;
+  return photo.alt[language as keyof typeof photo.alt] ?? photo.alt.en;
+}
+
 // Task emphasis distinguishes the pages; applications are not exclusive to a capacity.
 // Numeric specifications remain in the existing datasheet-backed specification source.
 const slugs = ["smtp4-100ul", "smtp4-250ul", "smtp4-500ul"] as const;

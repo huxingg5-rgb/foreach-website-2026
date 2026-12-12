@@ -182,10 +182,13 @@ import { degassingModuleZh } from "@/data/products/detail/degassing-module.zh";
 import { degassingModuleSelectionProduct, degassingModuleTypeLabels } from "@/data/products/selection/degassing-module-selection";
 
 import ProductCardGrid from "./ProductCardGrid";
+import { getPipettingPumpCategoryPhoto } from "@/data/products/selection/pipetting-pump-category-photo";
 import fittingCatalogueStyles from "./FittingCatalogueZh.module.css";
 import FittingViewSwitcher, { fittingViewLabels } from "./FittingViewSwitcher";
 import FittingCatalogueZh, { FittingCatalogueFilterRow, type FittingCatalogueType } from "./FittingCatalogueZh";
 import ProductCategoryTabs from "./ProductCategoryTabs";
+import { categoryTabTranslations, getProductCategoryTabs } from "@/data/products/selection/category-tabs";
+import { tubingAssemblyNavigation } from "@/data/products/tubing-assemblies/locales";
 import ProductEmptyState from "./ProductEmptyState";
 import ProductFilterPanel from "./ProductFilterPanel";
 import ProductSelectionPagination from "./ProductSelectionPagination";
@@ -760,12 +763,7 @@ const TARGET_UI_LABEL_TRANSLATIONS: Record<
 > = {
   es: {
     "check-valves": "Válvulas antirretorno",
-    Pumps: "Bombas",
-    Valves: "Válvulas",
-    Probes: "Sondas",
-    Fittings: "Racores",
-    Tubing: "Tubos",
-    Control: "Control",
+    ...categoryTabTranslations.es,
     "Piston Pump": "Bomba de pistón",
     "Diaphragm Pump": "Bomba de diafragma",
     "Pipette Pump": "Bomba de pipeteo",
@@ -823,12 +821,7 @@ const TARGET_UI_LABEL_TRANSLATIONS: Record<
   },
   fr: {
     "check-valves": "Clapets anti-retour",
-    Pumps: "Pompes",
-    Valves: "Vannes",
-    Probes: "Sondes",
-    Fittings: "Raccords",
-    Tubing: "Tubes",
-    Control: "Commande",
+    ...categoryTabTranslations.fr,
     "Piston Pump": "Pompe à piston",
     "Diaphragm Pump": "Pompe à membrane",
     "Pipette Pump": "Pompe de pipetage",
@@ -886,12 +879,7 @@ const TARGET_UI_LABEL_TRANSLATIONS: Record<
   },
   ko: {
     "check-valves": "체크 밸브",
-    Pumps: "펌프",
-    Valves: "밸브",
-    Probes: "프로브",
-    Fittings: "피팅",
-    Tubing: "튜빙",
-    Control: "제어",
+    ...categoryTabTranslations.ko,
     "Piston Pump": "피스톤 펌프",
     "Diaphragm Pump": "다이어프램 펌프",
     "Pipette Pump": "피펫팅 펌프",
@@ -949,12 +937,7 @@ const TARGET_UI_LABEL_TRANSLATIONS: Record<
   },
   ru: {
     "check-valves": "Обратные клапаны",
-    Pumps: "Насосы",
-    Valves: "Клапаны",
-    Probes: "Зонды",
-    Fittings: "Фитинги",
-    Tubing: "Трубки",
-    Control: "Управление",
+    ...categoryTabTranslations.ru,
     "Piston Pump": "Поршневой насос",
     "Diaphragm Pump": "Мембранный насос",
     "Pipette Pump": "Пипетирующий насос",
@@ -1308,26 +1291,6 @@ function getTaxonomyLabel(locale: SelectionLocale, id: string) {
 }
 
 function getCategoryItems(locale: SelectionLocale) {
-  const generatedCategories = selectionTaxonomyItems
-    .filter((item) => item.type === "category")
-    .map((item) => {
-      const fallback = DEFAULT_CATEGORIES.find(
-        (category) => category.id === item.id
-      );
-
-      return {
-        id: item.id,
-        label: getText(locale, item.label, fallback?.label || item.id),
-        description: getCategoryDescription(
-          locale,
-          item.id,
-          fallback?.description ||
-            "根据产品类型、系列和筛选条件选择基础配置。"
-        ),
-        sortOrder: item.sortOrder,
-      };
-    });
-
   const categoryMap = new Map<string, ProductSelectionCategoryItem>();
 
   DEFAULT_CATEGORIES.forEach((category) => {
@@ -1342,15 +1305,15 @@ function getCategoryItems(locale: SelectionLocale) {
     });
   });
 
-  generatedCategories.forEach((category) => {
-    categoryMap.set(category.id, category);
-  });
-
-  if (locale === "en" || locale === "zh") {
-    categoryMap.set("tubing-assemblies", {
-      id: "tubing-assemblies", label: locale === "zh" ? "管组件" : "Tubing Assemblies", sortOrder: 100,
-      description: locale === "zh" ? "法兰翻边、卡环和卡箍定制管组件。" : "Flanged tubing, retaining ring kits and ferrule kits.",
-      href: `${locale === "zh" ? "" : "/en"}/products/tubing-assemblies/`,
+  for (const tab of getProductCategoryTabs(locale)) {
+    const isAssembly = tab.id === "tubing-assemblies";
+    categoryMap.set(tab.id, {
+      ...tab,
+      description: categoryMap.get(tab.id)?.description ?? getCategoryDescription(locale, tab.id, ""),
+      ...(isAssembly && {
+        href: `${locale === "zh" ? "" : `/${locale}`}/products/tubing-assemblies/`,
+        description: tubingAssemblyNavigation[locale === "zh" ? "zh-CN" : locale].description,
+      }),
     });
   }
 
@@ -4129,6 +4092,10 @@ export default function ProductSelectionClient({
   const activeSeriesFilterValue = Array.from(
     selectedFilters.filter01 || []
   )[0];
+  const pipettingCategoryPhoto = activeCategoryId === "pumps" && activeProductTypeId === "pipette-pump" &&
+    !(selectedFilters.filter01?.size === 1 && pipettingSeriesFilters.includes(activeSeriesFilterValue ?? ""))
+      ? getPipettingPumpCategoryPhoto(isGermanDraft ? "de" : contentLocale ?? locale)
+      : undefined;
   const activeProductTypeIntroVariant =
     activeProductTypeId === "valveless-pump" || activeProductTypeId === "pipette-pump" || (locale === "zh" && ["plunger-pump", "pipette-pump", "syringe-pump"].includes(activeProductTypeId))
       ? activeSeriesFilterValue
@@ -4601,15 +4568,26 @@ export default function ProductSelectionClient({
   }
 
   function handleCategoryChange(categoryId: string) {
-    const firstProductTypeId =
-      getCategoryDefaultProductTypeId(categoryId, locale);
-
-    pendingFilterRef.current = {
+    const categoryFilter = {
       filterCategory: "product_category",
       filterName: "category_id",
       filterValue: categoryId,
     };
 
+    if (categoryId === "fittings" && hasFittingCatalogueRoutes && window.location.pathname !== fittingSelectionPath) {
+      // The destination supplies the By Type catalogue and its active tab together.
+      trackFilterApply({
+        ...categoryFilter,
+        resultCount: getProductsByCategory(categoryId).length,
+        sourceSection: "product_selection",
+        locale,
+      });
+      router.push(fittingSelectionPath, { scroll: false });
+      return;
+    }
+
+    pendingFilterRef.current = categoryFilter;
+    const firstProductTypeId = getCategoryDefaultProductTypeId(categoryId, locale);
     setActiveCategoryId(categoryId);
     setActiveProductTypeId(firstProductTypeId);
     setSelectedFilters(getDefaultSelectedFilters(categoryId, firstProductTypeId));
@@ -4618,12 +4596,10 @@ export default function ProductSelectionClient({
     setMobileCategoryOpen(false);
     setMobileOpenFilterGroups(getDefaultMobileOpenFilterGroups(firstProductTypeId));
     if (categoryId === "fittings" && hasFittingCatalogueRoutes) {
-      if (window.location.pathname !== fittingSelectionPath || window.location.search) {
-        router.push(fittingSelectionPath, { scroll: false });
-      }
-      return;
+      if (window.location.search) router.push(fittingSelectionPath, { scroll: false });
+    } else {
+      navigateCategorySelection(categoryId);
     }
-    navigateCategorySelection(categoryId);
   }
 
   function toggleMobileFilterGroup(key: ProductSelectionFilterGroup["key"]) {
@@ -6014,8 +5990,8 @@ function isFilterOptionActive(
               >
                 <div className="product-type-intro-image">
                   <img
-                    src={activeProductTypeIntro.image.src}
-                    alt={typeCopy?.imageAlt ?? activeProductTypeIntro.image.alt}
+                    src={pipettingCategoryPhoto?.src ?? activeProductTypeIntro.image.src}
+                    alt={pipettingCategoryPhoto?.alt ?? typeCopy?.imageAlt ?? activeProductTypeIntro.image.alt}
                     loading="lazy"
                   />
                 </div>

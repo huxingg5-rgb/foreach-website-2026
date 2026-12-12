@@ -1,6 +1,10 @@
 import type { QuickConnectCategory } from "./quick-connect-collections.zh";
 
 export const quickConnectCategoryDetailParagraphsEn = {
+  elbow: [
+    "A 90° elbow quick-disconnect coupling turns the tubing outlet through a right angle for routing along an equipment sidewall or where space in front of the connection is limited. The male half locks into a compatible female half from the same series. Press the female release button to disconnect them while leaving the tubing attached to each half.",
+    "Match each hose barb to the actual tubing inside diameter on its side. Choose compatible male and female halves within the same Q20, Q40 or Q60 series, then select straight or elbow mating halves and panel-mount versions to suit the installation. Check clearance for the release button, insertion and withdrawal, tubing bends and mounting-nut tools. Select shutoff valves separately for each side and match wetted materials and seals to the fluid and operating conditions.",
+  ],
   overview: [
     "The latch locks the male and female halves together on insertion. Press the release button on the female half to disconnect them. The tubing or equipment connection on each side stays attached to its coupling half.",
     "In vitro diagnostic and analytical instruments use these couplings where reagent bottles need regular replacement, waste containers are removed, or fluidic modules are taken out for cleaning. To replace a reagent bottle, disconnect the bottle-side half and leave the instrument’s supply line in place. To clean a fluidic module, disconnect its supply and return lines at the module and reconnect them after cleaning.",
@@ -27,6 +31,6 @@ export const quickConnectCategoryDetailParagraphsEn = {
   ],
   "1-4-inch-hose-barb": [
     "Both Q20 and Q40 are available with hose barbs for 1/4 in. (6.4 mm) ID tubing. Both fit the same tubing size, with nominal coupling bores of 1/8 in. for Q20 and 1/4 in. for Q40. When the tubing size is fixed, choose the series based on the target flow rate and allowable pressure drop. Use the curves to compare pressure drop for the corresponding configurations at the same flow rate.",
-    "Once the series is selected, choose the male and female halves to suit the tubing direction and mounting location. Choose an in-line model for an axial tubing outlet or a 90° elbow for a side outlet. The product card shows a Q40 male elbow paired with an in-line female half. If the female half is panel-mounted, the maximum panel thickness is 8.5 mm for Q20 and 11.5 mm for Q40.",
+    "Once the series is selected, choose the male and female halves to suit the tubing direction and mounting location. Choose an in-line model for an axial tubing outlet or a 90° elbow for a side outlet. The pairing diagram shows a Q40 male elbow paired with an in-line female half. If the female half is panel-mounted, the maximum panel thickness is 8.5 mm for Q20 and 11.5 mm for Q40.",
   ],
 } satisfies Record<QuickConnectCategory, readonly string[]>;

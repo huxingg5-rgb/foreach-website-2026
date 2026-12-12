@@ -69,8 +69,8 @@ export default async function DegassingModuleLocalePage({ params }: Props) {
   return (
     <ProductDetailClient data={getDegassingModulePageData(locale)} customerCategoryMode="fitting-zh" germanDetail={germanDetail} localizedDetail={draftDetail}
       headingOverride={hasCompleteFittingCatalogue(locale) ? copy.title : undefined}
-      standaloneDetail={hasCompleteFittingCatalogue(locale) ? { introductionParagraphs: getFittingDetailHeroCopy("accessory:ef-ag3-b", locale) } : undefined}
-      afterContent={hasCompleteFittingCatalogue(locale) ? <FittingRelatedResources productTypeId="degassing-modules" model={degassingModuleZh.model} locale={articleLocale} germanDraft={!!germanDetail} contentLocale={draftDetail?.locale} /> : undefined}
+      standaloneDetail={{ introductionParagraphs: getFittingDetailHeroCopy("accessory:ef-ag3-b", locale) }}
+      afterContent={<FittingRelatedResources productTypeId="degassing-modules" model={degassingModuleZh.model} locale={articleLocale} germanDraft={!!germanDetail} contentLocale={draftDetail?.locale} />}
       customerCategoryContent={{
         selection: <DegassingModuleSelection locale={locale} key="selection" />,
         delivery: <DegassingModuleDelivery locale={locale} key="delivery" />,

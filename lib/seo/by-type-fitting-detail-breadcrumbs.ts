@@ -89,6 +89,7 @@ const taxonomy: Record<FittingTypeSelectionId, Family> = {
     label: ["快插接头", "Quick-Connect Fittings"],
     groups: {
       overview: { label: ["选型总览", "Overview"] },
+      elbow: { label: ["L 型快速连接接头", "Elbow Quick-Disconnect Couplings"] },
       "hose-barb": { label: ["软管倒刺", "Hose Barb"] },
       npt: { label: ["NPT", "NPT"] },
       bulkhead: { label: ["穿板", "Bulkhead"] },

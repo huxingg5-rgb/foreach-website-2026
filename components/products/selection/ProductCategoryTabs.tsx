@@ -79,6 +79,7 @@ export default function ProductCategoryTabs({
             className={`${categoryTabStyles.tab} category-tab ${activeCategoryId === category.id ? "active" : ""}`}
             href={category.href}
             prefetch={false}
+            scroll={false}
             aria-current={activeCategoryId === category.id ? "page" : undefined}
           >{category.label}</Link> :
           <button
@@ -87,6 +88,7 @@ export default function ProductCategoryTabs({
             }`}
             type="button"
             key={category.id}
+            aria-current={activeCategoryId === category.id ? "page" : undefined}
             onClick={() => onCategoryChange(category.id)}
           >
             {category.label}

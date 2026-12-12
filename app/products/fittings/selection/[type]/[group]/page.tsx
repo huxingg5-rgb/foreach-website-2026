@@ -12,6 +12,7 @@ import { getQuickConnectSeriesDetailData } from "@/data/products/detail/getQuick
 import { BBL_CATALOGUE_CARD_TITLE_ZH, getFittingSubgroups, isVisibleFittingSubgroup, toFittingSubgroupCard } from "@/data/products/selection/fitting-subgroups.zh";
 import { fittingGroupIntrosZh } from "@/data/products/selection/fitting-group-intros.zh";
 import { getEnglishFittingCataloguePage } from "@/data/products/selection/fitting-catalogue.en";
+import { getThreadToBarbedCataloguePhoto } from "@/data/products/selection/thread-to-barbed-catalogue-photos";
 import { getFittingSelectionRootBreadcrumbs, getFittingSelectionTypeBreadcrumbHref } from "@/lib/seo/fitting-breadcrumbs";
 import ProductSelectionClient from "@/components/products/selection/ProductSelectionClient";
 import FittingGroupSelector from "@/components/products/selection/FittingGroupSelector";
@@ -133,7 +134,8 @@ export default async function FittingGroupPage({ params }: Props) {
   if (!group.hideFromCatalogue && modelLinks.length > 0 && (group.selector || group.luerPair)) {
     const href = getFittingGroupHref(type.id, group.slug);
     const catalogueCard = getFittingTypeCatalogue(type).groups.find(card => card.href === href);
-    const cardImage = group.luerPair ? catalogueCard?.image : undefined;
+    const cataloguePhoto = getThreadToBarbedCataloguePhoto(`${type.id}/${group.slug}`);
+    const cardImage = cataloguePhoto ?? (group.luerPair ? catalogueCard?.image : undefined);
     return (
       <FittingCatalogueDetail modelHref={modelLinks[0].href} fittingSelection={{
         title: configuredIntro?.title ?? group.name,
@@ -142,7 +144,7 @@ export default async function FittingGroupPage({ params }: Props) {
         selector: group.selector ? { productTypeId: group.selector, models: modelLinks.map(model => model.name) } : undefined,
         luerPair: group.luerPair,
         galleryCover: cardImage?.src,
-        galleryCoverAlt: cardImage ? `${group.name}实拍图` : undefined,
+        galleryCoverAlt: cataloguePhoto?.alt ?? (cardImage ? `${group.name}实拍图` : undefined),
         breadcrumbs,
       }} />
     );

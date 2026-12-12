@@ -16,6 +16,7 @@ import type { CompleteFittingCatalogueLocale } from "@/lib/i18n/fitting-category
 import { isDraftLocale } from "@/lib/i18n/draft-languages";
 import { getFittingGroupHref } from "@/data/products/selection/fitting-selection-paths";
 import { getFittingSelectionRootBreadcrumbs } from "@/lib/seo/fitting-breadcrumbs";
+import { getThreadToBarbedCataloguePhoto } from "@/data/products/selection/thread-to-barbed-catalogue-photos";
 import ProductSelectionClient from "./ProductSelectionClient";
 import ProductSelectionStructuredData from "./ProductSelectionStructuredData";
 
@@ -103,6 +104,10 @@ export default async function EnglishFittingCataloguePage({ page, path, localize
   }
 
   if (page.fittingDetail) {
+    const groupSlug = path.split("/").filter(Boolean).at(-1);
+    const cataloguePhoto = page.type === "thread-to-barbed-fittings" && groupSlug
+      ? getThreadToBarbedCataloguePhoto(`${page.type}/${groupSlug}`, locale)
+      : undefined;
     return (
       <FittingCatalogueDetail
         locale={locale}
@@ -110,7 +115,8 @@ export default async function EnglishFittingCataloguePage({ page, path, localize
         fittingSelection={{
           ...page.fittingDetail.selection,
           title,
-          galleryCoverAlt: localizedPage ? title : page.fittingDetail.selection.galleryCoverAlt,
+          galleryCover: cataloguePhoto?.src ?? page.fittingDetail.selection.galleryCover,
+          galleryCoverAlt: cataloguePhoto?.alt ?? (localizedPage ? title : page.fittingDetail.selection.galleryCoverAlt),
           introductionParagraphs: page.paragraphs,
           localizedIntroduction,
           breadcrumbs,

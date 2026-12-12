@@ -8,6 +8,8 @@ import ru from './inkjet-filtration-locales/ru.json';
 import zh from './inkjet-filtration-locales/zh-CN.json';
 import { industrialInkjetPrinting } from './industrial-inkjet-printing';
 import { getInkjetFiltrationHref } from './industrial-inkjet-filtration-route';
+import { getInkSupplyDegassingSection } from './ink-supply-degassing.locales';
+import { inkSupplyDegassingReference } from './english-locales/degassing-review';
 import { inkCheckValve, inkFilter, pressureSensorCard, type InkjetApplicationPage } from './industrial-inkjet-printing.zh';
 
 export { getInkjetFiltrationHref };
@@ -103,6 +105,7 @@ export function getInkjetFiltrationPage(locale: InkjetFiltrationLocale): InkjetA
           tocLabel: copy.validation.toc,
           blocks: [{ type: 'list', ordered: true, items: copy.validation.steps }],
         },
+        ...(locale === 'zh-CN' ? [getInkSupplyDegassingSection(locale)] : []),
       ],
       references: [
         { id: 'imagexpert', title: copy.sources.imagexpert, href: 'https://imagexpert.com/all-about-ink-filtration/' },
@@ -111,6 +114,7 @@ export function getInkjetFiltrationPage(locale: InkjetFiltrationLocale): InkjetA
         { id: 'pdm5', title: copy.sources.sensor, href: sensor.href },
         { id: inkCheckValve.id, title: copy.sources.valve, href: valveHref },
         { id: 'check-valve-drawing', title: copy.sources.drawing, href: '/downloads/products/fittings/check-valves/cv-be-32-pp-n.pdf' },
+        ...(locale === 'zh-CN' ? [inkSupplyDegassingReference] : []),
       ],
     },
   };

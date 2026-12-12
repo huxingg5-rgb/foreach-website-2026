@@ -1,9 +1,10 @@
 import type { LocaleCode } from '@/data/languages';
 import { getEnabledLocaleCodes } from '@/data/languages';
 import { getLocalizedSiteHref } from '@/lib/seo/site-url';
-import { inkSupplyDegassingReference, inkSupplyDegassingSection } from './english-locales/degassing-review';
+import { inkSupplyDegassingReference } from './english-locales/degassing-review';
 import { addEnglishInkjetContextualLinks } from './english-locales/inkjet-contextual-links';
 import { getInkjetFiltrationPage } from './industrial-inkjet-filtration';
+import { getInkSupplyDegassingSection } from './ink-supply-degassing.locales';
 import { inkjetChildPagesZh, inkjetOverviewPageZh, type InkjetApplicationPage } from './industrial-inkjet-printing.zh';
 import type { InkjetLocale, InkjetRouteKey } from './inkjet-guide-navigation';
 import routes from './industrial-inkjet-routes.json';
@@ -57,14 +58,16 @@ export function getLocalizedInkjetPage(locale: InkjetLocale, key: InkjetRouteKey
   const page = translate({ ...source, document: { ...source.document, seoTitle: '' } }, locale);
   const localized = { ...page.document, seoTitle: page.document.title + ' | FOREACH' };
   const document = locale === 'en' ? addEnglishInkjetContextualLinks(key, localized) : localized;
-  if (locale !== 'en' || key !== 'supply') return { ...page, contentLocale: locale, document };
+  if (key !== 'supply') return { ...page, contentLocale: locale, document };
+
+  const degassingSection = getInkSupplyDegassingSection(locale);
 
   return {
     ...page,
     contentLocale: locale,
     document: {
       ...document,
-      sections: document.sections.flatMap(section => section.id === 'ink-supply-validation' ? [section, inkSupplyDegassingSection] : [section]),
+      sections: document.sections.flatMap(section => section.id === 'ink-supply-validation' ? [section, degassingSection] : [section]),
       references: [...document.references, inkSupplyDegassingReference],
     },
   };

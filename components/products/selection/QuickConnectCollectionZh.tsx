@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import QuickConnectCategoryDetail from "@/components/products/detail/QuickConnectCategoryDetail";
-import { fittingSelectionTypes, getFittingTypeCatalogue } from "@/data/products/selection/fitting-group-selection.zh";
+import { fittingSelectionTypes, getFittingSelectionImage, getFittingTypeCatalogue } from "@/data/products/selection/fitting-group-selection.zh";
 import { quickConnectCategoryDetailCopyZh } from "@/data/products/selection/quick-connect-category-detail-copy.zh";
 import {
   getQuickConnectCollectionHref,
@@ -26,7 +26,8 @@ const categoryCards = getFittingTypeCatalogue(quickConnectType).groups;
 
 export default function QuickConnectCollectionZh({ slug }: { slug: QuickConnectCategory }) {
   const { title, paragraphs } = quickConnectCategoryDetailCopyZh[slug];
-  const cover = categoryCards.find(card => card.slug === slug)?.image;
+  const cover = categoryCards.find(card => card.slug === slug)?.image ??
+    (slug === "overview" ? getFittingSelectionImage("quick-connect-fittings") : undefined);
   const breadcrumbs = [
     ...getFittingSelectionRootBreadcrumbs("zh"),
     { label: title },

@@ -11,6 +11,30 @@ import categoryStyles from "./QuickConnectCategoryProductView.module.css";
 type Message = readonly [zh: string, en: string, es: string, fr: string, ko: string, ru: string, de: string, it: string, hi: string];
 
 const categories = {
+  elbow: {
+    advantage: [
+      "L 型（90°）尾端改变软管引出方向，适合侧向出管和转角布管。可在同系列内将弯头端与兼容的直通或弯头端配合，具体组合按在售型号确定。",
+      "An L-shaped (90°) end changes the tubing outlet direction for side outlets and corner routing. Pair an elbow with a compatible straight or elbow end from the same series, according to the published models.",
+      "El extremo en L (90°) cambia la dirección de salida del tubo para conexiones laterales y recorridos en esquina. Combine el codo con un extremo recto o en codo compatible de la misma serie, según los modelos disponibles.",
+      "L’extrémité en L (90°) change la direction de sortie du tuyau pour les sorties latérales et les passages en angle. Associez un embout coudé à un embout droit ou coudé compatible de la même série, selon les modèles disponibles.",
+      "L형(90°) 끝단은 튜브 출구 방향을 바꾸어 측면 연결과 모서리 배관에 사용할 수 있습니다. 공개된 모델에 따라 같은 시리즈의 호환되는 직선형 또는 엘보형 끝단과 연결하세요.",
+      "L-образный конец (90°) изменяет направление выхода трубки для бокового подключения и прокладки в углах. Соединяйте угловую половину с совместимой прямой или угловой половиной той же серии с учётом опубликованных моделей.",
+      "Ein L-förmiger Anschluss (90°) ändert die Schlauchaustrittsrichtung für seitliche Abgänge und Leitungsführung um Ecken. Kombinieren Sie ihn je nach verfügbaren Modellen mit einer kompatiblen geraden oder gewinkelten Kupplungshälfte derselben Baureihe.",
+      "L’estremità a L (90°) cambia la direzione di uscita del tubo per attacchi laterali e percorsi ad angolo. Abbinate il gomito a un’estremità diritta o a gomito compatibile della stessa serie, secondo i modelli disponibili.",
+      "L-आकार का (90°) सिरा ट्यूब की दिशा बदलता है, जिससे बगल की ओर कनेक्शन और कोने में पाइपिंग की जा सकती है। प्रकाशित मॉडलों के अनुसार उसी सीरीज़ के संगत सीधे या एल्बो सिरे से जोड़ी बनाएँ।",
+    ],
+    installation: [
+      "按两端各自的软管内径选型，核对接头外廓、固定螺母、解锁按键和插拔空间。预留软管弯曲空间，避免软管侧向拉扯接头，并检查实际组合的密封与压降。",
+      "Select each end for its tubing ID. Check the fitting envelope, retaining nut, release button and connection clearance. Leave room for tubing bends, avoid side loads and verify the complete pair's sealing and pressure drop.",
+      "Seleccione cada extremo según el diámetro interior de su tubo. Compruebe el espacio del racor, la tuerca, el botón de liberación y la holgura de conexión. Deje espacio para doblar el tubo, evite cargas laterales y verifique la estanqueidad y la pérdida de carga de la pareja completa.",
+      "Choisissez chaque embout selon le diamètre intérieur de son tuyau. Vérifiez l’encombrement, l’écrou, le bouton de déverrouillage et le dégagement pour le raccordement. Laissez de la place pour les courbes du tuyau, évitez les efforts latéraux et contrôlez l’étanchéité et la perte de charge de l’ensemble.",
+      "각 끝단은 해당 튜브 내경에 맞춰 선택하세요. 피팅 외형, 고정 너트, 해제 버튼과 체결 공간을 확인하세요. 튜브가 굽을 공간을 확보하고 측면 하중을 피하며 실제 조합의 밀봉과 압력 강하를 점검하세요.",
+      "Подбирайте каждую половину по внутреннему диаметру её трубки. Проверьте габариты, крепёжную гайку, кнопку разблокировки и место для соединения. Оставьте место для изгиба трубки, исключите боковую нагрузку и проверьте герметичность и перепад давления всей пары.",
+      "Wählen Sie jede Kupplungshälfte passend zum Schlauchinnendurchmesser. Prüfen Sie Außenmaße, Befestigungsmutter, Entriegelungstaste und Platz zum Kuppeln. Lassen Sie Raum für Schlauchbögen, vermeiden Sie seitliche Belastungen und prüfen Sie Dichtheit und Druckverlust der vollständigen Paarung.",
+      "Scegliete ciascuna estremità in base al diametro interno del tubo. Verificate ingombro, dado, pulsante di sgancio e spazio di accoppiamento. Lasciate spazio per le curve del tubo, evitate carichi laterali e controllate tenuta e perdita di carico della coppia completa.",
+      "हर सिरे को उसकी ट्यूब के आंतरिक व्यास के अनुसार चुनें। फिटिंग का बाहरी आकार, फिक्सिंग नट, रिलीज़ बटन और जोड़ने की जगह जाँचें। ट्यूब मोड़ने के लिए जगह रखें, बगल से खिंचाव न पड़ने दें और पूरी जोड़ी की सील व दबाव में गिरावट की जाँच करें।",
+    ],
+  },
   overview: {
     advantage: [
       "公端插入母端即可锁定，按下母端按键即可拆接。换试剂瓶、清洗液容器或液路模块时，两侧软管和设备端口可以留在各自的接头上。",

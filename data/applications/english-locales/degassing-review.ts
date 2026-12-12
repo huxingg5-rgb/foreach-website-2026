@@ -1,6 +1,7 @@
 import { degassingModuleZh } from '@/data/products/detail/degassing-module.zh';
 import { getDegassingModulePath } from '@/data/products/detail/degassing-module-locales';
 import type { ApplicationBlock, ApplicationDocument, ApplicationReference, ApplicationSection } from '../analytical-documents/types';
+import { INK_SUPPLY_DEGASSING_SECTION_ID } from '../ink-supply-degassing-route';
 
 const productLink = {
   text: `${degassingModuleZh.model} inline vacuum degassing module`,
@@ -62,7 +63,7 @@ export const inkSupplyDegassingReference: ApplicationReference = {
 };
 
 export const inkSupplyDegassingSection: ApplicationSection = {
-  id: 'ink-supply-inline-degassing',
+  id: INK_SUPPLY_DEGASSING_SECTION_ID,
   title: 'When to evaluate inline degassing in the ink supply line',
   tocLabel: 'Inline ink degassing',
   blocks: [

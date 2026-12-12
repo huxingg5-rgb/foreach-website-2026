@@ -2,6 +2,10 @@ import type { FittingCategoryDetailParagraphs } from "./fitting-category-detail-
 
 export const fittingCategoryDetailCopyEs = {
   quickConnect: {
+    elbow: [
+      "Un acoplamiento rápido en codo de 90° cambia la dirección de salida del tubo en ángulo recto. Resulta útil para tender el tubo junto a la pared lateral del equipo o cuando hay poco espacio delante de la conexión. La mitad macho se bloquea en una hembra compatible de la misma serie. Para separarlas, pulse el botón de la hembra; el tubo permanece conectado a cada mitad.",
+      "Seleccione cada espiga según el diámetro interior real del tubo de su lado y combine mitades macho y hembra compatibles de la misma serie Q20, Q40 o Q60. Elija mitades rectas o acodadas y versiones pasamuros según el montaje. Compruebe el espacio para accionar el botón, insertar y retirar las mitades, curvar el tubo y apretar las tuercas. Determine por separado qué lado necesita válvula de cierre y adapte los materiales mojados y las juntas al fluido y a las condiciones de trabajo.",
+    ],
     overview: [
       "El pestillo bloquea las dos mitades al introducir la parte macho en la hembra. Para separarlas, pulse el botón de desbloqueo de la parte hembra. El tubo o la conexión al equipo permanecen unidos a su respectiva mitad.",
       "Estos acoplamientos se utilizan en instrumentos de diagnóstico in vitro y de análisis, en puntos donde se cambian periódicamente los frascos de reactivos, se retiran los recipientes de residuos o se desmontan módulos fluídicos para limpiarlos. Para cambiar un frasco de reactivos, desacople la mitad del lado del frasco y deje en su sitio la línea de alimentación del instrumento. Para limpiar un módulo fluídico, desconecte sus líneas de alimentación y retorno en el propio módulo y vuelva a conectarlas después de limpiarlo.",
@@ -28,7 +32,7 @@ export const fittingCategoryDetailCopyEs = {
     ],
     "1-4-inch-hose-barb": [
       "Q20 y Q40 están disponibles con espigas para tubos de 1/4 de pulgada (6,4 mm) de diámetro interior. Ambos admiten el mismo tubo. El diámetro de paso nominal del acoplamiento es de 1/8 de pulgada en Q20 y de 1/4 de pulgada en Q40. Si el tamaño del tubo ya está definido, elija la serie en función del caudal previsto y de la pérdida de carga admisible. Compare en las curvas la pérdida de carga de las configuraciones correspondientes a un mismo caudal.",
-      "Una vez elegida la serie, seleccione las mitades macho y hembra según la orientación del tubo y la ubicación del montaje. Elija un modelo recto para una salida axial, o un codo de 90° para una salida lateral. La ficha del producto muestra un codo macho Q40 acoplado a una mitad hembra recta. Si se fija la mitad hembra al panel, el espesor máximo es de 8,5 mm para Q20 y de 11,5 mm para Q40.",
+      "Una vez elegida la serie, seleccione las mitades macho y hembra según la orientación del tubo y la ubicación del montaje. Elija un modelo recto para una salida axial, o un codo de 90° para una salida lateral. El esquema de acoplamiento muestra un codo macho Q40 acoplado a una mitad hembra recta. Si se fija la mitad hembra al panel, el espesor máximo es de 8,5 mm para Q20 y de 11,5 mm para Q40.",
     ],
   },
   luer: {

@@ -1,9 +1,10 @@
 import SitePageShell from "@/components/layout/SitePageShell";
 import ProductSelectionStructuredData from "@/components/products/selection/ProductSelectionStructuredData";
 import { getQuickConnectCategoryPairing, type QuickConnectCategoryLocale } from "@/data/products/configurator/quick-connect-category-pairing";
-import { getQuickConnectSupplementaryImageAlt, quickConnectSupplementaryImage } from "@/data/products/detail/quick-connect-gallery";
+import { getQuickConnectCategoryPhotos, getQuickConnectSupplementaryImageAlt, quickConnectSupplementaryImage } from "@/data/products/detail/quick-connect-gallery";
 import { getFittingCatalogueCardTitle } from "@/data/products/selection/fitting-catalogue-card-titles";
 import { getQuickConnectCollectionHref, type QuickConnectCategory } from "@/data/products/selection/quick-connect-collections.zh";
+import { getQuickConnectCataloguePhoto } from "@/data/products/selection/quick-connect-catalogue-photos";
 import { getByTypeFittingDetailBreadcrumbs } from "@/lib/seo/by-type-fitting-detail-breadcrumbs";
 import FittingDeliveryZh from "./FittingDeliveryZh";
 import QuickConnectCategoryProductView from "./QuickConnectCategoryProductView";
@@ -32,10 +33,17 @@ export default function QuickConnectCategoryDetail({ category, locale: sourceLoc
   const byTypeBreadcrumbs = translated ? null
     : getByTypeFittingDetailBreadcrumbs((language === "en" ? "/en" : "") + getQuickConnectCollectionHref(category));
   const breadcrumbItems = byTypeBreadcrumbs ?? breadcrumbs;
-  const images = [
+  const cataloguePhoto = getQuickConnectCataloguePhoto(category, language);
+  const categoryPhotos = getQuickConnectCategoryPhotos(category, language);
+  const categoryPhotosFirst = category === "valved" || category === "npt" || category === "elbow" || category === "bulkhead";
+  const galleryImages = [
+    ...(cataloguePhoto ? [cataloguePhoto] : []),
+    ...(categoryPhotosFirst ? categoryPhotos : []),
     ...(cover ? [{ ...cover, alt: translated ? title : cover.alt }] : []),
     { src: quickConnectSupplementaryImage, alt: getQuickConnectSupplementaryImageAlt(language) },
+    ...(!categoryPhotosFirst ? categoryPhotos : []),
   ];
+  const images = category === "hose-barb" ? [...(cataloguePhoto ? [cataloguePhoto] : []), ...categoryPhotos] : galleryImages;
 
   return (
     <>

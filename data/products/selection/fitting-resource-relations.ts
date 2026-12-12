@@ -9,6 +9,7 @@ const supportedTypes = new Set([
   "hard-tube-fittings",
   "luer-fittings",
   "female-thread-adapters",
+  "degassing-modules",
 ]);
 
 function modelSeries(model: string) {

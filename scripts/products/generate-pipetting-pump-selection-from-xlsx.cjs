@@ -50,8 +50,9 @@ if (rows.length !== expectedSlugs.length || expectedSlugs.some(slug => rows.filt
 }
 
 const cardImages = {
-  "smtp4-100ul": "/images/products/pumps/pipetting-pumps/foreach-smtp4-100ul-pipetting-pump-upright-card.webp",
-  "smtp4-250ul": "/images/products/pumps/pipetting-pumps/foreach-smtp4-250ul-pipetting-module-front-card.webp",
+  "smtp4-100ul": "/images/products/pumps/pipetting-pumps/foreach-smtp4-100ul-pipetting-module-upright-card-aligned.webp",
+  "smtp4-250ul": "/images/products/pumps/pipetting-pumps/foreach-smtp4-250ul-pipetting-module-upright-centered.webp",
+  "smtp4-500ul": "/images/products/pumps/pipetting-pumps/foreach-smtp4-500ul-pipetting-module-upright-centered.webp",
 };
 
 const productBlocks = rows

@@ -20,6 +20,7 @@ export type RelatedArticleCard = Pick<TechnicalArticleItem, "id" | "slug" | "tit
   destinationLanguage?: "de" | "it" | "hi" | "en";
 };
 export type RelatedResourcesData = {
+  standardSingleArticleCard?: boolean;
   locale: RelatedResourcesLocale;
   /** Review text may use a different language while all destination URLs keep locale. */
   uiLocale?: RelatedResourcesUiLocale;

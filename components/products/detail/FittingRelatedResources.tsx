@@ -1,3 +1,4 @@
+import { getDegassingRelatedGuide } from "@/data/products/detail/degassing-related-guide";
 import { getCouplingSealLifeCopy } from "@/data/resources/technical-articles/instrument-fluidics/coupling-seal-life-locales";
 import { couplingSealLifeSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getHindiDraftLink } from "@/lib/i18n/draft-languages";
@@ -33,6 +34,18 @@ export default function FittingRelatedResources({
     relationKeys,
     locale,
   };
+  if (productTypeId === "degassing-modules") {
+    const data = getRelatedResourcesData(resourceQuery);
+    const draftLocale = germanDraft ? "de" : contentLocale;
+    const guide = getDegassingRelatedGuide(locale, draftLocale);
+    return <RelatedResourcesLoader
+      {...data}
+      articles={[guide]}
+      standardSingleArticleCard
+      products={locale === "zh-CN" ? [] : data.products}
+      uiLocale={draftLocale}
+    />;
+  }
   if (locale === "zh-CN") {
     const data = getRelatedResourcesData(resourceQuery);
     const videos = data.videos.filter(video => isFittingOverviewVideo(video.id));

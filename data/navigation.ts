@@ -1,3 +1,5 @@
+import { degassingModuleZh } from "@/data/products/detail/degassing-module.zh";
+import { degassingModuleLocales, getDegassingModuleCopy, getDegassingModulePath } from "@/data/products/detail/degassing-module-locales";
 import { resolveLocalizedIvdQuery } from "@/data/applications/ivd-locales/routes";
 import { getLocalizedSiteHref } from "@/lib/seo/site-url";
 import { tubingAssemblyTypes } from "@/data/products/tubing-assemblies.en";
@@ -290,6 +292,18 @@ function productImage(
 /* ================================
    产品中心 Mega 下拉菜单数据
 ================================ */
+
+const degassingModuleNavigationImage: NavigationImage = {
+  ...productImage(
+    degassingModuleZh.cardImage.src,
+    { "zh-CN": degassingModuleZh.name, en: getDegassingModuleCopy("en").navName, ...Object.fromEntries(degassingModuleLocales.map(locale => [locale, getDegassingModuleCopy(locale).navName])) },
+    { "zh-CN": "用于液路在线真空脱气", en: getDegassingModuleCopy("en").navDescription, ...Object.fromEntries(degassingModuleLocales.map(locale => [locale, getDegassingModuleCopy(locale).navDescription])) },
+    { "zh-CN": degassingModuleZh.href, en: getDegassingModulePath("en"), ...Object.fromEntries(degassingModuleLocales.map(locale => [locale, getDegassingModulePath(locale)])) },
+  ),
+  alt: { "zh-CN": degassingModuleZh.cardImage.alt, en: getDegassingModuleCopy("en").cardAlt, ...Object.fromEntries(degassingModuleLocales.map(locale => [locale, getDegassingModuleCopy(locale).cardAlt])) },
+  width: 2000,
+  height: 1500,
+};
 
 const productMegaDropdown: MegaDropdown = {
   heading: t(
@@ -2493,7 +2507,11 @@ export function getVisibleNavigationItems(locale = "zh-CN"): NavigationItem[] {
           megaDropdown: {
             ...item.megaDropdown,
             categories: [...item.megaDropdown.categories, { key: "tubing-assemblies", title, description, order: 7, enabled: true }],
-            cards: [...item.megaDropdown.cards, {
+            cards: [...item.megaDropdown.cards.map(card =>
+              card.categoryKey === "fittings"
+                ? { ...card, images: [...(card.images ?? []), degassingModuleNavigationImage] }
+                : card
+            ), {
               key: "tubing-assemblies-card", categoryKey: "tubing-assemblies", title, description, href, order: 7, enabled: true,
               images: tubingAssemblyTypes.map((type, index) => ({ ...productImage(type.image,
                 { "zh-CN": tubingAssemblyNavigation["zh-CN"].families[index], en: tubingAssemblyNavigation.en.families[index], ...Object.fromEntries(tubingAssemblyLocales.map(code => [code, tubingAssemblyNavigation[code].families[index]])) },

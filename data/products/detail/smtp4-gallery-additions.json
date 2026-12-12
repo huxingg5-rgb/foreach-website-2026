@@ -1,0 +1,113 @@
+{
+  "width": 1500,
+  "height": 1500,
+  "format": "webp",
+  "models": {
+    "smtp4-100ul": {
+      "photos": [
+        {
+          "src": "/images/products/pumps/pipetting-pumps/foreach-smtp4-500ul-pipetting-module-upright-angled-view-white-background.webp",
+          "alt": {
+            "zh": "单台 FOREACH SMTP4-500 μL 移液模块竖放时的俯斜视实拍",
+            "en": "Oblique overhead photograph of a FOREACH SMTP4-500 μL pipetting module standing upright",
+            "es": "Fotografía oblicua desde arriba de un módulo de pipeteo FOREACH SMTP4-500 μL colocado de pie",
+            "fr": "Photo en vue plongeante oblique d’un module de pipetage FOREACH SMTP4-500 μL placé debout",
+            "ko": "세워 놓은 FOREACH SMTP4-500 μL 피펫팅 모듈 한 대를 위에서 비스듬히 촬영한 실물 사진",
+            "ru": "Фото сверху под углом одного вертикально установленного модуля пипетирования FOREACH SMTP4-500 мкл",
+            "de": "Schräge Draufsicht auf ein aufrecht stehendes Pipettiermodul FOREACH SMTP4-500 μL",
+            "it": "Foto obliqua dall’alto di un modulo di pipettaggio FOREACH SMTP4-500 μL disposto in verticale",
+            "hi": "सीधे खड़े एक FOREACH SMTP4-500 μL पिपेटिंग मॉड्यूल की ऊपर से तिरछे कोण पर ली गई तस्वीर"
+          }
+        },
+        {
+          "src": "/images/products/pumps/pipetting-pumps/foreach-smtp4-100-500ul-pipetting-modules-pair-side-view-white-background.webp",
+          "alt": {
+            "zh": "FOREACH SMTP4-100 μL 和 SMTP4-500 μL 移液模块并排竖放的侧面实拍",
+            "en": "Side photograph of FOREACH SMTP4-100 μL and SMTP4-500 μL pipetting modules standing side by side",
+            "es": "Fotografía lateral de los módulos de pipeteo FOREACH SMTP4-100 μL y SMTP4-500 μL colocados de pie uno junto al otro",
+            "fr": "Photo de profil des modules de pipetage FOREACH SMTP4-100 μL et SMTP4-500 μL placés debout côte à côte",
+            "ko": "나란히 세워 놓은 FOREACH SMTP4-100 μL 및 SMTP4-500 μL 피펫팅 모듈의 측면 실물 사진",
+            "ru": "Фото сбоку модулей пипетирования FOREACH SMTP4-100 мкл и SMTP4-500 мкл, установленных вертикально рядом",
+            "de": "Seitenaufnahme der aufrecht nebeneinander stehenden Pipettiermodule FOREACH SMTP4-100 μL und SMTP4-500 μL",
+            "it": "Foto laterale dei moduli di pipettaggio FOREACH SMTP4-100 μL e SMTP4-500 μL disposti in verticale uno accanto all’altro",
+            "hi": "साथ-साथ सीधे खड़े FOREACH SMTP4-100 μL और SMTP4-500 μL पिपेटिंग मॉड्यूल की बगल से ली गई तस्वीर"
+          }
+        },
+        {
+          "src": "/images/products/pumps/pipetting-pumps/foreach-smtp4-pipetting-modules-overhead-group-white-background.webp",
+          "alt": {
+            "zh": "三款 FOREACH 移液模块的俯视实拍合照",
+            "en": "Overhead group photograph of three FOREACH pipetting modules",
+            "es": "Fotografía cenital de grupo de tres módulos de pipeteo FOREACH",
+            "fr": "Photo de groupe en vue de dessus de trois modules de pipetage FOREACH",
+            "ko": "FOREACH 피펫팅 모듈 세 종류를 위에서 촬영한 실물 단체 사진",
+            "ru": "Групповое фото сверху трёх модулей пипетирования FOREACH",
+            "de": "Gruppenaufnahme von drei FOREACH-Pipettiermodulen in Draufsicht",
+            "it": "Foto di gruppo dall’alto di tre moduli di pipettaggio FOREACH",
+            "hi": "FOREACH के तीन पिपेटिंग मॉड्यूल की ऊपर से ली गई समूह तस्वीर"
+          }
+        }
+      ]
+    },
+    "smtp4-500ul": {
+      "photos": [
+        {
+          "src": "/images/products/pumps/pipetting-pumps/foreach-smtp4-100-500ul-pipetting-modules-pair-side-view-white-background.webp",
+          "alt": {
+            "zh": "FOREACH SMTP4-100 μL 和 SMTP4-500 μL 移液模块并排竖放的侧面实拍",
+            "en": "Side photograph of FOREACH SMTP4-100 μL and SMTP4-500 μL pipetting modules standing side by side",
+            "es": "Fotografía lateral de los módulos de pipeteo FOREACH SMTP4-100 μL y SMTP4-500 μL colocados de pie uno junto al otro",
+            "fr": "Photo de profil des modules de pipetage FOREACH SMTP4-100 μL et SMTP4-500 μL placés debout côte à côte",
+            "ko": "나란히 세워 놓은 FOREACH SMTP4-100 μL 및 SMTP4-500 μL 피펫팅 모듈의 측면 실물 사진",
+            "ru": "Фото сбоку модулей пипетирования FOREACH SMTP4-100 мкл и SMTP4-500 мкл, установленных вертикально рядом",
+            "de": "Seitenaufnahme der aufrecht nebeneinander stehenden Pipettiermodule FOREACH SMTP4-100 μL und SMTP4-500 μL",
+            "it": "Foto laterale dei moduli di pipettaggio FOREACH SMTP4-100 μL e SMTP4-500 μL disposti in verticale uno accanto all’altro",
+            "hi": "साथ-साथ सीधे खड़े FOREACH SMTP4-100 μL और SMTP4-500 μL पिपेटिंग मॉड्यूल की बगल से ली गई तस्वीर"
+          }
+        },
+        {
+          "src": "/images/products/pumps/pipetting-pumps/foreach-smtp4-100-500ul-pipetting-modules-pair-overhead-view-white-background.webp",
+          "alt": {
+            "zh": "FOREACH SMTP4-100 μL 和 SMTP4-500 μL 移液模块并排平放的俯斜视实拍",
+            "en": "Oblique overhead photograph of FOREACH SMTP4-100 μL and SMTP4-500 μL pipetting modules lying side by side",
+            "es": "Fotografía oblicua desde arriba de los módulos de pipeteo FOREACH SMTP4-100 μL y SMTP4-500 μL tumbados uno junto al otro",
+            "fr": "Photo en vue plongeante oblique des modules de pipetage FOREACH SMTP4-100 μL et SMTP4-500 μL posés à plat côte à côte",
+            "ko": "나란히 눕혀 놓은 FOREACH SMTP4-100 μL 및 SMTP4-500 μL 피펫팅 모듈을 위에서 비스듬히 촬영한 실물 사진",
+            "ru": "Фото сверху под углом модулей пипетирования FOREACH SMTP4-100 мкл и SMTP4-500 мкл, лежащих рядом",
+            "de": "Schräge Draufsicht auf die nebeneinander liegenden Pipettiermodule FOREACH SMTP4-100 μL und SMTP4-500 μL",
+            "it": "Foto obliqua dall’alto dei moduli di pipettaggio FOREACH SMTP4-100 μL e SMTP4-500 μL disposti in orizzontale uno accanto all’altro",
+            "hi": "साथ-साथ समतल रखे FOREACH SMTP4-100 μL और SMTP4-500 μL पिपेटिंग मॉड्यूल की ऊपर से तिरछे कोण पर ली गई तस्वीर"
+          }
+        },
+        {
+          "src": "/images/products/pumps/pipetting-pumps/foreach-smtp4-pipetting-modules-overhead-group-white-background.webp",
+          "alt": {
+            "zh": "三款 FOREACH 移液模块的俯视实拍合照",
+            "en": "Overhead group photograph of three FOREACH pipetting modules",
+            "es": "Fotografía cenital de grupo de tres módulos de pipeteo FOREACH",
+            "fr": "Photo de groupe en vue de dessus de trois modules de pipetage FOREACH",
+            "ko": "FOREACH 피펫팅 모듈 세 종류를 위에서 촬영한 실물 단체 사진",
+            "ru": "Групповое фото сверху трёх модулей пипетирования FOREACH",
+            "de": "Gruppenaufnahme von drei FOREACH-Pipettiermodulen in Draufsicht",
+            "it": "Foto di gruppo dall’alto di tre moduli di pipettaggio FOREACH",
+            "hi": "FOREACH के तीन पिपेटिंग मॉड्यूल की ऊपर से ली गई समूह तस्वीर"
+          }
+        },
+        {
+          "src": "/images/products/pumps/pipetting-pumps/foreach-smtp4-500ul-pipetting-module-overhead-view-white-background.webp",
+          "alt": {
+            "zh": "单台 FOREACH SMTP4-500 μL 移液模块的俯斜视实拍",
+            "en": "Oblique overhead photograph of a FOREACH SMTP4-500 μL pipetting module",
+            "es": "Fotografía oblicua desde arriba de un módulo de pipeteo FOREACH SMTP4-500 μL",
+            "fr": "Photo en vue plongeante oblique d’un module de pipetage FOREACH SMTP4-500 μL",
+            "ko": "FOREACH SMTP4-500 μL 피펫팅 모듈 한 대를 위에서 비스듬히 촬영한 실물 사진",
+            "ru": "Фото сверху под углом одного модуля пипетирования FOREACH SMTP4-500 мкл",
+            "de": "Schräge Draufsicht auf ein Pipettiermodul FOREACH SMTP4-500 μL",
+            "it": "Foto obliqua dall’alto di un modulo di pipettaggio FOREACH SMTP4-500 μL",
+            "hi": "एक FOREACH SMTP4-500 μL पिपेटिंग मॉड्यूल की ऊपर से तिरछे कोण पर ली गई तस्वीर"
+          }
+        }
+      ]
+    }
+  }
+}

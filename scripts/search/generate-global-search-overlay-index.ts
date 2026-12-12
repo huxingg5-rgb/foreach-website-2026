@@ -20,6 +20,8 @@ import { replaceSmtp2CompactItems } from "../../data/search/smtp2-search";
 import { getPumpSeriesProductDetailAdapter } from "../../services/products/adapters/getPumpSeriesProductDetailAdapter";
 import { getValvelessForeignContent, getValvelessLocaleCopy } from "../../data/products/detail/valveless-pump-locales";
 import { getDatasheetsStaticPageData } from "../../data/resources/datasheets.i18n";
+import { getDegassingModuleCopy, getDegassingModulePath, isDegassingModuleLocale } from "../../data/products/detail/degassing-module-locales";
+import { degassingModuleZh } from "../../data/products/detail/degassing-module.zh";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -1081,6 +1083,19 @@ function buildInkjetSearchItems(locale: InkjetLocale) {
   );
 }
 
+function buildDegassingSearchItem(locale: SearchLocale): CompactSearchItem {
+  const copy = isDegassingModuleLocale(locale) ? getDegassingModuleCopy(locale) : undefined;
+  const href = isDegassingModuleLocale(locale) ? getDegassingModulePath(locale) : degassingModuleZh.href;
+  const title = copy?.title ?? degassingModuleZh.title;
+  const description = copy?.description ?? degassingModuleZh.description;
+  const keywords = copy?.searchKeywords ?? [degassingModuleZh.model, degassingModuleZh.name, degassingModuleZh.heading];
+  return {
+    m: "products", t: title, s: degassingModuleZh.model, d: description, h: href,
+    i: degassingModuleZh.cardImage.src, x: buildSearchText([title, description, keywords, href]),
+    k: buildSearchText([keywords]), a: getModuleCopy(locale, "products").action,
+  };
+}
+
 async function buildLocaleIndex(
   locale: SearchLocale
 ): Promise<CompactSearchItem[]> {
@@ -1090,7 +1105,9 @@ async function buildLocaleIndex(
   ]);
 
   const items: CompactSearchItem[] = [
-    ...loadProductAndCompatibleItems(locale).filter(i => i.m !== "products" || !isSolenoidSearchHref(i.h)),
+    ...loadProductAndCompatibleItems(locale).filter(item => item.m !== "products"
+      || (!isSolenoidSearchHref(item.h) && !item.h.replace(/\/?$/, "/").endsWith(degassingModuleZh.href))),
+    buildDegassingSearchItem(locale),
     ...buildCompactSolenoidSearchItems(locale),
     ...loadDatasheets(locale),
     ...loadInstallationGuides(locale),

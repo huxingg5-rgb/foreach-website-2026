@@ -2,6 +2,10 @@ import type { FittingCategoryDetailParagraphs } from "./fitting-category-detail-
 
 export const fittingCategoryDetailCopyFr = {
   quickConnect: {
+    elbow: [
+      "Un raccord rapide coudé à 90° oriente la sortie du tube à angle droit. Il convient au passage des tubes le long de la paroi d’un équipement ou lorsque l’espace devant le raccordement est limité. Le demi-raccord mâle se verrouille dans un demi-raccord femelle compatible de la même série. Appuyez sur le bouton de la partie femelle pour les séparer ; le tube reste fixé à chaque demi-raccord.",
+      "Choisissez chaque embout cannelé selon le diamètre intérieur réel du tube de son côté et associez des demi-raccords mâles et femelles compatibles de la même série Q20, Q40 ou Q60. Sélectionnez des parties droites ou coudées et des versions passe-cloison selon le montage. Vérifiez les dégagements pour le bouton, l’insertion et le retrait, la courbure des tubes et le serrage des écrous. Déterminez séparément le besoin de clapet d’arrêt de chaque côté et adaptez les matériaux en contact avec le fluide et les joints aux conditions d’utilisation.",
+    ],
     overview: [
       "Le verrou maintient les demi-raccords mâle et femelle ensemble dès l’insertion. Pour les séparer, appuyez sur le bouton de déverrouillage du demi-raccord femelle. Le tube ou le raccordement à l’équipement reste en place sur le demi-raccord correspondant.",
       "Ces raccords équipent les instruments de diagnostic in vitro et d’analyse aux points où des flacons de réactifs sont régulièrement remplacés, où des récipients de déchets sont retirés ou encore où des modules fluidiques sont déposés pour nettoyage. Pour remplacer un flacon de réactif, débranchez le demi-raccord côté flacon et laissez la ligne d’alimentation de l’instrument en place. Pour nettoyer un module fluidique, débranchez ses lignes d’alimentation et de retour au niveau du module, puis rebranchez-les après le nettoyage.",
@@ -28,7 +32,7 @@ export const fittingCategoryDetailCopyFr = {
     ],
     "1-4-inch-hose-barb": [
       "Les Q20 et Q40 sont disponibles avec un embout cannelé pour tube de 1/4 de pouce (6,4 mm) de diamètre intérieur. Ils conviennent à la même taille de tube, avec un diamètre de passage nominal de 1/8 de pouce pour le Q20 et de 1/4 de pouce pour le Q40. Une fois la taille du tube fixée, choisissez la série en fonction du débit visé et de la perte de charge admissible. Comparez sur les courbes les pertes de charge des configurations correspondantes à un même débit.",
-      "Une fois la série sélectionnée, choisissez les demi-raccords mâle et femelle en fonction de l’orientation du tube et de l’emplacement de montage. Optez pour un modèle droit si le tube sort dans l’axe, ou pour un modèle coudé à 90° si la sortie est latérale. La fiche produit montre un demi-raccord mâle coudé Q40 associé à un demi-raccord femelle droit. Si le demi-raccord femelle est monté sur panneau, l’épaisseur maximale est de 8,5 mm pour le Q20 et de 11,5 mm pour le Q40.",
+      "Une fois la série sélectionnée, choisissez les demi-raccords mâle et femelle en fonction de l’orientation du tube et de l’emplacement de montage. Optez pour un modèle droit si le tube sort dans l’axe, ou pour un modèle coudé à 90° si la sortie est latérale. Le schéma d’accouplement montre un demi-raccord mâle coudé Q40 associé à un demi-raccord femelle droit. Si le demi-raccord femelle est monté sur panneau, l’épaisseur maximale est de 8,5 mm pour le Q20 et de 11,5 mm pour le Q40.",
     ],
   },
   luer: {

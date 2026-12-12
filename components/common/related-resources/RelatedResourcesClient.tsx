@@ -171,6 +171,7 @@ function ResourceTrack({
 export default function RelatedResourcesClient({
   locale, videos: allRelatedVideos, products: featuredProducts,
   articles: allRelatedArticles, primaryRelationKey, uiLocale, videoLocale, videoLibraryHref,
+  standardSingleArticleCard = false,
 }: RelatedResourcesData) {
   const [selectedVideo, setSelectedVideo] = useState<InstallationGuideCard | null>(null);
   const [playRequestId, setPlayRequestId] = useState(0);
@@ -181,6 +182,7 @@ export default function RelatedResourcesClient({
   const showProducts = featuredProducts.length > 0;
   const showArticles = allRelatedArticles.length > 0;
   const singleArticle = allRelatedArticles.length === 1;
+  const compactArticle = singleArticle && !standardSingleArticleCard;
   const articleHeading = uiLocale !== "it" && uiLocale !== "hi" && allRelatedArticles.some(article => article.destinationLanguage)
     ? germanRelatedArticleText.heading : ui.relatedArticles;
   const translatedCards = uiLocale === "it" || uiLocale === "hi";
@@ -337,13 +339,18 @@ export default function RelatedResourcesClient({
       ) : null}
 
       {showArticles ? (
-        <section className={singleArticle ? `${styles.section} ${styles.singleArticleSection}` : styles.section}>
+        <section className={compactArticle ? `${styles.section} ${styles.singleArticleSection}` : styles.section}>
           <div className={styles.headingRow}>
             <h2>{articleHeading}</h2>
           </div>
 
           {singleArticle ? (
-            <div className={`${styles.articleTrack} ${styles.singleArticle}`}>{articleCards}</div>
+            <div className={compactArticle
+              ? `${styles.articleTrack} ${styles.singleArticle}`
+              : `${styles.trackViewport} ${styles.articleTrack}`}
+            >
+              {articleCards}
+            </div>
           ) : (
             <ResourceTrack
               previousLabel={ui.previous}

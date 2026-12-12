@@ -55,8 +55,11 @@ export function getQuickConnectCategorySeriesChoice(pairing: PairingOptions, ser
   // Prefer available, visually verifiable combinations when the category has no pictured pair for this series.
   const options = pairing.options.filter(part => part.series === series)
     .sort((a, b) => Number(Boolean(b.cadViewerId)) - Number(Boolean(a.cadViewerId)) || a.model.localeCompare(b.model));
-  const male = options.find(part => part.genderCode === "P");
-  const female = options.find(part => part.genderCode === "S");
+  const male = (pairing.category === "elbow" ? options.find(part => part.genderCode === "P" && part.shapeCode === "L") : undefined) ??
+    options.find(part => part.genderCode === "P");
+  const female = pairing.category === "elbow" && male?.shapeCode !== "L"
+    ? options.find(part => part.genderCode === "S" && part.shapeCode === "L")
+    : options.find(part => part.genderCode === "S");
   return male && female ? { maleModel: male.model, femaleModel: female.model } : null;
 }
 

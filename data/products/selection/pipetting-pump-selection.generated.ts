@@ -105,7 +105,7 @@ export const pipettingPumpSelectionProducts = ([
       ko: "분해능 0.05 μL/step\n맞춤형 팁 구성\n자동 팁 배출",
       ru: "Разрешение 0.05 μL/step\nПользовательская конфигурация наконечника\nАвтоматический сброс наконечника",
     },
-    imageCard: "/images/products/pumps/pipetting-pumps/foreach-smtp4-100ul-pipetting-pump-upright-card.webp",
+    imageCard: "/images/products/pumps/pipetting-pumps/foreach-smtp4-100ul-pipetting-module-upright-card-aligned.webp",
     imageAlt: {
       zh: "SMTP4 气体置换式移液泵 100 μL",
       en: "SMTP4 air displacement pipetting pump 100 μL",
@@ -184,7 +184,7 @@ export const pipettingPumpSelectionProducts = ([
       ko: "분해능 0.125 μL/step\n맞춤형 팁 구성\n자동 팁 배출",
       ru: "Разрешение 0.125 μL/step\nПользовательская конфигурация наконечника\nАвтоматический сброс наконечника",
     },
-    imageCard: "/images/products/pumps/pipetting-pumps/foreach-smtp4-250ul-pipetting-module-front-card.webp",
+    imageCard: "/images/products/pumps/pipetting-pumps/foreach-smtp4-250ul-pipetting-module-upright-centered.webp",
     imageAlt: {
       zh: "SMTP4 气体置换式移液泵 250 μL",
       en: "SMTP4 air displacement pipetting pump 250 μL",
@@ -263,7 +263,7 @@ export const pipettingPumpSelectionProducts = ([
       ko: "분해능 0.25 μL/step\n맞춤형 팁 구성\n자동 팁 배출",
       ru: "Разрешение 0.25 μL/step\nПользовательская конфигурация наконечника\nАвтоматический сброс наконечника",
     },
-    imageCard: "/images/products/pumps/pipetting-pumps/smtp4-500ul.webp",
+    imageCard: "/images/products/pumps/pipetting-pumps/foreach-smtp4-500ul-pipetting-module-upright-centered.webp",
     imageAlt: {
       zh: "SMTP4 气体置换式移液泵 500 μL",
       en: "SMTP4 air displacement pipetting pump 500 μL",

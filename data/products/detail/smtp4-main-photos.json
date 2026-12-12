@@ -1,0 +1,30 @@
+{
+  "smtp4-250ul": {
+    "filename": "foreach-smtp4-250ul-pipetting-module-upright-centered.webp",
+    "alt": {
+      "zh": "竖放的 FOREACH SMTP4-250 移液模块，顶部为细金属头",
+      "en": "FOREACH SMTP4-250 pipetting module standing upright with a narrow metal head at the top",
+      "es": "Módulo de pipeteo FOREACH SMTP4-250 en posición vertical, con un cabezal metálico estrecho en la parte superior",
+      "fr": "Module de pipetage FOREACH SMTP4-250 en position verticale, avec une tête métallique étroite au sommet",
+      "ko": "상단에 가는 금속 헤드가 있는 FOREACH SMTP4-250 피펫팅 모듈을 세워 놓은 모습",
+      "ru": "Вертикально установленный модуль пипетирования FOREACH SMTP4-250 с узкой металлической головкой сверху",
+      "de": "Senkrecht stehendes Pipettiermodul FOREACH SMTP4-250 mit schmalem Metallkopf oben",
+      "it": "Modulo di pipettaggio FOREACH SMTP4-250 in posizione verticale, con testa metallica stretta in alto",
+      "hi": "सीधा खड़ा FOREACH SMTP4-250 पिपेटिंग मॉड्यूल, जिसके ऊपरी सिरे पर पतला धातु हेड है"
+    }
+  },
+  "smtp4-500ul": {
+    "filename": "foreach-smtp4-500ul-pipetting-module-upright-centered.webp",
+    "alt": {
+      "zh": "竖放的 FOREACH SMTP4-500 移液模块，顶部为粗金属头",
+      "en": "FOREACH SMTP4-500 pipetting module standing upright with a wide metal head at the top",
+      "es": "Módulo de pipeteo FOREACH SMTP4-500 en posición vertical, con un cabezal metálico ancho en la parte superior",
+      "fr": "Module de pipetage FOREACH SMTP4-500 en position verticale, avec une tête métallique large au sommet",
+      "ko": "상단에 굵은 금속 헤드가 있는 FOREACH SMTP4-500 피펫팅 모듈을 세워 놓은 모습",
+      "ru": "Вертикально установленный модуль пипетирования FOREACH SMTP4-500 с широкой металлической головкой сверху",
+      "de": "Senkrecht stehendes Pipettiermodul FOREACH SMTP4-500 mit breitem Metallkopf oben",
+      "it": "Modulo di pipettaggio FOREACH SMTP4-500 in posizione verticale, con testa metallica larga in alto",
+      "hi": "सीधा खड़ा FOREACH SMTP4-500 पिपेटिंग मॉड्यूल, जिसके ऊपरी सिरे पर चौड़ा धातु हेड है"
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { getSmtp4Gallery } from "@/data/products/detail/pipetting-pump-introductions.locales";
 import { getHindiInstrumentPumpDetail } from "@/data/products/detail/instrument-pumps.hi";
 import { getPipettingSeriesSlug, getPipettingSeriesKey } from "@/data/products/selection/pipetting-pump-routes";
 import { getItalianPipettingDetail } from "@/data/products/detail/pipetting-pump-detail.it";
@@ -70,6 +71,7 @@ type DetailRecord = {
   image?: string;
   heroImage?: string;
   additionalImages?: string[];
+  additionalImageAlts?: string[];
   showConfigurator?: boolean;
   showDatasheetRequest?: boolean;
   showDrawingRequest?: boolean;
@@ -252,9 +254,13 @@ export default async function PipettingPumpDetailPage({ params, renderLocale = "
   const german = germanDraft ? getGermanPipettingDetail(sourceData) : undefined;
   const italian = italianDraft ? getItalianPipettingDetail(sourceData) : undefined;
   const hindi = hindiDraft ? getHindiInstrumentPumpDetail(sourceData, "pipetting") : undefined;
+  const renderedData = german?.data ?? italian?.data ?? hindi?.data ?? sourceData;
   return (
     <ProductDetailClient
-      data={(german?.data ?? italian?.data ?? hindi?.data ?? sourceData) as ComponentProps<typeof ProductDetailClient>["data"]}
+      data={{
+        ...renderedData,
+        ...getSmtp4Gallery(detail.slug, german ? "de" : italian ? "it" : hindi ? "hi" : renderLocale, renderedData.additionalImages, renderedData.additionalImageAlts),
+      } as ComponentProps<typeof ProductDetailClient>["data"]}
       germanDetail={german?.presentation}
       localizedDetail={italian ? { locale: "it", copy: italian.presentation } : hindi ? { locale: "hi", copy: hindi.presentation } : undefined}
       {...getInstrumentProductSections(detail.slug, german ? "de" : italian ? "it" : hindi ? "hi" : renderLocale)}

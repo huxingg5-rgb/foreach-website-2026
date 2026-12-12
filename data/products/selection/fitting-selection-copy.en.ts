@@ -133,6 +133,10 @@ export const fittingSelectionGroupParagraphsEn: Partial<Record<string, string[]>
   "filters/diaphragm-check-valve": [
     "The CV-BE check valve uses a PP housing and an EPDM diaphragm. Both ends fit 3.2 mm ID tubing. Install it in the flow direction marked on the housing and check the cracking pressure, forward flow, and reverse sealing.",
   ],
+  "quick-connect-fittings/elbow": [
+    "A 90° elbow quick-disconnect coupling turns the tubing outlet through a right angle for routing along an equipment sidewall or where space in front of the connection is limited. The male half locks into a compatible female half from the same series. Press the female release button to disconnect them while leaving the tubing attached to each half.",
+    "Match each hose barb to the actual tubing inside diameter on its side. Choose compatible male and female halves within the same Q20, Q40 or Q60 series, then select straight or elbow mating halves and panel-mount versions to suit the installation. Check clearance for the release button, insertion and withdrawal, tubing bends and mounting-nut tools. Select shutoff valves separately for each side and match wetted materials and seals to the fluid and operating conditions.",
+  ],
   "quick-connect-fittings/hose-barb": [
     "FOREACH hose barb quick-disconnect couplings join flexible tubing in reagent, wash, and waste lines. Eight tubing IDs from 1.6 to 19.0 mm are available, with straight, elbow, and panel-mount configurations for instrument enclosures.",
     "Match each barb to the tubing ID on its side. Check the tubing material and fit, then choose compatible male and female halves. For a pump inlet or wash line, also check the pressure drop across the assembled coupling at the target liquid flow rate.",
@@ -202,6 +206,8 @@ export const fittingSelectionCardDescriptionsEn: Partial<Record<string, string>>
     "A panel-mounted PMLS female Luer pairs with an LPS male Luer. The male body and its fixed locking collar turn together when tightened. Choose a tubing ID of 1.6, 2.4, or 3.2 mm for each side. The female fitting mounts with a 1/4-28 UNF thread and nut and fits panels up to 3.5 mm thick. The LPS male fitting is made of PP and comes in natural, white, black, red, green, blue, orange, or yellow. The PMLS female fitting comes in natural PP or white PA, with the 3.2 mm version in white PA.",
   "luer-fittings/female-port-plug":
     "The LPBL male Luer plug seals a spare or temporarily unused LS female Luer port. A pull ring makes it easy to handle. The plug is 14.65 mm long with a 6.35 mm flange OD. It is available in natural PP or white PA.",
+  "quick-connect-fittings/elbow":
+    "Route tubing through 90° along an equipment sidewall or in a confined installation. Match each hose barb to its tubing ID and choose compatible male and female halves in the same series, with valves and panel mounting as required.",
   "quick-connect-fittings/overview":
     "Use these couplings on reagent bottles, wash-fluid reservoirs, waste containers, and removable fluid modules. When the male and female halves separate, the tubing or equipment port on each side stays attached to its fitting. Together, Q20, Q40, and Q60 cover tubing IDs from 1.6 to 19.0 mm with hose barb ends and also offer male NPT ends. Q20 and Q40 come with white POM housings and NBR O-rings or ivory PP housings and EPDM O-rings. Q60 uses gray PP housings and EPDM O-rings.",
   "quick-connect-fittings/hose-barb":

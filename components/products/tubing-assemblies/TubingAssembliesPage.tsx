@@ -4,6 +4,11 @@ import { getTubingAssemblySelectionContent } from "@/data/products/tubing-assemb
 import { getTubingAssemblyLocalePrefix, type TubingAssemblySelectionLocale } from "@/data/products/tubing-assemblies/locales";
 import { getGermanDraftLink, getHindiDraftLink } from "@/lib/i18n/draft-languages";
 import { getCanonicalUrl } from "@/lib/seo/site-url";
+import { getProductCategoryTabs } from "@/data/products/selection/category-tabs";
+import { getFittingCatalogueBrowseHref } from "@/data/products/selection/fitting-selection-paths";
+import { getGermanSelectionLabel } from "@/components/products/selection/product-selection-ui.de";
+import { italianProductSelectionLabel } from "@/data/products/selection/product-selection.it";
+import { hindiProductSelectionLabel } from "@/data/products/selection/product-selection.hi";
 
 import TubingAssembliesSelection from "./TubingAssembliesSelection";
 
@@ -11,6 +16,18 @@ export default function TubingAssembliesPage({ item, locale, germanDraft = false
   const content = germanDraft ? getGermanTubingAssemblySelectionContent() : getTubingAssemblySelectionContent(locale);
   const intro = item ? content.intros[item.id] : content.overview;
   const prefix = germanDraft ? "/de" : getTubingAssemblyLocalePrefix(locale);
+  const tabsLocale = locale === "zh-CN" ? "zh" : locale === "it" || locale === "hi" ? "en" : locale;
+  const categories = getProductCategoryTabs(tabsLocale).map(tab => {
+    const slug = tab.id === "needles" ? "probes" : tab.id;
+    let href = `${prefix}/products/${slug}/`;
+    if (tab.id === "fittings") href = getFittingCatalogueBrowseHref(germanDraft ? "de" : locale);
+    else if (locale === "hi") href = getHindiDraftLink(`/en/products/${slug}/`).href;
+    else if (tab.id === "control" && locale !== "zh-CN" && locale !== "en") href = `${prefix}/products/?category=control`;
+    const label = germanDraft ? getGermanSelectionLabel(tab.label, tab.id)
+      : locale === "it" ? italianProductSelectionLabel(tab.label)
+      : locale === "hi" ? hindiProductSelectionLabel(tab.label) : tab.label;
+    return { ...tab, label, description: "", href: tab.id === "tubing-assemblies" ? undefined : href };
+  });
   const path = (id?: string) => `${prefix}/products/tubing-assemblies/${id ? `${id}/` : ""}`;
   const breadcrumbs = [
     { label: content.ui.home, href: `${prefix}/` }, { label: content.ui.products, href: `${prefix}/products/` },
@@ -28,6 +45,6 @@ export default function TubingAssembliesPage({ item, locale, germanDraft = false
   };
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-    <TubingAssembliesSelection key={`${locale}-${item?.id ?? "all"}`} initialType={item?.id} content={content} germanDraft={germanDraft} />
+    <TubingAssembliesSelection key={`${locale}-${item?.id ?? "all"}`} initialType={item?.id} content={content} categories={categories} germanDraft={germanDraft} />
   </>;
 }

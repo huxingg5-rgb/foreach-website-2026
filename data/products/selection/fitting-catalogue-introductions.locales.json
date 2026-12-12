@@ -292,6 +292,11 @@
       ],
       "groups": [
         {
+          "slug": "elbow",
+          "title": "90° Elbow Quick-Disconnect Couplings",
+          "description": "Route tubing through 90° along an equipment sidewall or in a confined installation. Match each hose barb to its tubing ID and choose compatible male and female halves in the same series, with valves and panel mounting as required."
+        },
+        {
           "slug": "hose-barb",
           "title": "Hose Barb Quick-Disconnect Coupling",
           "description": "Choose from eight hose IDs from 1.6 to 19.0 mm. Match each barb to its hose ID and select a compatible plug and socket in a straight, elbow or panel-mount layout."

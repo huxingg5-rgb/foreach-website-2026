@@ -2,9 +2,45 @@ import { getPipettingModelPath } from "@/data/products/selection/pipetting-pump-
 import { getSmtp2VariantCopy } from "./smtp2-variant-content";
 import { getSmtp4ModelCopy } from "./smtp4-model-content";
 import smtp2Gallery from "./smtp2-gallery.json";
+import smtp4250Gallery from "./smtp4-250-gallery.json";
+import smtp4GalleryAdditions from "./smtp4-gallery-additions.json";
 import { applyInstrumentFluidicsChineseCopy } from "./instrument-fluidics-copy.zh";
 import { getPipettingApplications } from "./pipetting-pump-applications.locales";
 import { getPipettingSpecs } from "./pipetting-pump-specs.locales";
+
+function getSmtp4GalleryPhotos(slug: string) {
+  if (slug === smtp4250Gallery.sku) return smtp4250Gallery.photos;
+  return smtp4GalleryAdditions.models[slug as keyof typeof smtp4GalleryAdditions.models]?.photos;
+}
+
+export function isSmtp4GalleryPhoto(slug: string, src: string): boolean {
+  return getSmtp4GalleryPhotos(slug)?.some(photo => photo.src === src) ?? false;
+}
+
+export function getSmtp4Gallery(
+  slug: string,
+  locale: string,
+  existingImages: readonly string[] = [],
+  existingAlts: readonly string[] = [],
+): { additionalImages?: string[]; additionalImageAlts?: string[] } {
+  const photos = getSmtp4GalleryPhotos(slug);
+  if (!photos) return {};
+  const language = locale === "zh-CN" ? "zh" : locale;
+  const additionalImages: string[] = [];
+  const additionalImageAlts: string[] = [];
+  if (slug !== smtp4250Gallery.sku) {
+    existingImages.forEach((src, index) => {
+      if (photos.some(photo => photo.src === src)) return;
+      additionalImages.push(src);
+      additionalImageAlts.push(existingAlts[index] ?? "");
+    });
+  }
+  return {
+    additionalImages: [...additionalImages, ...photos.map(photo => photo.src)],
+    additionalImageAlts: [...additionalImageAlts, ...photos.map(photo => photo.alt[language as keyof typeof photo.alt] ?? photo.alt.en)],
+  };
+}
+
 export const pipettingPumpIntroductions: Record<string, Record<string, string[]>> = {
   zh: {
     "smtp2-1000ul": [
@@ -182,6 +218,7 @@ export function applyPipettingPumpIntroduction<T extends Record<string, any>>(da
       name: smtp4.model, modelDisplay: smtp4.model, displayModel: smtp4.model, foreachModel: smtp4.model,
       applicationDetails: smtp4.applicationDetails,
     } : {}),
+    ...getSmtp4Gallery(String(data.slug || ""), lang, data.additionalImages, data.additionalImageAlts),
     ...(variant ? {
       smtp2Variant: true, model: variant.heading,
       h1Title: variant.heading.includes(variant.model) ? variant.heading : `${variant.model} ${variant.heading}`,

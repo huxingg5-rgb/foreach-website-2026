@@ -34,6 +34,18 @@ export const quickConnectOverviewZh: Collection = {
 };
 
 export const quickConnectCollectionsZh = {
+  elbow: {
+    title: "L 型快速连接接头",
+    linkLabel: "L 型弯头",
+    paragraphs: [
+      "L 型快速连接接头以 90° 弯头改变软管引出方向，适合仪器侧向出管和转角布管。可在同一配对系列内，将弯头公端与兼容的直通或弯头母端配合。",
+      "按各端实际软管内径、安装位置及截止要求选择型号，并预留接头外廓、软管弯曲和按键拆接空间。确认实际组合在目标流量下的压降与密封。",
+    ],
+    featured: ["Q2002-PNV-LPPE", "Q2004-SNX-LACN", "Q4004-PNV-LPPE", "Q6006-SMV-LPPE"],
+    includes: row => row.shapeCode === "L",
+    hiddenFilters: ["filter06"],
+    sizeFilterTitle: "软管内径",
+  },
   "hose-barb": {
     title: "软管倒刺快拆接头",
     linkLabel: "软管倒刺",
@@ -100,6 +112,7 @@ export type QuickConnectCategoryChoice = { maleModel: string; femaleModel: strin
 
 export const QUICK_CONNECT_CATEGORY_DEFAULT_CHOICES: Record<QuickConnectCategory, QuickConnectCategoryChoice> = {
   overview: { maleModel: "Q2001-PNV-SPPE", femaleModel: "Q2001-SNV-SPPE" },
+  elbow: { maleModel: "Q4004-PNV-LPPE", femaleModel: "Q4004-SNX-SPPE" },
   "hose-barb": { maleModel: "Q6012-PNX-SPPE", femaleModel: "Q6012-SNX-SPPE" },
   npt: { maleModel: "Q4014N-PNV-SPPE", femaleModel: "Q4014N-SNV-SPPE" },
   bulkhead: { maleModel: "Q2001-PNV-SPPE", femaleModel: "Q2001-SMV-SPPE" },

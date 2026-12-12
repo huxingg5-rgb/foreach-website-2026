@@ -8,10 +8,12 @@ import { fittingIntroductionLocales } from "./fitting-catalogue-introductions.lo
 import { fittingSelectionCardDescriptionsEn, fittingSelectionGroupParagraphsEn, fittingSelectionParagraphsEn } from "./fitting-selection-copy.en";
 import { hardTubeSeriesCopy } from "./hard-tube-series.en";
 import { getHardTubeSeriesIntroduction } from "./hard-tube-series-detail-copy";
-import { fittingSelectionTypes, getFittingGroupPage, getFittingTypeCatalogue } from "./fitting-group-selection.zh";
+import { fittingSelectionTypes, getFittingGroupPage, getFittingSelectionImage, getFittingTypeCatalogue } from "./fitting-group-selection.zh";
 import { FITTING_SELECTION_PATH, getFittingGroupHref, getFittingTypeSelectionHref } from "./fitting-selection-paths";
 import { getFittingSubgroups, isVisibleFittingSubgroup } from "./fitting-subgroups.zh";
 import { getQuickConnectCollectionHref, type QuickConnectCategory } from "./quick-connect-collections.zh";
+import { getThreadToBarbedCataloguePhotoAlt } from "./thread-to-barbed-catalogue-photos";
+import { getQuickConnectCataloguePhotoAlt } from "./quick-connect-catalogue-photos";
 
 type Intro = { title: string; paragraphs: string[] };
 type Card = FittingCatalogueType["groups"][number];
@@ -46,7 +48,11 @@ const groupCopy: Record<string, [string, string]> = {
 };
 
 function localizeCard(card: Card, name: string, description: string, href?: string, imageAlt = name): Card {
-  return { ...card, name, description, href, image: card.image && { ...card.image, alt: imageAlt } };
+  return {
+    ...card, name, description, href,
+    image: card.image && { ...card.image, alt: getThreadToBarbedCataloguePhotoAlt(card.image.src, "en") ?? imageAlt },
+    catalogueImage: card.catalogueImage && { ...card.catalogueImage, alt: getQuickConnectCataloguePhotoAlt(card.catalogueImage.src, "en") ?? imageAlt },
+  };
 }
 
 function englishGroupIntro(type: string, slug: string): Intro {
@@ -75,6 +81,13 @@ function registerTypeSelection(catalogue: FittingCatalogueType, groupOptions?: C
 function buildCatalogueType(type: (typeof fittingSelectionTypes)[number]): FittingCatalogueType {
   const { groups: sourceCards } = getFittingTypeCatalogue(type);
   if (type.id === "quick-connect-fittings") {
+    const overviewImage = getFittingSelectionImage(type.id);
+    pages.set(getQuickConnectCollectionHref("overview"), {
+      ...copy[type.id]!,
+      type: type.id,
+      quickConnectCategory: "overview",
+      quickConnectCover: overviewImage && { ...overviewImage, alt: copy[type.id]!.title },
+    });
     const groups = sourceCards.map(card => {
       const slug = card.slug as QuickConnectCategory;
       const intro = slug === "overview" ? copy[type.id]! : englishGroupIntro(type.id, slug);

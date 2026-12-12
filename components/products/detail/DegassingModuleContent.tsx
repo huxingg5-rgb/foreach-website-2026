@@ -1,3 +1,4 @@
+import Image from "next/image";
 import dynamic from "next/dynamic";
 import { GuideBlock } from "./InstrumentGuideBlock";
 import selectionBase from "./EaPumpDetailContent.module.css";
@@ -5,22 +6,22 @@ import selectionStyles from "./CompactInstrumentGuide.module.css";
 import figureStyles from "./InstrumentProductSections.module.css";
 import deliveryStyles from "./FittingDeliveryZh.module.css";
 import { getDegassingModuleCopy, type DegassingModuleLocale } from "@/data/products/detail/degassing-module-locales";
-import { degassingModuleZh } from "@/data/products/detail/degassing-module.zh";
+import { degassingModuleZh, degassingModuleSelectionZh } from "@/data/products/detail/degassing-module.zh";
 import { siteFooterData } from "@/data/site-footer";
 import { FITTING_DELIVERY_POLICY_SOURCE } from "@/data/products/detail/fitting-delivery.intl";
 
 const FittingAfterSalesForm = dynamic(() => import("./FittingAfterSalesForm"), { loading: () => null });
 
 
-export function DegassingModuleSelection({ locale }: { locale: DegassingModuleLocale }) {
-  const copy = getDegassingModuleCopy(locale).selection;
+export function DegassingModuleSelection({ locale }: { locale: DegassingModuleLocale | "zh-CN" }) {
+  const copy = locale === "zh-CN" ? degassingModuleSelectionZh : getDegassingModuleCopy(locale).selection;
   const columns: [string, string] = [copy.columns[0], copy.columns[1]];
   return (
     <section lang={locale} className={`${selectionBase.content} ${selectionStyles.guide} ${selectionStyles.engineeringGuide}`} aria-label={copy.ariaLabel}>
       <section className={selectionStyles.phase}>
         <h2>1 {copy.phaseTitles[0]}</h2>
         <p>{copy.intro}</p>
-        <GuideBlock number="1.1" locale={locale} columns={columns} section={{ id: "degassing-selection-inputs", ...copy.inputs, rows: copy.inputs.rows.map(([a, b, c]) => [a, b, c] as const) }} />
+        <GuideBlock number="1.1" columns={columns} locale={locale} section={{ id: "degassing-selection-inputs", ...copy.inputs, rows: copy.inputs.rows.map(([a, b, c]) => [a, b, c] as const) }} />
         <GuideBlock number="1.2" locale={locale} section={{ id: "degassing-materials", title: copy.materials.title, intro: copy.materials.intro }}>
           <p>{copy.materials.paragraph}</p>
         </GuideBlock>
@@ -28,21 +29,25 @@ export function DegassingModuleSelection({ locale }: { locale: DegassingModuleLo
           <div className={`${figureStyles.figures} ${figureStyles.figuresPaired}`}>
             {(["oxygen", "pressure"] as const).map((kind, index) => (
               <figure className={figureStyles.figure} key={kind}>
-                <DegassingModuleCurve locale={locale} kind={kind} />
+                {locale === "zh-CN" ? (
+                  <a href={degassingModuleSelectionZh.curves.sources[index]} target="_blank" rel="noreferrer" aria-label={`放大查看：${copy.curves.alts[index]}`}>
+                    <Image src={degassingModuleSelectionZh.curves.sources[index]} alt={copy.curves.alts[index]} width={1200} height={900} sizes="(max-width: 1000px) 95vw, 45vw" />
+                  </a>
+                ) : <DegassingModuleCurve locale={locale} kind={kind} />}
                 <figcaption>{copy.curves.captions[index]}</figcaption>
               </figure>
             ))}
           </div>
-          <p><strong>{copy.curves.exampleTitle}</strong>　{copy.curves.example}</p>
+          <p><strong>{copy.curves.exampleTitle}</strong>{locale === "en" ? " " : "　"}{copy.curves.example}</p>
         </GuideBlock>
       </section>
       <section className={selectionStyles.phase}>
         <h2>2 {copy.phaseTitles[1]}</h2>
         <GuideBlock number="2.1" locale={locale} section={{ id: "degassing-ports", ...copy.ports }} />
-        <GuideBlock number="2.2" locale={locale} columns={columns} section={{ id: "degassing-connections", ...copy.connections, rows: copy.connections.rows.map(([a, b, c]) => [a, b, c] as const) }} />
+        <GuideBlock number="2.2" columns={columns} locale={locale} section={{ id: "degassing-connections", ...copy.connections, rows: copy.connections.rows.map(([a, b, c]) => [a, b, c] as const) }} />
       </section>
-      <GuideBlock number="3" locale={locale} heading="h2" section={{ id: "degassing-commissioning", ...copy.commissioning, steps: copy.commissioning.steps.map(([a, b]) => [a, b] as const) }} />
-      <GuideBlock number="4" locale={locale} heading="h2" section={{ id: "degassing-storage", title: copy.storage.title, intro: copy.storage.intro }}>
+      <GuideBlock number="3" heading="h2" locale={locale} section={{ id: "degassing-commissioning", ...copy.commissioning, steps: copy.commissioning.steps.map(([a, b]) => [a, b] as const) }} />
+      <GuideBlock number="4" heading="h2" locale={locale} section={{ id: "degassing-storage", title: copy.storage.title, intro: copy.storage.intro }}>
         <p>{copy.storage.paragraph}</p>
       </GuideBlock>
     </section>

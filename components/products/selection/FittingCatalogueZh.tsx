@@ -17,8 +17,10 @@ export type FittingCatalogueType = {
     description: string;
     descriptionLanguage?: string;
     image?: { src: string; alt: string; alignLeft?: boolean };
+    catalogueImage?: { src: string; alt: string; alignLeft?: boolean };
     compactImage?: boolean;
     blackPhotoBackground?: boolean;
+    fullBleedPhoto?: boolean;
     photoBackdrop?: string;
     photoBackground?: string;
   }[];
@@ -69,19 +71,20 @@ export default function FittingCatalogueZh({ types, modelCardTypography, compact
       {types.flatMap(type => type.groups).map(group => {
         const { photoBackdrop, photoBackground } = group;
         const background = photoBackground ?? (photoBackdrop ? 'url("' + photoBackdrop + '")' : undefined);
-        const cardClass = group.blackPhotoBackground ? `${styles.groupCard} ${styles.blackPhotoBackground}` : styles.groupCard;
+        const cardClass = [styles.groupCard, group.blackPhotoBackground && styles.blackPhotoBackground, group.fullBleedPhoto && styles.fullBleedPhoto].filter(Boolean).join(" ");
         const mediaClass = background ? styles.cardMedia + " " + styles.extendedPhoto : styles.cardMedia;
         const mediaStyle = background ? {
           "--photo-backdrop": background,
         } as CSSProperties : undefined;
-        const image = group.image && (
+        const cardImage = group.catalogueImage ?? group.image;
+        const image = cardImage && (
           <Image
-            src={group.image.src}
-            alt={group.image.alt}
+            src={cardImage.src}
+            alt={cardImage.alt}
             fill
             sizes="(max-width: 760px) 40vw, (max-width: 900px) 58vw, 360px"
             className={group.compactImage ? styles.compactImage : undefined}
-            style={group.image.alignLeft ? { transformOrigin: "left center", objectPosition: "left center" } : undefined}
+            style={cardImage.alignLeft ? { transformOrigin: "left center", objectPosition: "left center" } : undefined}
           />
         );
 

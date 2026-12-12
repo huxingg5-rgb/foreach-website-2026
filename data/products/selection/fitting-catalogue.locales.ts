@@ -11,6 +11,8 @@ import { getHindiFittingCatalogueCopy } from "./fitting-catalogue-copy.hi";
 import { getFittingCatalogueCardTitle } from "./fitting-catalogue-card-titles";
 import { getLocalizedFittingCategoryDetail } from "./fitting-category-detail-copy";
 import { getFittingGroupHref } from "./fitting-selection-paths";
+import { getThreadToBarbedCataloguePhotoAlt } from "./thread-to-barbed-catalogue-photos";
+import { getQuickConnectCataloguePhotoAlt } from "./quick-connect-catalogue-photos";
 
 const toSegments = (path: string) => path.split("/").filter(Boolean).slice(1);
 
@@ -32,13 +34,15 @@ export function localizeFittingCards(locale: CompleteFittingCatalogueLocale, cat
       const path = card.href.slice(3);
       const segments = toSegments(path);
       const copy = getCompleteFittingPageCopy(locale, segments);
-      if (!copy) return { ...card, nameLanguage: "en", descriptionLanguage: "en", hrefLanguage: "en" };
+      const catalogueImage = card.catalogueImage && { ...card.catalogueImage, alt: getQuickConnectCataloguePhotoAlt(card.catalogueImage.src, locale) ?? card.catalogueImage.alt };
+      if (!copy) return { ...card, catalogueImage, nameLanguage: "en", descriptionLanguage: "en", hrefLanguage: "en" };
       const name = copy.cardTitle ?? copy.title;
       const hasTranslatedModel = segments.length === 3 && segments[1] !== "selection";
       const hasHref = hasTranslatedModel || hasLocalizedHref(path) || Boolean(getEnglishFittingCataloguePage(segments));
       return { ...card, name, nameLanguage: locale, description: copy.cardDescription ?? copy.paragraphs[0],
         descriptionLanguage: locale, href: hasHref ? `/${locale}${path}` : card.href, hrefLanguage: hasHref ? locale : "en",
-        image: card.image && { ...card.image, alt: name } };
+        image: card.image && { ...card.image, alt: getThreadToBarbedCataloguePhotoAlt(card.image.src, locale) ?? name },
+        catalogueImage };
     }),
   }));
 }

@@ -2,6 +2,12 @@ const fs = require("fs");
 const path = require("path");
 const smtp2Catalog = require("../../data/products/detail/smtp2-configurations.json");
 const smtp2Gallery = require("../../data/products/detail/smtp2-gallery.json");
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const smtp4250Gallery = require("../../data/products/detail/smtp4-250-gallery.json");
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const smtp4GalleryAdditions = require("../../data/products/detail/smtp4-gallery-additions.json");
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const smtp4MainPhotos = require("../../data/products/detail/smtp4-main-photos.json");
 
 const outDir = path.join(
   process.cwd(),
@@ -68,14 +74,12 @@ const resourceFiles = {
       "FOREACH SMTP4 100μL gas displacement pipetting pump for small-volume automated pipetting",
   },
   smtp4_500ul: {
-    image:
-      "foreach-smtp4-500ul-gas-displacement-pipetting-pump.webp",
+    image: smtp4MainPhotos["smtp4-500ul"].filename,
     model3d:
       "foreach-smtp4-500ul-gas-displacement-pipetting-pump.glb",
     drawing2d:
       "foreach-smtp4-500ul-gas-displacement-pipetting-pump-2d-drawing.pdf",
-    imageAltEn:
-      "FOREACH SMTP4 500μL gas displacement pipetting pump for automated sample transfer and reagent dispensing",
+    imageAltEn: smtp4MainPhotos["smtp4-500ul"].alt.en,
   },
 };
 
@@ -415,11 +419,14 @@ const details = [
 
 // PS-130A-2507-00001_001_en, table 17: 250 μL, 0.125 μL/step.
 // The supplied 100 and 250 STEP files have identical exterior geometry.
-// The 250 main image is cropped from the left module in the pipetting pumps intro banner.
 const smtp4Base = details.find(item => item.slug === "smtp4-100ul");
 const smtp4250 = JSON.parse(JSON.stringify(smtp4Base).replace(/smtp4-100ul/g,"smtp4-250ul").replace(/SMTP4-100/g,"SMTP4-250").replace(/100(?=\s*μL)/g,"250").replace(/0\.05/g,"0.125"));
-smtp4250.mainImage = resourceBase.imageDir + "/foreach-smtp4-250ul-pipetting-module-front-view.webp";
-smtp4250.additionalImages = smtp4Base.additionalImages;
+const smtp4250Photo = smtp4MainPhotos["smtp4-250ul"];
+smtp4250.mainImage = `${resourceBase.imageDir}/${smtp4250Photo.filename}`;
+smtp4250.imageAlt = smtp4250.imageAltEn = smtp4250.mainImageAlt = smtp4250Photo.alt.en;
+smtp4250.resources.imageAltEn = smtp4250Photo.alt.en;
+smtp4250.additionalImages = smtp4250Gallery.photos.map(photo => photo.src);
+smtp4250.additionalImageAlts = smtp4250Gallery.photos.map(photo => photo.alt.zh);
 smtp4250.plannedFiles.mainImage = "public" + smtp4250.mainImage;
 smtp4250.drawing2dUrl = smtp4250.drawingPdfUrl = "";
 smtp4250.resources.drawing2dUrl = smtp4250.resources.drawingPdfUrl = "";
@@ -435,6 +442,12 @@ smtp4Base.mainImage = smtp4UprightImage;
 smtp4Base.imageAlt = smtp4Base.imageAltEn = smtp4Base.mainImageAlt = smtp4UprightAlt;
 smtp4Base.resources.imageAltEn = smtp4UprightAlt;
 smtp4Base.plannedFiles.mainImage = "public" + smtp4UprightImage;
+
+for (const detail of details.filter(item => item.slug === "smtp4-100ul" || item.slug === "smtp4-500ul")) {
+  const photos = smtp4GalleryAdditions.models[detail.slug].photos;
+  detail.additionalImages = [...detail.additionalImages, ...photos.map(photo => photo.src)];
+  detail.additionalImageAlts = [...(detail.additionalImageAlts || []), ...photos.map(photo => photo.alt.zh)];
+}
 
 for (const detail of details.filter(item => item.slug.startsWith("smtp4-"))) {
   detail.model3dUrl = detail.resources.model3dUrl = resourceBase.modelDir + "/cad/" + detail.slug + ".fcad.gz";

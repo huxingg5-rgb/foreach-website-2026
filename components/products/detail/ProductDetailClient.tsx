@@ -21,7 +21,8 @@ import { getMrv3Content } from "@/data/products/detail/mrv3-content";
 import { getSyringeModelBreadcrumbs } from "@/data/products/selection/syringe-pump-routes";
 
 import { applySyringePumpDetailCopy } from "@/data/products/detail/syringe-pump-detail-copy";
-import { applyPipettingPumpIntroduction } from "@/data/products/detail/pipetting-pump-introductions.locales";
+import { getSmtp4MainPhotoAlt } from "@/data/products/detail/smtp4-model-content";
+import { applyPipettingPumpIntroduction, isSmtp4GalleryPhoto } from "@/data/products/detail/pipetting-pump-introductions.locales";
 import { getSmtp2PageCopy } from "@/data/products/detail/smtp2-variant-content";
 import { getReviewedSmtp4Copy } from "@/data/products/detail/smtp4-reviewed-copy";
 import { applyPipettingPumpFaq } from "@/data/products/detail/pipetting-pump-faq.locales";
@@ -2957,9 +2958,19 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     : [];
   const galleryViewLabels = [copy.frontView, copy.sideView, copy.portDetail].map(label => draftDetail ? draftDetailText(label) : label);
   const getProductImageAlt = (index: number) => {
+    if (realImages[index] === galleryCover && fittingSelection?.galleryCoverAlt) {
+      return fittingSelection.galleryCoverAlt;
+    }
+    if (index === 0) {
+      const smtp4Alt = getSmtp4MainPhotoAlt(String(data.slug || ""), realImages[index], resourceCopyLocale);
+      if (smtp4Alt) return smtp4Alt;
+    }
+    if (isSmtp4GalleryPhoto(String(data.slug || ""), realImages[index])) {
+      const photoIndex = data.additionalImages.indexOf(realImages[index]);
+      if (photoIndex >= 0 && additionalImageAlts[photoIndex]) return additionalImageAlts[photoIndex];
+    }
     if (isLuerDetail) {
       const image = realImages[index];
-      if (image === galleryCover && fittingSelection?.galleryCoverAlt) return fittingSelection.galleryCoverAlt;
       const photoIndex = data.additionalImages.indexOf(image);
       const explicitAlt = additionalImageAlts[photoIndex];
       const localizedAlt = explicitAlt && (

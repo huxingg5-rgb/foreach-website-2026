@@ -4,6 +4,7 @@ import type { QuickConnectCategory } from "./quick-connect-collections.zh";
 
 const titles = {
   es: {
+    elbow: "Acoplamientos rápidos en codo de 90°",
     "inline-integral": "Unión recta Luer Lock macho-hembra",
     "inline-rotating": "Racor Luer Lock macho con anillo giratorio",
     "panel-rotating": "Unión Luer Lock para panel con anillo giratorio",
@@ -17,6 +18,7 @@ const titles = {
     "1-4-inch-hose-barb": "Acoplamientos rápidos con espiga para tubos de 1/4″ de diámetro interior",
   },
   fr: {
+    elbow: "Raccords rapides coudés à 90°",
     "inline-integral": "Raccord droit Luer Lock mâle-femelle",
     "inline-rotating": "Raccord Luer Lock mâle à bague de verrouillage tournante",
     "panel-rotating": "Raccord Luer Lock pour panneau à bague de verrouillage tournante",
@@ -30,6 +32,7 @@ const titles = {
     "1-4-inch-hose-barb": "Raccords rapides à embout cannelé pour tubes de diamètre intérieur 1/4″",
   },
   ko: {
+    elbow: "90° 엘보형 퀵 커넥트 커플링",
     "inline-integral": "인라인 암수 루어 락 연결 세트",
     "inline-rotating": "회전식 잠금 링이 있는 수형 루어 락 피팅",
     "panel-rotating": "회전식 잠금 링이 있는 패널 장착형 루어 락 세트",
@@ -43,6 +46,7 @@ const titles = {
     "1-4-inch-hose-barb": "내경 1/4인치 튜브용 바브형 퀵 커넥트 커플링",
   },
   ru: {
+    elbow: "Угловые быстроразъёмные соединения на 90°",
     "inline-integral": "Прямая пара «Луер-лок» со штекером и гнездом",
     "inline-rotating": "Штекер «Луер-лок» с поворотным фиксирующим кольцом",
     "panel-rotating": "Панельная пара «Луер-лок» с поворотным фиксирующим кольцом",
@@ -56,6 +60,7 @@ const titles = {
     "1-4-inch-hose-barb": "Быстроразъёмные соединения со штуцером-ёлочкой для трубок с внутренним диаметром 1/4″",
   },
   de: {
+    elbow: "90°-Winkel-Schnellverschlusskupplungen",
     "inline-integral": "Gerade Luer-Lock-Verbindung mit männlichem und weiblichem Anschluss",
     "inline-rotating": "Männlicher Luer-Lock-Verbinder mit drehbarem Verriegelungsring",
     "panel-rotating": "Luer-Lock-Verbindung für den Schalttafeleinbau mit drehbarem Verriegelungsring",
@@ -69,6 +74,7 @@ const titles = {
     "1-4-inch-hose-barb": "Schnellverschlusskupplungen mit Schlauchtülle für Schläuche mit 1/4″ Innendurchmesser",
   },
   it: {
+    elbow: "Innesti rapidi a gomito a 90°",
     "inline-integral": "Accoppiamento Luer Lock maschio-femmina in linea",
     "inline-rotating": "Raccordo Luer Lock maschio con ghiera girevole",
     "panel-rotating": "Accoppiamento Luer Lock a pannello con ghiera girevole",
@@ -82,6 +88,7 @@ const titles = {
     "1-4-inch-hose-barb": "Innesti rapidi portagomma per tubi con diametro interno di 1/4″",
   },
   hi: {
+    elbow: "90° एल्बो क्विक-कनेक्ट कपलिंग",
     "inline-integral": "मेल और फ़ीमेल सिरों वाला सीधा लुअर लॉक जोड़",
     "inline-rotating": "घूमने वाले लॉकिंग कॉलर वाली मेल लुअर लॉक फिटिंग",
     "panel-rotating": "घूमने वाले लॉकिंग कॉलर वाला पैनल-माउंट लुअर लॉक जोड़",

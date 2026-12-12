@@ -16,6 +16,7 @@ import { italianProductSelectionIntros } from "@/data/products/selection/product
 import { hasCompleteFittingCatalogue, type FittingCategoryDetailLocale } from "@/lib/i18n/fitting-category-detail-paths";
 import ProductSelectionClient from "./ProductSelectionClient";
 import { getGermanProductCategoryContent } from "./product-selection-content.de";
+import { getThreadToBarbedCataloguePhotoAlt } from "@/data/products/selection/thread-to-barbed-catalogue-photos";
 
 export const fittingCatalogueRootSegments = ["fittings", "selection"];
 export const localizedFittingCatalogueSegments = [
@@ -86,7 +87,7 @@ export default function LocalizedFittingCataloguePage({ locale, typeId, hasLocal
         descriptionLanguage: description ? locale : "en",
         href: localHref ?? card.href,
         hrefLanguage: localHref ? locale : card.href ? "en" : undefined,
-        image: card.image && { ...card.image, alt: degasser?.cardAlt ?? name ?? card.image.alt },
+        image: card.image && { ...card.image, alt: getThreadToBarbedCataloguePhotoAlt(card.image.src, locale) ?? degasser?.cardAlt ?? name ?? card.image.alt },
       };
     }),
   }));

@@ -5,6 +5,7 @@ import { publishedTranslationBuild } from "./published-translations";
 
 const quickConnectCategories = {
   overview: true,
+  elbow: true,
   "hose-barb": true,
   npt: true,
   bulkhead: true,

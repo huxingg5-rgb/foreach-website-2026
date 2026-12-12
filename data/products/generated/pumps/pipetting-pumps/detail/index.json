@@ -1661,10 +1661,16 @@
       "紧凑型仪器集成"
     ],
     "additionalImages": [
-      "/images/products/pumps/pipetting-pumps/foreach-smtp4-100ul-pipetting-pump-horizontal-view.webp"
+      "/images/products/pumps/pipetting-pumps/foreach-smtp4-100ul-pipetting-pump-horizontal-view.webp",
+      "/images/products/pumps/pipetting-pumps/foreach-smtp4-500ul-pipetting-module-upright-angled-view-white-background.webp",
+      "/images/products/pumps/pipetting-pumps/foreach-smtp4-100-500ul-pipetting-modules-pair-side-view-white-background.webp",
+      "/images/products/pumps/pipetting-pumps/foreach-smtp4-pipetting-modules-overhead-group-white-background.webp"
     ],
     "additionalImageAlts": [
-      "Foreach SMTP4-100 μL air displacement pipetting pump, horizontal view"
+      "Foreach SMTP4-100 μL air displacement pipetting pump, horizontal view",
+      "单台 FOREACH SMTP4-500 μL 移液模块竖放时的俯斜视实拍",
+      "FOREACH SMTP4-100 μL 和 SMTP4-500 μL 移液模块并排竖放的侧面实拍",
+      "三款 FOREACH 移液模块的俯视实拍合照"
     ],
     "showConfigurator": false,
     "showDatasheetRequest": false,
@@ -2174,12 +2180,16 @@
       "紧凑型仪器集成"
     ],
     "additionalImages": [
-      "/images/products/pumps/pipetting-pumps/foreach-smtp4-100ul-pipetting-pump-horizontal-view.webp",
-      "/images/products/pumps/pipetting-pumps/foreach-smtp4-100ul-pipetting-pump-upright-view.webp"
+      "/images/products/pumps/pipetting-pumps/foreach-smtp4-100-500ul-pipetting-modules-pair-side-view-white-background.webp",
+      "/images/products/pumps/pipetting-pumps/foreach-smtp4-100-500ul-pipetting-modules-pair-overhead-view-white-background.webp",
+      "/images/products/pumps/pipetting-pumps/foreach-smtp4-500ul-pipetting-module-overhead-view-white-background.webp",
+      "/images/products/pumps/pipetting-pumps/foreach-smtp4-pipetting-modules-overhead-group-white-background.webp"
     ],
     "additionalImageAlts": [
-      "Foreach SMTP4-250 μL air displacement pipetting pump, horizontal view",
-      "Foreach SMTP4-250 μL air displacement pipetting pump, upright view"
+      "FOREACH SMTP4-100 μL 和 SMTP4-500 μL 移液模块并排竖放的侧面实拍",
+      "FOREACH SMTP4-100 μL 和 SMTP4-500 μL 移液模块并排平放的俯斜视实拍",
+      "单台 FOREACH SMTP4-500 μL 移液模块的俯斜视实拍",
+      "三款 FOREACH 移液模块的俯视实拍合照"
     ],
     "showConfigurator": false,
     "showDatasheetRequest": false,
@@ -2188,10 +2198,10 @@
     "detailHref": "/products/pumps/pipetting-pumps/smtp4-250ul",
     "selectionHref": "/products/pumps/pipetting-pumps",
     "specSeriesKey": "smtp4-250ul",
-    "mainImage": "/images/products/pumps/pipetting-pumps/foreach-smtp4-250ul-pipetting-module-front-view.webp",
-    "imageAltEn": "FOREACH SMTP4 250μL gas displacement pipetting pump for small-volume automated pipetting",
-    "imageAlt": "FOREACH SMTP4 250μL gas displacement pipetting pump for small-volume automated pipetting",
-    "mainImageAlt": "FOREACH SMTP4 250μL gas displacement pipetting pump for small-volume automated pipetting",
+    "mainImage": "/images/products/pumps/pipetting-pumps/foreach-smtp4-250ul-pipetting-module-upright-centered.webp",
+    "imageAltEn": "FOREACH SMTP4-250 pipetting module standing upright with a narrow metal head at the top",
+    "imageAlt": "FOREACH SMTP4-250 pipetting module standing upright with a narrow metal head at the top",
+    "mainImageAlt": "FOREACH SMTP4-250 pipetting module standing upright with a narrow metal head at the top",
     "model3dUrl": "/models/products/pumps/pipetting-pumps/cad/smtp4-250ul.fcad.gz",
     "drawing2dUrl": "",
     "drawingPdfUrl": "",
@@ -2199,10 +2209,10 @@
       "model3dUrl": "/models/products/pumps/pipetting-pumps/cad/smtp4-250ul.fcad.gz",
       "drawing2dUrl": "",
       "drawingPdfUrl": "",
-      "imageAltEn": "FOREACH SMTP4 250μL gas displacement pipetting pump for small-volume automated pipetting"
+      "imageAltEn": "FOREACH SMTP4-250 pipetting module standing upright with a narrow metal head at the top"
     },
     "plannedFiles": {
-      "mainImage": "public/images/products/pumps/pipetting-pumps/foreach-smtp4-250ul-pipetting-module-front-view.webp",
+      "mainImage": "public/images/products/pumps/pipetting-pumps/foreach-smtp4-250ul-pipetting-module-upright-centered.webp",
       "model3d": "public/models/products/pumps/pipetting-pumps/cad/smtp4-250ul.fcad.gz",
       "drawing2d": ""
     },
@@ -2688,7 +2698,18 @@
       "中等体积液体处理",
       "实验室自动化设备集成"
     ],
-    "additionalImages": [],
+    "additionalImages": [
+      "/images/products/pumps/pipetting-pumps/foreach-smtp4-100-500ul-pipetting-modules-pair-side-view-white-background.webp",
+      "/images/products/pumps/pipetting-pumps/foreach-smtp4-100-500ul-pipetting-modules-pair-overhead-view-white-background.webp",
+      "/images/products/pumps/pipetting-pumps/foreach-smtp4-pipetting-modules-overhead-group-white-background.webp",
+      "/images/products/pumps/pipetting-pumps/foreach-smtp4-500ul-pipetting-module-overhead-view-white-background.webp"
+    ],
+    "additionalImageAlts": [
+      "FOREACH SMTP4-100 μL 和 SMTP4-500 μL 移液模块并排竖放的侧面实拍",
+      "FOREACH SMTP4-100 μL 和 SMTP4-500 μL 移液模块并排平放的俯斜视实拍",
+      "三款 FOREACH 移液模块的俯视实拍合照",
+      "单台 FOREACH SMTP4-500 μL 移液模块的俯斜视实拍"
+    ],
     "showConfigurator": false,
     "showDatasheetRequest": false,
     "showDrawingRequest": true,
@@ -2696,10 +2717,10 @@
     "detailHref": "/products/pumps/pipetting-pumps/smtp4-500ul",
     "selectionHref": "/products/pumps/pipetting-pumps",
     "specSeriesKey": "smtp4-500ul",
-    "mainImage": "/images/products/pumps/pipetting-pumps/foreach-smtp4-500ul-gas-displacement-pipetting-pump.webp",
-    "imageAltEn": "FOREACH SMTP4 500μL gas displacement pipetting pump for automated sample transfer and reagent dispensing",
-    "imageAlt": "FOREACH SMTP4 500μL gas displacement pipetting pump for automated sample transfer and reagent dispensing",
-    "mainImageAlt": "FOREACH SMTP4 500μL gas displacement pipetting pump for automated sample transfer and reagent dispensing",
+    "mainImage": "/images/products/pumps/pipetting-pumps/foreach-smtp4-500ul-pipetting-module-upright-centered.webp",
+    "imageAltEn": "FOREACH SMTP4-500 pipetting module standing upright with a wide metal head at the top",
+    "imageAlt": "FOREACH SMTP4-500 pipetting module standing upright with a wide metal head at the top",
+    "mainImageAlt": "FOREACH SMTP4-500 pipetting module standing upright with a wide metal head at the top",
     "model3dUrl": "/models/products/pumps/pipetting-pumps/cad/smtp4-500ul.fcad.gz",
     "drawing2dUrl": "/documents/products/pumps/pipetting-pumps/2d-drawings/foreach-smtp4-500ul-gas-displacement-pipetting-pump-2d-drawing.pdf",
     "drawingPdfUrl": "/documents/products/pumps/pipetting-pumps/2d-drawings/foreach-smtp4-500ul-gas-displacement-pipetting-pump-2d-drawing.pdf",
@@ -2707,10 +2728,10 @@
       "model3dUrl": "/models/products/pumps/pipetting-pumps/cad/smtp4-500ul.fcad.gz",
       "drawing2dUrl": "/documents/products/pumps/pipetting-pumps/2d-drawings/foreach-smtp4-500ul-gas-displacement-pipetting-pump-2d-drawing.pdf",
       "drawingPdfUrl": "/documents/products/pumps/pipetting-pumps/2d-drawings/foreach-smtp4-500ul-gas-displacement-pipetting-pump-2d-drawing.pdf",
-      "imageAltEn": "FOREACH SMTP4 500μL gas displacement pipetting pump for automated sample transfer and reagent dispensing"
+      "imageAltEn": "FOREACH SMTP4-500 pipetting module standing upright with a wide metal head at the top"
     },
     "plannedFiles": {
-      "mainImage": "public/images/products/pumps/pipetting-pumps/foreach-smtp4-500ul-gas-displacement-pipetting-pump.webp",
+      "mainImage": "public/images/products/pumps/pipetting-pumps/foreach-smtp4-500ul-pipetting-module-upright-centered.webp",
       "model3d": "public/models/products/pumps/pipetting-pumps/cad/smtp4-500ul.fcad.gz",
       "drawing2d": "public/documents/products/pumps/pipetting-pumps/2d-drawings/foreach-smtp4-500ul-gas-displacement-pipetting-pump-2d-drawing.pdf"
     },

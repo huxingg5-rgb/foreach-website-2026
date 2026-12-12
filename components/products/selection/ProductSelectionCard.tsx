@@ -19,6 +19,7 @@ import { syringePumpCardsLocales } from "@/data/products/selection/syringe-pump-
 import { instrumentCardsZh } from "@/data/products/selection/instrument-fluidics-copy.zh";
 import { getPipettingCardCopy } from "@/data/products/selection/pipetting-pump-cards.locales";
 import { getSmtp2PageCopy, getSmtp2VariantCopy } from "@/data/products/detail/smtp2-variant-content";
+import { getSmtp4MainPhotoAlt } from "@/data/products/detail/smtp4-model-content";
 import { getReviewedSmtp4Copy } from "@/data/products/detail/smtp4-reviewed-copy";
 import { getValveCardCopy } from "@/data/products/selection/valve-card-copy";
 import { getMrv3Content } from "@/data/products/detail/mrv3-content";
@@ -320,7 +321,8 @@ export default function ProductSelectionCard({
   const pistonImageAlt = contentLocale === "it" && pistonAlt ? italianPistonCardText(pistonAlt) : pistonAlt;
   const localizedMrv3Alt = isMrv3Configuration && (isGermanDraft || contentLocale === "hi")
     ? getMrv3Content(product.productId, isGermanDraft ? "de" : "hi")?.imageAlt : undefined;
-  const imageAlt = localizedTubingCopy?.imageAlt || localizedMrv3Alt || getSmtp2VariantCopy(product.detailSlug || "", locale)?.imageAlt || pistonImageAlt || getValvelessPumpImageAlt(product.imageCard || "", contentLocale ?? locale) || getFittingMainImageAlt(product, isGermanDraft ? "de" : locale) || ((isMrv3Configuration || isSolenoidConfiguration) && typeof product.imageAlt === "string" && product.imageAlt.trim()
+  const smtp4ImageAlt = getSmtp4MainPhotoAlt(slug, product.imageCard, isGermanDraft ? "de" : contentLocale ?? locale);
+  const imageAlt = smtp4ImageAlt || localizedTubingCopy?.imageAlt || localizedMrv3Alt || getSmtp2VariantCopy(product.detailSlug || "", locale)?.imageAlt || pistonImageAlt || getValvelessPumpImageAlt(product.imageCard || "", contentLocale ?? locale) || getFittingMainImageAlt(product, isGermanDraft ? "de" : locale) || ((isMrv3Configuration || isSolenoidConfiguration) && typeof product.imageAlt === "string" && product.imageAlt.trim()
     ? product.imageAlt
     : controlCard ? `FOREACH ${controlCard.model} ${controlCard.name}` : valveCard ? `FOREACH ${valveCard.model} ${valveCard.name}` : safeTitle);
   const valveHeading = contentLocale === "hi" && valveCard ? formatProductHeading(localizeCardCopy(valveCard.heading)) : valveCard?.heading;

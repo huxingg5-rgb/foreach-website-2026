@@ -10,6 +10,8 @@ import { getFittingGroupHref } from "./fitting-selection-paths";
 import { femaleThreadStructuresZh } from "./female-thread-selection.zh";
 import { isVisibleFittingSubgroup, toFittingSubgroupCard } from "./fitting-subgroups.zh";
 import { getHardTubeSeries } from "./hard-tube-series.zh";
+import { getThreadToBarbedCataloguePhoto } from "./thread-to-barbed-catalogue-photos";
+import { getQuickConnectCataloguePhoto } from "./quick-connect-catalogue-photos";
 import {
   getQuickConnectCollection,
   getQuickConnectCollectionHref,
@@ -91,9 +93,9 @@ export const fittingSelectionTypes: readonly SelectionType[] = [
     id: "thread-to-barbed-fittings",
     name: "螺纹转倒刺接头",
     groups: [
-      { slug: "thread-seal", name: "直通螺纹密封接头", description: "将螺纹端口与软管直线连接。按端口螺纹、螺纹密封要求和软管内径选型。", series: ["sa"], selector: "thread-to-barbed-fittings", compactImage: true },
-      { slug: "bottom-seal", name: "直通底面密封接头", description: "适用于采用底面密封的直通转接。核对密封面、螺纹和接管内径。", series: ["sb", "sbs"], selector: "thread-to-barbed-fittings", compactImage: true },
-      { slug: "elbow", name: "L 型螺纹转倒刺接头", description: "适用于端口出管方向需要转折的位置。按螺纹规格、接管内径及安装空间选型。", series: ["sal"], selector: "thread-to-barbed-fittings", compactImage: true },
+      { slug: "thread-seal", name: "直通螺纹密封接头", description: "将螺纹端口与软管直线连接。按端口螺纹、螺纹密封要求和软管内径选型。", series: ["sa"], selector: "thread-to-barbed-fittings" },
+      { slug: "bottom-seal", name: "直通底面密封接头", description: "适用于采用底面密封的直通转接。核对密封面、螺纹和接管内径。", series: ["sb", "sbs"], selector: "thread-to-barbed-fittings" },
+      { slug: "elbow", name: "L 型螺纹转倒刺接头", description: "适用于端口出管方向需要转折的位置。按螺纹规格、接管内径及安装空间选型。", series: ["sal"], selector: "thread-to-barbed-fittings" },
       { slug: "swivel", name: "可旋转式转倒刺接头", description: "用于需要调整出管方向的螺纹转软管连接。按配合端口和软管尺寸核对型号。", series: ["sbr"], selector: "thread-to-barbed-fittings" },
       { slug: "female-thread", name: "内螺纹转倒刺接头", description: "连接外螺纹接口与软管。按配合螺纹、接管内径和密封方式选型。", series: ["sc"], selector: "thread-to-barbed-fittings" },
     ],
@@ -200,7 +202,7 @@ const groupCardImages: Record<string, string> = {
 
 export function getFittingGroupCardImage(typeId: string, group: SelectionGroup) {
   const groupKey = `${typeId}/${group.slug}`;
-  const photo = groupCardPhotos[groupKey];
+  const photo = getThreadToBarbedCataloguePhoto(groupKey) ?? groupCardPhotos[groupKey];
   if (photo) return photo;
 
   if (group.image) return { src: group.image.src, alt: group.image.alt };
@@ -233,7 +235,7 @@ const typePhotoFrames: Partial<Record<string, true | string>> = {
 
 const quickConnectCatalogueCoverRoot = "/images/products/fittings/quick-connect-fittings/selection/";
 const quickConnectCatalogueCards: readonly { slug?: QuickConnectCollectionSlug; description: string }[] = [
-  { description: "用于试剂、清洗和废液管路的快速拆接。按尾端接口、安装方式和截止要求选择公母端。" },
+  { slug: "elbow", description: "90° 弯头改变软管引出方向，适合侧向出管和转角布管。按接管尺寸、安装位置和截止要求选择同系列公母端。" },
   { slug: "hose-barb", description: "适配 1.6–19.0 mm 范围内的八种软管内径。按两侧管径分别选倒刺规格，并核对出管方向。" },
   { slug: "npt", description: "通过 NPT 外螺纹连接仪器内螺纹端口。按螺纹规格和快拆端的公母配对要求选型。" },
   { slug: "bulkhead", description: "在仪器外壳或安装板上固定拆接点。按软管内径初选，再核对开孔和允许板厚。" },
@@ -250,13 +252,16 @@ export function getFittingTypeCatalogue(type: SelectionType): FittingCatalogueTy
       groups: quickConnectCatalogueCards.map(({ slug, description }) => {
         const { title } = getQuickConnectCollection(slug);
         const pair = slug ? QUICK_CONNECT_CATEGORY_DEFAULT_CHOICES[slug] : undefined;
+        const catalogueImage = slug ? getQuickConnectCataloguePhoto(slug) : undefined;
         return localizeFittingCatalogueCardZh(type.id, {
           slug: slug ?? "overview",
           name: title,
           href: getQuickConnectCollectionHref(slug ?? "overview"),
           description,
+          catalogueImage,
+          fullBleedPhoto: Boolean(catalogueImage),
           image: pair ? {
-            src: `${quickConnectCatalogueCoverRoot}${slug}-quick-connect-pair.webp`,
+            src: `${quickConnectCatalogueCoverRoot}${slug === "elbow" ? "1-4-inch-hose-barb" : slug}-quick-connect-pair.webp`,
             alt: `${title}，公端 ${pair.maleModel} 与母端 ${pair.femaleModel} 分离及对接视图`,
           } : getFittingSelectionImage(type.id),
         });
@@ -288,6 +293,7 @@ export function getFittingTypeCatalogue(type: SelectionType): FittingCatalogueTy
         image: image && typeof frame === "string" ? { ...image, src: typePhotoFramePath + "/" + frame } : image,
         compactImage: group.compactImage,
         blackPhotoBackground: group.blackPhotoBackground,
+        fullBleedPhoto: Boolean(getThreadToBarbedCataloguePhoto(key)),
         photoBackdrop,
       })];
     }),
