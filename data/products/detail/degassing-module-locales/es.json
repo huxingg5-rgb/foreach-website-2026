@@ -2,10 +2,6 @@
   "name": "Módulo desgasificador de membrana",
   "navName": "Módulos desgasificadores",
   "navDescription": "Desgasificación en línea por vacío para circuitos de líquido",
-  "title": "EF-AG3-B Módulo desgasificador de membrana",
-  "seoTitle": "EF-AG3-B | Desgasificador de membrana para tinta | FOREACH",
-  "description": "Módulo EF-AG3-B de membrana de fibra hueca para desgasificación en línea por vacío en circuitos de alimentación de tinta. Dos conexiones de líquido y una de vacío, con rosca hembra NPT 1/8.",
-  "introduction": "El EF-AG3-B es un módulo de membrana de fibra hueca para desgasificar líquidos en línea mediante vacío. Elimina continuamente gases disueltos durante el suministro y reduce las burbujas que se forman cuando esos gases salen de la disolución. Su aplicación típica es la alimentación de tinta en impresoras industriales de inyección. Para desgasificar agua o utilizarlo en circuitos de analizadores bioquímicos, se debe evaluar la compatibilidad del líquido y las condiciones de trabajo. Su diseño de perfusión externa incorpora dos conexiones de líquido y una de vacío, todas con rosca hembra NPT 1/8, para instalarlo en serie en la línea de alimentación y conectar el vacío de forma independiente.",
   "cardAlt": "Módulo desgasificador de membrana EF-AG3-B y sus conexiones roscadas",
   "galleryAlts": [
     "Vista frontal del módulo desgasificador EF-AG3-B, con carcasa cilíndrica y conexión lateral de líquido",
@@ -16,7 +12,7 @@
   "breadcrumbs": ["Inicio", "Productos", "Racores"],
   "modelLabel": "Modelo",
   "typeLabel": "Tipo de producto",
-  "searchKeywords": "desgasificador de membrana módulo desgasificador desgasificación por membrana fibra hueca desgasificación en línea por vacío tinta impresión inyección EF-AG3-B",
+  "searchKeywords": "desgasificador de membrana módulo desgasificador desgasificación por membrana fibra hueca desgasificación en línea por vacío tinta impresión inyección agua purificada reactivos instrumentos analíticos analizadores de bioquímica EF-AG3-B",
   "specificationGroups": [
     {"title": "Estructura y conexiones", "rows": [
       ["Dimensiones", "159 mm × Ø42 mm"],
@@ -46,7 +42,7 @@
     "columns": ["Criterio de selección", "Configuración y comprobaciones"],
     "inputs": {"title": "Caudal de trabajo y objetivo de desgasificación", "intro": "Defina los siguientes datos para las condiciones reales del equipo y compruebe el punto de trabajo objetivo con las curvas de referencia.", "rows": [
       ["Caudal de trabajo", "Registre el caudal habitual y el máximo del equipo", "Compruebe el suministro continuo y las condiciones de arranque y parada."],
-      ["Objetivo de desgasificación", "Evalúe el rendimiento mediante la concentración de oxígeno disuelto antes y después del tratamiento", "Valide también la salida de tinta del cabezal o el funcionamiento del equipo."],
+      ["Objetivo de desgasificación", "Evalúe el rendimiento mediante la concentración de oxígeno disuelto antes y después del tratamiento", "Según el equipo, compruebe la precisión de la dosificación, las mediciones ópticas o la expulsión de tinta por el cabezal."],
       ["Pérdida de carga admisible", "Compruebe la pérdida de carga del lado del líquido al caudal objetivo", "Incluya las pérdidas de filtros, tubos y racores."],
       ["Temperatura y condiciones de vacío", "Seleccione la curva según la temperatura real del líquido y la presión absoluta del lado de vacío", "Compruebe el vacío de trabajo respecto a la presión de vapor saturado del líquido."]
     ]},
@@ -67,7 +63,7 @@
       "pressureLegend": "Agua a 25 °C · pérdida de carga"
     },
     "ports": {"title": "Identificación de conexiones y espacio de montaje", "intro": "Las dos conexiones de líquido y la de vacío son NPT 1/8. La conexión lateral y una de las de extremo conducen líquido; la otra conexión de extremo se destina al vacío. Compruebe las marcas antes de conectar los tubos. Reserve espacio según la longitud total de 159 mm, el diámetro de las tapas Ø42 mm y la posición de la conexión lateral."},
-    "connections": {"title": "Líneas de tinta y de vacío", "intro": "Determine primero la posición del módulo en el circuito de tinta. Se recomienda un filtro en el circuito de líquido, ubicado según el diseño del equipo.", "rows": [
+    "connections": {"title": "Líneas de alimentación de líquido y de vacío", "intro": "Determine la ubicación del módulo y del filtro de líquido según el diseño del equipo. La tabla muestra como ejemplo el circuito de alimentación de tinta de una impresora industrial de inyección de tinta.", "rows": [
       ["Ejemplo de circuito de tinta", "Depósito de tinta → bomba de alimentación → módulo desgasificador de membrana → cámara de reserva → cabezal", "En este ejemplo, el líquido entra por la conexión lateral inferior y sale por la conexión superior de extremo. Algunos equipos sitúan el módulo entre la cámara de reserva y el cabezal; siga el circuito real."],
       ["Línea de vacío", "Conexión de vacío → trampa de líquidos → bomba de vacío", "Instale un vacuómetro para leer la presión absoluta. La trampa retiene condensado o líquido de fuga, ayuda a detectar fugas y protege la bomba de vacío. Para tintas acuosas, se recomienda orientar la conexión de vacío hacia abajo."]
     ]},

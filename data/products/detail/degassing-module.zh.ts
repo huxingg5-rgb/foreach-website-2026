@@ -1,3 +1,4 @@
+import { degassingHero } from "./degassing-hero";
 import { getFittingTypeSelectionHref } from "../selection/fitting-selection-paths";
 
 const imageRoot = "/images/products/fittings/degassing-modules/ef-ag3-b";
@@ -12,7 +13,7 @@ export const degassingModuleSelectionZh = {
     intro: "按设备实际运行工况确定下列输入，再结合参考曲线核对目标工作点。",
     rows: [
       ["工作流量", "记录设备常用和最大流量", "连续供液与启停工况都要核对。"],
-      ["脱气目标", "用处理前后的溶解氧浓度评估脱气效果", "结合喷头出墨或设备运行表现验证。"],
+      ["脱气目标", "用处理前后的溶解氧浓度评估脱气效果", "结合实际设备的分液精度、光学检测结果或喷头出墨情况验证。"],
       ["允许压降", "在目标流量下检查组件液侧压降", "同时计入过滤器、管路和接头的压力损失。"],
       ["液温与真空条件", "按实际液温和真空侧绝对压力选择参考曲线", "工作真空条件需结合介质的饱和蒸气压核对。"],
     ],
@@ -43,8 +44,8 @@ export const degassingModuleSelectionZh = {
     intro: "两个液体口和一个真空口均为 NPT 1/8。侧向接口和一个端面接口通液，另一端面接口接真空。接管前核对端口标记，按总长 159 mm、端盖外径 Ø42 mm 和侧口位置预留接管空间。",
   },
   connections: {
-    title: "供墨与真空管路",
-    intro: "先确认组件在供墨回路中的位置。液路建议配置过滤器，安装位置按设备设计确定。",
+    title: "供液与真空管路",
+    intro: "根据设备设计确定组件及液路过滤器的位置。下表以工业喷墨供墨回路为例。",
     rows: [
       ["供墨液路示例", "墨水箱 → 供液泵 → 脱气膜组件 → 储液腔 → 打印头", "示例从较低的侧向液体口进液，从上方端面液体口出液。部分设备可将组件装在储液腔与打印头之间，按实际供墨回路确定。"],
       ["真空管路", "真空口 → 捕集器 → 真空泵", "在管路上设置真空表读取绝对压力。捕集器用于截留冷凝液或泄漏液体，便于发现漏液并保护真空泵。水性墨水应用建议使真空口朝下。"],
@@ -72,15 +73,15 @@ export const degassingModuleZh = {
   name: "脱气膜组件",
   model: "EF-AG3-B",
   slug: "ef-ag3-b",
-  heading: "工业喷墨用中空纤维脱气膜组件",
+  heading: degassingHero.zh.model.title,
   modelListHref: "/products/fittings/?productType=degassing-modules",
   selectionListHref: getFittingTypeSelectionHref("degassing-modules"),
-  title: "EF-AG3-B 工业喷墨用中空纤维脱气膜组件",
+  title: degassingHero.zh.model.title,
   href: "/products/fittings/degassing-modules/ef-ag3-b/",
   drawing2dUrl: "/resources/drawings/fittings/degassing-modules/ef-ag3-b-2d-drawing.pdf",
-  description: "EF-AG3-B 用于工业喷墨供墨管路的在线真空脱气。墨水流经中空纤维外侧，溶解气体透过膜后由真空侧抽走，减少供墨过程中液体析气形成的气泡。",
-  introduction: "EF-AG3-B 用于工业喷墨供墨管路的在线真空脱气。墨水流经中空纤维外侧，溶解气体透过膜后由真空侧抽走，减少供墨过程中液体析气形成的气泡。两个液体口和一个真空口均为 NPT 1/8 内螺纹。按墨水与清洗剂相容性、供墨流量、液温和真空侧绝对压力验证脱气效果与液侧压降。",
-  typeDescription: "用于喷墨供液回路的在线脱气。选型时核对墨水与清洗剂的相容性、工作流量、真空侧压力和接口规格。",
+  description: degassingHero.zh.model.description,
+  introduction: degassingHero.zh.model.paragraphs.join(""),
+  typeDescription: degassingHero.zh.type.description,
   cardImage: { src: `${imageRoot}/ef-ag3-b-card.webp`, alt: "EF-AG3-B 脱气膜组件及其螺纹接口" },
   gallery: [
     { src: `${imageRoot}/ef-ag3-b-main.webp`, alt: "EF-AG3-B 脱气膜组件正面，显示筒体和侧向液体接口" },

@@ -108,10 +108,5 @@
     "La valvola di ritegno a membrana CV-BE limita il riflusso di liquido nei circuiti fluidici degli strumenti. Il differenziale di pressione nel verso di flusso apre la membrana. Il differenziale in verso opposto la riporta sulla sede.",
     "Il modello a catalogo CV-BE-32-PP-N ha un corpo in PP naturale e una membrana in EPDM. Entrambi gli attacchi portagomma accettano tubi con diametro interno di 3,2 mm. Verificare la compatibilità dei due materiali con i fluidi di esercizio e pulizia.",
     "Installare la valvola con la freccia sul corpo orientata nel verso di flusso previsto. Nelle condizioni effettive di esercizio, verificare la pressione di apertura, la perdita di carico alla portata di progetto, la tenuta in controflusso e i due collegamenti dei tubi."
-  ],
-  "accessory:ef-ag3-b": [
-    "Il modulo EF-AG3-B degasa sottovuoto l’inchiostro in linea nelle condotte di alimentazione dei sistemi a getto d’inchiostro industriali. L’inchiostro scorre all’esterno delle fibre cave in PMP. Il gas disciolto attraversa la parete delle fibre ed è aspirato da un attacco del vuoto separato.",
-    "Il modulo dispone di due attacchi per il liquido e uno per il vuoto, tutti con filettatura femmina 1/8 NPT. La temperatura di esercizio del liquido e dell’ambiente è di 5–45 °C e la pressione relativa massima lato liquido è di 200 kPa.",
-    "Collegare le linee del liquido e del vuoto seguendo le marcature degli attacchi. Valutare il lato vuoto in termini di pressione assoluta. Per i liquidi acquosi, mantenere la pressione assoluta lato vuoto pari o superiore alla pressione di vapore saturo del liquido alla temperatura di esercizio. Verificare la compatibilità dei materiali con l’inchiostro e il fluido di pulizia previsti, quindi controllare le prestazioni di degasaggio e la perdita di carico lato liquido alla portata di progetto."
   ]
 }

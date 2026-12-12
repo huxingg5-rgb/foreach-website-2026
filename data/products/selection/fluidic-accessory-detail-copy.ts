@@ -35,16 +35,4 @@ export const fluidicAccessoryDetailCopy = {
       "Install the valve with the body arrow pointing in the intended flow direction. Verify cracking pressure, pressure drop at the target flow rate, reverse sealing, and both tubing connections under actual operating conditions.",
     ],
   },
-  "ef-ag3-b": {
-    zh: [
-      "EF-AG3-B 用于工业喷墨供墨管路的在线真空脱气。墨水从 PMP 中空纤维外侧流过，溶解气体透过膜壁，再由独立的真空口抽走。",
-      "组件有两个液体口和一个真空口，均为 1/8 NPT 内螺纹。液体与工作环境温度为 5–45 °C，液侧最高压力为 200 kPa（表压）。",
-      "按端口标记分别连接供墨与真空管路。按真空侧绝对压力核对工况，水性液体的真空侧绝对压力应不低于工作温度下的饱和蒸气压。用实际墨水和清洗剂确认材料相容性，并在目标流量下验证脱气和液侧压降。",
-    ],
-    en: [
-      "The EF-AG3-B provides inline vacuum degassing in industrial inkjet supply lines. Ink flows around the outside of the PMP hollow fibers, and dissolved gas passes through the fiber walls to a separate vacuum port.",
-      "The module has two liquid ports and one vacuum port, all with female 1/8 NPT threads. The liquid and ambient operating temperature is 5–45 °C, and maximum liquid-side pressure is 200 kPa gauge.",
-      "Use the port markings to connect the liquid and vacuum lines. Assess the vacuum side in absolute pressure. For aqueous liquids, keep the vacuum-side absolute pressure at or above the liquid’s saturation vapor pressure at the operating temperature. Check material compatibility with the intended ink and cleaning fluid, and verify degassing performance and liquid-side pressure drop at the target flow rate.",
-    ],
-  },
 } as const;

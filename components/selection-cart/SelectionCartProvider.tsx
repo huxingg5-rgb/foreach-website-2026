@@ -244,7 +244,7 @@ function isPublishedCartItem(item: {
   const isDegassingModule = item.sourceType === "pump-selection"
     && item.productCode === degassingModuleZh.slug
     && item.foreachModel === degassingModuleZh.model
-    && item.detailHref?.replace(/^\/(?:en|es|fr|ko|ru)(?=\/)/, "").replace(/\/?$/, "/") === degassingModuleZh.href;
+    && item.detailHref?.replace(/^\/(?:en|es|fr|ko|ru|de|it|hi)(?=\/)/, "").replace(/\/?$/, "/") === degassingModuleZh.href;
 
   return (
     !isFittingItem ||

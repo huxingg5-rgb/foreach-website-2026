@@ -1,5 +1,6 @@
 export const FITTINGS_PATH = "/products/fittings/";
 export const FITTING_SELECTION_PATH = `${FITTINGS_PATH}selection/`;
+export const DEGASSING_TYPE_DETAIL_PATH = `${FITTING_SELECTION_PATH}degassing-modules/hollow-fiber/`;
 export const FITTING_TYPE_SELECTION_IDS = [
   "hard-tube-fittings",
   "barbed-fittings",
@@ -52,6 +53,7 @@ const fittingCatalogueGroups: Record<string, readonly string[]> = {
   "female-thread-adapters": ["straight", "square", "tee", "y", "bulkhead"],
   "bulkhead-barbed-fittings": ["pmb"],
   filters: ["inline-filter", "diaphragm-check-valve"],
+  "degassing-modules": ["hollow-fiber"],
 };
 
 export function isFittingCatalogueGroupPath(pathname: string) {

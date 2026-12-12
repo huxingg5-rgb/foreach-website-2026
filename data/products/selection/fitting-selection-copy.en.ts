@@ -33,10 +33,6 @@ export const fittingSelectionParagraphsEn: Partial<Record<string, string[]>> = {
     "Use an F-PE inline filter to trap particles in a supply line and check the pressure drop at the target flow rate. If a difference in liquid levels can cause backflow through a branch after the pump stops, install a CV-BE diaphragm check valve in the indicated flow direction. Check that the startup pressure differential can open the valve and that the valve seals against reverse flow after shutdown.",
     "Both product types fit 3.2 mm ID tubing. F-PE filters use HDPE filter media in a PP housing and are available with 40–60 μm or 80–100 μm filtration ratings. CV-BE check valves use a PP housing and an EPDM diaphragm.",
   ],
-  "degassing-modules": [
-    "Install the EF-AG3-B inline in the ink supply line of an industrial inkjet system. Ink flows over the outside of the PMP hollow fibers. Dissolved gas passes through the fiber walls and is drawn out through a separate vacuum port, reducing bubbles formed as gas comes out of solution.",
-    "The liquid inlet, liquid outlet, and vacuum port all have female 1/8 NPT threads. The maximum liquid-side pressure is 200 kPa gauge. Check degassing performance and liquid-side pressure drop at the actual ink flow rate, ink temperature, and vacuum-side absolute pressure. Confirm that the ink and cleaning fluid are compatible with the wetted materials.",
-  ],
 };
 
 export const fittingSelectionGroupParagraphsEn: Partial<Record<string, string[]>> = {
@@ -237,5 +233,5 @@ export const fittingSelectionCardDescriptionsEn: Partial<Record<string, string>>
   "filters/diaphragm-check-valve":
     "The CV-BE prevents backflow in fluid lines. It uses a PP housing and an EPDM diaphragm, and both hose barbs fit 3.2 mm ID tubing. Check the cracking pressure, forward flow, and reverse sealing under actual operating conditions.",
   "degassing-modules":
-    "The EF-AG3-B uses hollow-fiber membranes to remove dissolved gas from ink as it flows through the supply line. The two liquid ports and the vacuum port all have female 1/8 NPT threads.",
+    "For inline degassing of purified water, reagents or inks, check fluid compatibility, operating flow rate and allowable pressure drop.",
 };

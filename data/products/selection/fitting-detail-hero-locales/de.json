@@ -108,10 +108,5 @@
     "Das CV-BE-Membran-Rückschlagventil begrenzt den Rückfluss von Flüssigkeit in Gerätefluidikleitungen. Ein Differenzdruck in Durchflussrichtung öffnet die Membran. Bei umgekehrtem Differenzdruck legt sie sich an den Ventilsitz an.",
     "Das veröffentlichte Modell CV-BE-32-PP-N hat ein Gehäuse aus naturfarbenem PP und eine Membran aus EPDM. Beide Schlauchtüllen passen zu 3,2 mm Schlauchinnendurchmesser. Die Verträglichkeit beider Werkstoffe mit den Betriebs- und Reinigungsflüssigkeiten prüfen.",
     "Das Ventil so einbauen, dass der Pfeil auf dem Gehäuse in die vorgesehene Durchflussrichtung zeigt. Unter tatsächlichen Betriebsbedingungen den Öffnungsdruck, den Druckverlust beim Sollvolumenstrom, die Dichtheit in Sperrrichtung und beide Schlauchanschlüsse prüfen."
-  ],
-  "accessory:ef-ag3-b": [
-    "Das EF-AG3-B entgast Tinte in industriellen Inkjet-Zuleitungen inline unter Vakuum. Die Tinte strömt außen an den PMP-Hohlfasern vorbei. Gelöstes Gas tritt durch die Faserwände und wird über einen separaten Vakuumanschluss abgeführt.",
-    "Das Modul hat zwei Flüssigkeitsanschlüsse und einen Vakuumanschluss, jeweils mit 1/8-NPT-Innengewinde. Für die Flüssigkeit und die Umgebung gilt eine Betriebstemperatur von 5–45 °C. Der maximale Überdruck auf der Flüssigkeitsseite beträgt 200 kPa.",
-    "Die Flüssigkeits- und Vakuumleitungen entsprechend den Anschlussmarkierungen anschließen. Auf der Vakuumseite den Absolutdruck zugrunde legen. Bei wässrigen Flüssigkeiten muss dieser mindestens dem Sättigungsdampfdruck der Flüssigkeit bei Betriebstemperatur entsprechen. Die Werkstoffverträglichkeit mit der vorgesehenen Tinte und Reinigungsflüssigkeit sowie die Entgasungsleistung und den flüssigkeitsseitigen Druckverlust beim Sollvolumenstrom prüfen."
   ]
 }

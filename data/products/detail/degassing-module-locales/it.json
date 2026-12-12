@@ -2,10 +2,6 @@
   "name": "Modulo di degasaggio a membrana",
   "navName": "Moduli di degasaggio a membrana",
   "navDescription": "Degasaggio in linea sotto vuoto per circuiti di liquido",
-  "title": "Modulo di degasaggio a membrana EF-AG3-B",
-  "seoTitle": "EF-AG3-B | Modulo di degasaggio a membrana per inchiostri inkjet | FOREACH",
-  "description": "Modulo di degasaggio EF-AG3-B con membrana a fibre cave per il degasaggio in linea sotto vuoto nei circuiti di alimentazione dell’inchiostro inkjet. Due attacchi per il liquido e uno per il vuoto, tutti con filettatura femmina NPT 1/8.",
-  "introduction": "EF-AG3-B è un modulo con membrana a fibre cave per il degasaggio in linea sotto vuoto. Rimuove in continuo i gas disciolti durante l’alimentazione del liquido e riduce le bolle dovute alla fuoriuscita del gas dalla soluzione. Un’applicazione tipica è l’alimentazione dell’inchiostro nei sistemi inkjet industriali. Per il degasaggio dell’acqua e i circuiti degli analizzatori biochimici, verificate la compatibilità con il liquido e le condizioni di esercizio. Il modulo adotta la perfusione esterna, con due attacchi per il liquido e uno per il vuoto, tutti con filettatura femmina NPT 1/8. Si monta in serie sulla linea di alimentazione, con un collegamento separato al vuoto.",
   "cardAlt": "Modulo di degasaggio a membrana EF-AG3-B e relativi attacchi filettati",
   "galleryAlts": [
     "Vista frontale del modulo di degasaggio a membrana EF-AG3-B con corpo cilindrico e attacco laterale del liquido",
@@ -20,7 +16,7 @@
   ],
   "modelLabel": "Modello",
   "typeLabel": "Tipo di prodotto",
-  "searchKeywords": "modulo degasaggio membrana degasatore a membrana fibre cave degasaggio in linea sotto vuoto inchiostro inkjet EF-AG3-B",
+  "searchKeywords": "modulo degasaggio membrana degasatore a membrana fibre cave degasaggio in linea sotto vuoto inchiostro inkjet acqua purificata reagenti strumenti di analisi analizzatori biochimici EF-AG3-B",
   "specificationGroups": [
     {
       "title": "Struttura e attacchi",
@@ -117,7 +113,7 @@
         [
           "Obiettivo di degasaggio",
           "Valutate le prestazioni in base alle concentrazioni di ossigeno disciolto prima e dopo il trattamento",
-          "Verificate con l’erogazione della testina di stampa o con il funzionamento dello strumento."
+          "In base allo strumento, verificate la precisione del dosaggio, i risultati delle misure ottiche o l’erogazione dell’inchiostro dalla testina di stampa."
         ],
         [
           "Perdita di carico ammissibile",
@@ -162,8 +158,8 @@
       "intro": "I due attacchi per il liquido e quello per il vuoto sono NPT 1/8. L’attacco laterale e uno di estremità sono per il liquido. L’altro attacco di estremità è per il vuoto. Controllate le marcature prima di collegare i tubi. Lasciate spazio in base alla lunghezza totale di 159 mm, al diametro di estremità Ø42 mm e alla posizione dell’attacco laterale."
     },
     "connections": {
-      "title": "Linee di alimentazione dell’inchiostro e del vuoto",
-      "intro": "Stabilite la posizione del modulo nel circuito di alimentazione dell’inchiostro. È consigliato un filtro nella linea del liquido, nella posizione prevista dal progetto dello strumento.",
+      "title": "Linea di alimentazione del liquido e linea del vuoto",
+      "intro": "Stabilite la posizione del modulo e del filtro nel circuito del liquido in base al progetto dello strumento. La tabella riporta come esempio il circuito di alimentazione dell’inchiostro di una stampante industriale a getto d’inchiostro.",
       "rows": [
         [
           "Esempio di circuito dell’inchiostro",

@@ -7,15 +7,14 @@ import fr from "./degassing-module-locales/fr.json";
 import ko from "./degassing-module-locales/ko.json";
 import ru from "./degassing-module-locales/ru.json";
 import { degassingModuleZh } from "./degassing-module.zh";
-import type { ProductDetailPageData } from "./product-detail.types";
+import { degassingHero } from "./degassing-hero";
 import { isLocalizedHindiDraftPath, isLocalizedItalianDraftPath, languageDraftsEnabled } from "@/lib/i18n/draft-languages";
-import { FITTING_SELECTION_PATH } from "../selection/fitting-selection-paths";
 
 export const degassingModuleLocales = ["en", "es", "fr", "ko", "ru"] as const;
 export type DegassingModuleLocale = (typeof degassingModuleLocales)[number] | "de" | "it" | "hi";
-export type DegassingModuleCopy = typeof en;
+export type DegassingModuleCopy = typeof en & { title: string; seoTitle: string; description: string; introduction: string };
 
-const copies: Record<DegassingModuleLocale, DegassingModuleCopy> = { en, es, fr, ko, ru, de, it, hi };
+const copies: Record<DegassingModuleLocale, typeof en> = { en, es, fr, ko, ru, de, it, hi };
 
 export function isItalianDegassingModulePublished() {
   return isLocalizedItalianDraftPath("/it" + degassingModuleZh.href);
@@ -33,76 +32,22 @@ export function isDegassingModuleLocale(locale: string): locale is DegassingModu
 }
 
 export function getDegassingModuleCopy(locale: DegassingModuleLocale): DegassingModuleCopy {
-  return copies[locale];
+  const { title, description, paragraphs } = degassingHero[locale].model;
+  return { ...copies[locale], title, seoTitle: `${title} | FOREACH`, description, introduction: paragraphs.join(" ") };
 }
 
 export function getDegassingModulePath(locale: string) {
   return `${isDegassingModuleLocale(locale) ? `/${locale}` : ""}${degassingModuleZh.href}`;
 }
 
-export function getDegassingModuleLanguageAlternates() {
-  return {
-    "zh-CN": degassingModuleZh.href,
-    ...Object.fromEntries(degassingModuleLocales.map(locale => [locale, getDegassingModulePath(locale)])),
-    "x-default": degassingModuleZh.href,
-  };
+export function getDegassingStaticParams() {
+  return Object.keys(copies).filter(isDegassingModuleLocale).map(locale => ({ locale }));
 }
 
-/** Localize authored text; model identifiers, physical assets and their paths stay shared. */
-export function getDegassingModulePageData(locale: DegassingModuleLocale): ProductDetailPageData & {
-  __locale: DegassingModuleLocale;
-  degassingDetailContent: true;
-  productTypeId: string;
-  productTypeName: string;
-  detailHref: string;
-  imageCard: string;
-  h1Title?: string;
-  description: string;
-  mainImageAlt: string;
-  drawing2dUrl: string;
-} {
-  const copy = getDegassingModuleCopy(locale);
-  const [mainImage, ...additionalImages] = degassingModuleZh.gallery;
-  const prefix = `/${locale}`;
+export function getDegassingModuleLanguageAlternates(path: string = degassingModuleZh.href) {
   return {
-    __locale: locale === "it" ? "en" : locale,
-    degassingDetailContent: true,
-    category: "fittings",
-    productTypeId: degassingModuleZh.typeId,
-    productTypeName: copy.name,
-    detailHref: getDegassingModulePath(locale),
-    imageCard: degassingModuleZh.cardImage.src,
-    slug: degassingModuleZh.slug,
-    model: degassingModuleZh.model,
-    h1Title: locale === "en" ? copy.title : undefined,
-    name: copy.name,
-    description: copy.introduction,
-    advantages: [],
-    commonApplications: [],
-    mainImage: mainImage.src,
-    mainImageAlt: copy.galleryAlts[0],
-    additionalImages: additionalImages.map(photo => photo.src),
-    additionalImageAlts: copy.galleryAlts.slice(1),
-    showConfigurator: false,
-    showDatasheetRequest: false,
-    showDrawingRequest: false,
-    show3DRequest: false,
-    cadRequestAvailable: true,
-    drawing2dUrl: degassingModuleZh.drawing2dUrl,
-    specSeriesKey: degassingModuleZh.slug,
-    breadcrumbs: [
-      { label: copy.breadcrumbs[0], href: `${prefix}/` },
-      { label: copy.breadcrumbs[1], href: `${prefix}/products/` },
-      { label: copy.breadcrumbs[2], href: `${prefix}${locale === "en" ? FITTING_SELECTION_PATH : "/products/fittings/"}` },
-      { label: locale === "en" ? "Membrane Degassers" : copy.name, href: `${prefix}${locale === "en" ? degassingModuleZh.selectionListHref : degassingModuleZh.modelListHref}` },
-      { label: degassingModuleZh.model },
-    ],
-    specs: [
-      { label: copy.modelLabel, value: degassingModuleZh.model },
-      { label: copy.typeLabel, value: copy.name },
-      ...copy.specificationGroups.flatMap(group =>
-        group.rows.map(([label, value]) => ({ label, value })),
-      ),
-    ],
+    "zh-CN": path,
+    ...Object.fromEntries(getDegassingStaticParams().map(({ locale }) => [locale, `/${locale}${path}`])),
+    "x-default": path,
   };
 }

@@ -230,8 +230,8 @@ const cards: Readonly<Record<string, CardCopy>> = {
     description: "CV-BE 用于防止液路倒流，采用 PP 壳体和 EPDM 膜片，两端倒刺适配内径 3.2 mm 的软管。结合实际工况核对开启压差、正向流量和反向密封性能。",
   },
   "degassing-modules": {
-    name: "工业喷墨墨水脱气膜组件",
-    description: "EF-AG3-B 在供墨管路中用中空纤维膜在线去除墨水中的溶解气体。两个液路端口和一个真空端口均为 NPT 1/8 内螺纹。",
+    name: "中空纤维膜脱气组件",
+    description: "用于纯水、试剂或墨水等液路的在线真空脱气。按介质相容性、工作流量和允许压降选型。",
   },
 };
 

@@ -33,7 +33,7 @@ export const degassingModuleSelectionProduct = {
   cardTitle: { zh: degassingModuleZh.model, en: degassingModuleZh.model },
   cardSubtitle,
   searchKeywords: {
-    zh: "脱气膜组件 脱气膜 在线真空脱气 喷墨",
+    zh: "脱气膜组件 中空纤维膜 在线真空脱气 分析仪器 纯水 试剂 工业喷墨 墨水",
     en: getDegassingModuleCopy("en").searchKeywords,
     es: getDegassingModuleCopy("es").searchKeywords,
     fr: getDegassingModuleCopy("fr").searchKeywords,

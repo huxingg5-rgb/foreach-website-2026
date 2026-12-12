@@ -108,10 +108,5 @@
     "Le clapet anti-retour à membrane CV-BE limite le reflux de liquide dans les circuits de fluide des instruments. La pression différentielle dans le sens de passage ouvre la membrane, tandis que la pression différentielle en sens inverse la ramène sur son siège.",
     "Le modèle répertorié CV-BE-32-PP-N comporte un corps en PP naturel et une membrane en EPDM. Les deux embouts cannelés acceptent des tubes de 3,2 mm de diamètre intérieur. Vérifiez la compatibilité des matériaux du corps et de la membrane avec les fluides de service et de nettoyage.",
     "Montez le clapet en orientant la flèche du corps dans le sens d’écoulement prévu. Vérifiez la pression d’ouverture, la perte de charge au débit cible, l’étanchéité en sens inverse et les deux raccordements de tube dans les conditions réelles de service."
-  ],
-  "accessory:ef-ag3-b": [
-    "Le module EF-AG3-B assure le dégazage sous vide en ligne des circuits d’alimentation en encre des imprimantes industrielles à jet d’encre. L’encre s’écoule à l’extérieur des fibres creuses en PMP et le gaz dissous traverse leur paroi avant d’être évacué par un orifice de vide séparé.",
-    "Le module comporte deux orifices de liquide et un orifice de vide, tous à filetage femelle 1/8 NPT. La plage de température de fonctionnement du liquide et de l’environnement est de 5–45 °C. La pression relative maximale côté liquide est de 200 kPa.",
-    "Raccordez les lignes de liquide et de vide selon les repères des orifices. Évaluez la pression côté vide en valeur absolue. Pour les liquides aqueux, maintenez la pression absolue côté vide au moins au niveau de la pression de vapeur saturante du liquide à la température de service. Vérifiez la compatibilité des matériaux avec l’encre et le fluide de nettoyage prévus, puis contrôlez l’efficacité du dégazage et la perte de charge côté liquide au débit cible."
   ]
 }

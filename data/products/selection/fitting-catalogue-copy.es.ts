@@ -25,11 +25,6 @@ const checkValve = entry(
   "La CV-BE impide el flujo inverso. Tiene una carcasa de PP y un diafragma de EPDM, y ambas espigas admiten tubos de 3,2 mm de diámetro interior. Compruebe la presión de apertura, el caudal directo y la estanqueidad en sentido inverso en las condiciones reales de trabajo.",
 );
 
-const degasser = entry(
-  "Módulo de desgasificación por membrana de fibra hueca para tintas de impresoras de inyección",
-  "El EF-AG3-B elimina los gases disueltos de la tinta mediante membranas de fibra hueca mientras circula por la línea de suministro. Los dos puertos de líquido y el puerto de vacío tienen rosca hembra 1/8 NPT.",
-);
-
 const selectionCopy: Record<string, SpanishFittingCatalogueCopy> = {
   "": {
     title: "Racores microfluídicos y accesorios para circuitos de fluidos",
@@ -94,12 +89,16 @@ const selectionCopy: Record<string, SpanishFittingCatalogueCopy> = {
     ],
   },
   "degassing-modules": {
-    title: degasser.title,
+    title: "Módulos de desgasificación en línea por membrana al vacío",
     paragraphs: [
-      "Instale el EF-AG3-B en la línea de suministro de tinta de una impresora industrial de inyección. La tinta circula por el exterior de las fibras huecas de PMP. Los gases disueltos atraviesan las paredes de las fibras y se extraen por un puerto de vacío separado, lo que reduce las burbujas al desprenderse los gases de la tinta.",
-      "La entrada y la salida de líquido y el puerto de vacío tienen rosca hembra 1/8 NPT. La presión manométrica máxima del lado del líquido es de 200 kPa. Compruebe la desgasificación y la pérdida de carga del lado del líquido con el caudal y la temperatura reales de la tinta y la presión absoluta del lado de vacío. Confirme la compatibilidad de la tinta y el líquido de limpieza con los materiales en contacto con el fluido.",
+      "La desgasificación en línea al vacío reduce el contenido de gases disueltos y ayuda a evitar que las burbujas interfieran en la dosificación, las mediciones ópticas o el suministro de tinta.",
+      "Para agua purificada, reactivos o tintas, compruebe la compatibilidad de los materiales en contacto con el líquido de proceso y el de limpieza. Verifique la eficacia de desgasificación y la pérdida de carga al caudal previsto.",
     ],
   },
+  "degassing-modules/hollow-fiber": entry(
+    "Módulos de desgasificación con membrana de fibras huecas",
+    "Para desgasificar agua purificada, reactivos o tintas en línea, compruebe la compatibilidad química, el caudal de trabajo y la pérdida de carga admisible.",
+  ),
   "hard-tube-fittings/flat-bottom": entry("Racores para tubos rebordeados", "Conectan tubos con el extremo ya rebordeado a puertos roscados de fondo plano. Seleccione un racor estándar o compacto y haga coincidir el diámetro exterior del tubo, la rosca del puerto y la arandela de apoyo."),
   "hard-tube-fittings/ferrule": entry("Racores de férula para tubos rígidos sin reborde", "Una férula compatible sujeta el tubo y sella la unión sin rebordear previamente su extremo. Compruebe el diámetro exterior del tubo, la rosca del puerto, la férula y el espacio para la llave."),
   "hard-tube-fittings/retaining-ring": entry("Racores y kits con anillo de compresión para tubos rígidos", "Conectan tubos rígidos preparados con un kit con anillo de compresión compatible. Compruebe la rosca del puerto y el diámetro exterior del tubo antes de seleccionar el racor y el kit."),
@@ -277,7 +276,6 @@ const selectionCopy: Record<string, SpanishFittingCatalogueCopy> = {
 const directDetails: Record<string, SpanishFittingCatalogueCopy> = {
   "fittings/female-thread-adapters/pmu-m12-u28-20-pp-n": entry(pmu.title, pmuCard),
   "fittings/check-valves/cv-be-32-pp-n": checkValve,
-  "fittings/degassing-modules/ef-ag3-b": degasser,
 };
 
 const selectionPrefix = "fittings/selection";

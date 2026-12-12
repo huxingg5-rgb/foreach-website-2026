@@ -129,10 +129,10 @@ const fittingTypeOverviews: Readonly<Record<string, GermanProductCategoryContent
     ],
   },
   "degassing-modules": {
-    title: "Inline-Membranmodule zur Vakuumentgasung",
+    title: "Entgasungsmodul EF-AG3-B mit Hohlfasermembranen",
     paragraphs: [
-      "Die Inline-Vakuumentgasung entfernt gelöste Gase während der kontinuierlichen Flüssigkeitszufuhr und verringert die Blasenbildung im nachgeschalteten Flüssigkeitspfad. Im EF-AG3-B strömt die Flüssigkeit an der Außenseite der Hohlfasern entlang. Gelöste Gase treten durch die Membran und werden auf der Vakuumseite abgesaugt. Das Modul kann zur Entgasung der Wasserversorgung von Geräten und der Tintenzufuhr bei industriellen Tintenstrahlsystemen eingesetzt werden. Prüfen Sie bei der Reinwasser- oder Reagenzienzufuhr in biochemischen Analysatoren die Eignung für das Medium und die Betriebsbedingungen.",
-      "Die beiden Flüssigkeitsanschlüsse und der Vakuumanschluss haben NPT 1/8 Innengewinde. Der seitliche Anschluss und einer der stirnseitigen Anschlüsse führen Flüssigkeit. Der andere stirnseitige Anschluss wird mit der Vakuumleitung verbunden. Beachten Sie die Anschlusskennzeichnung und lassen Sie Platz für den seitlichen Anschluss und den Ausbau des Moduls. Prüfen Sie die Verträglichkeit der medienberührten Werkstoffe mit Prozess- und Reinigungsflüssigkeiten. Prüfen Sie die Entgasungsleistung und den flüssigkeitsseitigen Druckverlust bei Soll-Durchfluss, vorgesehener Flüssigkeitstemperatur und vorgesehenem Absolutdruck auf der Vakuumseite.",
+      "Das EF-AG3-B senkt mit PMP-Hohlfasern den Gehalt an gelösten Gasen im laufenden Betrieb. Prüfen Sie vor dem Einsatz in Wasser- und Reagenzienleitungen von Analysegeräten oder in der industriellen Tintenzufuhr die Medienverträglichkeit.",
+      "Die beiden Flüssigkeitsanschlüsse und der Vakuumanschluss haben jeweils ein 1/8-NPT-Innengewinde. Der maximale Überdruck auf der Flüssigkeitsseite beträgt 200 kPa. Prüfen Sie Entgasungsleistung und Druckverlust bei den tatsächlichen Durchfluss-, Temperatur- und Vakuumbedingungen.",
     ],
   },
   filters: {

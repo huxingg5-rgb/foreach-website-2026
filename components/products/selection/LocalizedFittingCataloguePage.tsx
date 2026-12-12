@@ -74,10 +74,10 @@ export default function LocalizedFittingCataloguePage({ locale, typeId, hasLocal
         ? fittingIntroductionLocales.en[type.id]?.groups?.findIndex(group => group.slug === card.slug) ?? -1
         : -1;
       const germanGroup = germanGroupIndex >= 0 ? getGermanFittingIntroductionGroups(type.id)?.[germanGroupIndex] : undefined;
-      const degasser = type.id === "degassing-modules" ? getDegassingModuleCopy(locale) : undefined;
+      const degasser = type.id === "degassing-modules" && segments ? getCompleteFittingPageCopy(locale, segments) : undefined;
       const categoryTitle = localizedDetail && getFittingCatalogueCardTitle(locale, localizedDetail.category);
       const name = categoryTitle ?? germanGroup?.title ?? degasser?.title;
-      const description = germanGroup?.description ?? degasser?.description ?? localizedDetail?.localizedIntroduction.paragraphs[0];
+      const description = germanGroup?.description ?? degasser?.paragraphs[0] ?? localizedDetail?.localizedIntroduction.paragraphs[0];
 
       return {
         ...card,
@@ -87,7 +87,7 @@ export default function LocalizedFittingCataloguePage({ locale, typeId, hasLocal
         descriptionLanguage: description ? locale : "en",
         href: localHref ?? card.href,
         hrefLanguage: localHref ? locale : card.href ? "en" : undefined,
-        image: card.image && { ...card.image, alt: getThreadToBarbedCataloguePhotoAlt(card.image.src, locale) ?? degasser?.cardAlt ?? name ?? card.image.alt },
+        image: card.image && { ...card.image, alt: getThreadToBarbedCataloguePhotoAlt(card.image.src, locale) ?? name ?? card.image.alt },
       };
     }),
   }));

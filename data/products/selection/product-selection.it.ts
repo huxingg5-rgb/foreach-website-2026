@@ -297,11 +297,11 @@ export function italianProductSelectionLabel(value: string) {
 type ProductSelectionIntro = { title: string; paragraphs: readonly string[]; imageAlt?: string };
 export const italianProductSelectionIntros: Readonly<Record<string, ProductSelectionIntro>> = {
   "degassing-modules": {
-    title: "Moduli di degasaggio in linea sotto vuoto",
+    title: "Modulo di degasaggio a membrana a fibre cave EF-AG3-B",
     imageAlt: "Modulo di degasaggio in linea sotto vuoto FOREACH EF-AG3-B",
     paragraphs: [
-      "Il degasaggio in linea sotto vuoto rimuove i gas disciolti durante l'alimentazione continua di liquido e riduce la formazione di bolle a valle. Nel modulo EF-AG3-B il liquido scorre all'esterno delle fibre cave. I gas disciolti attraversano la membrana e vengono aspirati dal lato del vuoto. Il modulo può degasare l'acqua di alimentazione delle apparecchiature e l'inchiostro per la stampa industriale a getto d'inchiostro. Per l'alimentazione di acqua purificata o reagenti negli analizzatori biochimici, verificate l'idoneità al fluido e alle condizioni operative.",
-      "I due attacchi del liquido e l'attacco del vuoto hanno filettatura femmina NPT 1/8. L'attacco laterale e uno degli attacchi di estremità sono destinati al liquido. L'altro attacco di estremità si collega alla linea del vuoto. Controllate le marcature e lasciate spazio per il collegamento laterale e la rimozione del modulo. Verificate la compatibilità dei fluidi di processo e di lavaggio con i materiali a contatto. Verificate le prestazioni di degasaggio e la perdita di carico lato liquido alla portata, alla temperatura del liquido e alla pressione assoluta lato vuoto previste.",
+      "Il modulo EF-AG3-B impiega fibre cave in PMP per ridurre i gas disciolti durante l’alimentazione continua. Prima dell’uso nelle linee dell’acqua o dei reagenti degli analizzatori o nei circuiti d’inchiostro industriali, verificare la compatibilità con il liquido.",
+      "I due attacchi del liquido e quello del vuoto hanno filettatura femmina 1/8 NPT. La pressione relativa massima lato liquido è di 200 kPa. Verificare il degasaggio e la perdita di carico nelle condizioni effettive di portata, temperatura e vuoto.",
     ],
   },
   pumps: {

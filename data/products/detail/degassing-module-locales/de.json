@@ -2,10 +2,6 @@
   "name": "Membran-Entgasungsmodul",
   "navName": "Membran-Entgasungsmodule",
   "navDescription": "Inline-Vakuumentgasung für Flüssigkeitskreisläufe",
-  "title": "EF-AG3-B Membran-Entgasungsmodul",
-  "seoTitle": "EF-AG3-B Membran-Entgasungsmodul für Inkjet-Tinte | FOREACH",
-  "description": "Das Hohlfaser-Membranmodul EF-AG3-B dient zur Inline-Vakuumentgasung in Flüssigkeitskreisläufen von Tintenstrahldruckern. Zwei Flüssigkeitsanschlüsse und ein Vakuumanschluss mit Innengewinde NPT 1/8.",
-  "introduction": "EF-AG3-B ist ein Hohlfaser-Membranmodul zur Inline-Vakuumentgasung von Flüssigkeiten. Es entfernt gelöste Gase während der kontinuierlichen Flüssigkeitszufuhr und verringert so die Blasenbildung durch entweichendes Gas. Eine typische Anwendung ist die Tintenversorgung industrieller Tintenstrahldrucker. Prüfen Sie bei der Entgasung von Wasser und beim Einsatz in Flüssigkeitskreisläufen biochemischer Analysengeräte die Medienverträglichkeit und die Betriebsbedingungen. Die Flüssigkeit umströmt die Hohlfasern von außen. Das Modul besitzt zwei Flüssigkeitsanschlüsse und einen Vakuumanschluss, jeweils mit Innengewinde NPT 1/8. Dadurch lässt es sich mit einem separaten Vakuumanschluss in Reihe in die Flüssigkeitszufuhr einbauen.",
   "cardAlt": "Das Membran-Entgasungsmodul EF-AG3-B mit seinen Gewindeanschlüssen",
   "galleryAlts": [
     "Vorderansicht des Membran-Entgasungsmoduls EF-AG3-B mit zylindrischem Gehäuse und seitlichem Flüssigkeitsanschluss",
@@ -20,7 +16,7 @@
   ],
   "modelLabel": "Modell",
   "typeLabel": "Produkttyp",
-  "searchKeywords": "Membranentgaser Membran-Entgasungsmodul Entgasungsmodul Entgasungsmembran Hohlfaser Inline-Vakuumentgasung Inkjet-Tinte EF-AG3-B",
+  "searchKeywords": "Membranentgaser Membran-Entgasungsmodul Entgasungsmodul Entgasungsmembran Hohlfaser Inline-Vakuumentgasung Inkjet-Tinte Reinwasser Reagenzien Analysegeräte Analysengeräte klinische Chemie EF-AG3-B",
   "specificationGroups": [
     {
       "title": "Aufbau und Anschlüsse",
@@ -117,7 +113,7 @@
         [
           "Entgasungsziel",
           "Leistung anhand der Konzentrationen gelösten Sauerstoffs vor und nach der Behandlung bewerten",
-          "Das Ausstoßverhalten des Druckkopfs oder die Funktion des Geräts prüfen."
+          "Je nach Gerät die Dosiergenauigkeit, die optischen Messergebnisse oder den Tintenausstoß am Druckkopf prüfen."
         ],
         [
           "Zulässiger Druckverlust",
@@ -162,8 +158,8 @@
       "intro": "Beide Flüssigkeitsanschlüsse und der Vakuumanschluss haben die Größe NPT 1/8. Der seitliche und einer der stirnseitigen Anschlüsse führen Flüssigkeit. Der andere stirnseitige Anschluss dient dem Vakuum. Prüfen Sie die Anschlusskennzeichnungen, bevor Sie Leitungen anschließen. Berücksichtigen Sie bei der Planung des Anschlussraums die Gesamtlänge von 159 mm, den Endkappendurchmesser Ø42 mm und die Lage des seitlichen Anschlusses."
     },
     "connections": {
-      "title": "Tintenversorgung und Vakuumleitung",
-      "intro": "Legen Sie zuerst die Position des Moduls im Tintenkreislauf fest. Ein Filter im Flüssigkeitskreislauf wird empfohlen. Seine Position richtet sich nach der Gerätekonstruktion.",
+      "title": "Flüssigkeitszufuhr und Vakuumleitung",
+      "intro": "Legen Sie die Einbauorte des Moduls und des Flüssigkeitsfilters entsprechend der Gerätekonstruktion fest. Die Tabelle zeigt als Beispiel die Tintenversorgung eines industriellen Tintenstrahldruckers.",
       "rows": [
         [
           "Beispiel für einen Tintenversorgungskreislauf",

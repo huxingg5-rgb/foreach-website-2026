@@ -25,11 +25,6 @@ const checkValve = entry(
   "Das CV-BE verhindert den Rückfluss in Fluidikleitungen. Das Gehäuse besteht aus PP, die Membran aus EPDM. Beide Schlauchtüllen passen zu Schläuchen mit 3,2 mm Innendurchmesser. Prüfen Sie den Öffnungsdruck, den Durchfluss in Vorwärtsrichtung und die Dichtheit in Sperrrichtung unter den tatsächlichen Betriebsbedingungen.",
 );
 
-const degasser = entry(
-  "Hohlfaser-Membranentgaser für Tintenstrahltinte",
-  "Der EF-AG3-B entfernt gelöste Gase aus der durch die Zuleitung strömenden Tinte mithilfe von Hohlfasermembranen. Beide Flüssigkeitsanschlüsse und der Vakuumanschluss haben ein Innengewinde 1/8 NPT.",
-);
-
 const selectionCopy: Record<string, GermanFittingCatalogueCopy> = {
   "": {
     title: "Mikrofluidik-Fittings und Fluidikzubehör",
@@ -91,12 +86,16 @@ const selectionCopy: Record<string, GermanFittingCatalogueCopy> = {
     ],
   },
   "degassing-modules": {
-    title: degasser.title,
+    title: "Inline-Membranmodule zur Vakuumentgasung",
     paragraphs: [
-      "Bauen Sie den EF-AG3-B in die Tintenzuleitung eines industriellen Tintenstrahlsystems ein. Die Tinte strömt außen an den PMP-Hohlfasern vorbei. Gelöste Gase treten durch die Faserwände und werden über einen separaten Vakuumanschluss abgesaugt. Dadurch entstehen weniger Blasen, wenn sich Gase aus der Tinte lösen.",
-      "Flüssigkeitseinlass, Flüssigkeitsauslass und Vakuumanschluss haben ein Innengewinde 1/8 NPT. Der maximale flüssigkeitsseitige Überdruck beträgt 200 kPa. Prüfen Sie die Entgasungsleistung und den flüssigkeitsseitigen Druckverlust beim tatsächlichen Tintendurchfluss, bei der tatsächlichen Tintentemperatur und beim vorliegenden absoluten Druck auf der Vakuumseite. Prüfen Sie die Verträglichkeit von Tinte und Reinigungsflüssigkeit mit den medienberührten Werkstoffen.",
+      "Die Inline-Vakuumentgasung senkt den Gehalt an gelösten Gasen. Dadurch stören Gasblasen die Dosierung, optische Messungen und die Tintenzufuhr weniger.",
+      "Prüfen Sie bei Reinstwasser, Reagenzien oder Tinten die Verträglichkeit der medienberührten Werkstoffe mit der Prozess- und Reinigungsflüssigkeit. Ermitteln Sie die Entgasungsleistung und den flüssigkeitsseitigen Druckverlust beim vorgesehenen Durchfluss.",
     ],
   },
+  "degassing-modules/hollow-fiber": entry(
+    "Entgasungsmodule mit Hohlfasermembranen",
+    "Für die Inline-Entgasung von Reinwasser, Reagenzien oder Tinten sind Medienverträglichkeit, Betriebsdurchfluss und zulässiger Druckverlust entscheidend.",
+  ),
   "barbed-fittings/straight": entry("Gerader Schlauchverbinder mit Schlauchtüllen", "Gerade BA-Verbinder verlängern eine Leitung, ersetzen einen Abschnitt oder verbinden Schläuche unterschiedlicher Größe ohne Richtungswechsel. Verwenden Sie bei gleichem Innendurchmesser einen gleich großen Verbinder, bei unterschiedlichen Innendurchmessern einen Reduzierverbinder. Die Ausführungen mit gleich großen Tüllen passen zu Schlauchinnendurchmessern von 1,6 bis 6,4 mm. Reduzierverbinder decken auf der kleineren Seite 1,6 bis 6,4 mm und auf der größeren 2,4 bis 12,7 mm ab. Die Gehäuse bestehen meist aus PP oder PA. Einzelne Reduziergrößen sind auch aus PVDF erhältlich.", "Gerade BA-Verbinder verlängern eine Leitung oder verbinden Schläuche verschiedener Größen ohne Richtungswechsel. Die Ausführungen mit gleich großen Tüllen passen zu Schlauchinnendurchmessern von 1,6 bis 6,4 mm. Reduzierverbinder passen auf der kleineren Seite zu Innendurchmessern von 1,6 bis 6,4 mm und auf der größeren zu 2,4 bis 12,7 mm. Die Gehäuse bestehen aus PP oder PA. Einzelne Größen sind auch aus PVDF erhältlich."),
   "barbed-fittings/straight/equal": entry("Gerader Schlauchverbinder mit gleich großen Schlauchtüllen", "Verbindet zwei flexible Schläuche mit gleichem Innendurchmesser geradlinig.", "Verbindet zwei flexible Schläuche mit gleichem Innendurchmesser geradlinig. Beide Enden passen zu einem Schlauchinnendurchmesser von 1,6, 2,4, 3,2, 4,0 oder 6,4 mm. Das Gehäuse besteht aus PP oder PA."),
   "barbed-fittings/straight/reducing": entry("Gerader Reduzierverbinder mit Schlauchtüllen", "Verbindet Schläuche mit unterschiedlichen Innendurchmessern geradlinig. Wählen Sie den Verbinder nach dem tatsächlichen Schlauchinnendurchmesser auf jeder Seite.", "Verbindet flexible Schläuche mit unterschiedlichen Innendurchmessern geradlinig. Die kleinere Tülle passt zu Schlauchinnendurchmessern von 1,6 bis 6,4 mm, die größere zu 2,4 bis 12,7 mm. Es gibt 11 Größenkombinationen aus PP oder PA. Die Kombination 1,6 × 2,4 mm ist auch aus PVDF erhältlich."),
@@ -272,7 +271,6 @@ const selectionCopy: Record<string, GermanFittingCatalogueCopy> = {
 const directDetails: Record<string, GermanFittingCatalogueCopy> = {
   "fittings/female-thread-adapters/pmu-m12-u28-20-pp-n": entry(pmu.title, pmuCard),
   "fittings/check-valves/cv-be-32-pp-n": checkValve,
-  "fittings/degassing-modules/ef-ag3-b": degasser,
 };
 
 const selectionPrefix = "fittings/selection";

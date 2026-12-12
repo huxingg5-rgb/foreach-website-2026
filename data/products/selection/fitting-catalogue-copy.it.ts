@@ -25,11 +25,6 @@ const checkValve = entry(
   "La CV-BE impedisce il riflusso nelle linee del fluido. Ha il corpo in PP e la membrana in EPDM. Entrambi i portagomma sono adatti a tubi con diametro interno di 3,2 mm. Verificare la pressione di apertura, la portata in avanti e la tenuta in senso inverso nelle condizioni di esercizio effettive.",
 );
 
-const degasser = entry(
-  "Modulo di degasaggio a membrana a fibre cave per inchiostri da stampa a getto",
-  "L’EF-AG3-B rimuove il gas disciolto dall’inchiostro nella linea di alimentazione mediante membrane a fibre cave. Le due porte per il liquido e la porta del vuoto hanno tutte filettatura femmina 1/8 NPT.",
-);
-
 const selectionCopy: Record<string, ItalianFittingCatalogueCopy> = {
   "": {
     title: "Raccordi microfluidici e accessori per circuiti fluidici",
@@ -91,12 +86,16 @@ const selectionCopy: Record<string, ItalianFittingCatalogueCopy> = {
     ],
   },
   "degassing-modules": {
-    title: degasser.title,
+    title: "Moduli di degasaggio in linea a membrana sotto vuoto",
     paragraphs: [
-      "Installare l’EF-AG3-B in linea sull’alimentazione dell’inchiostro di un sistema di stampa industriale a getto d’inchiostro. L’inchiostro scorre all’esterno delle fibre cave in PMP. Il gas disciolto attraversa le pareti delle fibre ed è aspirato attraverso una porta del vuoto separata, riducendo le bolle che si formano quando il gas esce dalla soluzione.",
-      "Ingresso del liquido, uscita del liquido e porta del vuoto hanno tutti filettatura femmina 1/8 NPT. La pressione massima relativa sul lato del liquido è 200 kPa. Verificare le prestazioni di degasaggio e la perdita di carico sul lato del liquido alla portata e alla temperatura effettive dell’inchiostro e alla pressione assoluta effettiva sul lato del vuoto. Confermare la compatibilità dell’inchiostro e del liquido di lavaggio con i materiali a contatto con il fluido.",
+      "Il degasaggio in linea sotto vuoto riduce il contenuto di gas disciolti e limita le interferenze delle bolle nel dosaggio, nelle misure ottiche e nell’alimentazione dell’inchiostro.",
+      "Per acqua purificata, reagenti o inchiostri, controllare la compatibilità dei materiali a contatto con i liquidi di processo e di lavaggio. Verificare l’efficacia del degasaggio e la perdita di carico alla portata prevista.",
     ],
   },
+  "degassing-modules/hollow-fiber": entry(
+    "Moduli di degasaggio a membrana a fibre cave",
+    "Per il degasaggio in linea di acqua purificata, reagenti o inchiostri, valutare la compatibilità chimica, la portata di esercizio e la perdita di carico ammissibile.",
+  ),
   "barbed-fittings/straight": entry("Raccordo diritto portagomma", "I raccordi diritti BA prolungano una linea, ne sostituiscono un tratto o uniscono tubi di dimensioni diverse senza cambiare direzione. Usare un raccordo a diametri uguali per tubi con lo stesso diametro interno, oppure un raccordo ridotto se i diametri interni sono diversi. I raccordi a diametri uguali sono adatti a tubi con diametro interno da 1,6 a 6,4 mm. I ridotti coprono da 1,6 a 6,4 mm sul lato piccolo e da 2,4 a 12,7 mm sul lato grande. I corpi sono generalmente in PP o PA, con versioni in PVDF per alcune misure ridotte.", "I raccordi diritti BA prolungano una linea o uniscono tubi di dimensioni diverse senza cambiarne la direzione. I raccordi a diametri uguali sono adatti a tubi con diametro interno da 1,6 a 6,4 mm. I ridotti coprono da 1,6 a 6,4 mm sul lato piccolo e da 2,4 a 12,7 mm sul lato grande. Il corpo è in PP o PA, con alcune misure anche in PVDF."),
   "barbed-fittings/straight/equal": entry("Raccordo diritto portagomma a diametri uguali", "Unisce in linea retta due tratti di tubo flessibile con lo stesso diametro interno.", "Unisce in linea retta due tratti di tubo flessibile con lo stesso diametro interno. Entrambe le estremità sono adatte a un diametro interno di 1,6, 2,4, 3,2, 4,0 o 6,4 mm. Il corpo è disponibile in PP o PA."),
   "barbed-fittings/straight/reducing": entry("Raccordo diritto portagomma ridotto", "Unisce in linea retta tubi con diametri interni diversi. Scegliere il raccordo in base al diametro interno effettivo del tubo su ciascun lato.", "Unisce in linea retta tubi flessibili di diametri interni diversi. Il lato piccolo copre diametri interni da 1,6 a 6,4 mm e il lato grande da 2,4 a 12,7 mm. Ci sono 11 combinazioni di misure in PP o PA. La combinazione 1,6 × 2,4 mm è disponibile anche in PVDF."),
@@ -272,7 +271,6 @@ const selectionCopy: Record<string, ItalianFittingCatalogueCopy> = {
 const directDetails: Record<string, ItalianFittingCatalogueCopy> = {
   "fittings/female-thread-adapters/pmu-m12-u28-20-pp-n": entry(pmu.title, pmuCard),
   "fittings/check-valves/cv-be-32-pp-n": checkValve,
-  "fittings/degassing-modules/ef-ag3-b": degasser,
 };
 
 const selectionPrefix = "fittings/selection";

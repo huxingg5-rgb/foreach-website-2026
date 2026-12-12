@@ -21,7 +21,6 @@ type Group = {
 type Family = {
   label: LocalizedLabel;
   groups?: Record<string, Group>;
-  modelDetail?: ModelDetail;
 };
 type Detail = {
   locale: Locale;
@@ -125,8 +124,8 @@ const taxonomy: Record<FittingTypeSelectionId, Family> = {
     },
   },
   "degassing-modules": {
-    label: ["膜式脱气模块", "Membrane Degassers"],
-    modelDetail: { path: "degassing-modules/ef-ag3-b/", model: "EF-AG3-B" },
+    label: ["脱气膜组件", "Membrane Degassers"],
+    groups: { "hollow-fiber": { label: ["脱气膜", "Membrane Degasser"] } },
   },
 };
 
@@ -134,10 +133,7 @@ const byPath = new Map<string, Detail>();
 for (const locale of locales) {
   const prefix = prefixByLocale[locale];
   for (const family of FITTING_TYPE_SELECTION_IDS) {
-    const { groups, modelDetail } = taxonomy[family];
-    if (modelDetail) {
-      byPath.set(prefix + FITTINGS_PATH + modelDetail.path, { locale, family, leaf: modelDetail.model });
-    }
+    const { groups } = taxonomy[family];
     for (const [group, entry] of Object.entries(groups ?? {})) {
       if (entry.series) {
         for (const series of entry.series) {

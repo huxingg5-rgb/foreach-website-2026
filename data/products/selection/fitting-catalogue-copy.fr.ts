@@ -25,11 +25,6 @@ const checkValve = entry(
   "Le CV-BE empêche le reflux dans les conduites. Il comporte un corps en PP et une membrane en EPDM. Les deux embouts cannelés conviennent aux tubes de 3,2 mm de diamètre intérieur. Vérifiez la pression d’ouverture, le débit direct et l’étanchéité en sens inverse dans les conditions réelles.",
 );
 
-const degasser = entry(
-  "Module de dégazage à membrane de fibres creuses pour imprimantes jet d’encre",
-  "L’EF-AG3-B extrait les gaz dissous de l’encre dans la ligne d’alimentation grâce à des membranes à fibres creuses. Les deux orifices de liquide et l’orifice de vide ont un filetage femelle 1/8 NPT.",
-);
-
 const selectionCopy: Record<string, FrenchFittingCatalogueCopy> = {
   "": {
     title: "Raccords microfluidiques et accessoires pour circuits fluidiques",
@@ -94,12 +89,16 @@ const selectionCopy: Record<string, FrenchFittingCatalogueCopy> = {
     ],
   },
   "degassing-modules": {
-    title: degasser.title,
+    title: "Modules de dégazage en ligne sous vide par membrane",
     paragraphs: [
-      "Installez l’EF-AG3-B en ligne sur l’alimentation en encre d’un système jet d’encre industriel. L’encre circule à l’extérieur des fibres creuses en PMP. Les gaz dissous traversent leur paroi et sont extraits par un orifice de vide séparé, ce qui réduit les bulles formées lorsque les gaz se dégagent de l’encre.",
-      "L’entrée et la sortie de liquide, ainsi que l’orifice de vide, ont un filetage femelle 1/8 NPT. La pression relative maximale côté liquide est de 200 kPa. Vérifiez les performances de dégazage et la perte de charge côté liquide au débit et à la température réels de l’encre et à la pression absolue côté vide. Confirmez la compatibilité de l’encre et du fluide de nettoyage avec les matériaux en contact avec le liquide.",
+      "Le dégazage en ligne sous vide réduit la teneur en gaz dissous. Il limite ainsi les perturbations dues aux bulles lors du dosage, des mesures optiques et de l’alimentation en encre.",
+      "Pour l’eau purifiée, les réactifs ou les encres, vérifiez la compatibilité des matériaux en contact avec le liquide et les produits de nettoyage. Contrôlez le dégazage et la perte de charge au débit prévu.",
     ],
   },
+  "degassing-modules/hollow-fiber": entry(
+    "Modules de dégazage à membrane à fibres creuses",
+    "Pour le dégazage en ligne de l’eau purifiée, de réactifs ou d’encres, vérifiez la compatibilité chimique, le débit de service et la perte de charge admissible.",
+  ),
   "hard-tube-fittings/flat-bottom": entry("Raccords pour extrémités de tubes à collet", "Reliez un tube à collet préformé à un orifice fileté à fond plat. Vérifiez le diamètre extérieur du tube, le filetage de l’orifice et la rondelle d’appui du raccord standard ou compact."),
   "hard-tube-fittings/ferrule": entry("Raccords à férule pour tubes rigides sans collet", "Une férule adaptée serre le tube et assure l’étanchéité sans préformer de collet. Vérifiez le diamètre extérieur du tube, le filetage de l’orifice, la férule et l’espace nécessaire pour la clé."),
   "hard-tube-fittings/retaining-ring": entry("Raccords et kits à bague de compression pour tubes rigides", "Raccordez un tube rigide préparé avec un kit à bague de compression adapté. Vérifiez le filetage de l’orifice et le diamètre extérieur du tube avant de choisir le raccord et le kit."),
@@ -277,7 +276,6 @@ const selectionCopy: Record<string, FrenchFittingCatalogueCopy> = {
 const directDetails: Record<string, FrenchFittingCatalogueCopy> = {
   "fittings/female-thread-adapters/pmu-m12-u28-20-pp-n": entry(pmu.title, pmuCard),
   "fittings/check-valves/cv-be-32-pp-n": checkValve,
-  "fittings/degassing-modules/ef-ag3-b": degasser,
 };
 
 const selectionPrefix = "fittings/selection";

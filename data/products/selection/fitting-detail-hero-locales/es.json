@@ -108,10 +108,5 @@
     "La válvula antirretorno de membrana CV-BE limita el retorno de líquido en los circuitos de fluido de los instrumentos. La diferencia de presión en el sentido de paso abre la membrana y la diferencia de presión en sentido inverso la apoya en su asiento.",
     "El modelo publicado CV-BE-32-PP-N tiene una carcasa de PP natural y una membrana de EPDM. Ambas espigas admiten tubos de 3,2 mm de diámetro interior. Compruebe la compatibilidad de los materiales de la carcasa y la membrana con los fluidos de trabajo y limpieza.",
     "Instale la válvula con la flecha del cuerpo orientada en el sentido de flujo previsto. Verifique la presión de apertura, la pérdida de carga al caudal objetivo, la estanqueidad en sentido inverso y ambas conexiones de tubo en las condiciones reales de funcionamiento."
-  ],
-  "accessory:ef-ag3-b": [
-    "El módulo EF-AG3-B desgasifica en línea y al vacío la tinta de los circuitos de alimentación de impresoras industriales de inyección de tinta. La tinta circula por el exterior de las fibras huecas de PMP. El gas disuelto atraviesa las paredes de las fibras y se extrae por una boca de vacío independiente.",
-    "El módulo tiene dos bocas de líquido y una de vacío, todas con rosca hembra 1/8 NPT. La temperatura de funcionamiento, tanto del líquido como del ambiente, es de 5–45 °C. La presión manométrica máxima del lado del líquido es de 200 kPa.",
-    "Conecte las líneas de líquido y vacío siguiendo las marcas de las bocas. Evalúe el lado de vacío en términos de presión absoluta. Con líquidos acuosos, mantenga la presión absoluta del lado de vacío igual o por encima de la presión de vapor de saturación del líquido a la temperatura de funcionamiento. Compruebe la compatibilidad de materiales con la tinta y el fluido de limpieza previstos y verifique el rendimiento de la desgasificación y la pérdida de carga del lado del líquido al caudal objetivo."
   ]
 }

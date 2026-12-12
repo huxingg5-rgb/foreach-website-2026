@@ -2,10 +2,6 @@
   "name": "Membrane Degasser",
   "navName": "Membrane Degassers",
   "navDescription": "Inline vacuum degassing for liquid circuits",
-  "title": "Hollow-Fiber Membrane Degassing Module for Inkjet Ink",
-  "seoTitle": "EF-AG3-B Hollow-Fiber Membrane Degassing Module for Inkjet Ink | FOREACH",
-  "description": "EF-AG3-B removes dissolved gases from industrial inkjet ink inline. Two liquid ports and one vacuum port use NPT 1/8 female threads.",
-  "introduction": "The EF-AG3-B degasses ink inline in industrial inkjet supply lines. Ink flows outside the hollow fibers, and the vacuum draws dissolved gases through the membrane to reduce bubble formation downstream. Both liquid ports and the vacuum port use NPT 1/8 female threads. Verify degassing and liquid-side pressure drop for the actual ink, flow rate, temperature and vacuum-side absolute pressure, and check compatibility with ink and cleaning fluids.",
   "cardAlt": "EF-AG3-B membrane degassing module and its threaded ports",
   "galleryAlts": [
     "Front view of the EF-AG3-B membrane degassing module, showing its cylindrical housing and side liquid port",
@@ -16,7 +12,7 @@
   "breadcrumbs": ["Home", "Products", "Fittings"],
   "modelLabel": "Model",
   "typeLabel": "Product type",
-  "searchKeywords": "membrane degasser membrane degassing module degassing module degassing membrane hollow fiber inline vacuum degassing inkjet ink EF-AG3-B",
+  "searchKeywords": "membrane degasser membrane degassing module degassing module degassing membrane hollow fiber inline vacuum degassing inkjet ink purified water reagents analytical instruments clinical chemistry analyzers EF-AG3-B",
   "specificationGroups": [
     {"title": "Construction and ports", "rows": [
       ["Dimensions", "159 mm × Ø42 mm"],
@@ -46,7 +42,7 @@
     "columns": ["Selection item", "Configuration and checks"],
     "inputs": {"title": "Operating flow rate and degassing target", "intro": "Define the following inputs for actual equipment operation, then check the target operating point against the reference curves.", "rows": [
       ["Operating flow rate", "Record the usual and maximum equipment flow rates", "Check both continuous liquid delivery and start/stop conditions."],
-      ["Degassing target", "Assess performance using dissolved oxygen concentrations before and after treatment", "Validate against printhead jetting or equipment operation."],
+      ["Degassing target", "Assess performance using dissolved oxygen concentrations before and after treatment", "Check the result on the actual equipment by assessing dispensing accuracy, optical measurements or ink ejection at the printhead, as applicable."],
       ["Allowable pressure drop", "Check the module's liquid-side pressure drop at the target flow rate", "Include pressure losses through filters, tubing and fittings."],
       ["Liquid temperature and vacuum conditions", "Select a reference curve for the actual liquid temperature and vacuum-side absolute pressure", "Check operating vacuum conditions against the liquid's saturated vapor pressure."]
     ]},
@@ -67,7 +63,7 @@
       "pressureLegend": "25 °C water · liquid-side pressure drop"
     },
     "ports": {"title": "Port identification and installation clearance", "intro": "Both liquid ports and the vacuum port are NPT 1/8. The side port and one end port carry liquid; the other end port connects to vacuum. Check the port markings before connecting tubing. Allow space for connections based on the 159 mm overall length, Ø42 mm end-cap diameter and side-port location."},
-    "connections": {"title": "Ink supply and vacuum lines", "intro": "First determine the module's position in the ink supply circuit. A filter is recommended in the liquid circuit; its location follows the equipment design.", "rows": [
+    "connections": {"title": "Liquid supply and vacuum lines", "intro": "Use the equipment layout to determine where to install the module and the liquid filter. The table shows an industrial inkjet ink supply circuit as an example.", "rows": [
       ["Example ink supply circuit", "Ink tank → supply pump → membrane degassing module → reservoir → printhead", "In this example, liquid enters through the lower side port and exits through the upper end port. Some systems locate the module between the reservoir and printhead; follow the actual ink circuit."],
       ["Vacuum line", "Vacuum port → liquid trap → vacuum pump", "Fit a vacuum gauge to read absolute pressure. The liquid trap collects condensate or leaking liquid, helping identify leaks and protect the vacuum pump. For aqueous ink applications, orienting the vacuum port downwards is recommended."]
     ]},

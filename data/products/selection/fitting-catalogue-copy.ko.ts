@@ -25,11 +25,6 @@ const checkValve = entry(
   "CV-BE는 유로 내 역류를 방지합니다. PP 본체와 EPDM 다이어프램을 사용하며 양쪽 호스 바브에 내경 3.2 mm 튜브를 연결합니다. 실제 운전 조건에서 개방 압력, 정방향 유량, 역방향 밀봉을 확인합니다.",
 );
 
-const degasser = entry(
-  "잉크젯 잉크용 중공사막 탈기 모듈",
-  "EF-AG3-B는 공급 라인을 흐르는 잉크에서 중공사막을 통해 용존 가스를 제거합니다. 두 액체 포트와 진공 포트 모두 1/8 NPT 암나사입니다.",
-);
-
 const selectionCopy: Record<string, KoreanFittingCatalogueCopy> = {
   "": {
     title: "미세유체 피팅 및 유로 부속품",
@@ -91,12 +86,16 @@ const selectionCopy: Record<string, KoreanFittingCatalogueCopy> = {
     ],
   },
   "degassing-modules": {
-    title: degasser.title,
+    title: "인라인 진공 막 탈기 모듈",
     paragraphs: [
-      "EF-AG3-B는 산업용 잉크젯 시스템의 잉크 공급 라인에 인라인으로 설치합니다. 잉크는 PMP 중공사의 바깥쪽을 흐릅니다. 용존 가스는 중공사 벽을 통과해 별도의 진공 포트로 빠져나가므로 잉크에서 가스가 방출될 때 형성되는 기포가 줄어듭니다.",
-      "액체 입구, 액체 출구, 진공 포트는 모두 1/8 NPT 암나사입니다. 액체 측 최대 게이지 압력은 200 kPa입니다. 실제 잉크 유량, 잉크 온도 및 진공 측 절대압 조건에서 탈기 성능과 액체 측 압력 강하를 확인합니다. 잉크와 세척액이 접액부 재질과 호환되는지 확인합니다.",
+      "인라인 진공 탈기는 액체의 용존 가스를 줄여 기포가 정량 분주, 광학 측정 및 잉크 공급에 미치는 영향을 줄입니다.",
+      "순수, 시약 또는 잉크용 모듈을 선택할 때는 접액부 재질이 사용액 및 세정액과 호환되는지 확인합니다. 목표 유량에서 탈기 성능과 액체 측 압력 손실을 확인합니다.",
     ],
   },
+  "degassing-modules/hollow-fiber": entry(
+    "중공사막 탈기 모듈",
+    "순수, 시약 또는 잉크를 인라인으로 탈기할 때는 유체와 접액부 재질의 호환성, 사용 유량 및 허용 압력 손실을 기준으로 선택합니다.",
+  ),
   "barbed-fittings/straight": entry("직선 호스 바브 유니온", "BA 직선 유니온은 배관 방향을 바꾸지 않고 라인을 연장하거나 일부 구간을 교체하거나 크기가 다른 튜브를 연결합니다. 튜브 내경이 같으면 동경형, 다르면 이경형을 선택합니다. 동경형은 내경 1.6~6.4 mm 튜브에 맞습니다. 이경형은 작은 쪽에 내경 1.6~6.4 mm, 큰 쪽에 2.4~12.7 mm 튜브를 연결합니다. 본체는 주로 PP 또는 PA이며 일부 이경 규격은 PVDF로도 제공됩니다.", "BA 직선 유니온은 배관 방향을 바꾸지 않고 라인을 연장하거나 크기가 다른 튜브를 연결합니다. 동경형은 내경 1.6~6.4 mm 튜브에 맞습니다. 이경형은 작은 쪽에 내경 1.6~6.4 mm, 큰 쪽에 2.4~12.7 mm 튜브를 연결합니다. 본체는 PP 또는 PA이며 일부 규격은 PVDF로도 제공됩니다."),
   "barbed-fittings/straight/equal": entry("동경 직선 호스 바브 유니온", "내경이 같은 연질 튜브 두 개를 일직선으로 연결합니다.", "내경이 같은 연질 튜브 두 개를 일직선으로 연결합니다. 양쪽은 내경 1.6, 2.4, 3.2, 4.0 또는 6.4 mm 튜브에 맞습니다. 본체는 PP 또는 PA입니다."),
   "barbed-fittings/straight/reducing": entry("이경 직선 호스 바브 유니온", "내경이 다른 튜브를 일직선으로 연결합니다. 양쪽 튜브의 실제 내경을 기준으로 피팅을 선택합니다.", "내경이 다른 연질 튜브를 일직선으로 연결합니다. 작은 쪽은 내경 1.6~6.4 mm, 큰 쪽은 2.4~12.7 mm 튜브에 맞습니다. PP 또는 PA로 11가지 규격 조합이 제공됩니다. 1.6 × 2.4 mm 조합은 PVDF로도 제공됩니다."),
@@ -272,7 +271,6 @@ const selectionCopy: Record<string, KoreanFittingCatalogueCopy> = {
 const directDetails: Record<string, KoreanFittingCatalogueCopy> = {
   "fittings/female-thread-adapters/pmu-m12-u28-20-pp-n": entry(pmu.title, pmuCard),
   "fittings/check-valves/cv-be-32-pp-n": checkValve,
-  "fittings/degassing-modules/ef-ag3-b": degasser,
 };
 
 const selectionPrefix = "fittings/selection";

@@ -13,7 +13,7 @@ import LocalizedFittingCataloguePage, {
 } from "@/components/products/selection/LocalizedFittingCataloguePage";
 import { degassingModuleZh } from "@/data/products/detail/degassing-module.zh";
 import { isDegassingModuleLocale } from "@/data/products/detail/degassing-module-locales";
-import { FITTING_SELECTION_PATH, getFittingCatalogueTypeFromPath, getFittingTypeSelectionHref } from "@/data/products/selection/fitting-selection-paths";
+import { DEGASSING_TYPE_DETAIL_PATH, FITTING_SELECTION_PATH, getFittingCatalogueTypeFromPath, getFittingTypeSelectionHref } from "@/data/products/selection/fitting-selection-paths";
 import { getFittingDetailMetadata } from "@/lib/seo/fitting-detail-metadata";
 import { getProbeControlDetailMetadata } from "@/lib/seo/probe-control-detail-metadata";
 import { getFittingMainImageAlt } from "@/data/products/detail/fitting-image-description";
@@ -1235,7 +1235,7 @@ export default async function ProductLocaleRoutePage({
     const { locale: catalogueLocale, typeId } = catalogueRoute;
     const publicRoutes = new Set(getProductRoutesForLocale(catalogueLocale).map(route => `/products/${route.join("/")}/`));
     const hasLocalizedHref = (href: string) => {
-      if (href === degassingModuleZh.href) return isDegassingModuleLocale(catalogueLocale);
+      if (href === degassingModuleZh.href || href === DEGASSING_TYPE_DETAIL_PATH) return isDegassingModuleLocale(catalogueLocale);
       if (catalogueLocale === "de") return isLocalizedGermanDraftPath("/de" + href, germanFittingDraftPathPattern);
       if (catalogueLocale === "it") return isLocalizedItalianDraftPath("/it" + href);
       if (catalogueLocale === "hi") return isLocalizedHindiDraftPath("/hi" + href);

@@ -9,7 +9,7 @@ import { fittingSelectionCardDescriptionsEn, fittingSelectionGroupParagraphsEn, 
 import { hardTubeSeriesCopy } from "./hard-tube-series.en";
 import { getHardTubeSeriesIntroduction } from "./hard-tube-series-detail-copy";
 import { fittingSelectionTypes, getFittingGroupPage, getFittingSelectionImage, getFittingTypeCatalogue } from "./fitting-group-selection.zh";
-import { FITTING_SELECTION_PATH, getFittingGroupHref, getFittingTypeSelectionHref } from "./fitting-selection-paths";
+import { DEGASSING_TYPE_DETAIL_PATH, FITTING_SELECTION_PATH, getFittingGroupHref, getFittingTypeSelectionHref } from "./fitting-selection-paths";
 import { getFittingSubgroups, isVisibleFittingSubgroup } from "./fitting-subgroups.zh";
 import { getQuickConnectCollectionHref, type QuickConnectCategory } from "./quick-connect-collections.zh";
 import { getThreadToBarbedCataloguePhotoAlt } from "./thread-to-barbed-catalogue-photos";
@@ -207,7 +207,7 @@ const englishCatalogue = fittingSelectionTypes.map(buildCatalogueType);
 const degassing = getDegassingModuleCopy("en");
 englishCatalogue.push(registerTypeSelection({
   id: degassingModuleZh.typeId,
-  groups: [{ name: degassing.title, href: `/en${degassingModuleZh.href}`, description: fittingSelectionCardDescriptionsEn[degassingModuleZh.typeId] ?? degassing.description,
+  groups: [{ name: "Hollow Fiber Membrane Degassing Modules", href: `/en${DEGASSING_TYPE_DETAIL_PATH}`, description: fittingSelectionCardDescriptionsEn[degassingModuleZh.typeId] ?? copy[degassingModuleZh.typeId]!.paragraphs[0],
     image: { src: degassingModuleZh.cardImage.src, alt: degassing.cardAlt } }],
 }));
 pages.set(FITTING_SELECTION_PATH, {

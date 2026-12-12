@@ -73,10 +73,10 @@
       ]
     },
     "degassing-modules": {
-      "title": "Hollow-Fiber Membrane Degassing Module for Inkjet Ink",
+      "title": "EF-AG3-B Hollow Fiber Membrane Degassing Module",
       "paragraphs": [
-        "The EF-AG3-B degasses ink inline in industrial inkjet supply lines. Ink flows outside the hollow fibers, and the vacuum draws dissolved gases through the membrane to reduce bubble formation downstream.",
-        "Both liquid ports and the vacuum port use NPT 1/8 female threads. Verify degassing and liquid-side pressure drop for the actual ink, flow rate, temperature and vacuum-side absolute pressure, and check compatibility with ink and cleaning fluids."
+        "The EF-AG3-B uses PMP hollow fibers to reduce dissolved gas during continuous liquid delivery. Check fluid compatibility before using it in analyzer water lines, reagent delivery systems or industrial ink supply lines.",
+        "Both liquid ports and the vacuum port have 1/8 NPT female threads. Maximum liquid pressure is 200 kPa gauge. Verify degassing performance and pressure drop at the actual flow rate, liquid temperature and vacuum level."
       ]
     }
   },
@@ -154,10 +154,10 @@
       ]
     },
     "degassing-modules": {
-      "title": "Módulos de desgasificación en línea por vacío",
+      "title": "Módulo de desgasificación con membrana de fibras huecas EF-AG3-B",
       "paragraphs": [
-        "La desgasificación en línea por vacío elimina gases disueltos durante el suministro continuo de líquido y reduce la formación de burbujas aguas abajo. En el EF-AG3-B, el líquido circula por el exterior de las fibras huecas. Los gases disueltos atraviesan la membrana y se extraen por el lado de vacío. El módulo permite desgasificar el agua de alimentación de equipos y la tinta de impresoras industriales de inyección. Para suministrar agua purificada o reactivos a analizadores bioquímicos, se debe evaluar la idoneidad según el líquido y las condiciones de trabajo.",
-        "Las dos conexiones de líquido y la conexión de vacío tienen rosca hembra NPT 1/8. El líquido pasa por la conexión lateral y por una de las conexiones de extremo. La otra se conecta a la línea de vacío. Al instalar el módulo, compruebe las marcas de las conexiones y deje espacio para el racor lateral y el desmontaje. Compruebe la compatibilidad de los materiales en contacto con el fluido de proceso y el líquido de limpieza. Verifique la eficacia de desgasificación y la pérdida de carga del lado del líquido con el caudal, la temperatura del líquido y la presión absoluta del lado de vacío previstos."
+        "El EF-AG3-B utiliza fibras huecas de PMP para reducir los gases disueltos durante el suministro continuo de líquido. Compruebe la compatibilidad con el fluido antes de emplearlo en líneas de agua o reactivos de analizadores o en sistemas industriales de inyección de tinta.",
+        "La entrada y la salida de líquido y el puerto de vacío tienen rosca hembra 1/8 NPT. La presión manométrica máxima del líquido es de 200 kPa. Verifique la eficacia de desgasificación y la pérdida de carga en las condiciones reales de caudal, temperatura y vacío."
       ]
     }
   },
@@ -235,10 +235,10 @@
       ]
     },
     "degassing-modules": {
-      "title": "Modules de dégazage en ligne sous vide",
+      "title": "Module de dégazage à membrane à fibres creuses EF-AG3-B",
       "paragraphs": [
-        "Le dégazage en ligne sous vide retire les gaz dissous pendant l’alimentation continue en liquide et limite la formation de bulles en aval. Dans l’EF-AG3-B, le liquide circule à l’extérieur des fibres creuses. Les gaz dissous traversent la membrane et sont aspirés côté vide. Ce module peut dégazer l’eau d’alimentation des équipements et l’encre destinée à l’impression industrielle à jet d’encre. Pour l’alimentation des analyseurs biochimiques en eau purifiée ou en réactifs, évaluer l’adéquation du module au fluide et aux conditions de service.",
-        "Les deux orifices de liquide et l’orifice de vide sont à filetage femelle NPT 1/8. Le liquide passe par l’orifice latéral et par l’un des deux orifices d’extrémité. L’autre orifice d’extrémité est raccordé à la ligne de vide. Vérifier le repérage des orifices et prévoir un dégagement pour le raccord latéral et la dépose du module. Vérifier la compatibilité des fluides de service et de nettoyage avec les matériaux en contact. Valider l’efficacité du dégazage et la perte de charge côté liquide au débit, à la température du liquide et à la pression absolue côté vide visés."
+        "Le module EF-AG3-B utilise des fibres creuses en PMP pour réduire la teneur en gaz dissous en continu. Vérifiez la compatibilité avec le fluide avant toute utilisation dans le circuit d’eau ou de réactifs d’un analyseur ou dans un circuit d’encre industriel.",
+        "Les deux orifices de liquide et l’orifice de vide ont un filetage femelle 1/8 NPT. La pression relative maximale côté liquide est de 200 kPa. Vérifiez le dégazage et la perte de charge dans les conditions réelles de débit, de température et de vide."
       ]
     }
   },
@@ -316,10 +316,10 @@
       ]
     },
     "degassing-modules": {
-      "title": "인라인 진공 탈기 모듈",
+      "title": "EF-AG3-B 중공사막 탈기 모듈",
       "paragraphs": [
-        "인라인 진공 탈기 모듈은 액체를 연속 공급하는 동안 용존 가스를 제거해 하류 유로의 기포 발생을 줄입니다. EF-AG3-B에서는 액체가 중공사막 바깥쪽으로 흐르고 막을 통과한 가스는 진공 측으로 배출됩니다. 장비 급수 및 산업용 잉크젯 프린터의 잉크 공급 라인에서 탈기에 사용할 수 있습니다. 생화학 분석기의 순수 또는 시약 공급 라인에 적용할 때는 유체와 접액 재질의 적합성 및 실제 운전 조건을 확인합니다.",
-        "액체 포트 두 개와 진공 포트 한 개는 모두 NPT 1/8 암나사입니다. 측면 포트와 한쪽 끝단 포트는 액체용이며, 반대쪽 끝단 포트는 진공 라인에 연결합니다. 설치 시 포트 표시를 확인하고 측면 배관 연결 및 모듈 탈착 공간을 확보합니다. 작업액과 세정액이 접액 재질에 적합한지 확인합니다. 목표 유량, 액체 온도 및 진공 측 절대압에서 탈기 성능과 액체 측 압력 손실을 검증합니다."
+        "EF-AG3-B는 PMP 중공사막을 사용해 액체를 연속 공급하는 동안 용존 가스를 줄입니다. 분석기의 급수 및 시약 공급 라인이나 산업용 잉크젯의 잉크 공급 라인에 적용하기 전에 유체와 접액부 재질의 호환성을 확인하세요.",
+        "액체 입구와 출구, 진공 포트에는 모두 1/8 NPT 암나사가 있습니다. 액체 측 최대 게이지 압력은 200 kPa입니다. 실제 유량, 액체 온도 및 진공도에서 탈기 성능과 액체 측 압력 손실을 확인하세요."
       ]
     }
   },
@@ -397,10 +397,10 @@
       ]
     },
     "degassing-modules": {
-      "title": "Модули проточной вакуумной дегазации",
+      "title": "Модуль дегазации с половолоконной мембраной EF-AG3-B",
       "paragraphs": [
-        "Проточная вакуумная дегазация удаляет растворённые газы при непрерывной подаче жидкости и уменьшает образование пузырьков ниже по потоку. В модуле EF-AG3-B жидкость обтекает полые волокна снаружи, а растворённые газы проходят через мембрану и отводятся со стороны вакуума. Модуль можно применять для дегазации воды, подаваемой к оборудованию, и чернил в системах промышленной струйной печати. Применимость в линиях подачи очищенной воды или реагентов биохимических анализаторов оценивают с учётом совместимости жидкости и рабочих условий.",
-        "Два жидкостных порта и вакуумный порт имеют внутреннюю резьбу NPT 1/8. Боковой и один торцевой порт предназначены для жидкости. Другой торцевой порт подключают к вакуумной линии. При монтаже сверяйтесь с маркировкой портов и оставляйте место для бокового подключения и демонтажа модуля. Проверьте совместимость рабочей и промывочной жидкостей с контактирующими с ними материалами. Подтвердите эффективность дегазации и перепад давления в жидкостном тракте при заданных расходе, температуре жидкости и абсолютном давлении на стороне вакуума."
+        "Модуль EF-AG3-B с полыми волокнами из PMP снижает содержание растворённых газов при непрерывной подаче жидкости. Перед установкой в линии подачи воды или реагентов анализатора либо в контур подачи чернил промышленного принтера проверьте совместимость материалов со средой.",
+        "Оба жидкостных порта и вакуумный порт имеют внутреннюю резьбу 1/8 NPT. Максимальное избыточное давление жидкости составляет 200 кПа. Проверьте степень дегазации и перепад давления при рабочих значениях расхода, температуры жидкости и вакуума."
       ]
     }
   },

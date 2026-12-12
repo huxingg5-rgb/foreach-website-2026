@@ -87,10 +87,10 @@ export const fittingSelectionIntrosZh: Partial<Record<string, LocalizedFittingIn
     ],
   },
   "degassing-modules": {
-    title: "工业喷墨供墨管路用在线真空脱气膜组件",
+    title: "在线真空脱气膜组件",
     paragraphs: [
-      "EF-AG3-B 串接在工业喷墨供墨管路中。墨水流经 PMP 中空纤维外侧，溶解气体透过膜壁，从独立的真空口抽走，减少墨水析气形成的气泡。",
-      "进液口、出液口和真空口均为 1/8 NPT 内螺纹，液体侧最高压力为 200 kPa（表压）。按实际供墨流量、墨水温度和真空侧绝对压力核对脱气效果与液侧压降，并确认墨水和清洗液与接液材料的相容性。",
+      "在线真空脱气可降低液体中的溶解气体含量，减少气泡对定量分液、光学检测和喷墨供液的影响。",
+      "为纯水、试剂或墨水选型时，应核对接液材料与工作液、清洗液的相容性，并在目标流量下确认脱气效果和液侧压降。",
     ],
   },
 };
@@ -185,7 +185,7 @@ export const fittingIntrosZh: Partial<Record<string, FittingIntroZh>> = {
     "features": []
   },
   "degassing-modules": {
-    "title": "工业喷墨用中空纤维脱气膜组件",
+    "title": "EF-AG3-B 中空纤维膜脱气组件",
     "image": {
       "src": "/images/products/fittings/degassing-modules/ef-ag3-b/ef-ag3-b-reverse-angle.webp",
       "alt": "EF-AG3-B 脱气膜组件斜视图",

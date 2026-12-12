@@ -13,7 +13,7 @@ import { FITTING_DELIVERY_POLICY_SOURCE } from "@/data/products/detail/fitting-d
 const FittingAfterSalesForm = dynamic(() => import("./FittingAfterSalesForm"), { loading: () => null });
 
 
-export function DegassingModuleSelection({ locale }: { locale: DegassingModuleLocale | "zh-CN" }) {
+export function DegassingModuleSelection({ locale, selectionOnly }: { locale: DegassingModuleLocale | "zh-CN"; selectionOnly?: boolean }) {
   const copy = locale === "zh-CN" ? degassingModuleSelectionZh : getDegassingModuleCopy(locale).selection;
   const columns: [string, string] = [copy.columns[0], copy.columns[1]];
   return (
@@ -41,6 +41,7 @@ export function DegassingModuleSelection({ locale }: { locale: DegassingModuleLo
           <p><strong>{copy.curves.exampleTitle}</strong>{locale === "en" ? " " : "　"}{copy.curves.example}</p>
         </GuideBlock>
       </section>
+      {!selectionOnly && <>
       <section className={selectionStyles.phase}>
         <h2>2 {copy.phaseTitles[1]}</h2>
         <GuideBlock number="2.1" locale={locale} section={{ id: "degassing-ports", ...copy.ports }} />
@@ -50,6 +51,7 @@ export function DegassingModuleSelection({ locale }: { locale: DegassingModuleLo
       <GuideBlock number="4" heading="h2" locale={locale} section={{ id: "degassing-storage", title: copy.storage.title, intro: copy.storage.intro }}>
         <p>{copy.storage.paragraph}</p>
       </GuideBlock>
+      </>}
     </section>
   );
 }

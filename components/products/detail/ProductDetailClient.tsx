@@ -398,7 +398,9 @@ type ProductDetailClientProps = {
   customerCategoryUi?: InstrumentCategoryUi;
   customerCategoryContent?: Partial<Record<"product" | "selection" | "delivery", ReactNode>>;
   fittingSelection?: FittingSelectionPresentation;
-  standaloneDetail?: import("@/data/products/selection/remaining-fitting-series-detail").RemainingFittingPresentation;
+  standaloneDetail?: import("@/data/products/selection/remaining-fitting-series-detail").RemainingFittingPresentation & {
+    modelLink?: { href: string; label: string };
+  };
   barbedConfiguration?: StandaloneFittingSelection & {
     specifications: { label: string; value: string }[];
     introductionParagraphs?: readonly string[];
@@ -1446,7 +1448,7 @@ function buildProductPageStructuredData(data: any, pathname: string, germanCopy?
       ? getDiaphragmPumpSchemaModel(pathname, rawProductModel)
       : rawProductModel;
   const locale = getProductPageLocale(pathname);
-  const productName = draftCopy ? defaultProductName + " – " + draftCopy.title : (isProbeDetailData(data) ? germanCopy?.title : undefined) || probeControlCopy?.h1 || (isDiaphragmPump
+  const productName = data.degassingDetailContent ? data.h1Title : draftCopy ? defaultProductName + " – " + draftCopy.title : (isProbeDetailData(data) ? germanCopy?.title : undefined) || probeControlCopy?.h1 || (isDiaphragmPump
     ? getDiaphragmPumpSchemaName(data, pathname, locale, productModel)
     : defaultProductName);
   const productSku = String(
@@ -1469,8 +1471,8 @@ function buildProductPageStructuredData(data: any, pathname: string, germanCopy?
     PRODUCT_BREADCRUMB_COPY[locale] || PRODUCT_BREADCRUMB_COPY.en;
   const diaphragmCategoryCopy = getDiaphragmPumpCategoryCopy(locale);
   const isPistonPump = pathname.includes("/products/pumps/piston-pump/");
-  // Q-series routes collect selectable models.
-  const isProductCollectionPage =
+  // Catalogue pages can display a representative model without being its SKU page.
+  const isProductCollectionPage = data.isDegassingTypePage === true ||
     /\/products\/fittings\/quick-connect-fittings\/q(?:20|40|60)\/?$/.test(pathname);
   const compactChineseBreadcrumbs = getPipettingModelBreadcrumbs(String(data.slug || ""), locale) || getSyringeModelBreadcrumbs(String(data.slug || ""), locale) || getChineseProductBreadcrumbs(data, locale);
   const legacyBreadcrumbItems = (data.mrv3AuthoredContent || data.solenoidAuthoredContent || data.hpAuthoredContent) ? [
@@ -2189,7 +2191,9 @@ export default function ProductDetailClient({
             : displayProductTitle,
         },
       ]);
-  const productBreadcrumbItems = fittingSelection
+  const productBreadcrumbItems = sourceData.degassingDetailContent && sourceData.breadcrumbs
+    ? sourceData.breadcrumbs
+    : fittingSelection
     ? fittingSelection.breadcrumbs
     : isGermanProduct
     ? legacyProductBreadcrumbItems.map(item => {
@@ -4374,6 +4378,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                 {fittingIntro?.length
                   ? fittingIntro.map(paragraph => <p key={paragraph} lang={localizedFittingIntro?.locale}>{paragraph}</p>)
                   : <p>{germanContent?.description ?? fittingSelection?.description}</p>}
+                {standaloneDetail?.modelLink && <p><a href={standaloneDetail.modelLink.href}><u>{standaloneDetail.modelLink.label}</u></a></p>}
                 {showStandaloneModelLabel ? <p aria-live="polite">
                   {activeStandaloneOption
                     ? fittingText("当前型号", fittingModelLabelLocale) + " " + activeStandaloneOption.model

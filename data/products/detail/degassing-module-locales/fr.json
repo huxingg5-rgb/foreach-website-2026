@@ -2,10 +2,6 @@
   "name": "Module de dégazage à membrane",
   "navName": "Modules de dégazage à membrane",
   "navDescription": "Dégazage en ligne sous vide pour circuits de liquide",
-  "title": "EF-AG3-B Module de dégazage à membrane",
-  "seoTitle": "EF-AG3-B | Module de dégazage à membrane | FOREACH",
-  "description": "Module EF-AG3-B à membrane à fibres creuses pour le dégazage en ligne sous vide des circuits d’alimentation en encre. Deux orifices de liquide et un de vide, à filetage femelle NPT 1/8.",
-  "introduction": "L’EF-AG3-B est un module à membrane à fibres creuses destiné au dégazage en ligne sous vide. Il retire en continu les gaz dissous pendant l’alimentation en liquide et réduit la formation de bulles liée au dégagement de ces gaz. Son application type est l’alimentation en encre des imprimantes industrielles à jet d’encre. Pour le dégazage de l’eau ou les circuits d’analyseurs biochimiques, son adéquation doit être évaluée selon la compatibilité du liquide et les conditions de service. Sa conception à perfusion externe comporte deux orifices de liquide et un orifice de vide, tous à filetage femelle NPT 1/8, pour une installation en série dans la ligne d’alimentation avec un raccordement au vide indépendant.",
   "cardAlt": "Module de dégazage à membrane EF-AG3-B et ses orifices filetés",
   "galleryAlts": [
     "Vue de face du module EF-AG3-B, montrant le corps cylindrique et l’orifice latéral de liquide",
@@ -16,7 +12,7 @@
   "breadcrumbs": ["Accueil", "Produits", "Raccords"],
   "modelLabel": "Modèle",
   "typeLabel": "Type de produit",
-  "searchKeywords": "module de dégazage dégazeur à membrane dégazage membranaire fibres creuses dégazage en ligne sous vide encre impression jet d’encre EF-AG3-B",
+  "searchKeywords": "module de dégazage dégazeur à membrane dégazage membranaire fibres creuses dégazage en ligne sous vide encre impression jet d’encre eau purifiée réactifs instruments d’analyse analyseurs de biochimie EF-AG3-B",
   "specificationGroups": [
     {"title": "Construction et raccordements", "rows": [
       ["Dimensions", "159 mm × Ø42 mm"],
@@ -46,7 +42,7 @@
     "columns": ["Critère de choix", "Configuration et vérifications"],
     "inputs": {"title": "Débit de service et objectif de dégazage", "intro": "Définir les données suivantes pour les conditions réelles de l’équipement, puis vérifier le point de fonctionnement visé à l’aide des courbes de référence.", "rows": [
       ["Débit de service", "Relever le débit habituel et le débit maximal de l’équipement", "Vérifier l’alimentation continue ainsi que les phases de démarrage et d’arrêt."],
-      ["Objectif de dégazage", "Évaluer les performances par la concentration en oxygène dissous avant et après traitement", "Valider également l’éjection d’encre ou le fonctionnement de l’équipement."],
+      ["Objectif de dégazage", "Évaluer les performances par la concentration en oxygène dissous avant et après traitement", "Selon l’équipement, vérifier la précision du dosage, les mesures optiques ou l’éjection d’encre par la tête d’impression."],
       ["Perte de charge admissible", "Vérifier la perte de charge du module côté liquide au débit visé", "Inclure les pertes dans les filtres, tubes et raccords."],
       ["Température et conditions de vide", "Choisir la courbe selon la température réelle du liquide et la pression absolue côté vide", "Vérifier les conditions de vide par rapport à la pression de vapeur saturante du liquide."]
     ]},
@@ -67,7 +63,7 @@
       "pressureLegend": "Eau à 25 °C · perte de charge"
     },
     "ports": {"title": "Repérage des orifices et encombrement de montage", "intro": "Les deux orifices de liquide et l’orifice de vide sont NPT 1/8. L’orifice latéral et l’un des orifices d’extrémité servent au liquide ; l’autre orifice d’extrémité est raccordé au vide. Vérifier le repérage avant raccordement. Prévoir le dégagement nécessaire en fonction de la longueur totale de 159 mm, du diamètre des embouts Ø42 mm et de la position de l’orifice latéral."},
-    "connections": {"title": "Circuit d’encre et ligne de vide", "intro": "Déterminer d’abord l’emplacement du module dans le circuit d’encre. Un filtre est recommandé dans le circuit de liquide ; son emplacement dépend de la conception de l’équipement.", "rows": [
+    "connections": {"title": "Circuit d’alimentation en liquide et ligne de vide", "intro": "Déterminer l’emplacement du module et du filtre à liquide en fonction de la conception de l’équipement. Le tableau présente à titre d’exemple le circuit d’alimentation en encre d’une imprimante industrielle à jet d’encre.", "rows": [
       ["Exemple de circuit d’encre", "Réservoir d’encre → pompe d’alimentation → module de dégazage à membrane → réserve intermédiaire → tête d’impression", "Dans cet exemple, le liquide entre par l’orifice latéral inférieur et sort par l’orifice d’extrémité supérieur. Certains équipements placent le module entre la réserve et la tête ; suivre le circuit réel."],
       ["Ligne de vide", "Orifice de vide → piège à liquide → pompe à vide", "Installer un vacuomètre pour lire la pression absolue. Le piège recueille les condensats ou le liquide de fuite, aide à détecter les fuites et protège la pompe à vide. Pour les encres aqueuses, il est recommandé d’orienter l’orifice de vide vers le bas."]
     ]},
