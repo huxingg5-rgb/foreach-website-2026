@@ -164,6 +164,9 @@ export function ArticleBlock({
   return (
     <div className={styles.linkList}>
       {block.items.map((item) => {
+        if (item.hrefLang && item.href.startsWith("/downloads/")) {
+          return <p key={item.href}>{item.prefix}<a href={item.href} hrefLang={item.hrefLang}>{item.label}</a>{item.suffix}</p>;
+        }
         const localizedHref = getLocalizedInternalHref(item.href, locale === "de" || locale === "it" || locale === "hi" ? "en" : locale);
         const localizedLink = locale === "it" ? getItalianDraftLink(localizedHref) : locale === "hi" ? getHindiDraftLink(localizedHref) : undefined;
         const destination = locale === "de" ? getGermanArticleDestination(localizedHref) : { href: localizedLink?.href ?? localizedHref, destinationLanguage: localizedLink?.hrefLang };

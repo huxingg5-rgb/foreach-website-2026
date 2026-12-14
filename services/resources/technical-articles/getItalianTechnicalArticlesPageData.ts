@@ -82,7 +82,8 @@ import type { PipettingBasicsWorkflow } from "@/data/resources/technical-article
 import type { BrushlessWiringArticleCopy } from "@/data/resources/technical-articles/brushless-diaphragm-pump-2-wire-vs-5-wire.types";
 import type { Dpl30hArticleCopy } from "@/data/resources/technical-articles/dpl30h-high-pressure-liquid-diaphragm-pump.types";
 import type { Dpl30ArticleCopy, Dpl30FaqCopy } from "@/data/resources/technical-articles/dpl30-liquid-diaphragm-pump.types";
-import type { Dpl60ArticleCopy } from "@/data/resources/technical-articles/dpl60-liquid-diaphragm-pump.types";
+import { getDpl60ArticleFields } from "@/data/resources/technical-articles/dpl60-liquid-diaphragm-pump.article";
+import type { Dpl60GuideCopy } from "@/data/resources/technical-articles/dpl60-liquid-diaphragm-pump.types";
 import itDpl30 from "@/data/resources/technical-articles/dedicated-locales/it/dpl30-liquid-diaphragm-pump-selection-guide.json";
 import itDpl60 from "@/data/resources/technical-articles/dedicated-locales/it/dpl60-liquid-diaphragm-pump-selection-guide.json";
 import type { Dpgl800ArticleCopy } from "@/data/resources/technical-articles/dpgl800-gas-liquid-diaphragm-pump.types";
@@ -233,20 +234,19 @@ type StandardDiaphragmArticleEdition = {
   kind: "standard-diaphragm";
   copy: Dpl30ArticleCopy;
   faq: Dpl30FaqCopy;
-  dpl60Copy?: Dpl60ArticleCopy;
   coverAlt?: string;
 };
 
 type ItalianDedicatedArticleEdition =
+  | { kind: "dpl60"; copy: Dpl60GuideCopy }
   | StandardDiaphragmArticleEdition
   | { kind: "brushless-wiring"; copy: BrushlessWiringArticleCopy }
   | { kind: "dpl30h"; copy: Dpl30hArticleCopy }
   | { kind: "dpgl800"; copy: Dpgl800ArticleCopy };
 
-const italianDpl60Copy = itDpl60.copy as unknown as Dpl60ArticleCopy;
 const italianDedicatedArticles = new Map<string, ItalianDedicatedArticleEdition>([
   ["dpl30-liquid-diaphragm-pump-selection-guide", { kind: "standard-diaphragm", copy: itDpl30.copy as unknown as Dpl30ArticleCopy, faq: itDpl30.faq }],
-  ["dpl60-liquid-diaphragm-pump-selection-guide", { kind: "standard-diaphragm", copy: italianDpl60Copy, dpl60Copy: italianDpl60Copy, faq: itDpl60.faq, coverAlt: itDpl60.coverAlt }],
+  ["dpl60-liquid-diaphragm-pump-selection-guide", { kind: "dpl60", copy: itDpl60 as Dpl60GuideCopy }],
   ["dpl30h-high-pressure-liquid-diaphragm-pump-selection-guide", { kind: "dpl30h", copy: itDpl30h as unknown as Dpl30hArticleCopy }],
   ["dpgl800-gas-liquid-diaphragm-pump-selection-guide", { kind: "dpgl800", copy: itDpgl800 as unknown as Dpgl800ArticleCopy }],
   ["brushless-diaphragm-pump-2-wire-vs-5-wire", { kind: "brushless-wiring", copy: itBrushlessWiring as unknown as BrushlessWiringArticleCopy }],
@@ -286,6 +286,7 @@ function getEngineeringSearchText(block: EngineeringArticleBlock) {
 }
 
 export function getItalianArticleFields(edition: ItalianTechnicalArticleEdition) {
+  if (edition.kind === "dpl60") return getDpl60ArticleFields(edition.copy);
   if (edition.kind === "cv-kv") {
     const { metadata, body } = edition.copy;
     return {

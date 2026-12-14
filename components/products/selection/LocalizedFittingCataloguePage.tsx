@@ -88,6 +88,8 @@ export default function LocalizedFittingCataloguePage({ locale, typeId, hasLocal
         href: localHref ?? card.href,
         hrefLanguage: localHref ? locale : card.href ? "en" : undefined,
         image: card.image && { ...card.image, alt: getThreadToBarbedCataloguePhotoAlt(card.image.src, locale) ?? name ?? card.image.alt },
+        catalogueImage: type.id === "luer-fittings" && card.catalogueImage && name
+          ? { ...card.catalogueImage, alt: name } : card.catalogueImage,
       };
     }),
   }));

@@ -4,7 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { ProductSelectionFilterOption } from "./product-selection-ui.types";
+import CatalogueMatteImage, { type CataloguePhotoMatte } from "./CatalogueMatteImage";
 import styles from "./FittingCatalogueZh.module.css";
+
+export type CataloguePhotoPresentation = {
+  scale?: number;
+  offsetX?: string;
+  tone?: "saturate-lower" | "brighten-subject";
+};
 
 export type FittingCatalogueType = {
   id: string;
@@ -17,12 +24,13 @@ export type FittingCatalogueType = {
     description: string;
     descriptionLanguage?: string;
     image?: { src: string; alt: string; alignLeft?: boolean };
-    catalogueImage?: { src: string; alt: string; alignLeft?: boolean };
+    catalogueImage?: { src: string; alt: string; alignLeft?: boolean } & CataloguePhotoPresentation;
     compactImage?: boolean;
     blackPhotoBackground?: boolean;
     fullBleedPhoto?: boolean;
     photoBackdrop?: string;
     photoBackground?: string;
+    photoMatte?: CataloguePhotoMatte;
   }[];
 };
 
@@ -75,24 +83,28 @@ export default function FittingCatalogueZh({ types, modelCardTypography, compact
         const mediaClass = background ? styles.cardMedia + " " + styles.extendedPhoto : styles.cardMedia;
         const mediaStyle = background ? {
           "--photo-backdrop": background,
+          "--photo-scale": group.catalogueImage?.scale ?? group.photoMatte?.scale,
+          "--photo-offset-x": group.catalogueImage?.offsetX,
+          "--tone-photo": group.catalogueImage?.tone ? `url("${group.catalogueImage.src}")` : undefined,
         } as CSSProperties : undefined;
         const cardImage = group.catalogueImage ?? group.image;
-        const image = cardImage && (
-          <Image
-            src={cardImage.src}
-            alt={cardImage.alt}
-            fill
-            sizes="(max-width: 760px) 40vw, (max-width: 900px) 58vw, 360px"
-            className={group.compactImage ? styles.compactImage : undefined}
-            style={cardImage.alignLeft ? { transformOrigin: "left center", objectPosition: "left center" } : undefined}
-          />
-        );
+        const imageProps = cardImage && {
+          src: cardImage.src,
+          alt: cardImage.alt,
+          fill: true,
+          sizes: "(max-width: 760px) 40vw, (max-width: 900px) 58vw, 360px",
+          className: group.compactImage ? styles.compactImage : undefined,
+          style: cardImage.alignLeft ? { transformOrigin: "left center", objectPosition: "left center" } : undefined,
+        };
+        const image = imageProps && (group.photoMatte
+          ? <CatalogueMatteImage {...imageProps} matte={group.photoMatte} />
+          : <Image {...imageProps} alt={imageProps.alt} />);
 
         const content = (
           <>
             {image && (
               <div className={mediaClass} style={mediaStyle}>
-                <div className={styles.cardImage}>{image}</div>
+                <div className={styles.cardImage} data-tone={group.catalogueImage?.tone}>{image}</div>
               </div>
             )}
             <div className={styles.cardContent}>

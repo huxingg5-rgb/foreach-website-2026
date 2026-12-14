@@ -1,11 +1,12 @@
 import barbedDetails from "@/data/products/generated/fittings/barbed-fittings/detail/index.json";
 import type { FITTING_PUBLISHED_PRODUCTS } from "./fitting-publication.generated";
-import { getFittingSubgroupHref } from "./fitting-group-selection.zh";
+import type { CataloguePhotoMatte } from "@/components/products/selection/CatalogueMatteImage";
+import { getFittingSubgroupHref, greyCatalogueBackground } from "./fitting-group-selection.zh";
 
 type PublishedProduct = (typeof FITTING_PUBLISHED_PRODUCTS)[number];
 
 const imageRoot = "/images/products/fittings/barbed-fittings/";
-type BarbedFormPhoto = { filename: string; background?: string };
+type BarbedFormPhoto = { filename: string; matte: CataloguePhotoMatte };
 
 type BarbedShape = {
   name: string;
@@ -24,8 +25,14 @@ const shapes: Readonly<Partial<Record<string, BarbedShape>>> = {
   tee: {
     name: "T 型", end: "倒刺接头", nameEn: "Tee Barbed Fittings",
     photos: {
-      equal: { filename: "equal-tee-barbed-fittings-seven-piece-mixed-lineup.webp" },
-      reducing: { filename: "aab-reducing-tee-barbed-fittings-mixed-material-group.webp" },
+      equal: {
+        filename: "equal-tee-barbed-fittings-seven-piece-mixed-lineup.webp",
+        matte: { shadow: 32, shadowReach: 0.03, edge: 51, opaque: 78, strength: 0.57, blur: 0.006, scale: 1.13, subjectTone: "barbed" },
+      },
+      reducing: {
+        filename: "aab-reducing-tee-barbed-fittings-mixed-material-group.webp",
+        matte: { shadow: 33, shadowReach: 0.03, edge: 56, opaque: 77, strength: 0.6, blur: 0.005, scale: 1.15, subjectTone: "barbed" },
+      },
     },
     equal: "三个接管端适配相同内径的软管，用于 T 形分支。",
     reducing: "用于不同内径软管的 T 形连接。分别核对直通两端和侧支路的接管内径。",
@@ -35,11 +42,11 @@ const shapes: Readonly<Partial<Record<string, BarbedShape>>> = {
     photos: {
       equal: {
         filename: "elbow-barbed-fittings-size-lineup.webp",
-        background: "linear-gradient(#000, #000)",
+        matte: { shadow: 0, edge: 38, opaque: 87, strength: 0.36, blur: 0.009, scale: 1.32, subjectTone: "barbed" },
       },
       reducing: {
         filename: "reducing-elbow-barbed-fittings-mixed-material-group.webp",
-        background: "linear-gradient(#242425, #2b2b2d)",
+        matte: { shadow: 35, shadowReach: 0.03, edge: 57, opaque: 91, strength: 0.74, blur: 0.006, scale: 1.33, subjectTone: "barbed" },
       },
     },
     equal: "两端适配相同内径的软管，用于直角转向。",
@@ -50,11 +57,11 @@ const shapes: Readonly<Partial<Record<string, BarbedShape>>> = {
     photos: {
       equal: {
         filename: "y-equal-barbed-fittings-six-piece-dark-lineup.webp",
-        background: "linear-gradient(#48474c, #3f3e42)",
+        matte: { shadow: 62, shadowReach: 0.03, edge: 88, opaque: 123, strength: 0.55, blur: 0.006, scale: 1.02, subjectTone: "barbedY" },
       },
       reducing: {
         filename: "y-reducing-barbed-fittings-mixed-material-group.webp",
-        background: "linear-gradient(#444247, #3a383c)",
+        matte: { shadow: 60, shadowReach: 0.03, edge: 83, opaque: 116, strength: 0.6, blur: 0.006, scale: 1.2, subjectTone: "barbedY" },
       },
     },
     equal: "三个接管端适配相同内径的软管，用于 Y 形分支。",
@@ -65,11 +72,11 @@ const shapes: Readonly<Partial<Record<string, BarbedShape>>> = {
     photos: {
       equal: {
         filename: "equal-straight-barbed-fittings-mixed-lineup-dark.webp",
-        background: "linear-gradient(#1c1c1e, #1c1c1d)",
+        matte: { shadow: 26, shadowReach: 0.03, edge: 41, opaque: 70, strength: 0.62, blur: 0.007, scale: 1.03, subjectTone: "barbedClear" },
       },
       reducing: {
         filename: "straight-reducing-barbed-fittings-black-background-group.webp",
-        background: "linear-gradient(#202022, #1e1d1f)",
+        matte: { shadow: 28, shadowReach: 0.03, edge: 46, opaque: 74, strength: 0.59, blur: 0.006, scale: 1, subjectTone: "barbedClear" },
       },
     },
     equal: "用于相同内径软管之间的直线连接。",
@@ -108,8 +115,8 @@ export function getBarbedDiameterGroups(group: string, products: readonly Publis
         alt: `${name}系列实拍合照`,
       },
       imageAltEn: `${getBarbedDiameterGroupTitleEn(shape.nameEn, form.id)} family photo`,
-      photoBackdrop: photo.background ? undefined : galleryCover,
-      photoBackground: photo.background,
+      photoBackground: greyCatalogueBackground,
+      photoMatte: photo.matte,
       galleryCover,
       models: matches.map(product => ({
         name: product.foreachModel,

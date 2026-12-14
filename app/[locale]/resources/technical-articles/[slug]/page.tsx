@@ -1,4 +1,5 @@
 import { withPublishedTranslationMetadata } from "@/lib/seo/published-translation-metadata";
+import { dpl60StandardModels } from "@/data/resources/technical-articles/dpl60-liquid-diaphragm-pump.article";
 /* =========================================================
    page.tsx
    恒永达官网｜外语技术文章详情页入口
@@ -265,13 +266,13 @@ export default async function TechnicalArticleIntlDetailPage({
     const hindi = getHindiArticle(slug);
     if (!hindi) notFound();
     const { edition } = hindi;
-    const faq = edition.kind === "piston" ? edition.copy.faq : edition.kind === "standard-diaphragm" ? edition.faq.items : edition.kind === "dpgl800" || edition.kind === "dpl30h" || edition.kind === "cv-kv" ? [] : edition.copy.faqItems;
+    const faq = edition.kind === "piston" ? edition.copy.faq : edition.kind === "dpl60" ? edition.copy.faq.items : edition.kind === "standard-diaphragm" ? edition.faq.items : edition.kind === "dpgl800" || edition.kind === "dpl30h" || edition.kind === "cv-kv" ? [] : edition.copy.faqItems;
     const subject = edition.kind === "piston" ? edition.copy.subject : edition.kind === "selection" ? edition.subject
       : edition.kind === "dpgl800" ? { about: ["DPGL800 गैस-द्रव डायाफ्राम पंप"], mentions: edition.copy.section9.standardModelRows.map(row => row[1]) }
       : edition.kind === "dpl30h" ? { about: ["DPL30H उच्च-दबाव द्रव डायाफ्राम पंप"], mentions: edition.copy.section10.standardModelRows.map(row => row[1]) }
-      : edition.kind === "standard-diaphragm" ? edition.dpl60Copy
-        ? { about: ["DPL60 द्रव डायाफ्राम पंप"], mentions: edition.dpl60Copy.section8.standardModelRows.map(row => row[2]) }
-        : { about: ["DPL30 द्रव डायाफ्राम पंप"], mentions: ["DPL30-24DB-EP/PS", "DPL30-24BB-EP/PS"] }
+      : edition.kind === "dpl60"
+        ? { about: ["DPL60 द्रव डायाफ्राम पंप"], mentions: dpl60StandardModels.map(item => item.model) }
+        : edition.kind === "standard-diaphragm" ? { about: ["DPL30 द्रव डायाफ्राम पंप"], mentions: ["DPL30-24DB-EP/PS", "DPL30-24BB-EP/PS"] }
       : edition.kind === "brushless-wiring" ? { about: ["ब्रशलेस डायाफ्राम पंप", "2-तार और 5-तार वायरिंग"], mentions: edition.copy.products.cards.map(card => card.model) } : undefined;
     const structuredData = buildTechnicalArticleStructuredData(hindi.pageData, hindi.article, "hi",
       edition.kind === "selection" ? edition.schemaFaq ?? faq : faq, subject, "TechArticle", edition.kind === "selection" ? edition.sources : undefined);

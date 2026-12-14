@@ -31,7 +31,7 @@ export function toFittingSubgroupCard(
     href,
     image,
     compactImage: "compactImage" in subgroup ? subgroup.compactImage : undefined,
-    photoBackdrop: "photoBackdrop" in subgroup ? subgroup.photoBackdrop : undefined,
+    photoMatte: "photoMatte" in subgroup ? subgroup.photoMatte : undefined,
     photoBackground: "photoBackground" in subgroup ? subgroup.photoBackground : undefined,
   }, groupSlug);
 }

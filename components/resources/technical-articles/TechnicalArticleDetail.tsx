@@ -78,6 +78,7 @@ import {
 } from "@/data/resources/technical-articles/piston-pump-rpl-style-articles.zh";
 import RplSelectionArticle from "./articles/RplSelectionArticle";
 import rplArticleStyles from "./articles/RplSelectionArticle.module.css";
+import articleBodyStyles from "./articles/TechnicalArticleBody.module.css";
 import valveArticleStyles from "./articles/ValveEngineeringArticle.module.css";
 import { getValveEngineeringArticle } from "@/data/resources/technical-articles/valve-engineering-articles.article";
 import PipettingBasicsLead from "./articles/PipettingBasicsLead";
@@ -117,7 +118,7 @@ import CvKvMicrofluidicsArticle from "@/components/resources/technical-articles/
 import DiaphragmPumpEngineeringArticle, {
   EngineeringArticleContent,
 } from "@/components/resources/technical-articles/articles/DiaphragmPumpEngineeringArticle";
-import Dpl30LiquidDiaphragmPumpArticle, { Dpgl800ArticleContent, Dpl30hArticleContent, StandardDiaphragmArticleContent } from "@/components/resources/technical-articles/articles/Dpl30LiquidDiaphragmPumpArticle";
+import Dpl30LiquidDiaphragmPumpArticle, { Dpgl800ArticleContent, Dpl30hArticleContent, Dpl60ArticleContent, StandardDiaphragmArticleContent } from "@/components/resources/technical-articles/articles/Dpl30LiquidDiaphragmPumpArticle";
 import PistonPumpLocalizedArticle from "@/components/resources/technical-articles/articles/PistonPumpLocalizedArticle";
 import PistonPumpAccuracyArticle, {
   pistonPumpAccuracyArticleCtaZh,
@@ -150,8 +151,10 @@ import {
   microDiaphragmPumpContinuousDutyLifeSlug,
 } from "@/data/resources/technical-articles/diaphragm-pump-engineering-articles.article";
 import {
+  dpl60ArticleSlug,
   dpl60StandardModels,
   getDpl60ArticleFaq,
+  getDpl60ArticleCopy,
 } from "@/data/resources/technical-articles/dpl60-liquid-diaphragm-pump.article";
 import { dpgl800StandardModels } from "@/data/resources/technical-articles/dpgl800-gas-liquid-diaphragm-pump.article";
 import { dpl30hStandardModels } from "@/data/resources/technical-articles/dpl30h-high-pressure-liquid-diaphragm-pump.article";
@@ -493,6 +496,26 @@ function GermanSelectionArticle({
   );
 }
 
+function Dpl60ApplicationGuides({ locale, articles }: {
+  locale: "de" | "it";
+  articles: readonly Pick<ClassifiedTechnicalArticleItem, "slug" | "title">[];
+}) {
+  const children = getPumpApplicationChildArticles(dpl60ArticleSlug, "en");
+  return (
+    <section className={articleBodyStyles.contentBlock}>
+      <h2>{locale === "de" ? "Verwandte Anwendungsfragen" : "Guide applicative correlate"}</h2>
+      <ul>
+        {children.map(child => {
+          const href = `/en/resources/technical-articles/${child.slug}/`;
+          const target = locale === "de" ? getGermanArticleDestination(href) : getItalianDraftLink(href);
+          const title = articles.find(item => item.slug === child.slug)?.title ?? child.title;
+          return <li key={child.slug}><Link href={target.href}>{title}</Link></li>;
+        })}
+      </ul>
+    </section>
+  );
+}
+
 export function GermanTechnicalArticleDetail({ pageData, article, edition, previousArticle, nextArticle }: {
   pageData: GermanTechnicalArticlesPageData;
   article: ClassifiedTechnicalArticleItem;
@@ -554,7 +577,9 @@ export function GermanTechnicalArticleDetail({ pageData, article, edition, previ
       <LegacyTechnicalArticleLayout
         articleId={article.slug}
         locale="de"
+        coverProducts={edition.kind === "standard-diaphragm" && edition.series === "dpl60" ? sidebar : undefined}
         article={{
+          summaryParagraphs: edition.kind === "standard-diaphragm" && edition.series === "dpl60" ? [edition.copy.introduction, edition.copy.summary] : undefined,
           title: article.title,
           date: article.date,
           summary: (edition.kind === "engineering" && edition.showSummary) || edition.kind === "brushless-wiring" ? edition.copy.deck : undefined,
@@ -577,8 +602,13 @@ export function GermanTechnicalArticleDetail({ pageData, article, edition, previ
           : edition.kind === "cv-kv" ? <CvKvMicrofluidicsArticle locale="de" />
           : edition.kind === "dpgl800" ? <Dpgl800ArticleContent copy={edition.copy} localePrefix="/de" />
           : edition.kind === "dpl30h" ? <Dpl30hArticleContent copy={edition.copy} localePrefix="/de" />
-          : edition.kind === "standard-diaphragm" ? <StandardDiaphragmArticleContent copy={edition.copy} faqCopy={edition.faq}
-              dpl60Copy={edition.series === "dpl60" ? edition.copy : undefined} localePrefix="/de" />
+          : edition.kind === "standard-diaphragm" && edition.series === "dpl60" ? (
+            <>
+              <Dpl60ArticleContent copy={edition.copy} locale="de" />
+              <Dpl60ApplicationGuides locale="de" articles={pageData.articles} />
+            </>
+          )
+          : edition.kind === "standard-diaphragm" ? <StandardDiaphragmArticleContent copy={edition.copy} faqCopy={edition.faq} localePrefix="/de" />
           : <EngineeringArticleContent copy={edition.copy} locale="de"
               sectionIds={isSamplingProbeGuide ? samplingProbeSectionIds : undefined}
               useShortTocLabels={isSamplingProbeGuide} />}
@@ -640,13 +670,15 @@ export function ItalianTechnicalArticleDetail({
 }) {
   const listHref = getArticleListHref("it");
   const breadcrumbs = pageData.breadcrumbs.map(item => item.href ? item : { ...item, href: listHref });
-  const dedicatedPump = edition.kind === "dpl30h" || edition.kind === "dpgl800" || edition.kind === "standard-diaphragm";
+  const dedicatedPump = edition.kind === "dpl30h" || edition.kind === "dpgl800" || edition.kind === "standard-diaphragm" || edition.kind === "dpl60";
   const faq = edition.kind === "cv-kv" ? [] : edition.kind === "piston" ? edition.copy.faq
     : edition.kind === "selection" ? edition.schemaFaq ?? edition.copy.faqItems
+    : edition.kind === "dpl60" ? edition.copy.faq.items
     : edition.kind === "standard-diaphragm" ? edition.faq.items
     : dedicatedPump ? [] : edition.copy.faqItems;
   const selection = edition.kind === "selection" ? edition : undefined;
-  const subject = edition.kind === "engineering" ? undefined : edition.kind === "selection"
+  const subject = edition.kind === "dpl60" ? { about: ["DPL60 pompa a membrana per liquidi"], mentions: dpl60StandardModels.map(item => item.model) }
+    : edition.kind === "engineering" ? undefined : edition.kind === "selection"
     ? edition.subject ?? (edition.copy.subjectAbout ? { about: edition.copy.subjectAbout, mentions: [] } : undefined)
     : edition.kind === "piston" ? edition.copy.subject : undefined;
   const structuredData = buildTechnicalArticleStructuredData(
@@ -759,7 +791,10 @@ export function ItalianTechnicalArticleDetail({
       <LegacyTechnicalArticleLayout
         articleId={article.slug}
         locale="it"
-        article={{ title: article.title, date: article.date,
+        coverProducts={edition.kind === "dpl60" ? sidebar : undefined}
+        article={{
+          summaryParagraphs: edition.kind === "dpl60" ? [edition.copy.introduction, edition.copy.summary] : undefined,
+          title: article.title, date: article.date,
           summary: edition.kind === "cv-kv" || edition.kind === "brushless-wiring" ||
             (edition.kind === "engineering" && !usesApplicationLayout) ? article.summary : undefined,
           coverImage: article.slug === precisionPistonPumpArticleSlug || dedicatedPump || samplingProbeGuide ? article.coverImage : undefined,
@@ -785,8 +820,13 @@ export function ItalianTechnicalArticleDetail({
           : edition.kind === "brushless-wiring" ? <BrushlessDiaphragmPumpWiringArticle copy={edition.copy} locale="it" />
           : edition.kind === "dpl30h" ? <Dpl30hArticleContent copy={edition.copy} localePrefix="/it" />
           : edition.kind === "dpgl800" ? <Dpgl800ArticleContent copy={edition.copy} localePrefix="/it" />
-          : edition.kind === "standard-diaphragm" ? <StandardDiaphragmArticleContent
-              copy={edition.copy} faqCopy={edition.faq} dpl60Copy={edition.dpl60Copy} localePrefix="/it" />
+          : edition.kind === "dpl60" ? (
+            <>
+              <Dpl60ArticleContent copy={edition.copy} locale="it" />
+              <Dpl60ApplicationGuides locale="it" articles={pageData.articles} />
+            </>
+          )
+          : edition.kind === "standard-diaphragm" ? <StandardDiaphragmArticleContent copy={edition.copy} faqCopy={edition.faq} localePrefix="/it" />
           : edition.kind === "cv-kv" ? <CvKvMicrofluidicsArticle locale="it" />
           : <EngineeringArticleContent copy={edition.copy} locale="it"
               sectionIds={sectionIds}
@@ -1086,7 +1126,7 @@ export default function TechnicalArticleDetail({
   const isDpl30Article =
     article.slug === "dpl30-liquid-diaphragm-pump-selection-guide";
   const isDpl60Article =
-    article.slug === "dpl60-liquid-diaphragm-pump-selection-guide";
+    article.slug === dpl60ArticleSlug;
   const isDpgl800Article =
     article.slug === "dpgl800-gas-liquid-diaphragm-pump-selection-guide";
   const isDpl30hArticle =
@@ -1139,6 +1179,9 @@ export default function TechnicalArticleDetail({
     category: getTechnicalArticleCategoryPath(locale, article),
     title: article.title,
     date: article.date,
+    summaryParagraphs: isDpl60Article
+      ? [getDpl60ArticleCopy(locale).introduction, article.summary]
+      : undefined,
     // DPL30 的 summary 供列表和关联卡片自动读取正文首段；
     // 详情页正文已经从同一首段开始，因此此处不重复显示摘要。
     summary:
@@ -1935,6 +1978,7 @@ export default function TechnicalArticleDetail({
       </div>
 
       <LegacyTechnicalArticleLayout relatedProducts={relatedProductsSidebar}
+        coverProducts={isDpl60Article ? sidebarProducts : undefined}
         articleId={article.slug}
         locale={locale}
         article={adaptedArticle}
@@ -1947,7 +1991,7 @@ export default function TechnicalArticleDetail({
       >
         {articleBody}
         {applicationChildArticles.length > 0 ? (
-          <section className="technicalArticleClusterLinks">
+          <section className={isDpl60Article ? articleBodyStyles.contentBlock : "technicalArticleClusterLinks"}>
             <h2>
               {
                 {

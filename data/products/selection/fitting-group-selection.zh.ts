@@ -1,7 +1,8 @@
 import { FLAT_BOTTOM_FITTING_SERIES, type StandaloneFittingFamily } from "@/data/products/configurator/standalone-fitting-selection";
 import { HARD_TUBE_ACCESSORY_CONFIGS } from "@/data/products/configurator/hard-tube-accessories";
 import { LUER_PAIR_PRESETS, type LuerPairPreset } from "@/data/products/configurator/luer-combination";
-import type { FittingCatalogueType } from "@/components/products/selection/FittingCatalogueZh";
+import type { CataloguePhotoPresentation, FittingCatalogueType } from "@/components/products/selection/FittingCatalogueZh";
+import type { CataloguePhotoMatte } from "@/components/products/selection/CatalogueMatteImage";
 import { fittingIntrosZh } from "./fitting-headings.zh";
 import { fittingGroupIntrosZh } from "./fitting-group-intros.zh";
 import { localizeFittingCatalogueCardZh } from "./fitting-catalogue-card-copy.zh";
@@ -82,10 +83,10 @@ export const fittingSelectionTypes: readonly SelectionType[] = [
     id: "barbed-fittings",
     name: "倒刺接头",
     groups: [
-      { slug: "tee", name: "T 型倒刺接头", description: "用于软管主路与侧支路的三通连接。按各端接管内径选择等径或异径结构，再确认材质。", series: ["bt"], selector: "barbed-fittings", blackPhotoBackground: true },
-      { slug: "elbow", name: "L 型倒刺接头", description: "用于软管转角布置。核对两端软管内径，并为接头本体和软管弯曲留出空间。", series: ["bl"], selector: "barbed-fittings", blackPhotoBackground: true },
-      { slug: "y", name: "Y 型倒刺接头", description: "用于 Y 形软管分支布置。根据管路走向核对三端接管内径和等径、异径结构。", series: ["by"], selector: "barbed-fittings", blackPhotoBackground: true },
-      { slug: "straight", name: "I 型直通倒刺接头", description: "用于两段软管沿直线连接。等径直通用于相同内径的软管，异径直通用于不同内径间的过渡。", series: ["ba"], selector: "barbed-fittings", blackPhotoBackground: true },
+      { slug: "tee", name: "T 型倒刺接头", description: "用于软管主路与侧支路的三通连接。按各端接管内径选择等径或异径结构，再确认材质。", series: ["bt"], selector: "barbed-fittings" },
+      { slug: "elbow", name: "L 型倒刺接头", description: "用于软管转角布置。核对两端软管内径，并为接头本体和软管弯曲留出空间。", series: ["bl"], selector: "barbed-fittings" },
+      { slug: "y", name: "Y 型倒刺接头", description: "用于 Y 形软管分支布置。根据管路走向核对三端接管内径和等径、异径结构。", series: ["by"], selector: "barbed-fittings" },
+      { slug: "straight", name: "I 型直通倒刺接头", description: "用于两段软管沿直线连接。等径直通用于相同内径的软管，异径直通用于不同内径间的过渡。", series: ["ba"], selector: "barbed-fittings" },
       { slug: "plugs", name: "倒刺堵头", description: "用于关闭软管端部。按软管内径和材质要求选择对应堵头。", series: ["bbl"], selector: "barbed-fittings" },
     ],
   },
@@ -216,20 +217,51 @@ export function getFittingGroupCardImage(typeId: string, group: SelectionGroup) 
 
 const typePhotoFramePath = "/images/products/fittings/type-photo-frames";
 
+// Match the widths of the four Luer arrays while leaving room for the tips on hover.
+const luerCardPresentation: Record<LuerPairPreset, CataloguePhotoPresentation> = {
+  "inline-integral": { scale: 1.2, offsetX: "1.5%" },
+  "inline-rotating": { scale: 1.23, offsetX: "0.5%" },
+  "panel-rotating": { scale: 1.36, offsetX: "0.5%", tone: "saturate-lower" },
+  "panel-fixed": { scale: 1.17, offsetX: "-3.5%" },
+  "female-port-plug": { tone: "brighten-subject" },
+};
+
+export const greyCatalogueBackground = "linear-gradient(#565656, #565656)";
+
+const barbedPlugCover = {
+  src: "/images/products/fittings/barbed-fittings/selection/bbl-32d-pp-n-barbed-plug.webp",
+  alt: "BBL-32D-PP-N 本色半透明 PP 软管末端倒刺堵头",
+};
+
+// Per-photo lighting for catalogue cards. Keep gallery sources and translated alts intact.
+const catalogueMattes: Partial<Record<string, CataloguePhotoMatte>> = {
+  "barbed-fittings/tee": { shadow: 0, edge: 39, opaque: 94, strength: 0.37, blur: 0.009, scale: 1.15, subjectTone: "barbed" },
+  "barbed-fittings/elbow": { shadow: 0, edge: 38, opaque: 87, strength: 0.36, blur: 0.009, scale: 1.32, subjectTone: "barbed" },
+  "barbed-fittings/y": { shadow: 0, edge: 35, opaque: 87, strength: 0.37, blur: 0.009, scale: 1, subjectTone: "barbed" },
+  "barbed-fittings/straight": { shadow: 0, edge: 30, opaque: 73, strength: 0.38, blur: 0.009, scale: 1.2, subjectTone: "barbedClear" },
+  "thread-to-barbed-fittings/thread-seal": { shadow: 31, edge: 66, opaque: 119, strength: 0.78, blur: 0.006, scale: 1.095 },
+  "thread-to-barbed-fittings/bottom-seal": { shadow: 37, edge: 62, opaque: 112, strength: 0.82, blur: 0.005, scale: 1.095, detailMask: "sb-sbs" },
+  "thread-to-barbed-fittings/elbow": { shadow: 34, edge: 65, opaque: 113, strength: 0.82, blur: 0.0043, scale: 1.095 },
+  "thread-to-barbed-fittings/swivel": { shadow: 14.6, edge: 56, opaque: 96, strength: 0.94, blur: 0.009, subjectTone: "threadBarb" },
+  "thread-to-barbed-fittings/female-thread": { shadow: 18.2, edge: 53, opaque: 92, strength: 1.23, blur: 0.01, subjectTone: "threadBarb" },
+  "female-thread-adapters/straight": { shadow: 67, edge: 115, opaque: 144, strength: 0.91, blur: 0.009, shadowReach: 0.05, detailMask: "adapter-straight" },
+  "female-thread-adapters/square": { shadow: 51, edge: 73, opaque: 116, strength: 0.9, blur: 0.007, shadowReach: 0.05, detailMask: "adapter-square" },
+  "female-thread-adapters/tee": { shadow: 71.7, edge: 100, opaque: 145, strength: 2.8, blur: 0.008, shadowReach: 0.09 },
+  "female-thread-adapters/y": { shadow: 34, edge: 52, opaque: 87, strength: 0.9, blur: 0.008, shadowReach: 0.08, subjectTone: "yAdapter" },
+  "female-thread-adapters/bulkhead": { shadow: 30, edge: 55, opaque: 90, strength: 0.3, blur: 0.018, shadowReach: 0.06, detailMask: "adapter-nut", subjectTone: "bulkheadAdapter" },
+  "quick-connect-fittings/elbow": { shadow: 24, edge: 58, opaque: 90, strength: 0.52, blur: 0.009, scale: 1.095, shadowReach: 0.04, detailMask: "quick-elbow", subjectTone: "quickConnect" },
+  "quick-connect-fittings/hose-barb": { shadow: 22, edge: 55, opaque: 88, strength: 0.49, blur: 0.009, scale: 1.095, shadowReach: 0.04, detailMask: "quick-hose-barb", subjectTone: "quickConnect" },
+  "quick-connect-fittings/npt": { shadow: 12, edge: 46, opaque: 80, strength: 0.51, blur: 0.009, scale: 1.095, shadowReach: 0.043, detailMask: "quick-npt", subjectTone: "quickConnect" },
+  "quick-connect-fittings/bulkhead": { shadow: 19, edge: 62, opaque: 90, strength: 0.47, blur: 0.009, scale: 1.095, shadowReach: 0.039, detailMask: "quick-bulkhead", subjectTone: "quickConnect" },
+  "quick-connect-fittings/valved": { shadow: 25, edge: 57, opaque: 88, strength: 0.69, blur: 0.009, scale: 1.095, shadowReach: 0.04, detailMask: "quick-valved", subjectTone: "quickConnect" },
+  "quick-connect-fittings/1-4-inch-hose-barb": { shadow: 21, edge: 80, opaque: 110, strength: 0.53, blur: 0.009, scale: 1.095, shadowReach: 0.04, detailMask: "quick-1-4-inch-hose-barb", subjectTone: "quickConnect" },
+};
+
 const typePhotoFrames: Partial<Record<string, true | string>> = {
   "thread-to-barbed-fittings/swivel": true,
   "thread-to-barbed-fittings/female-thread": "thread-to-barbed-fittings-female-thread-photo.webp",
-  "luer-fittings/panel-rotating": true,
-  "luer-fittings/inline-rotating": true,
-  "luer-fittings/panel-fixed": true,
-  "luer-fittings/inline-integral": true,
   "luer-fittings/female-port-plug": "luer-fittings-female-port-plug-photo.webp",
   "quick-connect-fittings/q60": true,
-  "female-thread-adapters/straight": true,
-  "female-thread-adapters/square": true,
-  "female-thread-adapters/tee": true,
-  "female-thread-adapters/y": true,
-  "female-thread-adapters/bulkhead": true,
   "bulkhead-barbed-fittings/pmb": true,
 };
 
@@ -253,13 +285,19 @@ export function getFittingTypeCatalogue(type: SelectionType): FittingCatalogueTy
         const { title } = getQuickConnectCollection(slug);
         const pair = slug ? QUICK_CONNECT_CATEGORY_DEFAULT_CHOICES[slug] : undefined;
         const catalogueImage = slug ? getQuickConnectCataloguePhoto(slug) : undefined;
+        const photoMatte = catalogueImage ? catalogueMattes[`${type.id}/${slug}`] : undefined;
         return localizeFittingCatalogueCardZh(type.id, {
           slug: slug ?? "overview",
           name: title,
           href: getQuickConnectCollectionHref(slug ?? "overview"),
           description,
-          catalogueImage,
-          fullBleedPhoto: Boolean(catalogueImage),
+          // Balance the margins around the two outer hose barbs on narrow cards.
+          catalogueImage: slug === "bulkhead" && catalogueImage
+            ? { ...catalogueImage, offsetX: "2.25%" }
+            : catalogueImage,
+          photoMatte,
+          photoBackground: photoMatte ? greyCatalogueBackground : undefined,
+          fullBleedPhoto: Boolean(catalogueImage && !photoMatte),
           image: pair ? {
             src: `${quickConnectCatalogueCoverRoot}${slug === "elbow" ? "1-4-inch-hose-barb" : slug}-quick-connect-pair.webp`,
             alt: `${title}，公端 ${pair.maleModel} 与母端 ${pair.femaleModel} 分离及对接视图`,
@@ -283,7 +321,15 @@ export function getFittingTypeCatalogue(type: SelectionType): FittingCatalogueTy
       const intro = fittingGroupIntrosZh[key];
       const frame = typePhotoFrames[key];
       const image = getFittingGroupCardImage(type.id, group);
-      const photoBackdrop = frame ? typePhotoFramePath + "/" + key.replace("/", "-") + "-backdrop.webp" : undefined;
+      // Only catalogue cards use the grey covers. Detail galleries keep their original images.
+      const catalogueImage = group.luerPair ? {
+        src: `/images/products/fittings/luer-fittings/selection/${group.luerPair}-luer-catalogue-card.webp`,
+        alt: intro?.title ?? group.name,
+        ...luerCardPresentation[group.luerPair],
+      } : key === "barbed-fittings/plugs" ? barbedPlugCover : undefined;
+      const photoMatte = catalogueMattes[key];
+      const greyBackground = catalogueImage || photoMatte;
+      const photoBackdrop = frame && !greyBackground ? typePhotoFramePath + "/" + key.replace("/", "-") + "-backdrop.webp" : undefined;
 
       return [localizeFittingCatalogueCardZh(type.id, {
         slug: group.slug,
@@ -291,9 +337,11 @@ export function getFittingTypeCatalogue(type: SelectionType): FittingCatalogueTy
         href: getFittingGroupHref(type.id, group.slug),
         description: intro?.paragraphs[0] ?? group.description,
         image: image && typeof frame === "string" ? { ...image, src: typePhotoFramePath + "/" + frame } : image,
+        catalogueImage,
+        photoMatte,
+        photoBackground: greyBackground ? greyCatalogueBackground : undefined,
         compactImage: group.compactImage,
         blackPhotoBackground: group.blackPhotoBackground,
-        fullBleedPhoto: Boolean(getThreadToBarbedCataloguePhoto(key)),
         photoBackdrop,
       })];
     }),

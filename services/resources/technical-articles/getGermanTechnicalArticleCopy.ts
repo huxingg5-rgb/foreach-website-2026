@@ -1,7 +1,7 @@
 import { dpgl800ArticleSlug, type Dpgl800ArticleCopy } from "@/data/resources/technical-articles/dpgl800-gas-liquid-diaphragm-pump.article";
 import { dpgl800ArticleDeCopy } from "@/data/resources/technical-articles/dpgl800-gas-liquid-diaphragm-pump.de";
 import { dpl60ArticleSlug } from "@/data/resources/technical-articles/dpl60-liquid-diaphragm-pump.article";
-import { dpl60ArticleDeCopy, dpl60ArticleDeFaq } from "@/data/resources/technical-articles/dpl60-liquid-diaphragm-pump.de";
+import { dpl60ArticleDeCopy } from "@/data/resources/technical-articles/dpl60-liquid-diaphragm-pump.de";
 import { dpl30ArticleSlug, type Dpl30ArticleCopy, type Dpl30FaqCopy } from "@/data/resources/technical-articles/dpl30-liquid-diaphragm-pump.article";
 import { dpl30ArticleDeCopy, dpl30ArticleDeFaq } from "@/data/resources/technical-articles/dpl30-liquid-diaphragm-pump.de";
 import { dpl30hArticleSlug, type Dpl30hArticleCopy } from "@/data/resources/technical-articles/dpl30h-high-pressure-liquid-diaphragm-pump.article";
@@ -60,8 +60,8 @@ export function getGermanTechnicalArticleCopy(slug: string): GermanTechnicalArti
     return {
       kind: "standard-diaphragm",
       series: "dpl60",
-      copy: { ...dpl60ArticleDeCopy, deck: dpl60ArticleDeCopy.section1.paragraphs[0] },
-      faq: dpl60ArticleDeFaq,
+      copy: { ...dpl60ArticleDeCopy, deck: dpl60ArticleDeCopy.summary },
+      faq: dpl60ArticleDeCopy.faq,
     };
   }
   if (slug === dpl30hArticleSlug) {

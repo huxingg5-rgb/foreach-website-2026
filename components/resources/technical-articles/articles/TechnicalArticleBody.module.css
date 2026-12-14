@@ -39,6 +39,55 @@
 .root .body figcaption { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; color: var(--muted) !important; font-size: 15px !important; font-weight: 400; line-height: 1.75 !important; text-align: center; }
 .root .cover { position: relative; width: 100%; height: auto; aspect-ratio: 16 / 9; margin: 26px 0 30px; background: #fff; }
 .root .cover img { object-fit: contain; }
+@media screen and (min-width: 601px) {
+  /* Keep size containment off the header so its subgrid aligns both sidebars. */
+  .coverTitle { container-type: inline-size; }
+  .root .coverTitle h1 { font-size: clamp(22px, 3.5cqi, var(--h1-size)); }
+}
+.coverProducts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 300px));
+  justify-content: center;
+  column-gap: clamp(6px, 2vw, 24px);
+  margin: 26px auto 30px;
+}
+.root .coverProducts a {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  min-width: 0;
+  text-align: center;
+  text-wrap: balance;
+  text-decoration: none;
+}
+.coverProducts img { display: block; width: 100%; height: auto; }
+.coverProductName {
+  margin-top: 8px;
+  color: var(--ink);
+  font-size: clamp(15px, 2.5vw, 17px);
+  font-weight: 600;
+  line-height: 1.5;
+  hyphens: auto;
+}
+.coverProductName span { white-space: nowrap; }
+@media (max-width: 540px) {
+  .coverProductName span { display: block; }
+}
+.coverProductDetail {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  hyphens: auto;
+}
+.coverProductLink {
+  margin-top: 4px;
+  padding-block: 4px;
+  font-size: clamp(14px, 2.5vw, 15px);
+  line-height: 1.5;
+  text-decoration: underline;
+}
+.coverProducts a:is(:hover, :focus-visible) .coverProductLink { text-decoration-thickness: 2px; }
 .linkList { display: grid; gap: 12px; margin: 24px 0 0; }
 .linkList p { margin: 0; }
 .faqList { border-top: 1px solid var(--line); }
@@ -61,6 +110,13 @@
   .root .body > .technicalArticleBody > .contentBlock:first-child:has(> h2) { border-top: 0; margin-top: 0; padding-top: 32px; }
 }
 @media (max-width: 600px) {
+  .root[id="dpl60-liquid-diaphragm-pump-selection-guide-article"] .technicalTableWrap::before {
+    content: var(--table-hint);
+    display: block;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 13px;
+  }
   .root .body .contentBlock:has(> h2) { margin-top: 32px; padding-top: 30px; }
   .technicalTable { min-width: 570px; }
   .technicalTable th, .technicalTable td { padding: 12px 10px; }

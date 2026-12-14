@@ -1,230 +1,468 @@
-import type { Dpl60ArticleCopy } from "./dpl60-liquid-diaphragm-pump.types";
+import type { Dpl60GuideCopy } from "./dpl60-liquid-diaphragm-pump.types";
 
-export const dpl60ArticleFrCopy = {
+export const dpl60ArticleFrCopy: Dpl60GuideCopy = {
   metadata: {
-    title: "Comment choisir une pompe à membrane de 600 mL/min : guide DPL60 débit, pression et modèles",
-    seoTitle: "Pompe à membrane 600 mL/min : point de fonctionnement et modèles DPL60",
-    seoDescription:
-      "Guide de sélection de la pompe à membrane pour liquides Foreach DPL60 : débit à vide 600 mL/min, pression nominale 100 kPa, courbe, moteurs, matériaux, codification, logique de configuration et méthode de sélection.",
+    title: "Choisir une pompe à membrane miniature pour liquides. Pourquoi le débit de la DPL60 passe-t-il sous 600 mL/min en charge ?",
+    seoTitle: "Choisir la DPL60 selon le débit à vide et en charge",
+    seoDescription: "La DPL60 débite 600 mL/min à vide. Sa pression nominale est de 100 kPa. Estimez le débit à 40 kPa, vérifiez la marge et choisissez la hauteur d’aspiration, les matériaux en contact avec le liquide et le moteur."
   },
-  diagram: {
-    ariaLabel: "Explication du point de fonctionnement de la pompe DPL60",
-    suctionTitle: "Condition d'aspiration",
-    dischargeTitle: "Condition de refoulement",
-    inletOpen: "Dépression d'entrée",
-    outletClosed: "Résistance du circuit",
-    suctionDescription: "L'aspiration modifie le débit réel",
-    inletClosed: "Contre-pression",
-    outletOpen: "Débit réel",
-    dischargeDescription: "Les courbes pompe et réseau fixent le point de fonctionnement",
-    caption: "Point de fonctionnement du DPL60",
-  },
-  section1: {
-    title: "1. À quel besoin répond le DPL60 de 600 mL/min ?",
-    paragraphs: [
-      "Le DPL60 est la pompe à membrane miniature pour liquides de Foreach destinée aux circuits instrumentaux demandant un débit plus élevé. Elle convient au lavage, au rinçage, à la circulation, au transfert de volumes plus importants et à l'évacuation des effluents.",
-      "Les 600 mL/min correspondent au débit de référence à vide. La pression nominale est de 100 kPa, la hauteur d'auto-amorçage de 3 mH₂O, avec des versions 12 V ou 24 V CC, à balais ou sans balais, et des combinaisons EP/PS ou FF/PS.",
-      "Comme toute pompe à membrane miniature, elle utilise le mouvement alternatif d'une membrane et des clapets anti-retour. Pour le DPL60, le point essentiel est cependant le fonctionnement après intégration dans le circuit fluidique réel.",
-      "Pour un besoin principalement proche de 300 mL/min, comparez le DPL30. Si la contre-pression est la contrainte dominante, évaluez une pompe de pression supérieure plutôt que de vous fier au seul débit à vide.",
-    ],
-  },
-  section2: {
-    title: "2. Que faut-il définir avant de choisir une pompe de 600 mL/min ?",
-    intro:
-      "La classe de débit ne suffit pas. Il faut définir ensemble le point de fonctionnement, le liquide, l'aspiration, les matériaux en contact, le moteur, le cycle de service et la résistance totale du circuit.",
-    headers: ["Critère", "À confirmer", "Erreur fréquente"],
-    rows: [
-      ["Débit cible", "Débit à vide ou débit requis à une pression donnée", "Considérer 600 mL/min comme un débit installé constant"],
-      ["Pression réseau", "Pertes dans filtres, vannes, raccords, tubes fins, buses et point final", "Lire 100 kPa sans vérifier le débit à la pression cible"],
-      ["Aspiration", "Dénivelé, longueur, étanchéité et état au premier démarrage", "Supposer 3 mH₂O garantis dans toute installation"],
-      ["Matériaux mouillés", "Tête, membrane, clapets et conditions complètes du fluide", "Déduire la compatibilité globale du seul PTFE ou FFKM"],
-      ["Moteur et alimentation", "12 V / 24 V, balais / sans balais et signaux de commande", "Choisir uniquement selon le prix ou la durée de vie"],
-      ["Circuit", "Longueur, coudes et composants avec tube de 3,2 mm de diamètre intérieur", "Ignorer résistance et fuites du circuit assemblé"],
-      ["Service", "Fonctionnement continu ou intermittent, durée quotidienne, démarrages et thermique", "Comparer les durées de vie sans leurs conditions d'essai"],
-    ],
-  },
-  section3: {
-    title: "3. Pourquoi 600 mL/min n'est-il pas un débit fixe dans l'instrument ?",
-    paragraphs: [
-      "Les 600 mL/min du DPL60 sont une référence à vide, dans la zone de faible différence de pression. Les 100 kPa constituent une spécification de pression distincte, pas le même point de fonctionnement.",
-      "Après montage, tuyaux, filtres, vannes, raccords, restrictions, différences de niveau et propriétés du liquide créent dépression d'entrée et pression de sortie. Le débit évolue selon la courbe officielle.",
-      "Si l'instrument doit maintenir environ 600 mL/min, déterminez la pression du circuit à ce débit, vérifiez la marge sur la courbe puis validez le circuit complet.",
-    ],
-    noticeStrong: "Le DPL60 est une pompe de classe 600 mL/min, pas une pompe à débit constant de 600 mL/min.",
-    noticeText:
-      "Il ne faut pas combiner « débit à vide 600 mL/min » et « pression nominale 100 kPa » pour annoncer 600 mL/min à 100 kPa.",
-  },
-  section4: {
-    title: "4. Caractéristiques techniques complètes du DPL60",
-    intro:
-      "Les valeurs suivantes proviennent de la spécification en vigueur. Les versions à balais et sans balais partagent la même classe de performance, mais leur masse et leur durée de vie diffèrent.",
-    headers: ["Paramètre", "Version à balais", "Version sans balais"],
-    rows: [
-      { label: "Produit", value: "Pompe à membrane pour liquides DPL60" },
-      { label: "Exemples de modèles", brushed: "DPL60-24DB, DPL60-12DB", brushless: "DPL60-24BB, DPL60-12BB" },
-      { label: "Moteur", brushed: "CC à balais", brushless: "CC sans balais" },
-      { label: "Tension nominale", value: "12 V CC ±10 % ou 24 V CC ±10 %" },
-      { label: "Puissance nominale", value: "≤8,4 W" },
-      { label: "Débit à vide", value: "600 mL/min" },
-      { label: "Pression nominale", value: "100 kPa" },
-      { label: "Hauteur d'auto-amorçage", value: "3 mH₂O" },
-      { label: "Fluide spécifié", value: "Eau purifiée ; autres liquides à évaluer" },
-      { label: "Température du fluide", value: "+5 °C à +80 °C" },
-      { label: "Tube", value: "Diamètre intérieur 3,2 mm" },
-      { label: "Tête de pompe", value: "PPS" },
-      { label: "Membrane", value: "EPDM ou PTFE selon le modèle" },
-      { label: "Clapet", value: "EPDM ou FFKM selon le modèle" },
-      { label: "Masse", brushed: "Environ 170 g", brushless: "Environ 195 g" },
-      { label: "Durée de vie spécifiée", brushed: "3 000 h, tension nominale, fonctionnement continu", brushless: "10 000 h, tension nominale, fonctionnement continu" },
-    ],
-  },
-  section5: {
-    title: "5. Comment lire la courbe débit-pression du DPL60 ?",
-    paragraphs: [
-      "La courbe officielle indique l'évolution du débit lorsque la dépression d'entrée ou la pression positive de sortie varie. Le débit est le plus élevé près d'une différence de pression nulle et change avec la difficulté d'aspiration ou la contre-pression.",
-      "Utilisez la courbe pour trouver le débit disponible à la pression cible, et non pour répéter l'étiquette 600 mL/min. Avec filtres, petites vannes, longs tubes fins ou chambres pressurisées, estimez ou mesurez d'abord les pertes de charge.",
-    ],
-    figureAlt: "Courbe officielle débit-pression de la pompe DPL60",
-    figureCaption: "Courbe débit-pression du DPL60 ; 600 mL/min est la référence à vide",
-    notice:
-      "Viscosité, tracé, raccords, vannes, filtres, montage et niveau du liquide peuvent déplacer le point réel. Validez le circuit complet.",
-  },
-  section6: {
-    title: "6. Comment choisir les matériaux en contact du DPL60 ?",
-    intro:
-      "Les principales pièces en contact sont la tête PPS, la membrane et les clapets. La compatibilité doit porter sur l'ensemble des matériaux et les conditions réelles du fluide.",
-    headers: ["Combinaison", "Membrane / clapet", "Tête et évaluation"],
-    rows: [
-      ["EP/PS", "Membrane EPDM + clapet EPDM", "PPS ; confirmer fluide, concentration, température et contact"],
-      ["FF/PS", "Membrane PTFE + clapet FFKM", "PPS ; confirmer fluide, concentration, température et contact"],
-    ],
-    epTitle: "Combinaison EP/PS",
-    epText:
-      "EP/PS signifie membrane EPDM, clapets EPDM et tête PPS. C'est une configuration de départ pour l'eau purifiée et certains liquides conventionnels après évaluation.",
-    ffTitle: "Combinaison FF/PS",
-    ffText:
-      "FF/PS signifie membrane PTFE, clapets FFKM et tête PPS. Elle peut être évaluée pour des exigences chimiques supérieures, sans rendre toute la pompe universellement compatible.",
-    noticeStrong: "Le fluide de travail spécifié est l'eau purifiée.",
-    noticeText:
-      "Pour un autre liquide, précisez identité, composition, concentration, température, durée de contact et nettoyage ; évaluez le chemin mouillé complet et validez un échantillon.",
-  },
-  section7: {
-    title: "7. DPL60 à balais ou sans balais ?",
-    intro:
-      "Outre la durée de vie, la masse, l'encombrement moteur, le câblage et la commande diffèrent. Réservez l'espace d'après le plan officiel correspondant.",
-    headers: ["Comparaison", "À balais", "Sans balais"],
-    rows: [
-      ["Moteur", "CC à balais", "CC sans balais"],
-      ["Durée de vie", "3 000 h", "10 000 h"],
-      ["Condition", "Tension nominale, fonctionnement continu", "Tension nominale, fonctionnement continu"],
-      ["Usage typique", "Durée limitée, commande simple, coût sensible", "Longue durée, objectif de vie élevé ou commande et retour"],
-      ["Masse", "Environ 170 g", "Environ 195 g"],
-      ["Commande", "Alimentation / marche-arrêt", "PWM, DIR et FG selon configuration"],
-    ],
-    afterTable:
-      "La durée de vie conserve ses conditions d'essai. Contre-pression, alimentation, température, démarrages, refroidissement et fluide modifient la durée réelle.",
-    brushedTitle: "Dimensions de la version à balais",
-    brushedAlt: "Plan recadré des dimensions du DPL60 à balais",
-    brushedCaption: "Zone utile du plan DPL60 à balais ; utiliser le plan 2D officiel pour le montage",
-    brushedText:
-      "Vérifiez longueur, tête, perçages, embout cannelé et direction du tube sur le plan à balais ; n'utilisez ni l'enveloppe du DPL30 ni celle de la version sans balais.",
-    brushlessTitle: "Dimensions de la version sans balais",
-    brushlessAlt: "Plan recadré des dimensions du DPL60 sans balais",
-    brushlessCaption: "Zone utile du plan DPL60 sans balais ; utiliser le plan 2D officiel pour le montage",
-    brushlessText:
-      "Le corps moteur, la longueur totale et le faisceau diffèrent. Confirmez la variante de production, car des moteurs équivalents peuvent présenter des différences locales de montage.",
-  },
-  section8: {
-    title: "8. Codification et interprétation du DPL60",
-    intro:
-      "Le code complet identifie série, tension, moteur, nombre de fils, raccordement, orientation, matériaux membrane/clapet/tête et personnalisation.",
-    noticeStrong: "DPL60 - 24 - D - 2 - B - C - EP/PS - X",
-    noticeText: "Série · tension · moteur · fils · raccordement · orientation · matériaux mouillés · personnalisation",
-    headers: ["Champ", "Code", "Signification"],
-    rows: [
-      ["Série", "DPL60", "Pompe DPL60 de classe 600 mL/min"],
-      ["Tension", "24 / 12", "24 V CC / 12 V CC"],
-      ["Moteur", "D / B / C / BP", "D : CC à balais ; B : CC sans balais ; C : sans fer ; BP : sans balais avec PWM externe"],
-      ["Fils", "2 / 3 / 5", "2, 3 ou 5 ; les champs par défaut peuvent être omis"],
-      ["Raccordement", "B / S", "B : embout cannelé ; S : filetage"],
-      ["Orientation", "3 / 6 / 9 / C", "3 : droite ; 6 : bas ; 9 : gauche ; C : haut, omis par défaut"],
-      ["Matériaux", "EP/PS / FF/PS", "EPDM + EPDM + PPS / PTFE + FFKM + PPS"],
-      ["Personnalisation", "X", "Code projet ; absent sans personnalisation"],
-    ],
-    exampleTitle: "Exemple : DPL60-24DB-EP/PS",
-    exampleText:
-      "Ce modèle se développe en DPL60-24-D-2-B-C-EP/PS ; les deux fils et l'orientation vers le haut par défaut sont omis.",
-    exampleHeaders: ["Champ", "Interprétation"],
-    exampleRows: [
-      ["DPL60", "Série de pompe de classe 600 mL/min"],
-      ["24", "24 V CC"],
-      ["D", "Moteur CC à balais"],
-      ["2 (omis)", "Deux fils"],
-      ["B", "Embout cannelé"],
-      ["C (omis)", "Orientation vers le haut"],
-      ["EP/PS", "Membrane EPDM + clapet EPDM + tête PPS"],
-    ],
-    notice:
-      "« DB » n'est pas un code unique : D désigne le moteur à balais et B l'embout cannelé. Dans DPL60-24BB-EP/PS, le premier B désigne le moteur sans balais et le second l'embout.",
-    standardModelsTitle: "Huit modèles DPL60 standard actuels",
-    standardModelsIntro:
-      "Le tableau officiel couvre 12 V / 24 V × balais / sans balais × EP/PS / FF/PS. Tous les modèles et codes article sont du texte HTML indexable.",
-    standardModelHeaders: ["N°", "Code article", "Modèle standard", "Tension", "Moteur", "Membrane", "Clapet", "Tête"],
-    standardModelRows: [
-      ["1", "459003", "DPL60-24DB-EP/PS", "24 V", "À balais", "EPDM", "EPDM", "PPS"],
-      ["2", "459004", "DPL60-24BB-EP/PS", "24 V", "Sans balais", "EPDM", "EPDM", "PPS"],
-      ["3", "459015", "DPL60-12DB-EP/PS", "12 V", "À balais", "EPDM", "EPDM", "PPS"],
-      ["4", "459016", "DPL60-12BB-EP/PS", "12 V", "Sans balais", "EPDM", "EPDM", "PPS"],
-      ["5", "459030", "DPL60-24DB-FF/PS", "24 V", "À balais", "PTFE", "FFKM", "PPS"],
-      ["6", "459031", "DPL60-24BB-FF/PS", "24 V", "Sans balais", "PTFE", "FFKM", "PPS"],
-      ["7", "459032", "DPL60-12DB-FF/PS", "12 V", "À balais", "PTFE", "FFKM", "PPS"],
-      ["8", "459033", "DPL60-12BB-FF/PS", "12 V", "Sans balais", "PTFE", "FFKM", "PPS"],
-    ],
-  },
-  section9: {
-    title: "9. Séquence complète de sélection",
-    steps: [
-      ["Définir le débit utile", "Distinguer 600 mL/min presque à vide du débit requis à une pression donnée."],
-      ["Déterminer la pression", "Comptabiliser tubes, raccords, filtres, vannes, restrictions, dénivelé et pression finale."],
-      ["Lire la courbe officielle", "Localiser le point cible et confirmer la marge."],
-      ["Définir le liquide", "Préciser identité, composition, concentration, température, viscosité, particules et contact."],
-      ["Définir l'aspiration", "Noter hauteur, longueur et diamètre, étanchéité et premier démarrage."],
-      ["Choisir tension et moteur", "Sélectionner 12 V / 24 V et balais / sans balais selon alimentation, service, vie et commande."],
-      ["Choisir les matériaux", "Évaluer EP/PS ou FF/PS pour les conditions complètes."],
-      ["Vérifier l'intégration", "Contrôler tube 3,2 mm, dimensions, orientation, faisceau et accès."],
-      ["Valider dans l'instrument", "Tester débit, amorçage, bruit, température, stabilité et fonctionnement prolongé."],
-    ],
-  },
-  section10: {
-    title: "10. Usages adaptés et limites",
-    intro:
-      "Le DPL60 peut être évalué pour les liquides à débit plus élevé dans les systèmes IVD, l'automatisation de laboratoire et les instruments analytiques : lavage, rinçage, circulation, transfert et effluents.",
-    headers: ["Sujet", "Limite"],
-    rows: [
-      ["600 mL/min", "Référence à vide, pas un débit fixe dans toutes les installations."],
-      ["100 kPa", "Pression nominale distincte du débit à vide ; lire la courbe."],
-      ["Autres liquides", "Fluide spécifié : eau purifiée ; les autres exigent évaluation et essai."],
-      ["Auto-amorçage", "3 mH₂O dans les conditions spécifiées ; le démarrage dépend de toute l'aspiration."],
-      ["Durée de vie", "3 000 h et 10 000 h restent liés à la tension nominale et au service continu."],
-      ["Validation finale", "Spécifications, courbes, plans et matériaux guident ; l'instrument réel tranche."],
-    ],
-  },
-  section11: {
-    title: "Conclusion",
-    paragraphs: [
-      "Choisissez le DPL60 en séparant « pompe de classe 600 mL/min » du débit réel, puis combinez pression 100 kPa, courbe, fluide, aspiration, matériaux, alimentation, vie moteur et encombrement.",
-      "Si l'équipement doit rester proche de 600 mL/min sous contre-pression, basez-vous sur la courbe à cette pression et sur l'essai du circuit complet, pas sur le débit à vide.",
-    ],
-  },
-  internalLinks: {
-    dpl30Prefix: "Pour le cycle complet membrane-clapets ou une comparaison en classe 300 mL/min, consultez le",
-    dpl30Label: "guide de sélection DPL30",
-    dpl30Suffix: ".",
-    productPrefix: "Pour les configurations, plans et téléchargements, ouvrez la",
-    productLabel: "page produit DPL60",
-    productSuffix: ".",
-    categoryPrefix: "Pour comparer d'autres classes de débit et pression, revenez aux",
-    categoryLabel: "pompes à membrane pour liquides",
-    categorySuffix: ".",
-  },
-} as const satisfies Dpl60ArticleCopy;
+  coverAlt: "Pompes à membrane miniatures pour liquides FOREACH DPL60 à moteur avec ou sans balais, débit à vide de 600 mL/min",
+  introduction: "Un poste de lavage doit distribuer 100 mL de solution de nettoyage en 10 secondes. Il faut donc un débit moyen de 600 mL/min, soit exactement le débit à vide indiqué sur la fiche technique de la DPL60. Le lavage prendra-t-il toujours 10 secondes une fois le filtre, le tuyau et la buse raccordés ?",
+  summary: "Les 600 mL/min annoncés pour la DPL60 correspondent à son débit à vide. Pour vérifier si la pompe respecte la durée du cycle de lavage, relevez le débit à la pression requise et mesurez le volume délivré par cycle sur le circuit réel. La pression nominale de 100 kPa et le débit à vide se rapportent à deux conditions de fonctionnement distinctes.",
+  sections: [
+    {
+      anchor: "section-1",
+      title: "Quand envisager une pompe à membrane miniature pour liquides de 600 mL/min ?",
+      tocLabel: "Applications de la DPL60",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "La FOREACH DPL60 peut convenir au lavage, au rinçage des conduites, à la recirculation, au transfert de grands volumes de liquide et à l’évacuation des effluents. Pour ces applications, il faut d’abord déterminer le volume de liquide que l’on peut renouveler dans le temps imparti. Si le dosage doit aussi être précis, contrôlez séparément le volume par dose et sa répétabilité."
+        },
+        {
+          type: "paragraph",
+          text: "Le fluide spécifié est de l’eau purifiée à une température comprise entre +5 °C et +80 °C. La DPL60 existe en 12 V ou 24 V CC, avec moteur à balais ou sans balais. Deux combinaisons standard de matériaux en contact avec le liquide sont proposées, EP/PS et FF/PS."
+        },
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "Si le circuit ne requiert qu’environ 300 mL/min, consultez le ",
+              label: "guide de sélection de la pompe à membrane pour liquides DPL30",
+              href: "/resources/technical-articles/dpl30-liquid-diaphragm-pump-selection-guide/",
+              suffix: " pour comparer les deux pompes dans les mêmes conditions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      anchor: "section-2",
+      previousAnchor: "section-4",
+      title: "Que signifient le débit à vide, la pression nominale et la hauteur d’aspiration de la DPL60 ?",
+      tocLabel: "Trois caractéristiques clés",
+      blocks: [
+        {
+          type: "table",
+          headers: [
+            "Caractéristique de la DPL60",
+            "Définition",
+            "Ce qu’elle indique",
+            "Point à vérifier"
+          ],
+          rows: [
+            [
+              "Débit à vide de 600 mL/min",
+              "Débit lorsque la différence de pression entre l’entrée et la sortie de la pompe est presque nulle",
+              "Capacité de transfert lorsque le circuit oppose peu de résistance",
+              "Débit à la pression requise une fois le circuit raccordé"
+            ],
+            [
+              "Pression nominale de 100 kPa",
+              "Pression nominale de service indiquée sur la fiche technique",
+              "Pression de service pour laquelle la pompe est conçue",
+              "Débit à cette pression, à relever sur la courbe"
+            ],
+            [
+              "Hauteur d’aspiration de 3 mH₂O",
+              "Dénivelé que la pompe peut franchir dans les conditions spécifiées",
+              "Capacité à aspirer le liquide au démarrage",
+              "Réamorçage au niveau minimal de liquide avec la longueur et le diamètre intérieur réels du tuyau"
+            ]
+          ]
+        },
+        {
+          type: "paragraph",
+          text: "Examinez chaque caractéristique séparément. Même si la pompe parvient à aspirer le liquide, vérifiez qu’un volume suffisant de solution de nettoyage arrive à la sortie dans le temps imparti après avoir parcouru tout le circuit."
+        }
+      ]
+    },
+    {
+      anchor: "section-3",
+      title: "Pourquoi le débit de la DPL60 passe-t-il sous 600 mL/min dans un circuit de lavage ?",
+      tocLabel: "Débit et point de fonctionnement",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Les tuyaux, vannes, raccords, filtres et buses freinent l’écoulement. La perte de charge dans ces composants augmente généralement avec le débit. Le débit de la DPL60 diminue lorsque la pression de refoulement ou la dépression à l’aspiration augmente. Le point de fonctionnement correspond à la pression pour laquelle le débit fourni par la pompe est égal à celui que laisse passer le circuit."
+        },
+        {
+          type: "figure",
+          src: "/images/resources/technical-articles/dpl60-liquid-diaphragm-pump/dpl60-operating-point-fr.svg",
+          width: 840,
+          height: 554,
+          alt: "Courbe débit-pression de la DPL60. Le débit atteint 600 mL/min lorsque la pression différentielle est presque nulle. Les courbes de la pompe et du circuit pris en exemple se croisent à une pression de refoulement de 40 kPa pour un débit d’environ 480 mL/min.",
+          caption: "Le trait plein représente la courbe de la DPL60 et les pointillés celle d’un circuit de lavage hypothétique. Leur intersection indique le point de fonctionnement de cet exemple. Le point réel dépend du fluide, de la tuyauterie et du niveau de liquide."
+        },
+        {
+          type: "paragraph",
+          text: "Prenons un circuit de lavage équipé d’un filtre, d’un tuyau de 1,2 m de long et de 3,2 mm de diamètre intérieur et d’une buse. Supposons que la pression à l’entrée soit proche de la pression atmosphérique et que la pression relative à la sortie reste stable à 40 kPa. La courbe de la fiche technique indique environ 480 mL/min, soit près d’un cinquième de moins que le débit à vide."
+        },
+        {
+          type: "notice",
+          label: "Quel volume d’eau arrive à la sortie en 10 secondes ?",
+          text: "À un débit stabilisé de 480 mL/min, la pompe délivre environ 80 mL en 10 secondes. Il lui faut environ 12,5 secondes pour délivrer 100 mL, sans compter le démarrage et la purge d’air. Si le cycle doit se terminer en 10 secondes, réduisez les pertes de charge ou choisissez une pompe qui fournit un débit supérieur à la pression requise."
+        },
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "Vérifiez la valeur lue sur la ",
+              label: "courbe débit-pression en page 5 de la fiche technique de la DPL60 en anglais",
+              href: "/downloads/resources/datasheets/en/Pumps/PS-150B-2607-00001_A00_en_DPL60%20Diaphragm%20Pump%20Specification%20Sheet.pdf#page=5",
+              suffix: ". La courbe donne une estimation. Pour les essais de réception, retenez les valeurs mesurées.",
+              hrefLang: "en"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      anchor: "section-5",
+      title: "Comment lire la courbe de la DPL60 et prévoir une marge de débit ?",
+      tocLabel: "Lecture de la courbe",
+      blocks: [
+        {
+          type: "list",
+          ordered: true,
+          items: [
+            "Calculez le débit cible à partir du volume par cycle et du temps disponible. À ce débit, additionnez les pertes de charge dans le filtre, les tuyaux, les raccords, les vannes et la buse. Tenez compte du dénivelé et de la pression requise en sortie. Si vous disposez d’un prototype, mesurez la pression à l’entrée et à la sortie de la pompe.",
+            "L’axe horizontal indique la dépression à l’aspiration à gauche et la pression positive au refoulement à droite. L’axe vertical indique le débit. Si la pression à l’entrée est proche de la pression atmosphérique, partez de la pression de refoulement, remontez jusqu’à la courbe de la pompe, puis lisez le débit sur l’axe de gauche. En cas de dépression importante à l’aspiration, la pression à la buse seule ne suffit pas à déterminer le point de fonctionnement.",
+            "Comparez le débit estimé au débit cible. Si vous avez besoin de 470 mL/min et que la courbe indique environ 480 mL/min à 40 kPa, la marge n’est que de 10 mL/min environ. Refaites l’essai avec un élément filtrant déjà utilisé pour vérifier que le débit cible est toujours atteint."
+          ]
+        },
+        {
+          type: "subheading",
+          title: "Qu’est-ce qui peut épuiser la marge de débit ?"
+        },
+        {
+          type: "list",
+          items: [
+            "L’élément filtrant se colmate progressivement, ce qui augmente la perte de charge du filtre.",
+            "Le liquide est plus visqueux que l’eau, contient des particules ou tend à former des dépôts.",
+            "Le niveau du réservoir baisse et la hauteur d’aspiration augmente.",
+            "L’ouverture ou la fermeture de branches en parallèle et les variations de leur résistance modifient la répartition du débit entre les buses.",
+            "Les tuyaux longs et étroits comportant de nombreux coudes, raccords et vannes augmentent la résistance du circuit."
+          ]
+        },
+        {
+          type: "paragraph",
+          text: "La marge dépend de l’application et des exigences de conception. Par exemple, si le projet prévoit une marge de 20 % à 30 % au-dessus d’un débit cible de 470 mL/min, vérifiez que la pompe peut fournir de 564 à 611 mL/min à la pression requise. Ces pourcentages sont donnés à titre d’exemple. Refaites le calcul avec le niveau de liquide minimal et la perte de charge maximale admissible du filtre, puis testez la pompe sur l’installation."
+        }
+      ]
+    },
+    {
+      anchor: "self-priming",
+      title: "Comment vérifier la hauteur d’aspiration de 3 mH₂O de la DPL60 ?",
+      tocLabel: "Amorçage et redémarrage",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "La hauteur d’aspiration indique jusqu’à quel dénivelé la pompe peut aspirer un liquide situé en contrebas dans les conditions spécifiées. La valeur de 3 mH₂O est exprimée en mètres de colonne d’eau. Mesurez la distance verticale entre le niveau minimal de liquide et l’entrée de la pompe. Relevez séparément la longueur totale de la conduite d’aspiration."
+        },
+        {
+          type: "list",
+          ordered: true,
+          items: [
+            "Abaissez le niveau du réservoir jusqu’au minimum autorisé. Relevez le dénivelé entre la surface du liquide et l’entrée de la pompe.",
+            "Mesurez la longueur et le diamètre intérieur de la conduite d’aspiration. La résistance augmente généralement avec la longueur de la conduite et la diminution du diamètre intérieur.",
+            "Vérifiez que le tuyau s’ajuste bien aux raccords, notamment aux embouts cannelés. Même une faible prise d’air peut empêcher la pompe de créer une dépression suffisante.",
+            "Testez séparément les conditions de démarrage rencontrées en service. Chronométrez le délai de stabilisation du débit lors du premier amorçage à sec, d’un démarrage avec la conduite pleine et d’un redémarrage après un arrêt prolongé pendant lequel la conduite s’est vidée.",
+            "Refaites l’essai avec le fluide réel. La présence de gaz dissous ou entraînés, la volatilité du liquide et la formation de bulles peuvent modifier l’amorçage par rapport à l’eau purifiée."
+          ]
+        },
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "Si la pompe fonctionne une fois remplie mais ne se réamorce pas après un arrêt, suivez le ",
+              label: "guide d’amorçage des pompes à membrane miniatures pour liquides",
+              href: "/resources/technical-articles/self-priming-miniature-liquid-diaphragm-pump-selection/",
+              suffix: " pour contrôler pas à pas le côté aspiration."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      anchor: "section-6",
+      title: "DPL60 – Quels matériaux en contact avec le liquide choisir parmi l’EPDM, le PTFE et le FFKM ?",
+      tocLabel: "Matériaux en contact",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "La tête de pompe, la membrane et les clapets sont en contact avec le liquide. Les deux configurations standard comportent une tête de pompe en PPS. Les matériaux de la membrane et des clapets varient selon le modèle, comme indiqué dans le tableau de sélection en page 6 de la fiche technique."
+        },
+        {
+          type: "table",
+          headers: [
+            "Code matériaux",
+            "Membrane, clapets et tête de pompe",
+            "Dans quel cas envisager cette option ?"
+          ],
+          rows: [
+            [
+              "EP/PS",
+              "Membrane en EPDM, clapets en EPDM, tête en PPS",
+              "Première option à étudier pour l’eau purifiée. Vérifiez la compatibilité même pour les autres liquides courants."
+            ],
+            [
+              "FF/PS",
+              "Membrane en PTFE, clapets en FFKM, tête en PPS",
+              "Pour les applications exigeant une résistance chimique supérieure. Vérifiez chaque composant en contact avec le liquide."
+            ]
+          ]
+        },
+        {
+          type: "subheading",
+          title: "Quelles informations réunir pour évaluer un réactif ou une solution de nettoyage ?"
+        },
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "Précisez la nature du fluide, sa composition, sa concentration, sa température de service, sa viscosité, la présence de particules et la durée de contact continu. Indiquez aussi le produit utilisé pour le nettoyage, ainsi que la température et la fréquence de nettoyage. Utilisez l’",
+              label: "outil de compatibilité des matériaux",
+              href: "/resources/material-compatibility/",
+              suffix: " pour une première sélection. Une immersion prolongée, une hausse de température ou une variation de concentration peuvent modifier le comportement des matériaux. Testez tout le circuit avec le fluide réel, y compris les tuyaux, les raccords et les joints."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      anchor: "section-7",
+      title: "Quelle version de la DPL60 choisir, à balais ou sans balais ?",
+      tocLabel: "Choix du moteur",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Déterminez d’abord la durée de fonctionnement quotidienne et le nombre de démarrages et d’arrêts. Vérifiez si le contrôleur doit régler la vitesse ou recevoir un signal de retour de vitesse. Comparez les durées de vie dans les mêmes conditions."
+        },
+        {
+          type: "table",
+          headers: [
+            "Caractéristique",
+            "Version à balais",
+            "Version sans balais"
+          ],
+          rows: [
+            [
+              "Durée de vie indiquée",
+              "3 000 h",
+              "10 000 h"
+            ],
+            [
+              "Conditions d’essai",
+              "Fonctionnement continu à la tension nominale",
+              "Fonctionnement continu à la tension nominale"
+            ],
+            [
+              "Usage courant",
+              "Appareils à coût maîtrisé fonctionnant sur de courtes durées avec une simple commande marche/arrêt",
+              "Instruments fonctionnant sur de longues durées, exigeant une durée de vie élevée ou une régulation en boucle fermée"
+            ],
+            [
+              "Commande et retour d’information",
+              "Alimentation et commande marche/arrêt",
+              "Selon la configuration, réglage de vitesse par PWM, commande du sens de rotation par DIR et retour de vitesse par FG"
+            ],
+            [
+              "Poids",
+              "Environ 170 g",
+              "Environ 195 g"
+            ]
+          ]
+        },
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "Pour le réglage ou le retour de vitesse, vérifiez l’affectation des signaux sur le câblage retenu. Consultez le ",
+              label: "comparatif des pompes à membrane sans balais à 2 et 5 fils",
+              href: "/resources/technical-articles/brushless-diaphragm-pump-2-wire-vs-5-wire/",
+              suffix: "."
+            }
+          ]
+        },
+        {
+          type: "paragraph",
+          text: "La contre-pression, les variations de l’alimentation, la température ambiante, la fréquence des cycles, la dissipation de chaleur et l’état du fluide influent sur la durée de vie. En cas de démarrages fréquents ou de température élevée, réalisez des essais d’endurance selon le cycle réel. Les heures de fonctionnement continu ne suffisent pas à prévoir le nombre d’années de service dans l’instrument."
+        }
+      ]
+    },
+    {
+      anchor: "section-8",
+      title: "Comment lire la référence d’une DPL60 ? Exemple de la DPL60-24DB-EP/PS",
+      tocLabel: "Références et options",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "La référence DPL60-24DB-EP/PS se décompose en DPL60-24-D-2-B-C-EP/PS. Cette version comporte un moteur CC à balais de 24 V, 2 fils, des embouts cannelés orientés vers le haut, une membrane en EPDM, des clapets en EPDM et une tête en PPS. Les codes par défaut 2 et C sont omis dans la référence standard."
+        },
+        {
+          type: "notice",
+          label: "Format complet de la référence",
+          text: "DPL60-24-D-2-B-C-EP/PS-X"
+        },
+        {
+          type: "table",
+          headers: [
+            "Champ",
+            "Code",
+            "Signification"
+          ],
+          rows: [
+            [
+              "Série",
+              "DPL60",
+              "Pompe à membrane pour liquides de 600 mL/min"
+            ],
+            [
+              "Tension d’alimentation",
+              "24 / 12",
+              "24 V CC ou 12 V CC"
+            ],
+            [
+              "Moteur",
+              "D / B / C / BP",
+              "D pour un moteur CC à balais, B pour un moteur CC sans balais, C pour un moteur à rotor sans fer et BP pour un moteur CC sans balais à commande PWM externe"
+            ],
+            [
+              "Câblage",
+              "2 / 3 / 5",
+              "2, 3 ou 5 fils. Le code de la version par défaut à 2 fils est omis."
+            ],
+            [
+              "Type de raccordement",
+              "B / S",
+              "B pour des embouts cannelés, S pour des orifices filetés"
+            ],
+            [
+              "Orientation des raccords",
+              "3 / 6 / 9 / C",
+              "3 à droite, 6 vers le bas, 9 à gauche et C vers le haut. L’orientation par défaut vers le haut est omise."
+            ],
+            [
+              "Matériaux en contact avec le liquide",
+              "EP/PS ou FF/PS",
+              "Matériaux de la membrane, des clapets et de la tête de pompe, dans cet ordre. Voir les combinaisons ci-dessus."
+            ],
+            [
+              "Option spéciale",
+              "X",
+              "Code personnalisé, omis pour les configurations standard"
+            ]
+          ]
+        },
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "Dans la référence de la ",
+              label: "pompe à membrane pour liquides DPL60-DB à moteur à balais",
+              href: "/products/pumps/miniature-diaphragm-pumps/dpl60-db/",
+              suffix: ", D désigne le moteur à balais et B les embouts cannelés."
+            },
+            {
+              prefix: "Dans la référence de la ",
+              label: "pompe à membrane pour liquides DPL60-BB à moteur sans balais",
+              href: "/products/pumps/miniature-diaphragm-pumps/dpl60-bb/",
+              suffix: ", le premier B désigne le moteur sans balais et le second B les embouts cannelés. Le tableau des codes recense les options disponibles. Consultez le tableau de sélection pour connaître les combinaisons standard."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      anchor: "section-9",
+      title: "Comment choisir une pompe pour un circuit de lavage de 600 mL/min ?",
+      tocLabel: "Sélection du modèle",
+      blocks: [
+        {
+          type: "list",
+          ordered: true,
+          items: [
+            "Définissez le volume par lavage et le temps imparti. Dans notre exemple, le poste doit fournir 100 mL en 10 secondes, soit un débit moyen de 600 mL/min sur le circuit installé.",
+            "Au débit cible, calculez les pertes de charge dans le filtre, les tuyaux, les raccords, les vannes, les étranglements et les buses. Tenez compte du dénivelé entre les niveaux de liquide et de la pression requise en sortie.",
+            "Vérifiez le débit et la marge sur la courbe de la fiche technique. Si le circuit ne fournit qu’environ 480 mL/min à 40 kPa, il ne peut pas respecter la durée de cycle prévue. Modifiez le circuit ou choisissez une autre pompe.",
+            "Vérifiez la nature du fluide, sa composition, sa concentration, sa température, sa viscosité, la présence de particules et la durée de contact continu. Tenez compte des conditions de nettoyage pour évaluer les matériaux.",
+            "Relevez le niveau de liquide minimal, la longueur et le diamètre intérieur de la conduite d’aspiration, l’étanchéité des raccords et les conditions du premier démarrage. Vérifiez que la pompe se réamorce si la conduite se vide pendant l’arrêt.",
+            "Une fois le point de fonctionnement validé, choisissez la tension, le moteur et les matériaux en contact avec le liquide. Envisagez la DPL60-24DB-EP/PS si l’appareil fournit une alimentation de 24 V, si une simple commande marche/arrêt d’un moteur à balais suffit et si la combinaison EP/PS a passé les essais de compatibilité avec le fluide. Vérifiez le plan, l’orientation des raccords, le faisceau de câbles et l’espace nécessaire à la maintenance.",
+            "Installez une pompe d’essai dans le circuit réel. Mesurez le volume par cycle, le temps d’amorçage, le bruit et l’échauffement. Contrôlez la stabilité en fonctionnement continu et lors de démarrages et d’arrêts répétés."
+          ]
+        }
+      ]
+    },
+    {
+      anchor: "section-10",
+      title: "Comment vérifier le débit de lavage après installation ?",
+      tocLabel: "Essais sur l’appareil",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Lancez le programme de lavage réel. Déclenchez le chronomètre dès la commande de démarrage et recueillez le liquide en sortie pendant un cycle complet. Mesurez plusieurs cycles consécutifs. Répétez l’essai au niveau minimal de liquide, avec un filtre proche du seuil de remplacement et après un arrêt prolongé. Si le circuit dessert plusieurs aiguilles de lavage, recueillez le liquide de chaque branche séparément. Un volume total suffisant peut masquer un débit trop faible dans une branche."
+        },
+        {
+          type: "paragraph",
+          text: "Si le poste doit délivrer 100 mL en 10 secondes, vérifiez le volume recueilli pendant ces 10 secondes. Si le débit stabilisé est suffisant mais que le volume du premier cycle est trop faible, chronométrez séparément le démarrage, l’amorçage et la purge d’air."
+        }
+      ]
+    },
+    {
+      anchor: "section-11",
+      title: "Où trouver les plans et les données de sélection de la DPL60 ?",
+      tocLabel: "Plans et données",
+      blocks: [
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "La ",
+              label: "page produit de la pompe à membrane pour liquides DPL60",
+              href: "/products/pumps/miniature-diaphragm-pumps/dpl60-liquid-diaphragm-pump/",
+              suffix: " regroupe les caractéristiques complètes, les plans d’encombrement et les documents à télécharger. Vérifiez la longueur hors tout, les trous de fixation et le cheminement des tuyaux pour la version de moteur choisie."
+            },
+            {
+              prefix: "Pour comparer d’autres débits et pressions nominales, consultez la ",
+              label: "gamme de pompes à membrane miniatures",
+              href: "/products/pumps/miniature-diaphragm-pumps/",
+              suffix: "."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  models: "Voir les 8 modèles standard de la DPL60 et leurs codes produit",
+  modelHeaders: [
+    "Modèle standard",
+    "Code produit"
+  ],
+  swipe: "Balayez pour voir tout le tableau",
+  faq: {
+    title: "Questions fréquentes sur le choix de la DPL60",
+    items: [
+      {
+        question: "La DPL60 fournira-t-elle 600 mL/min dans mon installation ?",
+        answer: "Les 600 mL/min correspondent au débit à vide. Une fois le filtre, les vannes, les tuyaux et la buse raccordés, consultez la courbe à partir des pressions à l’entrée et à la sortie de la pompe. Recueillez le liquide en bout de ligne pendant un cycle complet pour vérifier le débit réel."
+      },
+      {
+        question: "La DPL60 peut-elle fournir 600 mL/min à 100 kPa ?",
+        answer: "Ne retenez pas un débit de 600 mL/min pour le dimensionnement à cette pression. La pression nominale est de 100 kPa. La partie de la courbe correspondant aux pressions positives indique environ 420 mL/min à 100 kPa. Mesurez le débit réel sur votre circuit."
+      },
+      {
+        question: "Une hauteur d’aspiration de 3 mH₂O garantit-elle l’amorçage avec un niveau de liquide à 3 m sous la pompe ?",
+        answer: "La valeur de 3 mH₂O s’applique dans les conditions spécifiées. Une conduite d’aspiration longue et étroite, des prises d’air aux raccords ou la vidange de la conduite par retour du liquide peuvent ralentir ou empêcher l’amorçage. Testez séparément le premier amorçage et le redémarrage au niveau minimal de liquide."
+      },
+      {
+        question: "Que vérifier en premier si le débit de lavage diminue progressivement ?",
+        answer: "Vérifiez l’évent du réservoir et recherchez les prises d’air aux raccords d’aspiration. Mesurez ensuite la perte de charge du filtre. Si le débit total est normal mais que certaines aiguilles de lavage débitent trop peu, vérifiez la longueur des tuyaux de chaque branche et recherchez d’éventuels pincements ou des buses obstruées."
+      },
+      {
+        question: "La DPL60 peut-elle pomper des réactifs ou des solutions de nettoyage ?",
+        answer: "Le fluide spécifié est l’eau purifiée. Avant d’utiliser un réactif ou une solution de nettoyage, vérifiez la compatibilité de la tête de pompe, de la membrane, des clapets et de toutes les autres pièces en contact avec le liquide en fonction de sa composition, de sa concentration, de sa température et de la durée de contact. Testez un prototype avec le fluide réel. La seule vérification de la membrane ne suffit pas."
+      }
+    ]
+  }
+};

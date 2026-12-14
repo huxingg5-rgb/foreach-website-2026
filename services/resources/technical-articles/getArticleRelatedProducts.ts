@@ -9,6 +9,7 @@ import { getRplSelectionProducts } from "@/data/resources/technical-articles/rpl
 import { getValvelessMeteringPumpOverviewProducts } from "@/data/resources/technical-articles/what-is-a-valveless-metering-pump.article";
 import { pipettingBasicsRelatedProductIds } from "@/data/resources/technical-articles/what-is-pipetting.article";
 import { applyDiaphragmPumpReferencePhoto, getDiaphragmPumpReferenceByProductId } from "@/data/products/detail/diaphragm-pump-reference-models";
+import { dpl60ArticleSlug } from "@/data/resources/technical-articles/dpl60-liquid-diaphragm-pump.article";
 
 export type ArticleRelatedProduct = RelatedResourcesData["products"][number] & { imageFill?: boolean };
 
@@ -93,7 +94,9 @@ export function getArticleRelatedProducts(article: TechnicalArticleItem, locale:
       break;
     }
     default: {
-      const ids = articleProductIds[article.slug];
+      const ids = article.slug === dpl60ArticleSlug
+        ? ["diaphragm-dpl60-brushed", "diaphragm-dpl60-brushless"]
+        : articleProductIds[article.slug];
       explicit = Boolean(ids);
       products = ids
         ? getRelatedResourcesData({ sourceType: "article", sourceId: article.id, sourceSlug: article.slug, relationKeys: article.relationKeys, featuredProductIds: ids, locale }).products
@@ -127,7 +130,8 @@ export function getArticleRelatedProducts(article: TechnicalArticleItem, locale:
     return {
       ...product,
       title,
-      ...(article.slug === "ink-starvation-inkjet-troubleshooting" ||
+      ...(article.slug === dpl60ArticleSlug ||
+        article.slug === "ink-starvation-inkjet-troubleshooting" ||
         article.slug === "inkjet-printer-pumps-micro-diaphragm-pumps" ? { imageAspectRatio: 1 } : {}),
     };
   });

@@ -1,3 +1,4 @@
+import { getDpl60ArticleFields } from "@/data/resources/technical-articles/dpl60-liquid-diaphragm-pump.article";
 import { germanCvKvCopy } from "@/data/resources/technical-articles/cv-kv-microfluidics.de";
 import { getTechnicalArticlesPageData } from "./getTechnicalArticlesPageData";
 import { germanGeneralArticleCards } from "@/data/resources/technical-articles/technical-article-cards.de";
@@ -207,16 +208,14 @@ export function getGermanTechnicalArticlesPageData(): GermanTechnicalArticlesPag
             { title: germanCvKvCopy.correction.title, content: germanCvKvCopy.correction.paragraphs.join(" ") },
             { title: germanCvKvCopy.conclusion.title, content: germanCvKvCopy.conclusion.paragraphs.join(" ") },
           ],
-        } : edition?.kind === "standard-diaphragm" ? {
+        } : edition?.kind === "standard-diaphragm" && edition.series === "dpl60"
+          ? getDpl60ArticleFields(edition.copy)
+          : edition?.kind === "standard-diaphragm" ? {
           ...edition.copy.metadata,
           summary: edition.copy.deck,
           content: [
             { title: edition.copy.section1.title, content: edition.copy.section1.paragraphs.join(" ") },
             { title: edition.copy.section8.title, content: edition.copy.section8.rows.map((row) => row.join(" ")).join(" ") },
-            ...(edition.series === "dpl60" ? [{
-              title: edition.copy.section8.standardModelsTitle,
-              content: edition.copy.section8.standardModelRows.map((row) => row.join(" ")).join(" "),
-            }] : []),
             { title: edition.faq.title, content: edition.faq.items.map(({ question, answer }) => `${question} ${answer}`).join(" ") },
           ],
         } : edition?.kind === "dpgl800" ? {

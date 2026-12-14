@@ -18,7 +18,7 @@ import { getArticleRelatedProducts } from "@/services/resources/technical-articl
 import type { HindiTechnicalArticleEdition, HindiTechnicalArticlesPageData } from "@/services/resources/technical-articles/getHindiTechnicalArticlesPageData";
 import type { ClassifiedTechnicalArticleItem } from "@/data/resources/technical-articles/technical-articles.types";
 import type { TechnicalArticlePagerItem } from "@/services/resources/technical-articles/getTechnicalArticleData";
-import { Dpgl800ArticleContent, Dpl30hArticleContent, StandardDiaphragmArticleContent } from "./articles/Dpl30LiquidDiaphragmPumpArticle";
+import { Dpgl800ArticleContent, Dpl30hArticleContent, Dpl60ArticleContent, StandardDiaphragmArticleContent } from "./articles/Dpl30LiquidDiaphragmPumpArticle";
 import CvKvMicrofluidicsArticle from "./articles/CvKvMicrofluidicsArticle";
 import BrushlessDiaphragmPumpWiringArticle from "./articles/BrushlessDiaphragmPumpWiringArticle";
 import PistonPumpLocalizedArticle from "./articles/PistonPumpLocalizedArticle";
@@ -28,6 +28,7 @@ import ArticleRelatedProducts from "./ArticleRelatedProducts";
 import { EngineeringArticleContent } from "./articles/DiaphragmPumpEngineeringArticle";
 import LegacyTechnicalArticleLayout from "./articles/LegacyTechnicalArticleLayout";
 import rplArticleStyles from "./articles/RplSelectionArticle.module.css";
+import articleBodyStyles from "./articles/TechnicalArticleBody.module.css";
 
 const pistonApplicationGuideLabels = [
   "पिस्टन पंप के उपयोग का परिचय",
@@ -107,6 +108,13 @@ export default function HindiEngineeringArticleDetail({
     const titles = selection?.copy.relatedProductTitles;
     const title = item.id === "barbed-equal-tee-pa" ? titles?.tee : item.id === "barbed-equal-elbow-pa" ? titles?.elbow : undefined;
     if (title) return localizeCard({ ...item, title, imageAlt: "FOREACH " + title });
+    if (edition.kind === "dpl60") {
+      const model = item.id === "diaphragm-dpl60-brushed" ? "DPL60-DB" : "DPL60-BB";
+      const title = model === "DPL60-DB"
+        ? "600 mL/min ब्रश वाला द्रव डायाफ्राम पंप | OEM के लिए अनुकूलन"
+        : "600 mL/min ब्रशलेस द्रव डायाफ्राम पंप | 5 तारों वाला PWM विकल्प";
+      return { ...localizeCard(item), title, imageAlt: `FOREACH ${model} डायाफ्राम पंप की तस्वीर` };
+    }
     if (!luer) return localizeCard(item);
     const imageAlt = item.title === "LPS-32-PP-U" ? "बीच में नीली लॉकिंग रिंग के साथ रंगीन ल्यूअर फिटिंग"
       : "पीली घूमती लॉकिंग रिंग और अनुभाग दृश्य के साथ LPR-32-PP-Y मेल ल्यूअर";
@@ -154,7 +162,7 @@ export default function HindiEngineeringArticleDetail({
       pager={<NewsArticlePager locale="hi" contentType="article" previousArticle={previousArticle} nextArticle={nextArticle} />} />
     );
   }
-  const dedicatedPump = edition.kind === "dpgl800" || edition.kind === "dpl30h" || edition.kind === "standard-diaphragm";
+  const dedicatedPump = edition.kind === "dpgl800" || edition.kind === "dpl30h" || edition.kind === "standard-diaphragm" || edition.kind === "dpl60";
   const isPumpApplicationGuide = isPumpApplicationArticleSlug(article.slug);
   const applicationGuides = getPumpApplicationChildArticles(article.slug, "en");
   const showSummary = edition.kind === "cv-kv" || edition.kind === "brushless-wiring"
@@ -169,7 +177,10 @@ export default function HindiEngineeringArticleDetail({
       <LegacyTechnicalArticleLayout
         articleId={article.slug}
         locale="hi"
-        article={{ title: article.title, date: article.date,
+        coverProducts={edition.kind === "dpl60" ? sidebar : undefined}
+        article={{
+          summaryParagraphs: edition.kind === "dpl60" ? [edition.copy.introduction, edition.copy.summary] : undefined,
+          title: article.title, date: article.date,
           summary: showSummary ? article.summary : undefined,
           coverImage: dedicatedPump || isPumpApplicationGuide || edition.kind === "cv-kv" || article.slug === "micro-plunger-pump-selection" ? article.coverImage : undefined,
           coverAlt: article.coverAlt,
@@ -194,12 +205,13 @@ export default function HindiEngineeringArticleDetail({
         {edition.kind === "piston" ? <PistonPumpLocalizedArticle copy={edition.copy} locale="hi" />
           : edition.kind === "dpgl800" ? <Dpgl800ArticleContent copy={edition.copy} localePrefix="/hi" />
           : edition.kind === "dpl30h" ? <Dpl30hArticleContent copy={edition.copy} localePrefix="/hi" />
-          : edition.kind === "standard-diaphragm" ? <StandardDiaphragmArticleContent copy={edition.copy} faqCopy={edition.faq} dpl60Copy={edition.dpl60Copy} localePrefix="/hi" />
+          : edition.kind === "dpl60" ? <Dpl60ArticleContent copy={edition.copy} locale="hi" />
+          : edition.kind === "standard-diaphragm" ? <StandardDiaphragmArticleContent copy={edition.copy} faqCopy={edition.faq} localePrefix="/hi" />
           : edition.kind === "brushless-wiring" ? <BrushlessDiaphragmPumpWiringArticle copy={edition.copy} locale="hi" />
           : edition.kind === "cv-kv" ? <CvKvMicrofluidicsArticle locale="hi" />
           : <EngineeringArticleContent copy={edition.copy} locale="hi" />}
         {applicationGuides.length > 0 ? (
-          <section className="technicalArticleClusterLinks">
+          <section className={edition.kind === "dpl60" ? articleBodyStyles.contentBlock : "technicalArticleClusterLinks"}>
             <h2>संबंधित अनुप्रयोग मार्गदर्शिकाएँ</h2>
             <ul>
               {applicationGuides.map(child => {

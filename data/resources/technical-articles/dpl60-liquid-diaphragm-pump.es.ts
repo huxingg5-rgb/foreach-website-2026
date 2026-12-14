@@ -1,230 +1,468 @@
-import type { Dpl60ArticleCopy } from "./dpl60-liquid-diaphragm-pump.types";
+import type { Dpl60GuideCopy } from "./dpl60-liquid-diaphragm-pump.types";
 
-export const dpl60ArticleEsCopy = {
+export const dpl60ArticleEsCopy: Dpl60GuideCopy = {
   metadata: {
-    title: "Cómo seleccionar una bomba de diafragma de 600 mL/min: guía DPL60 de caudal, presión y modelos",
-    seoTitle: "Selección de bomba de diafragma de 600 mL/min: punto de trabajo y modelos DPL60",
-    seoDescription:
-      "Guía de la bomba de diafragma para líquidos Foreach DPL60: caudal sin carga de 600 mL/min, presión nominal de 100 kPa, curva, motores, materiales, codificación, lógica de configuración y método de selección.",
+    title: "Cómo elegir una bomba de diafragma en miniatura para líquidos y por qué la DPL60 entrega menos de 600 mL/min bajo carga",
+    seoTitle: "Selección de la DPL60 y caudal con y sin carga",
+    seoDescription: "La DPL60 ofrece 600 mL/min sin carga y una presión nominal de 100 kPa. Estime el caudal a 40 kPa, compruebe el margen y elija la altura de aspiración, los materiales en contacto con el líquido y el motor."
   },
-  diagram: {
-    ariaLabel: "Explicación del punto de trabajo de la bomba DPL60",
-    suctionTitle: "Condición de entrada",
-    dischargeTitle: "Condición de salida",
-    inletOpen: "Vacío de entrada",
-    outletClosed: "Resistencia del circuito",
-    suctionDescription: "La aspiración modifica el caudal real",
-    inletClosed: "Contrapresión",
-    outletOpen: "Caudal real",
-    dischargeDescription: "Las curvas de la bomba y del sistema fijan el punto de trabajo",
-    caption: "Punto de trabajo del DPL60",
-  },
-  section1: {
-    title: "1. ¿Qué necesidad cubre el DPL60 de 600 mL/min?",
-    paragraphs: [
-      "El DPL60 es la bomba miniatura de diafragma para líquidos de Foreach destinada a circuitos instrumentales de mayor caudal. Resulta adecuada para lavado, enjuague, circulación, transferencia de volúmenes mayores y evacuación de residuos líquidos.",
-      "Los 600 mL/min son el caudal de referencia sin carga. La presión nominal es 100 kPa, la altura de autocebado 3 mH₂O y existen configuraciones de 12 V o 24 V CC, con o sin escobillas y con materiales EP/PS o FF/PS.",
-      "Como otras bombas de diafragma, utiliza el movimiento alternativo de una membrana y válvulas antirretorno. En el DPL60, la cuestión decisiva es el punto de trabajo después de integrarlo en el circuito real.",
-      "Para necesidades en torno a 300 mL/min conviene comparar el DPL30. Si la limitación principal es una contrapresión elevada, debe evaluarse una bomba de mayor presión y no seleccionar solo por el caudal sin carga.",
-    ],
-  },
-  section2: {
-    title: "2. ¿Qué debe definirse antes de seleccionar una bomba de 600 mL/min?",
-    intro:
-      "La clase de caudal no basta para seleccionar. Hay que definir conjuntamente el punto de trabajo, el líquido, la aspiración, los materiales mojados, el motor, el ciclo de servicio y la resistencia total del circuito.",
-    headers: ["Criterio", "Qué confirmar", "Error habitual"],
-    rows: [
-      ["Caudal objetivo", "Caudal sin carga o caudal requerido a una presión concreta", "Tratar 600 mL/min como caudal fijo una vez instalado"],
-      ["Presión del sistema", "Pérdidas en filtros, válvulas, racores, tubos estrechos, boquillas y extremo", "Leer 100 kPa sin comprobar el caudal a la presión objetivo"],
-      ["Aspiración", "Desnivel, longitud del tubo, estanqueidad y estado del primer arranque", "Suponer que 3 mH₂O están garantizados en cualquier montaje"],
-      ["Materiales mojados", "Cabezal, membrana, válvulas y condiciones completas del fluido", "Deducir la compatibilidad de toda la bomba solo por PTFE o FFKM"],
-      ["Motor y alimentación", "12 V / 24 V, escobillas / sin escobillas y señales de control", "Elegir únicamente por precio o vida nominal"],
-      ["Circuito", "Longitud, curvas y componentes con tubo de 3,2 mm de diámetro interior", "Ignorar resistencia o fugas del circuito montado"],
-      ["Servicio", "Uso continuo o intermitente, horas diarias, arranques y disipación", "Comparar vidas sin conservar las condiciones de ensayo"],
-    ],
-  },
-  section3: {
-    title: "3. ¿Por qué 600 mL/min no es un caudal fijo en el equipo?",
-    paragraphs: [
-      "Los 600 mL/min del DPL60 son una referencia sin carga cerca de una diferencia de presión baja. Los 100 kPa son una especificación nominal de presión independiente, no el mismo punto de trabajo.",
-      "Al instalar la bomba, los tubos, filtros, válvulas, racores, restricciones, desniveles y propiedades del líquido generan vacío de entrada y presión de salida. El caudal cambia siguiendo la curva oficial.",
-      "Si el instrumento debe mantener aproximadamente 600 mL/min, determine primero la presión del sistema a ese caudal, compruebe el margen en la curva y valide el circuito completo.",
-    ],
-    noticeStrong: "El DPL60 pertenece a la clase de 600 mL/min; no es una bomba de caudal constante.",
-    noticeText:
-      "No se deben combinar “600 mL/min sin carga” y “100 kPa nominales” para afirmar que entrega 600 mL/min a 100 kPa.",
-  },
-  section4: {
-    title: "4. Especificaciones técnicas completas del DPL60",
-    intro:
-      "Estos valores proceden de la especificación vigente. Las versiones con y sin escobillas comparten clase de prestaciones, pero difieren en masa y vida especificada.",
-    headers: ["Parámetro", "Con escobillas", "Sin escobillas"],
-    rows: [
-      { label: "Producto", value: "Bomba de diafragma para líquidos DPL60" },
-      { label: "Modelos de ejemplo", brushed: "DPL60-24DB, DPL60-12DB", brushless: "DPL60-24BB, DPL60-12BB" },
-      { label: "Motor", brushed: "CC con escobillas", brushless: "CC sin escobillas" },
-      { label: "Tensión nominal", value: "12 V CC ±10% o 24 V CC ±10%" },
-      { label: "Potencia nominal", value: "≤8,4 W" },
-      { label: "Caudal sin carga", value: "600 mL/min" },
-      { label: "Presión nominal", value: "100 kPa" },
-      { label: "Altura de autocebado", value: "3 mH₂O" },
-      { label: "Medio especificado", value: "Agua purificada; otros líquidos requieren evaluación" },
-      { label: "Temperatura del medio", value: "+5°C a +80°C" },
-      { label: "Tubo", value: "Diámetro interior de 3,2 mm" },
-      { label: "Cabezal", value: "PPS" },
-      { label: "Membrana", value: "EPDM o PTFE según el modelo" },
-      { label: "Válvula", value: "EPDM o FFKM según el modelo" },
-      { label: "Masa", brushed: "Aprox. 170 g", brushless: "Aprox. 195 g" },
-      { label: "Vida especificada", brushed: "3.000 h, tensión nominal, funcionamiento continuo", brushless: "10.000 h, tensión nominal, funcionamiento continuo" },
-    ],
-  },
-  section5: {
-    title: "5. ¿Cómo se lee la curva caudal-presión del DPL60?",
-    paragraphs: [
-      "La curva oficial muestra la evolución del caudal al variar el vacío de entrada o la presión positiva de salida. El caudal es mayor cerca de una diferencia de presión nula y cambia al aumentar la dificultad de aspiración o la contrapresión.",
-      "La curva sirve para localizar el caudal disponible a la presión objetivo, no solo para repetir la cifra de 600 mL/min. En circuitos con filtros, válvulas pequeñas, tubos largos o cámaras presurizadas, estime o mida primero la pérdida de presión.",
-    ],
-    figureAlt: "Curva oficial de caudal y presión de la bomba DPL60",
-    figureCaption: "Curva caudal-presión del DPL60; 600 mL/min es la referencia sin carga",
-    notice:
-      "La viscosidad, el trazado, los racores, las válvulas, los filtros, el montaje y el nivel del líquido pueden desplazar el punto de trabajo. Valide el circuito completo.",
-  },
-  section6: {
-    title: "6. ¿Cómo elegir los materiales mojados del DPL60?",
-    intro:
-      "Las principales piezas mojadas son el cabezal de PPS, la membrana y las válvulas. La compatibilidad debe evaluarse para el conjunto completo y las condiciones reales del fluido.",
-    headers: ["Conjunto", "Membrana / válvula", "Cabezal y evaluación"],
-    rows: [
-      ["EP/PS", "Membrana EPDM + válvula EPDM", "PPS; confirmar fluido, concentración, temperatura y contacto"],
-      ["FF/PS", "Membrana PTFE + válvula FFKM", "PPS; confirmar fluido, concentración, temperatura y contacto"],
-    ],
-    epTitle: "Conjunto EP/PS",
-    epText:
-      "EP/PS significa membrana EPDM, válvulas EPDM y cabezal PPS. Es una configuración inicial para agua purificada y determinados líquidos convencionales tras evaluación.",
-    ffTitle: "Conjunto FF/PS",
-    ffText:
-      "FF/PS significa membrana PTFE, válvulas FFKM y cabezal PPS. Puede evaluarse para mayores exigencias químicas, pero no convierte toda la bomba en universalmente compatible.",
-    noticeStrong: "El medio de trabajo especificado es agua purificada.",
-    noticeText:
-      "Para otro líquido, indique identidad, composición, concentración, temperatura, tiempo de contacto y limpieza; evalúe la ruta mojada completa y valide una muestra.",
-  },
-  section7: {
-    title: "7. ¿DPL60 con escobillas o sin escobillas?",
-    intro:
-      "Además de la vida especificada, cambian la masa, la envolvente del motor, el cableado y el control. Reserve espacio a partir del plano formal correspondiente.",
-    headers: ["Comparación", "Con escobillas", "Sin escobillas"],
-    rows: [
-      ["Motor", "CC con escobillas", "CC sin escobillas"],
-      ["Vida especificada", "3.000 h", "10.000 h"],
-      ["Condición", "Tensión nominal, funcionamiento continuo", "Tensión nominal, funcionamiento continuo"],
-      ["Uso típico", "Tiempo limitado, control simple, sensibilidad al coste", "Servicio largo, mayor vida del equipo o control y realimentación"],
-      ["Masa", "Aprox. 170 g", "Aprox. 195 g"],
-      ["Control", "Alimentación / marcha-paro", "PWM, DIR y FG según configuración"],
-    ],
-    afterTable:
-      "La vida conserva sus condiciones de ensayo. La contrapresión, la alimentación, la temperatura, los arranques, la refrigeración y el fluido modifican la vida real.",
-    brushedTitle: "Dimensiones de la versión con escobillas",
-    brushedAlt: "Plano recortado de dimensiones del DPL60 con escobillas",
-    brushedCaption: "Cuerpo del plano DPL60 con escobillas; use el plano 2D oficial para el montaje",
-    brushedText:
-      "Compruebe longitud, cabezal, orificios, espiga y dirección del tubo en el plano con escobillas; no utilice la envolvente del DPL30 ni la versión sin escobillas.",
-    brushlessTitle: "Dimensiones de la versión sin escobillas",
-    brushlessAlt: "Plano recortado de dimensiones del DPL60 sin escobillas",
-    brushlessCaption: "Cuerpo del plano DPL60 sin escobillas; use el plano 2D oficial para el montaje",
-    brushlessText:
-      "El motor, la longitud total y el mazo difieren de la versión con escobillas. Confirme la variante de producción, ya que materiales de motor equivalentes pueden presentar diferencias locales de montaje.",
-  },
-  section8: {
-    title: "8. Codificación e interpretación del DPL60",
-    intro:
-      "El código completo identifica serie, tensión, motor, número de conductores, conexión, orientación, materiales de membrana/válvula/cabezal y personalización.",
-    noticeStrong: "DPL60 - 24 - D - 2 - B - C - EP/PS - X",
-    noticeText: "Serie · tensión · motor · conductores · conexión · orientación · materiales mojados · personalización",
-    headers: ["Campo", "Código", "Significado"],
-    rows: [
-      ["Serie", "DPL60", "Bomba DPL60 de la clase 600 mL/min"],
-      ["Tensión", "24 / 12", "24 V CC / 12 V CC"],
-      ["Motor", "D / B / C / BP", "D: CC con escobillas; B: CC sin escobillas; C: sin núcleo; BP: sin escobillas con PWM externo"],
-      ["Conductores", "2 / 3 / 5", "2, 3 o 5; los campos predeterminados pueden omitirse"],
-      ["Conexión", "B / S", "B: espiga; S: rosca"],
-      ["Orientación", "3 / 6 / 9 / C", "3: derecha; 6: abajo; 9: izquierda; C: arriba, omitible por defecto"],
-      ["Materiales", "EP/PS / FF/PS", "EPDM + EPDM + PPS / PTFE + FFKM + PPS"],
-      ["Personalización", "X", "Código específico; no se usa sin personalización"],
-    ],
-    exampleTitle: "Ejemplo: DPL60-24DB-EP/PS",
-    exampleText:
-      "El modelo se desarrolla como DPL60-24-D-2-B-C-EP/PS; se omiten los dos conductores y la orientación superior predeterminados.",
-    exampleHeaders: ["Campo", "Interpretación"],
-    exampleRows: [
-      ["DPL60", "Serie de bomba de 600 mL/min"],
-      ["24", "24 V CC"],
-      ["D", "Motor CC con escobillas"],
-      ["2 (omitido)", "Dos conductores"],
-      ["B", "Conexión de espiga"],
-      ["C (omitido)", "Orientación hacia arriba"],
-      ["EP/PS", "Membrana EPDM + válvula EPDM + cabezal PPS"],
-    ],
-    notice:
-      "“DB” no es un único código: D indica motor con escobillas y B conexión de espiga. En DPL60-24BB-EP/PS, la primera B indica motor sin escobillas y la segunda B la espiga.",
-    standardModelsTitle: "Ocho modelos DPL60 estándar actuales",
-    standardModelsIntro:
-      "La tabla formal cubre 12 V / 24 V × con / sin escobillas × EP/PS / FF/PS. Todos los modelos y códigos aparecen como texto HTML indexable.",
-    standardModelHeaders: ["N.º", "Código", "Modelo estándar", "Tensión", "Motor", "Membrana", "Válvula", "Cabezal"],
-    standardModelRows: [
-      ["1", "459003", "DPL60-24DB-EP/PS", "24 V", "Con escobillas", "EPDM", "EPDM", "PPS"],
-      ["2", "459004", "DPL60-24BB-EP/PS", "24 V", "Sin escobillas", "EPDM", "EPDM", "PPS"],
-      ["3", "459015", "DPL60-12DB-EP/PS", "12 V", "Con escobillas", "EPDM", "EPDM", "PPS"],
-      ["4", "459016", "DPL60-12BB-EP/PS", "12 V", "Sin escobillas", "EPDM", "EPDM", "PPS"],
-      ["5", "459030", "DPL60-24DB-FF/PS", "24 V", "Con escobillas", "PTFE", "FFKM", "PPS"],
-      ["6", "459031", "DPL60-24BB-FF/PS", "24 V", "Sin escobillas", "PTFE", "FFKM", "PPS"],
-      ["7", "459032", "DPL60-12DB-FF/PS", "12 V", "Con escobillas", "PTFE", "FFKM", "PPS"],
-      ["8", "459033", "DPL60-12BB-FF/PS", "12 V", "Sin escobillas", "PTFE", "FFKM", "PPS"],
-    ],
-  },
-  section9: {
-    title: "9. Secuencia completa de selección",
-    steps: [
-      ["Definir el caudal de trabajo", "Distinguir 600 mL/min casi sin carga del caudal requerido a una presión definida."],
-      ["Determinar la presión", "Contabilizar tubos, racores, filtros, válvulas, restricciones, desnivel y presión final."],
-      ["Leer la curva oficial", "Localizar el punto objetivo y confirmar el margen."],
-      ["Definir el líquido", "Indicar identidad, composición, concentración, temperatura, viscosidad, partículas y contacto."],
-      ["Definir la aspiración", "Registrar elevación, longitud y diámetro, estanqueidad y primer arranque."],
-      ["Elegir tensión y motor", "Seleccionar 12 V / 24 V y con / sin escobillas según alimentación, servicio, vida y control."],
-      ["Elegir materiales", "Evaluar EP/PS o FF/PS frente a las condiciones completas."],
-      ["Comprobar montaje", "Verificar tubo de 3,2 mm, dimensiones, orientación, mazo y acceso."],
-      ["Validar en el equipo", "Ensayar caudal, cebado, ruido, temperatura, estabilidad y funcionamiento prolongado."],
-    ],
-  },
-  section10: {
-    title: "10. Usos adecuados y límites",
-    intro:
-      "El DPL60 puede evaluarse para manipulación de mayor caudal en IVD, automatización de laboratorio e instrumentos analíticos: lavado, enjuague, circulación, transferencia y residuos.",
-    headers: ["Tema", "Límite"],
-    rows: [
-      ["600 mL/min", "Referencia sin carga, no caudal fijo en todas las instalaciones."],
-      ["100 kPa", "Presión nominal separada del caudal sin carga; consultar la curva."],
-      ["Otros líquidos", "El medio especificado es agua purificada; otros requieren evaluación y prueba."],
-      ["Autocebado", "3 mH₂O bajo condiciones especificadas; el arranque depende de toda la aspiración."],
-      ["Vida", "3.000 h y 10.000 h conservan la condición de tensión nominal y uso continuo."],
-      ["Validación final", "Especificaciones, curvas, planos y materiales orientan; el equipo real decide."],
-    ],
-  },
-  section11: {
-    title: "Conclusión",
-    paragraphs: [
-      "Seleccione el DPL60 separando “bomba de clase 600 mL/min” del caudal real del sistema y combinando la presión de 100 kPa, la curva, el fluido, la aspiración, los materiales, la alimentación, la vida del motor y el espacio.",
-      "Si el equipo debe mantenerse cerca de 600 mL/min con contrapresión, use el valor de la curva a esa presión y un ensayo del circuito completo, no el caudal sin carga.",
-    ],
-  },
-  internalLinks: {
-    dpl30Prefix: "Para estudiar el ciclo completo de diafragma y válvulas o comparar la clase de 300 mL/min, consulte la",
-    dpl30Label: "guía de selección DPL30",
-    dpl30Suffix: ".",
-    productPrefix: "Para configuraciones, planos y descargas, abra la",
-    productLabel: "página de producto DPL60",
-    productSuffix: ".",
-    categoryPrefix: "Para comparar otras clases de caudal y presión, vuelva a",
-    categoryLabel: "bombas de diafragma para líquidos",
-    categorySuffix: ".",
-  },
-} as const satisfies Dpl60ArticleCopy;
+  coverAlt: "Bombas de diafragma en miniatura para líquidos FOREACH DPL60 con motor con y sin escobillas, de 600 mL/min sin carga",
+  introduction: "Una estación de lavado debe suministrar 100 mL de solución de limpieza en 10 segundos. Para ello necesita un caudal medio de 600 mL/min, justo el caudal sin carga que figura en la ficha técnica de la DPL60. ¿Podrá completar el lavado en 10 segundos una vez conectados el filtro, el tubo y la boquilla?",
+  summary: "Los 600 mL/min de la DPL60 corresponden al caudal sin carga. Para comprobar si la bomba puede completar el ciclo de lavado a tiempo, consulte el caudal a la presión requerida y mida el volumen suministrado en cada ciclo con el circuito real. La presión nominal de 100 kPa y el caudal sin carga corresponden a condiciones de funcionamiento distintas.",
+  sections: [
+    {
+      anchor: "section-1",
+      title: "¿Cuándo conviene una bomba de diafragma en miniatura para líquidos de 600 mL/min?",
+      tocLabel: "Aplicaciones de la DPL60",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "La FOREACH DPL60 es una opción para el lavado, el enjuague de conductos, la recirculación, el trasvase de grandes volúmenes y la evacuación de residuos líquidos. En estas aplicaciones, lo primero es determinar cuánto líquido se puede renovar en el tiempo disponible. Si además se exige precisión en cada dosis, compruebe por separado el volumen dosificado y su repetibilidad."
+        },
+        {
+          type: "paragraph",
+          text: "El fluido especificado es agua purificada a una temperatura de +5 °C a +80 °C. La DPL60 admite alimentación de 12 V o 24 V de CC y se ofrece con motor con o sin escobillas. Las dos combinaciones estándar de materiales en contacto con el líquido son EP/PS y FF/PS."
+        },
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "Si el circuito solo requiere unos 300 mL/min, consulte la ",
+              label: "guía de selección de la bomba de diafragma para líquidos DPL30",
+              href: "/resources/technical-articles/dpl30-liquid-diaphragm-pump-selection-guide/",
+              suffix: " para comparar ambas bombas en las mismas condiciones."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      anchor: "section-2",
+      previousAnchor: "section-4",
+      title: "¿Qué indican el caudal sin carga, la presión nominal y la altura de aspiración de la DPL60?",
+      tocLabel: "Tres datos clave",
+      blocks: [
+        {
+          type: "table",
+          headers: [
+            "Parámetro de la DPL60",
+            "Definición",
+            "Qué indica",
+            "Qué conviene comprobar"
+          ],
+          rows: [
+            [
+              "Caudal sin carga de 600 mL/min",
+              "Caudal con una diferencia de presión casi nula entre la entrada y la salida",
+              "Capacidad de bombeo con poca resistencia al paso del líquido",
+              "Caudal a la presión requerida con el circuito conectado"
+            ],
+            [
+              "Presión nominal de 100 kPa",
+              "Presión nominal de trabajo indicada en la ficha técnica",
+              "La presión de trabajo para la que está diseñada la bomba",
+              "El caudal a esa presión según la curva"
+            ],
+            [
+              "Altura de aspiración de 3 mH₂O",
+              "Desnivel vertical que la bomba puede salvar en las condiciones especificadas",
+              "Capacidad para aspirar líquido en el arranque",
+              "Si la bomba vuelve a cebarse con el nivel mínimo de líquido y con la longitud y el diámetro interior reales del tubo"
+            ]
+          ]
+        },
+        {
+          type: "paragraph",
+          text: "Evalúe cada dato por separado. Aunque la bomba consiga aspirar el líquido, compruebe que llegue suficiente solución de limpieza a la salida en el tiempo previsto tras recorrer todo el circuito."
+        }
+      ]
+    },
+    {
+      anchor: "section-3",
+      title: "¿Por qué la DPL60 entrega menos de 600 mL/min en un circuito de lavado?",
+      tocLabel: "Caudal y punto de trabajo",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Los tubos, las válvulas, los racores, los filtros y las boquillas oponen resistencia al paso del líquido. Al aumentar el caudal, suele aumentar la pérdida de carga en estos componentes. El caudal de la DPL60 disminuye al subir la presión de impulsión o aumentar el vacío en la aspiración. El punto de trabajo se alcanza cuando, a una misma presión, el caudal de la bomba coincide con el que admite el circuito."
+        },
+        {
+          type: "figure",
+          src: "/images/resources/technical-articles/dpl60-liquid-diaphragm-pump/dpl60-operating-point-es.svg",
+          width: 840,
+          height: 554,
+          alt: "Curva de caudal y presión de la DPL60. Con una presión diferencial casi nula, el caudal es de 600 mL/min. Las curvas de la bomba y del circuito de ejemplo se cruzan a una presión de impulsión de 40 kPa y un caudal de unos 480 mL/min.",
+          caption: "La línea continua representa la curva de la DPL60 y la discontinua, la de un circuito de lavado hipotético. Su intersección indica el punto de trabajo del ejemplo. El punto real depende del fluido, de las tuberías y del nivel de líquido."
+        },
+        {
+          type: "paragraph",
+          text: "Tomemos un circuito de lavado con un filtro, un tubo de 1,2 m de longitud y 3,2 mm de diámetro interior y una boquilla. Supongamos que la presión de entrada es cercana a la atmosférica y la presión manométrica de salida se mantiene en 40 kPa. Según la curva de la ficha técnica, el caudal es de unos 480 mL/min, aproximadamente una quinta parte menos que sin carga."
+        },
+        {
+          type: "notice",
+          label: "¿Cuánta agua llega a la salida en 10 segundos?",
+          text: "Con un caudal estable de 480 mL/min, la bomba suministra unos 80 mL en 10 segundos. Para suministrar 100 mL necesita unos 12,5 segundos, sin contar el arranque ni la purga de aire. Si el ciclo debe completarse en 10 segundos, reduzca la pérdida de carga o elija una bomba que entregue más caudal a la presión requerida."
+        },
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "Contraste la lectura con la ",
+              label: "curva de caudal y presión de la página 5 de la ficha técnica de la DPL60 en inglés",
+              href: "/downloads/resources/datasheets/en/Pumps/PS-150B-2607-00001_A00_en_DPL60%20Diaphragm%20Pump%20Specification%20Sheet.pdf#page=5",
+              suffix: ". La curva ofrece una estimación. Base las pruebas de aceptación en las mediciones reales.",
+              hrefLang: "en"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      anchor: "section-5",
+      title: "¿Cómo se interpreta la curva de la DPL60 y se calcula el margen de caudal?",
+      tocLabel: "Lectura de la curva",
+      blocks: [
+        {
+          type: "list",
+          ordered: true,
+          items: [
+            "Calcule el caudal objetivo a partir del volumen por ciclo y del tiempo disponible. Para ese caudal, sume las pérdidas de carga del filtro, los tubos, los racores, las válvulas y la boquilla. Tenga en cuenta el desnivel y la presión necesaria a la salida. Si dispone de un prototipo, mida la presión a la entrada y a la salida de la bomba.",
+            "El eje horizontal muestra el vacío en la aspiración a la izquierda y la presión positiva de impulsión a la derecha. El eje vertical indica el caudal. Si la presión de entrada es cercana a la atmosférica, suba desde el valor de la presión de impulsión hasta la curva de la bomba y lea el caudal a la izquierda. Si el vacío en la aspiración es considerable, la presión en la boquilla por sí sola no permite determinar el punto de trabajo.",
+            "Compare el caudal estimado con el objetivo. Si necesita 470 mL/min y la curva indica unos 480 mL/min a 40 kPa, el margen es de apenas 10 mL/min. Repita la prueba con un elemento filtrante usado para comprobar si se sigue alcanzando el caudal objetivo."
+          ]
+        },
+        {
+          type: "subheading",
+          title: "¿Qué factores pueden agotar el margen de caudal?"
+        },
+        {
+          type: "list",
+          items: [
+            "El elemento filtrante se obstruye gradualmente y aumenta la pérdida de carga en el filtro.",
+            "El líquido es más viscoso que el agua, contiene partículas o tiende a formar depósitos.",
+            "El nivel del depósito baja y la bomba debe aspirar el líquido desde mayor profundidad.",
+            "Al abrir o cerrar ramales en paralelo o modificar su resistencia, cambia el reparto del caudal entre las boquillas.",
+            "Los tubos largos y estrechos con numerosas curvas, racores y válvulas aumentan la resistencia."
+          ]
+        },
+        {
+          type: "paragraph",
+          text: "El margen depende de la aplicación y de los requisitos de diseño. Por ejemplo, si un proyecto exige un margen del 20 % al 30 % sobre un objetivo de 470 mL/min, compruebe que la bomba pueda suministrar entre 564 y 611 mL/min a la presión requerida. Estos porcentajes son solo un ejemplo. Repita el cálculo con el nivel mínimo de líquido y la máxima pérdida de carga admisible en el filtro. A continuación, pruebe la bomba instalada."
+        }
+      ]
+    },
+    {
+      anchor: "self-priming",
+      title: "¿Cómo se verifica la altura de aspiración de 3 mH₂O de la DPL60?",
+      tocLabel: "Cebado y rearranque",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "La altura de aspiración indica el desnivel que puede salvar la bomba cuando el líquido está por debajo de ella en las condiciones especificadas. El valor de 3 mH₂O se expresa en metros de columna de agua. Mida la distancia vertical entre el nivel mínimo del líquido y la entrada de la bomba y anote por separado la longitud total del tubo de aspiración."
+        },
+        {
+          type: "list",
+          ordered: true,
+          items: [
+            "Baje el nivel del depósito hasta el mínimo permitido. Anote el desnivel entre la superficie del líquido y la entrada de la bomba.",
+            "Mida la longitud y el diámetro interior del tubo de aspiración. En general, la resistencia aumenta cuanto más largo y estrecho es el tubo.",
+            "Compruebe el ajuste del tubo en los racores y las espigas. Una pequeña entrada de aire puede impedir que se genere suficiente vacío.",
+            "Ensaye por separado los arranques que correspondan a la aplicación. Mida el tiempo hasta que el caudal se estabilice en el primer cebado en seco, al arrancar con el tubo lleno y al volver a arrancar tras una parada prolongada en la que se haya vaciado el tubo.",
+            "Repita la prueba con el fluido real. Los gases disueltos o arrastrados, la volatilidad y la formación de burbujas pueden alterar el cebado respecto al agua purificada."
+          ]
+        },
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "Si la bomba funciona con el circuito lleno pero no vuelve a cebarse después de una parada, consulte la ",
+              label: "guía de cebado de bombas de diafragma en miniatura para líquidos",
+              href: "/resources/technical-articles/self-priming-miniature-liquid-diaphragm-pump-selection/",
+              suffix: " para revisar paso a paso el lado de aspiración."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      anchor: "section-6",
+      title: "¿Qué materiales en contacto con el líquido convienen para la DPL60? EPDM, PTFE y FFKM",
+      tocLabel: "Materiales en contacto",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "El cabezal, el diafragma y las válvulas de la bomba están en contacto con el líquido. Las dos configuraciones estándar llevan un cabezal de PPS. Los materiales del diafragma y de las válvulas varían según el modelo, como muestra la tabla de selección de la página 6 de la ficha técnica."
+        },
+        {
+          type: "table",
+          headers: [
+            "Código de materiales",
+            "Diafragma, válvulas y cabezal",
+            "Cuándo considerar esta opción"
+          ],
+          rows: [
+            [
+              "EP/PS",
+              "Diafragma de EPDM, válvulas de EPDM y cabezal de PPS",
+              "Primera opción para evaluar con agua purificada. Compruebe la compatibilidad también con otros líquidos de uso habitual."
+            ],
+            [
+              "FF/PS",
+              "Diafragma de PTFE, válvulas de FFKM y cabezal de PPS",
+              "Para aplicaciones que exigen mayor resistencia química. Compruebe cada componente en contacto con el líquido."
+            ]
+          ]
+        },
+        {
+          type: "subheading",
+          title: "¿Qué datos se necesitan para evaluar un reactivo o una solución de limpieza?"
+        },
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "Indique el líquido, su composición, concentración, temperatura de trabajo, viscosidad, presencia de partículas y tiempo de contacto continuo. Incluya el agente de limpieza, la temperatura y la frecuencia de limpieza. Utilice la ",
+              label: "herramienta de compatibilidad de materiales",
+              href: "/resources/material-compatibility/",
+              suffix: " para una primera selección. La inmersión prolongada, el aumento de temperatura y los cambios de concentración pueden alterar las prestaciones de los materiales. Pruebe todo el circuito con el fluido real, incluidos los tubos, racores y juntas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      anchor: "section-7",
+      title: "¿Qué motor conviene para la DPL60, con o sin escobillas?",
+      tocLabel: "Opciones de motor",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Determine primero las horas de funcionamiento al día y el número de arranques y paradas. Compruebe si el controlador requiere regulación de velocidad o una señal de retorno de velocidad. Compare la vida útil en las mismas condiciones."
+        },
+        {
+          type: "table",
+          headers: [
+            "Característica",
+            "Con escobillas",
+            "Sin escobillas"
+          ],
+          rows: [
+            [
+              "Vida útil especificada",
+              "3 000 h",
+              "10 000 h"
+            ],
+            [
+              "Condiciones de ensayo",
+              "Funcionamiento continuo a tensión nominal",
+              "Funcionamiento continuo a tensión nominal"
+            ],
+            [
+              "Uso habitual",
+              "Equipos de coste ajustado con tiempo de funcionamiento limitado y control simple de marcha y paro",
+              "Instrumentos con largas jornadas de funcionamiento, requisitos de vida útil exigentes o control en lazo cerrado"
+            ],
+            [
+              "Control y realimentación",
+              "Alimentación y control de marcha y paro",
+              "Según la configuración, regulación de velocidad por PWM, control del sentido de giro mediante DIR y señal de retorno de velocidad FG"
+            ],
+            [
+              "Peso",
+              "Aprox. 170 g",
+              "Aprox. 195 g"
+            ]
+          ]
+        },
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "Si necesita regular la velocidad o recibir una señal de retorno, compruebe la asignación de señales del cableado elegido. Consulte la ",
+              label: "comparación de bombas de diafragma sin escobillas de 2 y 5 hilos",
+              href: "/resources/technical-articles/brushless-diaphragm-pump-2-wire-vs-5-wire/",
+              suffix: "."
+            }
+          ]
+        },
+        {
+          type: "paragraph",
+          text: "La contrapresión, las fluctuaciones de la alimentación, la temperatura ambiente, la frecuencia de arranques y paradas, la disipación de calor y el estado del fluido influyen en la vida útil. Si los arranques son frecuentes o la temperatura es alta, haga ensayos de duración con el ciclo de trabajo real. Las horas de funcionamiento continuo por sí solas no permiten predecir cuántos años durará la bomba en el instrumento."
+        }
+      ]
+    },
+    {
+      anchor: "section-8",
+      title: "¿Cómo se interpreta el código de la DPL60? Ejemplo con la DPL60-24DB-EP/PS",
+      tocLabel: "Códigos y versiones",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "El código DPL60-24DB-EP/PS se desglosa como DPL60-24-D-2-B-C-EP/PS. Esta versión lleva un motor de CC con escobillas de 24 V, 2 hilos, conexiones de espiga hacia arriba, diafragma de EPDM, válvulas de EPDM y cabezal de PPS. La referencia estándar omite los códigos predeterminados 2 y C."
+        },
+        {
+          type: "notice",
+          label: "Formato completo del código de modelo",
+          text: "DPL60-24-D-2-B-C-EP/PS-X"
+        },
+        {
+          type: "table",
+          headers: [
+            "Campo",
+            "Código",
+            "Significado"
+          ],
+          rows: [
+            [
+              "Serie",
+              "DPL60",
+              "Bomba de diafragma para líquidos de 600 mL/min"
+            ],
+            [
+              "Tensión de alimentación",
+              "24 / 12",
+              "24 V CC o 12 V CC"
+            ],
+            [
+              "Motor",
+              "D / B / C / BP",
+              "D indica CC con escobillas, B CC sin escobillas, C rotor sin núcleo de hierro y BP CC sin escobillas con control PWM externo"
+            ],
+            [
+              "Cableado",
+              "2 / 3 / 5",
+              "2, 3 o 5 hilos. Se omite el código de la opción predeterminada de 2 hilos."
+            ],
+            [
+              "Tipo de conexión",
+              "B / S",
+              "B indica conexiones de espiga y S conexiones roscadas"
+            ],
+            [
+              "Orientación de las conexiones",
+              "3 / 6 / 9 / C",
+              "3 a la derecha, 6 hacia abajo, 9 a la izquierda y C hacia arriba. Se omite la orientación predeterminada hacia arriba."
+            ],
+            [
+              "Materiales en contacto con el líquido",
+              "EP/PS o FF/PS",
+              "Materiales del diafragma, las válvulas y el cabezal, en ese orden. Véanse las combinaciones de materiales anteriores."
+            ],
+            [
+              "Opción personalizada",
+              "X",
+              "Código personalizado que se omite en las configuraciones estándar"
+            ]
+          ]
+        },
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "En el código de la ",
+              label: "bomba de diafragma para líquidos DPL60-DB con motor con escobillas",
+              href: "/products/pumps/miniature-diaphragm-pumps/dpl60-db/",
+              suffix: ", D identifica el motor con escobillas y B las conexiones de espiga."
+            },
+            {
+              prefix: "En el código de la ",
+              label: "bomba de diafragma para líquidos DPL60-BB con motor sin escobillas",
+              href: "/products/pumps/miniature-diaphragm-pumps/dpl60-bb/",
+              suffix: ", la primera B identifica el motor sin escobillas y la segunda B las conexiones de espiga. La tabla de códigos recoge las opciones disponibles. Consulte la tabla de selección para conocer las combinaciones estándar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      anchor: "section-9",
+      title: "¿Cómo elegir una bomba para un circuito de lavado de 600 mL/min?",
+      tocLabel: "Selección del modelo",
+      blocks: [
+        {
+          type: "list",
+          ordered: true,
+          items: [
+            "Defina el volumen por lavado y el tiempo disponible. La estación del ejemplo requiere 100 mL en 10 segundos, lo que equivale a un caudal medio de 600 mL/min en el circuito instalado.",
+            "Calcule las pérdidas de carga en el filtro, los tubos, los racores, las válvulas, los estrechamientos y las boquillas al caudal objetivo. Tenga en cuenta el desnivel del líquido y la presión necesaria a la salida.",
+            "Compruebe el caudal y el margen en la curva de la ficha técnica. Si el circuito solo entrega unos 480 mL/min a 40 kPa, el ciclo durará más de lo previsto. Modifique el circuito o elija otra bomba.",
+            "Compruebe el tipo de líquido, su composición, concentración, temperatura, viscosidad, presencia de partículas y tiempo de contacto continuo. Incluya las condiciones de limpieza al evaluar los materiales.",
+            "Anote el nivel mínimo del líquido, la longitud y el diámetro interior del tubo de aspiración, la estanqueidad de los racores y las condiciones del primer arranque. Verifique que la bomba vuelva a cebarse si el tubo se vacía durante una parada.",
+            "Una vez que el punto de trabajo cumpla los requisitos, elija la tensión, el motor y los materiales en contacto con el líquido. Si el equipo suministra 24 V, basta con controlar la marcha y el paro de un motor con escobillas y la combinación EP/PS ha superado las pruebas de compatibilidad con el fluido, considere la DPL60-24DB-EP/PS. Revise el plano, la orientación de las conexiones, el mazo de cables y el espacio de mantenimiento.",
+            "Instale una bomba de muestra en el circuito real. Mida el volumen por ciclo, el tiempo de cebado, el ruido y el incremento de temperatura. Compruebe la estabilidad en funcionamiento continuo y con arranques y paradas repetidos."
+          ]
+        }
+      ]
+    },
+    {
+      anchor: "section-10",
+      title: "¿Cómo se comprueba el caudal de lavado tras la instalación?",
+      tocLabel: "Pruebas en el equipo",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Ejecute el programa de lavado real. Empiece a cronometrar al dar la orden de arranque y recoja el líquido a la salida durante un ciclo completo. Mida varios ciclos consecutivos. Repita la prueba con el nivel mínimo de líquido, con el filtro próximo a su límite de sustitución y tras una parada prolongada. Si hay varias agujas de lavado, recoja el líquido de cada ramal por separado. Un volumen total adecuado puede ocultar un caudal insuficiente en un ramal."
+        },
+        {
+          type: "paragraph",
+          text: "Si la estación debe entregar 100 mL en 10 segundos, compruebe el volumen recogido en esos 10 segundos. Si el caudal estabilizado es suficiente pero falta líquido en el primer ciclo, mida por separado los tiempos de arranque, cebado y purga de aire."
+        }
+      ]
+    },
+    {
+      anchor: "section-11",
+      title: "¿Dónde consultar los planos y los datos de selección de la DPL60?",
+      tocLabel: "Planos y datos",
+      blocks: [
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "La ",
+              label: "página de la bomba de diafragma para líquidos DPL60",
+              href: "/products/pumps/miniature-diaphragm-pumps/dpl60-liquid-diaphragm-pump/",
+              suffix: " incluye las especificaciones completas, los planos de dimensiones y los archivos de descarga. Compruebe la longitud total, los orificios de montaje y el recorrido de los tubos para la versión de motor elegida."
+            },
+            {
+              prefix: "Para comparar otros caudales y presiones nominales, consulte la ",
+              label: "gama de bombas de diafragma en miniatura",
+              href: "/products/pumps/miniature-diaphragm-pumps/",
+              suffix: "."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  models: "Ver los 8 modelos estándar de la DPL60 y sus códigos de producto",
+  modelHeaders: [
+    "Modelo estándar",
+    "Código de producto"
+  ],
+  swipe: "Deslice para ver la tabla completa",
+  faq: {
+    title: "Preguntas frecuentes sobre la selección de la DPL60",
+    items: [
+      {
+        question: "¿La DPL60 suministrará 600 mL/min en mi equipo?",
+        answer: "Los 600 mL/min corresponden al caudal sin carga. Una vez conectados el filtro, las válvulas, los tubos y la boquilla, consulte la curva con las presiones de entrada y salida de la bomba. Para verificar el caudal real, recoja el líquido al final del circuito durante un ciclo completo."
+      },
+      {
+        question: "¿Puede la DPL60 suministrar 600 mL/min a 100 kPa?",
+        answer: "No dimensione la bomba contando con 600 mL/min a esa presión. La presión nominal es de 100 kPa. La curva de presión positiva indica unos 420 mL/min a 100 kPa. Mida el caudal real en su circuito."
+      },
+      {
+        question: "¿Una altura de aspiración de 3 mH₂O garantiza el cebado desde 3 m por debajo de la bomba?",
+        answer: "El valor de 3 mH₂O solo es válido en las condiciones especificadas. Los tubos de aspiración largos y estrechos, las entradas de aire en los racores y el vaciado del tubo por retorno del líquido pueden retrasar o impedir el cebado. Pruebe por separado el primer cebado y el rearranque con el nivel mínimo de líquido."
+      },
+      {
+        question: "¿Qué debo revisar primero si el caudal de lavado disminuye poco a poco?",
+        answer: "Revise la ventilación del depósito y compruebe si entra aire por los racores de aspiración. Después mida la pérdida de carga en el filtro. Si el caudal total es normal pero algunas agujas de lavado suministran poco líquido, revise la longitud de los tubos de cada ramal, los posibles dobleces y las obstrucciones en las boquillas."
+      },
+      {
+        question: "¿Puede la DPL60 bombear reactivos o soluciones de limpieza?",
+        answer: "El fluido especificado es agua purificada. Antes de utilizar un reactivo o una solución de limpieza, compruebe la compatibilidad del cabezal, el diafragma, las válvulas y los demás componentes en contacto con el líquido según su composición, concentración, temperatura y tiempo de contacto. Pruebe un prototipo con el fluido real. No basta con comprobar el diafragma."
+      }
+    ]
+  }
+};

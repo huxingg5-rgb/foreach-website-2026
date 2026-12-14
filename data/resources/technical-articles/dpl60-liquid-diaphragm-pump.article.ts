@@ -4,36 +4,14 @@ import type {
 } from "./technical-articles.types";
 import { dpl60ArticleEnCopy } from "./dpl60-liquid-diaphragm-pump.en";
 import { dpl60ArticleEsCopy } from "./dpl60-liquid-diaphragm-pump.es";
-import { dpl60ArticleFaqCopy } from "./dpl60-liquid-diaphragm-pump.faq";
+import { dpl60ArticleZhFaq } from "./dpl60-liquid-diaphragm-pump.faq";
 import { dpl60ArticleFrCopy } from "./dpl60-liquid-diaphragm-pump.fr";
 import { dpl60ArticleKoCopy } from "./dpl60-liquid-diaphragm-pump.ko";
 import { dpl60ArticleRuCopy } from "./dpl60-liquid-diaphragm-pump.ru";
-import type {
-  Dpl60ArticleCopy,
-  Dpl60ArticleCopyMap,
-} from "./dpl60-liquid-diaphragm-pump.types";
+import type { Dpl60GuideCopy } from "./dpl60-liquid-diaphragm-pump.types";
 import { dpl60ArticleZhCopy } from "./dpl60-liquid-diaphragm-pump.zh";
 
-export type {
-  Dpl60ArticleCopy,
-  Dpl60StandardModelRow,
-} from "./dpl60-liquid-diaphragm-pump.types";
-
-const DPL60_ARTICLE_ID =
-  "dpl60-liquid-diaphragm-pump-selection-guide";
-export const dpl60ArticleSlug =
-  "dpl60-liquid-diaphragm-pump-selection-guide";
-const DPL60_ARTICLE_COVER =
-  "/images/resources/technical-articles/dpl60-liquid-diaphragm-pump/dpl60-article-cover.webp";
-
-const dpl60ArticleCoverAlt: Record<TechnicalArticleLocale, string> = {
-  "zh-CN": "恒永达 DPL60 有刷与无刷液体隔膜泵，600 mL/min",
-  en: "FOREACH DPL60 brushed and brushless liquid diaphragm pumps, 600 mL/min",
-  es: "Bombas de diafragma para líquidos FOREACH DPL60 con y sin escobillas, 600 mL/min",
-  fr: "Pompes à membrane pour liquides FOREACH DPL60 avec et sans balais, 600 mL/min",
-  ko: "FOREACH DPL60 브러시 및 브러시리스 액체 다이어프램 펌프, 600 mL/min",
-  ru: "Мембранные насосы FOREACH DPL60 для жидкости со щёточным и бесщёточным двигателем, 600 mL/min",
-};
+export const dpl60ArticleSlug = "dpl60-liquid-diaphragm-pump-selection-guide";
 
 export const dpl60StandardModels = [
   { sku: "459003", model: "DPL60-24DB-EP/PS" },
@@ -46,8 +24,15 @@ export const dpl60StandardModels = [
   { sku: "459033", model: "DPL60-12BB-FF/PS" },
 ] as const;
 
-const dpl60ArticleCopy: Dpl60ArticleCopyMap = {
-  "zh-CN": dpl60ArticleZhCopy,
+const dpl60ArticleCopy: Record<TechnicalArticleLocale, Dpl60GuideCopy> = {
+  "zh-CN": {
+    ...dpl60ArticleZhCopy,
+    coverAlt: "恒永达 DPL60 有刷与无刷微型液体隔膜泵，空载流量 600 mL/min",
+    models: `查看 DPL60 的 ${dpl60StandardModels.length} 个标准型号及商品编码`,
+    modelHeaders: ["标准型号", "商品编码"],
+    swipe: "左右滑动查看完整表格",
+    faq: dpl60ArticleZhFaq,
+  },
   en: dpl60ArticleEnCopy,
   es: dpl60ArticleEsCopy,
   fr: dpl60ArticleFrCopy,
@@ -55,52 +40,34 @@ const dpl60ArticleCopy: Dpl60ArticleCopyMap = {
   ru: dpl60ArticleRuCopy,
 };
 
-export function getDpl60ArticleCopy(
-  locale: TechnicalArticleLocale,
-): Dpl60ArticleCopy {
+export function getDpl60ArticleCopy(locale: TechnicalArticleLocale) {
   return dpl60ArticleCopy[locale] ?? dpl60ArticleCopy.en;
 }
 
 export function getDpl60ArticleFaq(locale: TechnicalArticleLocale) {
-  return getDpl60ArticleFaqCopy(locale).items;
+  return getDpl60ArticleCopy(locale).faq.items;
 }
 
-export function getDpl60ArticleFaqCopy(locale: TechnicalArticleLocale) {
-  return dpl60ArticleFaqCopy[locale] ?? dpl60ArticleFaqCopy.en;
-}
-
-export function getDpl60ArticleSummary(
-  locale: TechnicalArticleLocale,
-): string {
-  return (
-    getDpl60ArticleCopy(locale).section1.paragraphs.find(
-      (paragraph) => paragraph.trim().length > 0,
-    )?.trim() ?? ""
-  );
-}
-
-export function getDpl60TechnicalArticle(
-  locale: TechnicalArticleLocale,
-): TechnicalArticleItem {
-  const articleCopy = getDpl60ArticleCopy(locale);
-
+export function getDpl60ArticleFields(copy: Dpl60GuideCopy, includeFaq = true) {
   return {
-    id: DPL60_ARTICLE_ID,
+    ...copy.metadata,
+    summary: copy.summary,
+    coverAlt: copy.coverAlt,
+    content: [
+      { title: copy.sections[0].title, content: copy.summary },
+      ...(includeFaq ? copy.faq.items.map(({ question, answer }) => ({ title: question, content: answer })) : []),
+    ],
+  };
+}
+
+export function getDpl60TechnicalArticle(locale: TechnicalArticleLocale): TechnicalArticleItem {
+  return {
+    id: dpl60ArticleSlug,
     slug: dpl60ArticleSlug,
     relationKeys: ["series:dpl60"],
     category: "pumps-valves",
-    title: articleCopy.metadata.title,
-    summary: getDpl60ArticleSummary(locale),
     date: "2026-07-13",
-    coverImage: DPL60_ARTICLE_COVER,
-    coverAlt: dpl60ArticleCoverAlt[locale],
-    content: [
-      {
-        title: articleCopy.section1.title,
-        content: getDpl60ArticleSummary(locale),
-      },
-    ],
-    seoTitle: articleCopy.metadata.seoTitle,
-    seoDescription: articleCopy.metadata.seoDescription,
+    coverImage: "/images/resources/technical-articles/dpl60-liquid-diaphragm-pump/dpl60-article-cover.webp",
+    ...getDpl60ArticleFields(getDpl60ArticleCopy(locale), locale !== "zh-CN"),
   };
 }

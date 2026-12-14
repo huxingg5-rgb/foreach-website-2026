@@ -273,6 +273,31 @@ a.groupCard:focus-visible {
   scale: 0.93;
 }
 
+.cardImage[data-tone] {
+  isolation: isolate;
+}
+
+.cardImage[data-tone]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--tone-photo) center / contain no-repeat;
+}
+
+/* Follow the lower three fittings, retaining the highlights on the red and orange parts. */
+.cardImage[data-tone="saturate-lower"]::after {
+  clip-path: polygon(0 49%, 48% 49%, 48% 53%, 100% 53%, 100% 100%, 0 100%);
+  filter: saturate(1.22);
+  mix-blend-mode: darken;
+}
+
+/* Lighten only tones above the #565656 backdrop, preserving the original shadow. */
+.cardImage[data-tone="brighten-subject"]::after {
+  filter: contrast(1.15) brightness(1.07);
+  mix-blend-mode: lighten;
+}
+
 .cardImage .compactImage {
   scale: 0.82;
 }
@@ -282,8 +307,10 @@ a.groupCard:focus-visible {
 }
 
 .blackPhotoBackground .cardImage img,
-.extendedPhoto img {
-  scale: 1;
+.extendedPhoto img,
+.extendedPhoto .cardImage[data-tone]::after {
+  scale: var(--photo-scale, 1);
+  translate: var(--photo-offset-x, none);
 }
 
 .cardContent {
@@ -367,16 +394,19 @@ a.groupCard:focus-visible {
     animation: groupCardAccentIn 0.36s ease;
   }
 
-  .cardImage img {
+  .cardImage img,
+  .cardImage[data-tone]::after {
     transition: transform 0.32s ease;
   }
 
   .blackPhotoBackground .cardImage img,
-  .extendedPhoto img {
-    scale: calc(1 / var(--card-image-hover-scale));
+  .extendedPhoto img,
+  .extendedPhoto .cardImage[data-tone]::after {
+    scale: calc(var(--photo-scale, 1) / var(--card-image-hover-scale));
   }
 
-  .groupCard:hover .cardImage img {
+  .groupCard:hover .cardImage img,
+  .groupCard:hover .cardImage[data-tone]::after {
     transform: scale(var(--card-image-hover-scale));
   }
 

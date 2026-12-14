@@ -1,3 +1,5 @@
+import { dpl60ArticleDeCopy } from "./dpl60-liquid-diaphragm-pump.de";
+
 export const germanPumpArticleCards = {
   "diaphragm-pump-vs-peristaltic-pump": [
     "Miniatur-Membranpumpen und Schlauchpumpen im Vergleich",
@@ -140,8 +142,8 @@ export const germanPumpArticleCards = {
     "Die DPGL800 ist für Gas und Gas-Flüssigkeits-Gemische vorgesehen. Typische Aufgaben sind das Absaugen von Abfallflüssigkeit mit Lufteintrag, die Evakuierung von Leitungen und die Unterdruckerzeugung bei intermittierendem Flüssigkeitszulauf.",
   ],
   "dpl60-liquid-diaphragm-pump-selection-guide": [
-    "Flüssigkeitsmembranpumpe DPL60 mit 600 mL/min auswählen",
-    "Die DPL60 eignet sich für Kreisläufe mit höherem Förderstrom, etwa zum Waschen, Spülen, Umwälzen, Fördern größerer Mengen und Abführen von Abfallflüssigkeit.",
+    dpl60ArticleDeCopy.metadata.title,
+    dpl60ArticleDeCopy.summary,
   ],
   "dpl30-liquid-diaphragm-pump-selection-guide": [
     "Flüssigkeitsmembranpumpe DPL30 mit 300 mL/min: Prinzip und Auswahl",

@@ -34,7 +34,10 @@ export function localizeFittingCards(locale: CompleteFittingCatalogueLocale, cat
       const path = card.href.slice(3);
       const segments = toSegments(path);
       const copy = getCompleteFittingPageCopy(locale, segments);
-      const catalogueImage = card.catalogueImage && { ...card.catalogueImage, alt: getQuickConnectCataloguePhotoAlt(card.catalogueImage.src, locale) ?? card.catalogueImage.alt };
+      const catalogueImage = card.catalogueImage && {
+        ...card.catalogueImage,
+        alt: getQuickConnectCataloguePhotoAlt(card.catalogueImage.src, locale) ?? copy?.cardTitle ?? copy?.title ?? card.catalogueImage.alt,
+      };
       if (!copy) return { ...card, catalogueImage, nameLanguage: "en", descriptionLanguage: "en", hrefLanguage: "en" };
       const name = copy.cardTitle ?? copy.title;
       const hasTranslatedModel = segments.length === 3 && segments[1] !== "selection";

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { getGermanArticleDestination } from "@/lib/i18n/german-article-link";
@@ -14,10 +15,11 @@ import {
   type Dpl30TwoColumnRow,
 } from "@/data/resources/technical-articles/dpl30-liquid-diaphragm-pump.article";
 import {
+  dpl60ArticleSlug,
+  dpl60StandardModels,
   getDpl60ArticleCopy,
-  getDpl60ArticleFaqCopy,
 } from "@/data/resources/technical-articles/dpl60-liquid-diaphragm-pump.article";
-import type { Dpl60ArticleCopy } from "@/data/resources/technical-articles/dpl60-liquid-diaphragm-pump.types";
+import type { Dpl60GuideCopy } from "@/data/resources/technical-articles/dpl60-liquid-diaphragm-pump.types";
 import {
   getDpgl800ArticleCopy,
   type Dpgl800ArticleCopy,
@@ -29,6 +31,7 @@ import {
 import type { TechnicalArticleLocale } from "@/data/resources/technical-articles/technical-articles.types";
 
 import styles from "./TechnicalArticleBody.module.css";
+import { ArticleBlock } from "./DiaphragmPumpEngineeringArticle";
 
 interface Dpl30LiquidDiaphragmPumpArticleProps {
   locale?: TechnicalArticleLocale;
@@ -37,10 +40,6 @@ interface Dpl30LiquidDiaphragmPumpArticleProps {
 
 const DPL30_ASSET_BASE =
   "/images/resources/technical-articles/dpl30-liquid-diaphragm-pump";
-const DPL60_ASSET_BASE =
-  "/images/resources/technical-articles/dpl60-liquid-diaphragm-pump";
-const DPL60_CURVE =
-  "/images/products/pumps/diaphragm-pumps/dpl60/curves/dpl60-liquid-diaphragm-pump-flow-pressure-curve.webp";
 const DPGL800_ASSET_BASE =
   "/images/resources/technical-articles/dpgl800-gas-liquid-diaphragm-pump";
 const DPL30H_ASSET_BASE =
@@ -749,28 +748,52 @@ export default function Dpl30LiquidDiaphragmPumpArticle({
     );
   }
 
-  const dpl60Copy: Dpl60ArticleCopy | null =
-    articleSeries === "dpl60" ? getDpl60ArticleCopy(locale) : null;
-  const copy: Dpl30ArticleCopy =
-    dpl60Copy ?? getDpl30ArticleCopy(locale);
-  const faqCopy = dpl60Copy
-    ? getDpl60ArticleFaqCopy(locale)
-    : getDpl30ArticleFaqCopy(locale);
-  return <StandardDiaphragmArticleContent copy={copy} faqCopy={faqCopy} dpl60Copy={dpl60Copy} localePrefix={localePrefix} />;
+  if (articleSeries === "dpl60") {
+    return <Dpl60ArticleContent copy={getDpl60ArticleCopy(locale)} locale={locale} />;
+  }
+  return <StandardDiaphragmArticleContent copy={getDpl30ArticleCopy(locale)}
+    faqCopy={getDpl30ArticleFaqCopy(locale)} localePrefix={localePrefix} />;
+}
+
+export function Dpl60ArticleContent({ copy, locale }: {
+  copy: Dpl60GuideCopy;
+  locale: TechnicalArticleLocale | "de" | "it" | "hi";
+}) {
+  return (
+    <div className={styles.technicalArticleBody} style={{ "--table-hint": JSON.stringify(copy.swipe) } as CSSProperties}>
+      {copy.sections.map(({ anchor, previousAnchor, title, tocLabel, blocks }) => (
+        <section key={anchor} className={styles.contentBlock}
+          id={previousAnchor && `${dpl60ArticleSlug}-${previousAnchor}`}>
+          <h2 id={`${dpl60ArticleSlug}-${anchor}`} data-toc-label={tocLabel}>{title}</h2>
+          {blocks.map((block, index) => (
+            <ArticleBlock key={index} block={block} locale={locale} />
+          ))}
+          {anchor === "section-8" && (
+            <details className={styles.faqItem}>
+              <summary>{copy.models}</summary>
+              <MultiColumnTable
+                headers={copy.modelHeaders}
+                rows={dpl60StandardModels.map(({ model, sku }) => [model, sku])}
+              />
+            </details>
+          )}
+        </section>
+      ))}
+      <ArticleFaq title={copy.faq.title} items={copy.faq.items} />
+    </div>
+  );
 }
 
 export function StandardDiaphragmArticleContent({
   copy,
   faqCopy,
-  dpl60Copy = null,
   localePrefix,
 }: {
   copy: Dpl30ArticleCopy;
   faqCopy: Dpl30FaqCopy;
-  dpl60Copy?: Dpl60ArticleCopy | null;
   localePrefix: string;
 }) {
-  const assetBase = dpl60Copy ? DPL60_ASSET_BASE : DPL30_ASSET_BASE;
+  const assetBase = DPL30_ASSET_BASE;
   const localizeArticleImages = localePrefix === "/de";
   const labelSuffix = localizeArticleImages ? "-de.svg" : localePrefix === "/hi" ? "-hi.svg" : ".webp";
 
@@ -780,17 +803,9 @@ export function StandardDiaphragmArticleContent({
         <h2>{copy.section1.title}</h2>
         <p>{copy.section1.paragraphs[0]}</p>
         <p>{copy.section1.paragraphs[1]}</p>
-        {dpl60Copy ? null : <WorkingPrincipleDiagram copy={copy.diagram} />}
+        <WorkingPrincipleDiagram copy={copy.diagram} />
         <p>{copy.section1.paragraphs[2]}</p>
         <p>{copy.section1.paragraphs[3]}</p>
-        {dpl60Copy ? (
-          <InternalArticleLink
-            prefix={dpl60Copy.internalLinks.dpl30Prefix}
-            label={dpl60Copy.internalLinks.dpl30Label}
-            suffix={dpl60Copy.internalLinks.dpl30Suffix}
-            href={`${localePrefix}/resources/technical-articles/dpl30-liquid-diaphragm-pump-selection-guide`}
-          />
-        ) : null}
       </section>
 
       <section className={styles.contentBlock}>
@@ -821,14 +836,12 @@ export function StandardDiaphragmArticleContent({
         <h2>{copy.section5.title}</h2>
         <p>{copy.section5.paragraphs[0]}</p>
         <ArticleFigure
-          src={dpl60Copy
-            ? (localePrefix === "/hi" || localizeArticleImages ? `${assetBase}/dpl60-flow-pressure-curve${labelSuffix}` : DPL60_CURVE)
-            : localizeArticleImages
+          src={localizeArticleImages
               ? "/images/resources/technical-articles/instrument-fluidics/what-is-a-diaphragm-pump/dpl30-flow-pressure-curve-de.webp"
               : `${assetBase}/dpl30-flow-pressure${localePrefix === "/hi" ? "-hi.svg" : ".jpg"}`}
           alt={copy.section5.figureAlt}
-          width={dpl60Copy ? 2366 : 750}
-          height={dpl60Copy ? 778 : 610}
+          width={750}
+          height={610}
           caption={copy.section5.figureCaption}
         />
         <p>{copy.section5.paragraphs[1]}</p>
@@ -857,19 +870,19 @@ export function StandardDiaphragmArticleContent({
         <p>{copy.section7.afterTable}</p>
         <SectionTitle>{copy.section7.brushedTitle}</SectionTitle>
         <ArticleFigure
-          src={`${assetBase}/${dpl60Copy ? "dpl60" : "dpl30"}-brushed-dimensions${labelSuffix}`}
+          src={`${assetBase}/dpl30-brushed-dimensions${labelSuffix}`}
           alt={copy.section7.brushedAlt}
-          width={dpl60Copy ? 2363 : 1250}
-          height={dpl60Copy ? 1224 : 1120}
+          width={1250}
+          height={1120}
           caption={copy.section7.brushedCaption}
         />
         <p>{copy.section7.brushedText}</p>
         <SectionTitle>{copy.section7.brushlessTitle}</SectionTitle>
         <ArticleFigure
-          src={`${assetBase}/${dpl60Copy ? "dpl60" : "dpl30"}-brushless-dimensions${labelSuffix}`}
+          src={`${assetBase}/dpl30-brushless-dimensions${labelSuffix}`}
           alt={copy.section7.brushlessAlt}
-          width={dpl60Copy ? 2383 : 1270}
-          height={dpl60Copy ? 1281 : 1050}
+          width={1270}
+          height={1050}
           caption={copy.section7.brushlessCaption}
         />
         <p>{copy.section7.brushlessText}</p>
@@ -886,23 +899,7 @@ export function StandardDiaphragmArticleContent({
         <ThreeColumnTable headers={copy.section8.headers} rows={copy.section8.rows} />
         <SectionTitle>{copy.section8.exampleTitle}</SectionTitle>
         <p>{copy.section8.exampleText}</p>
-        {dpl60Copy ? (
-          <TwoColumnTable
-            headers={dpl60Copy.section8.exampleHeaders}
-            rows={dpl60Copy.section8.exampleRows}
-          />
-        ) : null}
         <div className={styles.technicalNotice}>{copy.section8.notice}</div>
-        {dpl60Copy && (localePrefix === "/de" || localePrefix === "/it" || localePrefix === "/hi") ? (
-          <>
-            <SectionTitle>{dpl60Copy.section8.standardModelsTitle}</SectionTitle>
-            <p>{dpl60Copy.section8.standardModelsIntro}</p>
-            <MultiColumnTable
-              headers={dpl60Copy.section8.standardModelHeaders}
-              rows={dpl60Copy.section8.standardModelRows}
-            />
-          </>
-        ) : null}
       </section>
 
       <section className={styles.contentBlock}>
@@ -927,22 +924,6 @@ export function StandardDiaphragmArticleContent({
         <h2>{copy.section11.title}</h2>
         <p>{copy.section11.paragraphs[0]}</p>
         <p>{copy.section11.paragraphs[1]}</p>
-        {dpl60Copy ? (
-          <>
-            <InternalArticleLink
-              prefix={dpl60Copy.internalLinks.productPrefix}
-              label={dpl60Copy.internalLinks.productLabel}
-              suffix={dpl60Copy.internalLinks.productSuffix}
-              href={`${localePrefix}/products/pumps/miniature-diaphragm-pumps/dpl60-liquid-diaphragm-pump`}
-            />
-            <InternalArticleLink
-              prefix={dpl60Copy.internalLinks.categoryPrefix}
-              label={dpl60Copy.internalLinks.categoryLabel}
-              suffix={dpl60Copy.internalLinks.categorySuffix}
-              href={`${localePrefix}/products/pumps/miniature-diaphragm-pumps`}
-            />
-          </>
-        ) : null}
       </section>
 
       <ArticleFaq title={faqCopy.title} items={faqCopy.items} />

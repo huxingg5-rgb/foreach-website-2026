@@ -87,7 +87,8 @@ import hindiDiaphragmPumpPressureRatingTerms from "@/data/resources/technical-ar
 import hindiBrushlessWiring from "@/data/resources/technical-articles/dedicated-locales/hi/brushless-diaphragm-pump-2-wire-vs-5-wire.json";
 import type { BrushlessWiringArticleCopy } from "@/data/resources/technical-articles/brushless-diaphragm-pump-2-wire-vs-5-wire.types";
 import hindiDpl60 from "@/data/resources/technical-articles/dedicated-locales/hi/dpl60-liquid-diaphragm-pump-selection-guide.json";
-import type { Dpl60ArticleCopy } from "@/data/resources/technical-articles/dpl60-liquid-diaphragm-pump.types";
+import { getDpl60ArticleFields } from "@/data/resources/technical-articles/dpl60-liquid-diaphragm-pump.article";
+import type { Dpl60GuideCopy } from "@/data/resources/technical-articles/dpl60-liquid-diaphragm-pump.types";
 import hindiDpl30 from "@/data/resources/technical-articles/dedicated-locales/hi/dpl30-liquid-diaphragm-pump-selection-guide.json";
 import type { Dpl30ArticleCopy, Dpl30FaqCopy } from "@/data/resources/technical-articles/dpl30-liquid-diaphragm-pump.types";
 import hindiDpl30h from "@/data/resources/technical-articles/dedicated-locales/hi/dpl30h-high-pressure-liquid-diaphragm-pump-selection-guide.json";
@@ -213,11 +214,10 @@ const pistonCopies = new Map<string, PistonPumpArticleCopy>([
   ["precision-piston-pump-backlash-compensation", hindiPistonBacklash as PistonPumpArticleCopy],
   ["piston-pump-acceleration-deceleration-curves", hindiPistonMotion as PistonPumpArticleCopy],
 ]);
-const hindiDpl60Copy = hindiDpl60.copy as unknown as Dpl60ArticleCopy;
 const dedicatedArticles = new Map<string, HindiDedicatedArticleEdition>([
   ["cv-kv-correction-for-microfluidics", { kind: "cv-kv", copy: hindiCvKv }],
   ["brushless-diaphragm-pump-2-wire-vs-5-wire", { kind: "brushless-wiring", copy: hindiBrushlessWiring as unknown as BrushlessWiringArticleCopy }],
-  ["dpl60-liquid-diaphragm-pump-selection-guide", { kind: "standard-diaphragm", copy: hindiDpl60Copy, dpl60Copy: hindiDpl60Copy, faq: hindiDpl60.faq, coverAlt: hindiDpl60.coverAlt }],
+  ["dpl60-liquid-diaphragm-pump-selection-guide", { kind: "dpl60", copy: hindiDpl60 as Dpl60GuideCopy }],
   ["dpl30-liquid-diaphragm-pump-selection-guide", { kind: "standard-diaphragm", copy: hindiDpl30.copy as unknown as Dpl30ArticleCopy, faq: hindiDpl30.faq }],
   ["dpl30h-high-pressure-liquid-diaphragm-pump-selection-guide", { kind: "dpl30h", copy: hindiDpl30h as unknown as Dpl30hArticleCopy }],
   ["dpgl800-gas-liquid-diaphragm-pump-selection-guide", { kind: "dpgl800", copy: hindiDpgl800 as unknown as Dpgl800ArticleCopy }],
@@ -225,9 +225,10 @@ const dedicatedArticles = new Map<string, HindiDedicatedArticleEdition>([
 export const hindiTechnicalArticleSlugs = [...Object.keys(engineeringCopies), ...selectionEditions.keys(), ...pistonCopies.keys(), ...dedicatedArticles.keys()];
 export const getHindiEngineeringArticle = (slug: string) => Object.hasOwn(engineeringCopies, slug) ? engineeringCopies[slug] : undefined;
 type HindiDedicatedArticleEdition =
+  | { kind: "dpl60"; copy: Dpl60GuideCopy }
   | { kind: "cv-kv"; copy: typeof hindiCvKv }
   | { kind: "brushless-wiring"; copy: BrushlessWiringArticleCopy }
-  | { kind: "standard-diaphragm"; copy: Dpl30ArticleCopy; faq: Dpl30FaqCopy; dpl60Copy?: Dpl60ArticleCopy; coverAlt?: string }
+  | { kind: "standard-diaphragm"; copy: Dpl30ArticleCopy; faq: Dpl30FaqCopy; coverAlt?: string }
   | { kind: "dpl30h"; copy: Dpl30hArticleCopy }
   | { kind: "dpgl800"; copy: Dpgl800ArticleCopy };
 export type HindiTechnicalArticleEdition = HindiSelectionEdition | HindiDedicatedArticleEdition
@@ -323,6 +324,7 @@ const hindiArticleTags: Readonly<Record<string, string>> = {
 };
 
 export function getHindiTechnicalArticleFields(edition: HindiTechnicalArticleEdition) {
+  if (edition.kind === "dpl60") return getDpl60ArticleFields(edition.copy);
   if (edition.kind === "piston") return pistonPumpCopyToArticle(edition.copy);
   if (edition.kind === "cv-kv") {
     const { metadata, body } = edition.copy;

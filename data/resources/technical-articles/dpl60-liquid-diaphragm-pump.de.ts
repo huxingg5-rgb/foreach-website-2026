@@ -1,549 +1,468 @@
-import type { Dpl30FaqCopy } from "./dpl30-liquid-diaphragm-pump.types";
-import type { Dpl60ArticleCopy } from "./dpl60-liquid-diaphragm-pump.types";
+import type { Dpl60GuideCopy } from "./dpl60-liquid-diaphragm-pump.types";
 
-export const dpl60ArticleDeCopy: Dpl60ArticleCopy & { metadata: { coverAlt: string } } = {
-  "metadata": {
-    "title": "Membranpumpe für Flüssigkeiten mit 600 mL/min auswählen: DPL60-Leitfaden zu Fördermenge, Druck und Modellen",
-    "seoTitle": "Membranpumpe für Flüssigkeiten mit 600 mL/min auswählen: Betriebspunkt und DPL60-Modelle",
-    "seoDescription": "Wählen Sie die Foreach Miniatur-Membranpumpe DPL60 anhand der Fördermenge bei freiem Auslauf, des Nenndrucks von 100 kPa, der Fördermengen-Druck-Kennlinie, des Motors, der medienberührten Werkstoffe und des Modellcodes aus. Der Leitfaden erläutert Ausführungen und Auswahlablauf.",
-    "coverAlt": "Membranpumpen für Flüssigkeiten FOREACH DPL60 mit Bürstenmotor und bürstenlosem Motor, 600 mL/min"
+export const dpl60ArticleDeCopy: Dpl60GuideCopy = {
+  metadata: {
+    title: "Miniatur-Membranpumpen für Flüssigkeiten auswählen – warum die DPL60 unter Last weniger als 600 mL/min fördert",
+    seoTitle: "DPL60 auswählen – Förderstrom bei freiem Auslauf und unter Last",
+    seoDescription: "Die DPL60 fördert bei freiem Auslauf 600 mL/min. Der Nenndruck beträgt 100 kPa. So prüfen Sie Förderstrom und Reserve bei 40 kPa und wählen Saughöhe, Werkstoffe und Motor passend aus."
   },
-  "diagram": {
-    "ariaLabel": "Schaubild zum Betriebspunkt der Membranpumpe für Flüssigkeiten DPL60",
-    "suctionTitle": "Einlassbedingungen",
-    "dischargeTitle": "Auslassbedingungen",
-    "inletOpen": "Unterdruck am Einlass",
-    "outletClosed": "Strömungswiderstand",
-    "suctionDescription": "Die Ansaugbedingungen beeinflussen die Fördermenge",
-    "inletClosed": "Gegendruck am Auslass",
-    "outletOpen": "Erreichte Fördermenge",
-    "dischargeDescription": "Pumpen- und Anlagenkennlinie bestimmen den Betriebspunkt",
-    "caption": "Betriebspunkt der DPL60"
-  },
-  "section1": {
-    "title": "1. Für welche Aufgaben eignet sich die DPL60 mit 600 mL/min?",
-    "paragraphs": [
-      "Die DPL60 ist die Miniatur-Membranpumpe von Foreach für Flüssigkeiten in Gerätefluidpfaden mit höherem Durchfluss. Sie ist für Waschen, Spülen, Umwälzen, die Förderung größerer Flüssigkeitsmengen und den Abtransport von Abfallflüssigkeit vorgesehen, wenn die Flüssigkeit schneller ausgetauscht werden muss als in einem Fluidpfad der 300-mL/min-Klasse.",
-      "600 mL/min ist der Referenzwert für die Fördermenge bei freiem Auslauf. Der Nenndruck beträgt 100 kPa, die Selbstansaughöhe 3 mH₂O. Zu den Standardoptionen gehören 12 V oder 24 V Gleichspannung, Bürstenmotor oder bürstenloser Motor sowie die medienberührten Werkstoffkombinationen EP/PS oder FF/PS.",
-      "Wie andere Miniatur-Membranpumpen für Flüssigkeiten fördert sie durch die Hin- und Herbewegung der Membran und den Takt der Rückschlagventile. Für die DPL60 ist bei der Auswahl vor allem der Betriebspunkt im tatsächlichen Fluidpfad maßgeblich.",
-      "Liegt die geforderte Fördermenge hauptsächlich bei etwa 300 mL/min, vergleichen Sie die DPL30. Wenn vor allem der Gegendruck die Auswahl begrenzt, prüfen Sie eine Pumpe für höheren Druck anhand des Betriebspunkts. Die Fördermenge bei freiem Auslauf allein reicht in diesem Fall nicht aus."
-    ]
-  },
-  "section2": {
-    "title": "2. Was muss vor der Auswahl einer Pumpe mit 600 mL/min geklärt werden?",
-    "intro": "Die Fördermengenklasse allein bestimmt die Auswahl nicht. Klären Sie Betriebspunkt, Medium, Ansaugbedingungen, medienberührte Werkstoffe, Motor, Betriebszyklus und Gesamtwiderstand des Fluidpfads zusammen.",
-    "headers": [
-      "Auswahlkriterium",
-      "Was zu prüfen ist",
-      "Häufiger Fehler"
-    ],
-    "rows": [
-      [
-        "Zielfördermenge",
-        "Fördermenge bei freiem Auslauf oder erforderliche Fördermenge bei einem bestimmten Druck",
-        "600 mL/min als feste Fördermenge im eingebauten Zustand ansehen"
-      ],
-      [
-        "Systemdruck",
-        "Verluste an Filtern, Ventilen, Fittings, engen Leitungen, Düsen und am Ende des Fluidpfads",
-        "100 kPa ablesen, ohne die Fördermenge beim Zieldruck zu prüfen"
-      ],
-      [
-        "Ansaugbedingungen",
-        "Höhenunterschied der Flüssigkeitsspiegel, Länge der Saugleitung, Luftdichtheit und erster Start",
-        "3 mH₂O für jede Einbausituation als gewährleistet ansehen"
-      ],
-      [
-        "Medienberührte Werkstoffe",
-        "Pumpenkopf, Membran, Ventile und sämtliche Eigenschaften und Einsatzbedingungen des Mediums",
-        "Von PTFE oder FFKM allein auf die Verträglichkeit der gesamten Pumpe schließen"
-      ],
-      [
-        "Motor und Stromversorgung",
-        "12 V oder 24 V, Bürstenmotor oder bürstenloser Motor und erforderliche Steuersignale",
-        "Nur nach Preis oder nomineller Nutzungsdauer auswählen"
-      ],
-      [
-        "Aufbau des Fluidpfads",
-        "Länge, Bögen und Bauteile in Verbindung mit Schläuchen mit 3.2 mm Innendurchmesser",
-        "Widerstände und Leckagen im eingebauten Fluidpfad übergehen"
-      ],
-      [
-        "Betriebszyklus",
-        "Dauer- oder Intervallbetrieb, Betriebsstunden pro Tag, Starts und Temperaturbedingungen",
-        "Angaben zur Nutzungsdauer ohne die Prüfbedingungen vergleichen"
+  coverAlt: "FOREACH DPL60 Miniatur-Membranpumpen für Flüssigkeiten mit Bürstenmotor und bürstenlosem Motor, 600 mL/min bei freiem Auslauf",
+  introduction: "Eine Spülstation soll in 10 Sekunden 100 mL Reinigungsflüssigkeit abgeben. Dafür braucht sie im Mittel 600 mL/min. Genau diesen Förderstrom gibt das Datenblatt der DPL60 für den freien Auslauf an. Reichen die 10 Sekunden auch, wenn Filter, Schlauch und Düse angeschlossen sind?",
+  summary: "Die DPL60 erreicht 600 mL/min bei freiem Auslauf. Um zu prüfen, ob die Pumpe die vorgegebene Spülzeit einhält, lesen Sie den Förderstrom beim erforderlichen Druck ab und messen Sie im fertigen Kreislauf das Volumen je Spülzyklus. Der Nenndruck von 100 kPa und der Förderstrom bei freiem Auslauf gelten für unterschiedliche Betriebsbedingungen.",
+  sections: [
+    {
+      anchor: "section-1",
+      title: "Wann kommt eine Miniatur-Membranpumpe für Flüssigkeiten mit 600 mL/min infrage?",
+      tocLabel: "Einsatzbereiche der DPL60",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Die FOREACH DPL60 kommt für Reinigungsaufgaben, das Spülen von Leitungen, das Umwälzen und Fördern größerer Flüssigkeitsmengen sowie das Abpumpen von Abfallflüssigkeiten infrage. Entscheidend ist zunächst, wie viel Flüssigkeit sich in der verfügbaren Zeit austauschen lässt. Muss auch die einzelne Dosis genau stimmen, prüfen Sie das Dosiervolumen und die Wiederholgenauigkeit gesondert."
+        },
+        {
+          type: "paragraph",
+          text: "Als Fördermedium ist gereinigtes Wasser mit einer Temperatur von +5 °C bis +80 °C angegeben. Die DPL60 ist für 12 V oder 24 V Gleichspannung mit Bürstenmotor oder bürstenlosem Motor erhältlich. Für die medienberührten Teile stehen die beiden Standardkombinationen EP/PS und FF/PS zur Wahl."
+        },
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "Benötigt Ihr Kreislauf nur etwa 300 mL/min, können Sie anhand der ",
+              label: "Auswahlhilfe für die Membran-Flüssigkeitspumpe DPL30",
+              href: "/resources/technical-articles/dpl30-liquid-diaphragm-pump-selection-guide/",
+              suffix: " beide Pumpen unter gleichen Bedingungen vergleichen."
+            }
+          ]
+        }
       ]
-    ]
-  },
-  "section3": {
-    "title": "3. Warum sind 600 mL/min im eingebauten Zustand kein fester Wert?",
-    "paragraphs": [
-      "Die 600 mL/min der DPL60 dienen als Referenz für die Fördermenge bei freiem Auslauf im Bereich kleiner Druckdifferenzen. Der Nenndruck von 100 kPa gilt für einen anderen Betriebspunkt.",
-      "Im eingebauten Zustand entstehen Unterdruck am Einlass und Überdruck am Auslass durch Leitungen, Filter, Ventile, Fittings, Engstellen, unterschiedliche Flüssigkeitsspiegel und Eigenschaften des Mediums. Ändert sich die Druckdifferenz, folgt die Fördermenge der freigegebenen Fördermengen-Druck-Kennlinie.",
-      "Muss ein Gerät etwa 600 mL/min dauerhaft fördern, bestimmen Sie zuerst den Systemdruck bei dieser Fördermenge, prüfen Sie die verfügbare Reserve anhand der Kennlinie und testen Sie anschließend den vollständigen Fluidpfad."
-    ],
-    "noticeStrong": "Die DPL60 gehört zur 600-mL/min-Klasse. Die Fördermenge von 600 mL/min gilt bei freiem Auslauf und kann sich im Betrieb ändern.",
-    "noticeText": "Aus „600 mL/min bei freiem Auslauf“ und „100 kPa Nenndruck“ ergibt sich keine zugesicherte Fördermenge von 600 mL/min bei 100 kPa."
-  },
-  "section4": {
-    "title": "4. Vollständige technische Daten der DPL60",
-    "intro": "Die folgenden Werte stammen aus der aktuellen DPL60-Spezifikation. Die Ausführungen mit Bürstenmotor und bürstenlosem Motor gehören zur selben Leistungsklasse und unterscheiden sich bei Masse und angegebener Nutzungsdauer.",
-    "headers": [
-      "Parameter",
-      "Ausführung mit Bürstenmotor",
-      "Bürstenlose Ausführung"
-    ],
-    "rows": [
+    },
+    {
+      anchor: "section-2",
+      previousAnchor: "section-4",
+      title: "Was sagen Förderstrom bei freiem Auslauf, Nenndruck und Saughöhe der DPL60 aus?",
+      tocLabel: "Drei wichtige Kenndaten",
+      blocks: [
+        {
+          type: "table",
+          headers: [
+            "Kenndaten der DPL60",
+            "Definition",
+            "Aussage",
+            "Was ist zu prüfen?"
+          ],
+          rows: [
+            [
+              "Förderstrom bei freiem Auslauf von 600 mL/min",
+              "Förderstrom bei einer Druckdifferenz von nahezu null zwischen Ein- und Auslass",
+              "Fördervermögen bei geringem Strömungswiderstand",
+              "Förderstrom im angeschlossenen Kreislauf beim erforderlichen Druck"
+            ],
+            [
+              "Nenndruck von 100 kPa",
+              "Im Datenblatt angegebener Nennbetriebsdruck",
+              "Druckstufe der Pumpe",
+              "Förderstrom bei diesem Druck aus der Kennlinie ablesen"
+            ],
+            [
+              "Saughöhe von 3 mH₂O",
+              "Senkrechter Höhenunterschied, den die Pumpe unter den angegebenen Bedingungen überwinden kann",
+              "Fähigkeit, beim Anlaufen Flüssigkeit anzusaugen",
+              "Saugt die Pumpe beim niedrigsten Füllstand mit der vorgesehenen Schlauchlänge und dem gewählten Innendurchmesser erneut an?"
+            ]
+          ]
+        },
+        {
+          type: "paragraph",
+          text: "Betrachten Sie die drei Kenndaten getrennt. Auch wenn die Pumpe die Flüssigkeit ansaugen kann, müssen Sie prüfen, ob nach dem Durchströmen des gesamten Kreislaufs rechtzeitig genügend Reinigungsflüssigkeit am Auslass ankommt."
+        }
+      ]
+    },
+    {
+      anchor: "section-3",
+      title: "Warum fördert die DPL60 im Spülkreislauf weniger als 600 mL/min?",
+      tocLabel: "Förderstrom und Betriebspunkt",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Schläuche, Ventile, Verschraubungen, Filter und Düsen setzen der Strömung einen Widerstand entgegen. Mit steigendem Durchfluss nimmt der Druckverlust an diesen Bauteilen meist zu. Der Förderstrom der DPL60 sinkt, wenn der Überdruck am Auslass oder der Unterdruck am Einlass zunimmt. Am Betriebspunkt fördert die Pumpe genau den Volumenstrom, der bei diesem Druck durch den Kreislauf fließt."
+        },
+        {
+          type: "figure",
+          src: "/images/resources/technical-articles/dpl60-liquid-diaphragm-pump/dpl60-operating-point-de.svg",
+          width: 840,
+          height: 554,
+          alt: "Förderstrom der DPL60 in Abhängigkeit vom Druck. Bei einer Druckdifferenz nahe null beträgt der Förderstrom 600 mL/min. Die Pumpenkennlinie schneidet die beispielhafte Anlagenkennlinie bei 40 kPa Ausgangsdruck und etwa 480 mL/min.",
+          caption: "Die durchgezogene Linie zeigt die Kennlinie der DPL60, die gestrichelte die Anlagenkennlinie eines angenommenen Spülkreislaufs. Ihr Schnittpunkt markiert den Betriebspunkt im Beispiel. Der tatsächliche Betriebspunkt hängt von der Flüssigkeit, der Leitungsführung und dem Füllstand ab."
+        },
+        {
+          type: "paragraph",
+          text: "Ein Spülkreislauf besteht zum Beispiel aus einem Filter, einem 1,2 m langen Schlauch mit 3,2 mm Innendurchmesser und einer Düse. Am Pumpeneinlass herrscht annähernd Atmosphärendruck, am Auslass ein konstanter Überdruck von 40 kPa. Aus der Kennlinie im Datenblatt lassen sich etwa 480 mL/min ablesen, rund ein Fünftel weniger als bei freiem Auslauf."
+        },
+        {
+          type: "notice",
+          label: "Wie viel Wasser kommt in 10 Sekunden am Auslass an?",
+          text: "Bei konstant 480 mL/min fördert die Pumpe in 10 Sekunden etwa 80 mL. Für 100 mL benötigt sie rund 12,5 Sekunden. Hinzu kommen die Zeiten für Anlauf und Entlüftung. Muss der Zyklus nach 10 Sekunden abgeschlossen sein, senken Sie die Druckverluste oder wählen Sie eine Pumpe, die beim erforderlichen Druck mehr fördert."
+        },
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "Vergleichen Sie den Wert mit der ",
+              label: "Förderstrom-Druck-Kennlinie auf Seite 5 des englischen DPL60-Datenblatts",
+              href: "/downloads/resources/datasheets/en/Pumps/PS-150B-2607-00001_A00_en_DPL60%20Diaphragm%20Pump%20Specification%20Sheet.pdf#page=5",
+              suffix: ". Die Kennlinie liefert Näherungswerte. Für die Abnahme zählen die Messwerte.",
+              hrefLang: "en"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      anchor: "section-5",
+      title: "Wie lesen Sie die Kennlinie der DPL60 ab und planen eine Förderstromreserve ein?",
+      tocLabel: "Kennlinie ablesen",
+      blocks: [
+        {
+          type: "list",
+          ordered: true,
+          items: [
+            "Berechnen Sie aus dem Volumen je Zyklus und der verfügbaren Zeit den erforderlichen Förderstrom. Addieren Sie bei diesem Förderstrom die Druckverluste an Filter, Schlauch, Verschraubungen, Ventilen und Düse. Berücksichtigen Sie den Höhenunterschied und den am Leitungsende benötigten Druck. Steht ein Prototyp zur Verfügung, messen Sie den Druck an beiden Pumpenanschlüssen.",
+            "Auf der waagerechten Achse steht links der Unterdruck am Einlass und rechts der Überdruck am Auslass. Die senkrechte Achse zeigt den Förderstrom. Liegt am Einlass nahezu Atmosphärendruck an, gehen Sie vom Ausgangsdruck senkrecht nach oben bis zur Pumpenkennlinie und lesen Sie links den Förderstrom ab. Bei deutlichem Unterdruck auf der Saugseite lässt sich der Betriebspunkt aus dem Düsendruck allein nicht bestimmen.",
+            "Vergleichen Sie den abgelesenen Förderstrom mit dem Sollwert. Bei einem Bedarf von 470 mL/min und einem abgelesenen Wert von etwa 480 mL/min bei 40 kPa bleiben nur rund 10 mL/min Reserve. Wiederholen Sie die Messung mit einem bereits benutzten Filterelement und prüfen Sie, ob der Sollwert noch erreicht wird."
+          ]
+        },
+        {
+          type: "subheading",
+          title: "Wann kann die Förderstromreserve aufgebraucht sein?"
+        },
+        {
+          type: "list",
+          items: [
+            "Das Filterelement setzt sich allmählich zu. Dadurch steigt der Druckverlust am Filter.",
+            "Die Flüssigkeit ist zähflüssiger als Wasser, enthält Partikel oder neigt zu Ablagerungen.",
+            "Der Füllstand im Vorratsbehälter sinkt und die Pumpe muss eine größere Saughöhe überwinden.",
+            "Werden parallele Zweige geöffnet oder geschlossen oder ändert sich ihr Strömungswiderstand, verteilt sich der Volumenstrom anders auf die Düsen.",
+            "Lange, enge Schläuche mit vielen Bögen, Verschraubungen und Ventilen erhöhen den Strömungswiderstand."
+          ]
+        },
+        {
+          type: "paragraph",
+          text: "Die nötige Reserve hängt vom Einsatz und den Auslegungsvorgaben ab. Fordert ein Projekt beispielsweise 20 % bis 30 % Reserve bei einem Sollwert von 470 mL/min, muss die Pumpe beim erforderlichen Druck 564 bis 611 mL/min liefern können. Die Prozentsätze dienen nur als Rechenbeispiel. Rechnen Sie mit dem niedrigsten Füllstand und dem maximal zulässigen Druckverlust am Filter nach. Testen Sie anschließend die eingebaute Pumpe."
+        }
+      ]
+    },
+    {
+      anchor: "self-priming",
+      title: "Wie prüfen Sie die angegebene Saughöhe der DPL60 von 3 mH₂O?",
+      tocLabel: "Ansaugen und Wiederanlauf",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Die Saughöhe gibt an, wie weit der Flüssigkeitsspiegel unter den angegebenen Bedingungen unterhalb der Pumpe liegen darf. Der Wert von 3 mH₂O bezieht sich auf die Höhe einer Wassersäule. Messen Sie den senkrechten Abstand vom niedrigsten Flüssigkeitsspiegel bis zum Pumpeneinlass und erfassen Sie die Gesamtlänge der Saugleitung getrennt."
+        },
+        {
+          type: "list",
+          ordered: true,
+          items: [
+            "Senken Sie den Füllstand im Vorratsbehälter auf den niedrigsten zulässigen Wert. Notieren Sie den Höhenunterschied zwischen Flüssigkeitsspiegel und Pumpeneinlass.",
+            "Messen Sie Länge und Innendurchmesser der Saugleitung. Mit zunehmender Länge und abnehmendem Innendurchmesser steigt in der Regel der Strömungswiderstand.",
+            "Prüfen Sie den Sitz der Schläuche an den Verbindungsstücken und Schlauchtüllen. Schon eine kleine Undichtigkeit kann dazu führen, dass die Pumpe Luft zieht und keinen ausreichenden Unterdruck aufbaut.",
+            "Prüfen Sie die relevanten Startbedingungen getrennt. Messen Sie die Zeit bis zum gleichmäßigen Förderstrom beim ersten Ansaugen mit trockener Pumpe, beim Start mit gefüllter Leitung und beim Wiederanlauf nach längerem Stillstand mit leergelaufener Leitung.",
+            "Wiederholen Sie den Versuch mit dem vorgesehenen Medium. Gelöste oder mitgeführte Gase, die Flüchtigkeit der Flüssigkeit und Blasenbildung können das Ansaugverhalten gegenüber gereinigtem Wasser verändern."
+          ]
+        },
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "Läuft die Pumpe nach dem Befüllen, saugt aber nach dem Abschalten nicht wieder an, prüfen Sie die Saugseite Schritt für Schritt anhand der ",
+              label: "Anleitung zum Ansaugen mit Miniatur-Membranpumpen für Flüssigkeiten",
+              href: "/resources/technical-articles/self-priming-miniature-liquid-diaphragm-pump-selection/",
+              suffix: "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      anchor: "section-6",
+      title: "Welche medienberührten Werkstoffe eignen sich für die DPL60? EPDM, PTFE und FFKM",
+      tocLabel: "Medienberührte Werkstoffe",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Pumpenkopf, Membran und Ventilplatten kommen mit der Flüssigkeit in Kontakt. Beide Standardausführungen haben einen Pumpenkopf aus PPS. Die Werkstoffe von Membran und Ventilplatten hängen vom Modell ab. Die Bestelltabelle auf Seite 6 des Datenblatts zeigt die Zuordnung."
+        },
+        {
+          type: "table",
+          headers: [
+            "Werkstoffcode",
+            "Membran, Ventilplatten und Pumpenkopf",
+            "Auswahlkriterien"
+          ],
+          rows: [
+            [
+              "EP/PS",
+              "Membran aus EPDM, Ventilplatten aus EPDM, Pumpenkopf aus PPS",
+              "Prüfen Sie diese Kombination zuerst für gereinigtes Wasser. Auch bei anderen gängigen Flüssigkeiten ist die Verträglichkeit zu prüfen."
+            ],
+            [
+              "FF/PS",
+              "Membran aus PTFE, Ventilplatten aus FFKM, Pumpenkopf aus PPS",
+              "Diese Kombination kommt bei höheren Anforderungen an die chemische Beständigkeit infrage. Prüfen Sie jedes medienberührte Bauteil."
+            ]
+          ]
+        },
+        {
+          type: "subheading",
+          title: "Welche Angaben benötigen Sie zur Beurteilung eines Reagenzes oder einer Reinigungsflüssigkeit?"
+        },
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "Erfassen Sie Bezeichnung, Zusammensetzung, Konzentration, Einsatztemperatur, Viskosität, Partikelgehalt und Dauer des ununterbrochenen Kontakts. Ergänzen Sie Reinigungsmittel, Reinigungstemperatur und Reinigungshäufigkeit. Zur Vorauswahl hilft die ",
+              label: "Prüfung der Werkstoffverträglichkeit",
+              href: "/resources/material-compatibility/",
+              suffix: ". Langes Eintauchen, erhöhte Temperaturen und Konzentrationsänderungen können die Beständigkeit beeinflussen. Testen Sie den gesamten Kreislauf einschließlich Schläuchen, Verbindungsstücken und Dichtungen mit der vorgesehenen Flüssigkeit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      anchor: "section-7",
+      title: "Welche DPL60 passt besser – mit Bürstenmotor oder mit bürstenlosem Motor?",
+      tocLabel: "Motorvarianten",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Ermitteln Sie zunächst die tägliche Laufzeit und die Anzahl der Ein- und Ausschaltvorgänge. Prüfen Sie, ob die Steuerung eine Drehzahlvorgabe oder eine Drehzahlrückmeldung benötigt. Vergleichen Sie die Lebensdauer beider Varianten unter gleichen Bedingungen."
+        },
+        {
+          type: "table",
+          headers: [
+            "Merkmal",
+            "Mit Bürstenmotor",
+            "Mit bürstenlosem Motor"
+          ],
+          rows: [
+            [
+              "Angegebene Lebensdauer",
+              "3.000 h",
+              "10.000 h"
+            ],
+            [
+              "Prüfbedingungen",
+              "Dauerbetrieb bei Nennspannung",
+              "Dauerbetrieb bei Nennspannung"
+            ],
+            [
+              "Typischer Einsatz",
+              "Kostensensible Geräte mit kurzen Laufzeiten und einfacher Ein/Aus-Steuerung",
+              "Geräte mit langen Laufzeiten, hohen Anforderungen an die Lebensdauer oder einer Regelung mit Rückmeldung"
+            ],
+            [
+              "Steuerung und Rückmeldung",
+              "Spannungsversorgung und Ein-/Ausschalten",
+              "Je nach Ausführung Drehzahlvorgabe über PWM, Drehrichtung über DIR und Drehzahlrückmeldung über FG"
+            ],
+            [
+              "Gewicht",
+              "Ca. 170 g",
+              "Ca. 195 g"
+            ]
+          ]
+        },
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "Wenn Sie die Drehzahl vorgeben oder auslesen möchten, prüfen Sie die Signalbelegung der gewählten Anschlussvariante. Einzelheiten finden Sie im ",
+              label: "Vergleich bürstenloser Membranpumpen mit 2 und 5 Anschlussleitungen",
+              href: "/resources/technical-articles/brushless-diaphragm-pump-2-wire-vs-5-wire/",
+              suffix: "."
+            }
+          ]
+        },
+        {
+          type: "paragraph",
+          text: "Gegendruck, Schwankungen der Versorgungsspannung, Umgebungstemperatur, Schalthäufigkeit, Wärmeabfuhr und Zustand des Mediums beeinflussen die Lebensdauer. Prüfen Sie die Lebensdauer bei häufigem Schalten oder hohen Temperaturen mit dem tatsächlichen Betriebszyklus. Aus den Stunden im Dauerbetrieb allein lässt sich die Nutzungsdauer im Gerät in Jahren nicht ableiten."
+        }
+      ]
+    },
+    {
+      anchor: "section-8",
+      title: "Wie lesen Sie den DPL60-Typenschlüssel am Beispiel der DPL60-24DB-EP/PS?",
+      tocLabel: "Typenschlüssel und Varianten",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Die vollständige Bezeichnung der DPL60-24DB-EP/PS lautet DPL60-24-D-2-B-C-EP/PS. Diese Ausführung hat einen Gleichstrom-Bürstenmotor für 24 V, 2 Anschlussleitungen, nach oben gerichtete Schlauchtüllen, eine EPDM-Membran, EPDM-Ventilplatten und einen PPS-Pumpenkopf. Die Kennzeichen 2 und C für die Standardoptionen entfallen im Typencode."
+        },
+        {
+          type: "notice",
+          label: "Aufbau des vollständigen Typenschlüssels",
+          text: "DPL60-24-D-2-B-C-EP/PS-X"
+        },
+        {
+          type: "table",
+          headers: [
+            "Feld",
+            "Code",
+            "Bedeutung"
+          ],
+          rows: [
+            [
+              "Baureihe",
+              "DPL60",
+              "Membran-Flüssigkeitspumpe für 600 mL/min"
+            ],
+            [
+              "Versorgungsspannung",
+              "24 / 12",
+              "24 V DC oder 12 V DC"
+            ],
+            [
+              "Motor",
+              "D / B / C / BP",
+              "D für Gleichstrom-Bürstenmotor, B für bürstenlosen Gleichstrommotor, C für Glockenankermotor und BP für bürstenlosen Gleichstrommotor mit externer PWM-Ansteuerung"
+            ],
+            [
+              "Anschlussleitungen",
+              "2 / 3 / 5",
+              "2, 3 oder 5 Leitungen. Bei der Standardausführung mit 2 Leitungen entfällt der Code."
+            ],
+            [
+              "Anschlussart",
+              "B / S",
+              "B für Schlauchtüllen, S für Gewindeanschlüsse"
+            ],
+            [
+              "Anschlussrichtung",
+              "3 / 6 / 9 / C",
+              "3 nach rechts, 6 nach unten, 9 nach links und C nach oben. Bei der Standardausrichtung nach oben entfällt der Code."
+            ],
+            [
+              "Medienberührte Werkstoffe",
+              "EP/PS oder FF/PS",
+              "Werkstoffe für Membran, Ventilplatten und Pumpenkopf in dieser Reihenfolge. Die Kombinationen stehen in der Werkstofftabelle oben."
+            ],
+            [
+              "Sonderausführung",
+              "X",
+              "Kundenspezifischer Code, entfällt bei Standardausführungen"
+            ]
+          ]
+        },
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "Bei der ",
+              label: "Membran-Flüssigkeitspumpe DPL60-DB mit Bürstenmotor",
+              href: "/products/pumps/miniature-diaphragm-pumps/dpl60-db/",
+              suffix: " steht D für den Bürstenmotor und B für die Schlauchtüllen."
+            },
+            {
+              prefix: "Bei der ",
+              label: "Membran-Flüssigkeitspumpe DPL60-BB mit bürstenlosem Motor",
+              href: "/products/pumps/miniature-diaphragm-pumps/dpl60-bb/",
+              suffix: " steht das erste B für den bürstenlosen Motor und das zweite B für die Schlauchtüllen. Der Typenschlüssel zeigt die verfügbaren Optionen. Die Standardkombinationen finden Sie in der Bestelltabelle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      anchor: "section-9",
+      title: "Wie wählen Sie eine Pumpe für einen Spülkreislauf mit 600 mL/min aus?",
+      tocLabel: "Vom Bedarf zum Modell",
+      blocks: [
+        {
+          type: "list",
+          ordered: true,
+          items: [
+            "Legen Sie das Volumen je Spülung und die verfügbare Zeit fest. Die Station im Beispiel benötigt 100 mL in 10 Sekunden. Das entspricht im eingebauten Zustand einem mittleren Förderstrom von 600 mL/min.",
+            "Berechnen Sie beim Sollförderstrom die Druckverluste an Filter, Schläuchen, Verbindungsstücken, Ventilen, Drosselstellen und Düsen. Berücksichtigen Sie den Höhenunterschied der Flüssigkeitsspiegel und den erforderlichen Druck am Auslass.",
+            "Prüfen Sie Förderstrom und Reserve anhand der Kennlinie im Datenblatt. Liefert der Kreislauf bei 40 kPa nur rund 480 mL/min, lässt sich die vorgegebene Zykluszeit nicht einhalten. Ändern Sie den Kreislauf oder wählen Sie eine andere Pumpe.",
+            "Prüfen Sie Bezeichnung, Zusammensetzung, Konzentration, Temperatur, Viskosität und Partikelgehalt der Flüssigkeit sowie die Dauer des ununterbrochenen Kontakts. Beziehen Sie die Reinigungsbedingungen in die Werkstoffprüfung ein.",
+            "Erfassen Sie den niedrigsten Füllstand, Länge und Innendurchmesser der Saugleitung, die Dichtheit der Anschlüsse und die Bedingungen beim ersten Start. Prüfen Sie, ob die Pumpe nach dem Leerlaufen der Leitung im Stillstand erneut ansaugt.",
+            "Erfüllt der Betriebspunkt die Anforderungen, wählen Sie Spannung, Motor und medienberührte Werkstoffe. Die DPL60-24DB-EP/PS kommt infrage, wenn das Gerät 24 V bereitstellt, ein Bürstenmotor mit einfacher Ein/Aus-Steuerung genügt und EP/PS die Verträglichkeitsprüfung mit dem Medium bestanden hat. Prüfen Sie Maßzeichnung, Anschlussrichtung, Kabelbaum und Platz für Wartungsarbeiten.",
+            "Bauen Sie eine Musterpumpe in den vorgesehenen Kreislauf ein. Messen Sie Fördervolumen je Zyklus, Ansaugzeit, Geräuschpegel und Temperaturanstieg. Prüfen Sie, ob die Pumpe im Dauerbetrieb und bei wiederholtem Ein- und Ausschalten stabil arbeitet."
+          ]
+        }
+      ]
+    },
+    {
+      anchor: "section-10",
+      title: "Wie überprüfen Sie den Spüldurchfluss nach dem Einbau?",
+      tocLabel: "Prüfung nach dem Einbau",
+      blocks: [
+        {
+          type: "paragraph",
+          text: "Lassen Sie das vorgesehene Spülprogramm laufen. Starten Sie die Zeitmessung mit dem Startsignal und fangen Sie am Auslass die Flüssigkeit eines vollständigen Zyklus auf. Messen Sie mehrere Zyklen hintereinander. Wiederholen Sie den Test beim niedrigsten Füllstand, mit einem Filter kurz vor dem Wechsel und nach längerem Stillstand. Fangen Sie bei mehreren Spülnadeln die Flüssigkeit jedes Zweigs getrennt auf. Auch bei ausreichendem Gesamtvolumen kann durch einen einzelnen Zweig zu wenig fließen."
+        },
+        {
+          type: "paragraph",
+          text: "Soll die Station in 10 Sekunden 100 mL fördern, messen Sie das in diesen 10 Sekunden aufgefangene Volumen. Reicht der stationäre Förderstrom aus, fehlt aber im ersten Zyklus Flüssigkeit, messen Sie die Zeiten für Anlauf, Ansaugen und Entlüften getrennt."
+        }
+      ]
+    },
+    {
+      anchor: "section-11",
+      title: "Wo finden Sie Maßzeichnungen und Auswahldaten zur DPL60?",
+      tocLabel: "Zeichnungen und Daten",
+      blocks: [
+        {
+          type: "links",
+          items: [
+            {
+              prefix: "Auf der ",
+              label: "Produktseite der Membran-Flüssigkeitspumpe DPL60",
+              href: "/products/pumps/miniature-diaphragm-pumps/dpl60-liquid-diaphragm-pump/",
+              suffix: " finden Sie alle technischen Daten, Maßzeichnungen und Downloads. Prüfen Sie die Gesamtlänge, die Befestigungsbohrungen und die Schlauchführung für die gewählte Motorvariante."
+            },
+            {
+              prefix: "Weitere Modelle mit unterschiedlichem Förderstrom und Nenndruck finden Sie in der ",
+              label: "Übersicht der Miniatur-Membranpumpen",
+              href: "/products/pumps/miniature-diaphragm-pumps/",
+              suffix: "."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  models: "Alle 8 DPL60-Standardmodelle mit Artikelnummern anzeigen",
+  modelHeaders: [
+    "Standardmodell",
+    "Artikelnummer"
+  ],
+  swipe: "Wischen, um die ganze Tabelle zu sehen",
+  faq: {
+    title: "Häufige Fragen zur Auswahl der DPL60",
+    items: [
       {
-        "label": "Produkt",
-        "value": "Membranpumpe für Flüssigkeiten DPL60"
+        question: "Fördert die DPL60 in meiner Anlage 600 mL/min?",
+        answer: "Die 600 mL/min gelten bei freiem Auslauf. Schließen Sie Filter, Ventile, Schläuche und Düse an. Prüfen Sie die Kennlinie anhand der Drücke am Pumpeneinlass und -auslass. Um den tatsächlichen Durchfluss zu ermitteln, fangen Sie am Leitungsende die Flüssigkeit eines vollständigen Zyklus auf."
       },
       {
-        "label": "Modellbeispiele",
-        "brushed": "DPL60-24DB, DPL60-12DB",
-        "brushless": "DPL60-24BB, DPL60-12BB"
+        question: "Fördert die DPL60 bei 100 kPa noch 600 mL/min?",
+        answer: "Rechnen Sie bei diesem Druck nicht mit 600 mL/min. Der Nenndruck beträgt 100 kPa. Auf der Überdruckseite der Kennlinie lassen sich bei 100 kPa etwa 420 mL/min ablesen. Messen Sie den tatsächlichen Förderstrom in Ihrem Kreislauf."
       },
       {
-        "label": "Motor",
-        "brushed": "Gleichstrommotor mit Bürsten",
-        "brushless": "Bürstenloser Gleichstrommotor"
+        question: "Saugt die Pumpe bei einer Saughöhe von 3 mH₂O immer aus 3 m Tiefe an?",
+        answer: "Die Angabe von 3 mH₂O gilt unter den festgelegten Bedingungen. Lange, enge Saugleitungen, Lufteintritt an den Anschlüssen und ein Zurücklaufen der Flüssigkeit können das Ansaugen verzögern oder verhindern. Prüfen Sie das erstmalige Ansaugen und den Wiederanlauf getrennt beim niedrigsten Füllstand."
       },
       {
-        "label": "Nennspannung",
-        "value": "DC 12 V ±10% oder DC 24 V ±10%"
+        question: "Was prüfe ich zuerst, wenn der Spüldurchfluss allmählich abnimmt?",
+        answer: "Prüfen Sie die Belüftung des Vorratsbehälters und kontrollieren Sie, ob an den saugseitigen Anschlüssen Luft eintritt. Messen Sie dann den Druckverlust am Filter. Ist der Gesamtdurchfluss normal, geben aber einzelne Spülnadeln zu wenig Flüssigkeit ab, prüfen Sie in jedem Zweig die Schlauchlänge und achten Sie auf Knicke und verstopfte Düsen."
       },
       {
-        "label": "Nennleistung",
-        "value": "≤8.4 W"
-      },
-      {
-        "label": "Freier Förderstrom",
-        "value": "600 mL/min"
-      },
-      {
-        "label": "Nenndruck",
-        "value": "100 kPa"
-      },
-      {
-        "label": "Selbstansaughöhe",
-        "value": "3 mH₂O"
-      },
-      {
-        "label": "Spezifiziertes Fördermedium",
-        "value": "Gereinigtes Wasser. Andere Flüssigkeiten sind für die jeweilige Anwendung zu prüfen."
-      },
-      {
-        "label": "Mediumtemperatur",
-        "value": "+5°C bis +80°C"
-      },
-      {
-        "label": "Schlauch",
-        "value": "3.2 mm Innendurchmesser"
-      },
-      {
-        "label": "Pumpenkopf",
-        "value": "PPS"
-      },
-      {
-        "label": "Membran",
-        "value": "Je nach Modell EPDM oder PTFE"
-      },
-      {
-        "label": "Ventil",
-        "value": "Je nach Modell EPDM oder FFKM"
-      },
-      {
-        "label": "Masse",
-        "brushed": "Ca. 170 g",
-        "brushless": "Ca. 195 g"
-      },
-      {
-        "label": "Angegebene Nutzungsdauer",
-        "brushed": "3.000 h bei Nennspannung im Dauerbetrieb",
-        "brushless": "10.000 h bei Nennspannung im Dauerbetrieb"
+        question: "Kann die DPL60 Reagenzien oder Reinigungsflüssigkeiten fördern?",
+        answer: "Als Fördermedium ist gereinigtes Wasser angegeben. Prüfen Sie vor dem Einsatz eines Reagenzes oder einer Reinigungsflüssigkeit die Beständigkeit von Pumpenkopf, Membran, Ventilplatten und allen weiteren medienberührten Teilen anhand von Zusammensetzung, Konzentration, Temperatur und Kontaktzeit. Testen Sie einen Prototyp mit der vorgesehenen Flüssigkeit. Die Membran allein zu prüfen reicht nicht aus."
       }
     ]
-  },
-  "section5": {
-    "title": "5. Wie liest man die Fördermengen-Druck-Kennlinie der DPL60?",
-    "paragraphs": [
-      "Die freigegebene Kennlinie zeigt, wie sich die Fördermenge mit dem Unterdruck am Einlass und dem Überdruck am Auslass verändert. Sie ist bei einer Druckdifferenz nahe null am höchsten und ändert sich, wenn das Ansaugen schwieriger wird oder der Gegendruck am Auslass steigt.",
-      "Ermitteln Sie anhand der Kennlinie die verfügbare Fördermenge beim Zieldruck. Der Referenzwert von 600 mL/min reicht hierfür nicht aus. Schätzen oder messen Sie zuerst die Druckverluste des Fluidpfads, wenn er Filter, Ventile mit kleiner Durchgangsweite, lange enge Leitungen oder druckbeaufschlagte Kammern enthält."
-    ],
-    "figureAlt": "Freigegebene Fördermengen-Druck-Kennlinie der Membranpumpe für Flüssigkeiten DPL60",
-    "figureCaption": "Fördermengen-Druck-Kennlinie der DPL60. 600 mL/min ist der Referenzwert bei freiem Auslauf.",
-    "notice": "Die Kennlinie ist eine Grundlage für die Auswahl. Viskosität, Leitungsverlauf, Fittings, Ventile, Filter, Einbau und Flüssigkeitsspiegel können den tatsächlichen Betriebspunkt verschieben. Prüfen Sie den vollständig aufgebauten Fluidpfad."
-  },
-  "section6": {
-    "title": "6. Wie wählt man die medienberührten Werkstoffe der DPL60?",
-    "intro": "Die wichtigsten medienberührten Teile sind der Pumpenkopf aus Polyphenylensulfid (PPS), die Membran und die Ventile. Prüfen Sie die Verträglichkeit für die vollständige Werkstoffkombination und die tatsächlichen Medienbedingungen.",
-    "headers": [
-      "Werkstoffkombination",
-      "Membran / Ventil",
-      "Pumpenkopf und Hinweise zur Prüfung"
-    ],
-    "rows": [
-      [
-        "EP/PS",
-        "EPDM-Membran + EPDM-Ventil",
-        "PPS-Pumpenkopf. Medium, Konzentration, Temperatur und Kontaktzeit bestätigen."
-      ],
-      [
-        "FF/PS",
-        "PTFE-Membran + FFKM-Ventil",
-        "PPS-Pumpenkopf. Medium, Konzentration, Temperatur und Kontaktzeit bestätigen."
-      ]
-    ],
-    "epTitle": "Werkstoffkombination EP/PS",
-    "epText": "EP/PS steht für eine EPDM-Membran, EPDM-Ventile und einen PPS-Pumpenkopf. Die Kombination dient nach Prüfung als Ausgangspunkt für gereinigtes Wasser und ausgewählte gängige Flüssigkeiten.",
-    "ffTitle": "Werkstoffkombination FF/PS",
-    "ffText": "FF/PS steht für eine PTFE-Membran, FFKM-Ventile und einen PPS-Pumpenkopf. Die Kombination kommt bei höheren Verträglichkeitsanforderungen zur Prüfung infrage. Die Verträglichkeit der gesamten Pumpe ist für jede Chemikalie einzeln zu beurteilen.",
-    "noticeStrong": "Das spezifizierte Arbeitsmedium ist gereinigtes Wasser.",
-    "noticeText": "Geben Sie für andere Flüssigkeiten Bezeichnung, Zusammensetzung, Konzentration, Temperatur, dauerhafte Kontaktzeit und Reinigungsverfahren an. Bewerten Sie anschließend den gesamten medienberührten Pfad und prüfen Sie ein Muster."
-  },
-  "section7": {
-    "title": "7. DPL60 mit Bürstenmotor oder bürstenlosem Motor?",
-    "intro": "Die Ausführungen unterscheiden sich bei der angegebenen Nutzungsdauer, der Masse, den Motoreinbaumaßen, der Verdrahtung und der Ansteuerung. Legen Sie den Bauraum anhand der geltenden freigegebenen Zeichnung fest.",
-    "headers": [
-      "Vergleich",
-      "Mit Bürstenmotor",
-      "Bürstenlos"
-    ],
-    "rows": [
-      [
-        "Motor",
-        "Gleichstrommotor mit Bürsten",
-        "Bürstenloser Gleichstrommotor"
-      ],
-      [
-        "Angegebene Nutzungsdauer",
-        "3.000 h",
-        "10.000 h"
-      ],
-      [
-        "Bedingung für die Nutzungsdauer",
-        "Nennspannung, Dauerbetrieb",
-        "Nennspannung, Dauerbetrieb"
-      ],
-      [
-        "Typischer Einsatz",
-        "Begrenzte Laufzeit, einfache Ansteuerung, Geräte mit engen Kostenvorgaben",
-        "Längere Betriebszeiten, höhere Anforderungen an die Gerätelebensdauer oder Bedarf an Ansteuerung und Rückmeldung"
-      ],
-      [
-        "Masse",
-        "Ca. 170 g",
-        "Ca. 195 g"
-      ],
-      [
-        "Steuergröße",
-        "Einfache Stromversorgung / Start-Stopp",
-        "PWM, DIR und FG je nach Ausführung"
-      ]
-    ],
-    "afterTable": "Beurteilen Sie die Nutzungsdauer zusammen mit den Prüfbedingungen. Gegendruck, Schwankungen der Versorgung, Umgebungstemperatur, Starthäufigkeit, Kühlung und Zustand der Flüssigkeit können die Nutzungsdauer im Gerät beeinflussen.",
-    "brushedTitle": "Abmessungen der Variante mit Bürstenmotor",
-    "brushedAlt": "Ausschnitt der Maßzeichnung der Membranpumpe für Flüssigkeiten DPL60 mit Bürstenmotor",
-    "brushedCaption": "Zeichnungsausschnitt der DPL60 mit Bürstenmotor. Entnehmen Sie die Einbaumaße der freigegebenen 2D-Zeichnung.",
-    "brushedText": "Prüfen Sie in der Zeichnung der Variante mit Bürstenmotor Gesamtlänge, Pumpenkopf, Befestigungsbohrungen, Schlauchtülle und Leitungsrichtung. Verwenden Sie zur Bauraumauslegung die Zeichnung der gewählten Ausführung. Maße der DPL30 oder der bürstenlosen Variante gelten dafür nicht.",
-    "brushlessTitle": "Abmessungen der bürstenlosen Variante",
-    "brushlessAlt": "Ausschnitt der Maßzeichnung der bürstenlosen Membranpumpe für Flüssigkeiten DPL60",
-    "brushlessCaption": "Zeichnungsausschnitt der bürstenlosen DPL60. Entnehmen Sie die Einbaumaße der freigegebenen 2D-Zeichnung.",
-    "brushlessText": "Motorgehäuse, Gesamtlänge und Leitungsbaum der bürstenlosen Variante unterscheiden sich von der Variante mit Bürstenmotor. Gleichwertige Motorausführungen in freigegebenen Unterlagen können sich bei einzelnen Befestigungsmaßen unterscheiden. Bestätigen Sie die Serienausführung vor der Freigabe."
-  },
-  "section8": {
-    "title": "8. Modellcode der DPL60 und seine Bedeutung",
-    "intro": "Der vollständige Modellcode der DPL60 gibt Serie, Spannung, Motor, Leitungszahl, Anschlussart, Anschlussrichtung, Werkstoffe von Membran, Ventilen und Pumpenkopf sowie Sonderausführungen an.",
-    "noticeStrong": "DPL60 - 24 - D - 2 - B - C - EP/PS - X",
-    "noticeText": "Serie · Spannung · Motor · Leitungszahl · Anschlussart · Anschlussrichtung · Medienberührte Werkstoffe · Kundenspezifische Ausführung",
-    "headers": [
-      "Feld",
-      "Code",
-      "Bedeutung"
-    ],
-    "rows": [
-      [
-        "Baureihe",
-        "DPL60",
-        "Membranpumpe für Flüssigkeiten DPL60 der 600-mL/min-Klasse"
-      ],
-      [
-        "Spannung",
-        "24 / 12",
-        "DC 24 V / DC 12 V"
-      ],
-      [
-        "Motor",
-        "D / B / C / BP",
-        "D: Gleichstrommotor mit Bürsten. B: bürstenloser Gleichstrommotor. C: eisenloser Motor. BP: bürstenloser Gleichstrommotor mit externem PWM-Signal."
-      ],
-      [
-        "Leitungen",
-        "2 / 3 / 5",
-        "2, 3 oder 5 Leitungen. Angaben zur Standardausführung können in den Modellnamen entfallen."
-      ],
-      [
-        "Verbindung",
-        "B / S",
-        "B: Schlauchtülle. S: Gewindeanschluss."
-      ],
-      [
-        "Anschlussrichtung",
-        "3 / 6 / 9 / C",
-        "3: rechts. 6: unten. 9: links. C: oben. Bei dieser Standardrichtung kann die Kennung entfallen."
-      ],
-      [
-        "Medienberührte Werkstoffe",
-        "EP/PS / FF/PS",
-        "EPDM + EPDM + PPS / PTFE + FFKM + PPS"
-      ],
-      [
-        "Kundenspezifische Ausführung",
-        "X",
-        "Projektbezogene Kennung. Sie entfällt bei der Standardausführung."
-      ]
-    ],
-    "exampleTitle": "Beispiel: DPL60-24DB-EP/PS",
-    "exampleText": "Die vollständige Kennung dieses Standardmodells lautet DPL60-24-D-2-B-C-EP/PS. Die Standardfelder für zwei Leitungen und die Anschlussrichtung nach oben entfallen im kurzen Modellnamen.",
-    "exampleHeaders": [
-      "Feld",
-      "Einordnung"
-    ],
-    "exampleRows": [
-      [
-        "DPL60",
-        "Produktserie, Membranpumpe für Flüssigkeiten der 600-mL/min-Klasse"
-      ],
-      [
-        "24",
-        "DC 24 V"
-      ],
-      [
-        "D",
-        "Gleichstrommotor mit Bürsten"
-      ],
-      [
-        "2 (Standard, entfällt)",
-        "Zwei Leitungen"
-      ],
-      [
-        "B",
-        "Schlauchtülle"
-      ],
-      [
-        "C (Standard, entfällt)",
-        "Anschlussrichtung nach oben"
-      ],
-      [
-        "EP/PS",
-        "EPDM-Membran + EPDM-Ventil + PPS-Pumpenkopf"
-      ]
-    ],
-    "notice": "Die Kennung „DB“ setzt sich aus D für den Bürstenmotor und B für die Schlauchtülle zusammen. Bei DPL60-24BB-EP/PS steht das erste B für den bürstenlosen Motor und das zweite für die Schlauchtülle.",
-    "standardModelsTitle": "Acht aktuelle Standardmodelle der DPL60",
-    "standardModelsIntro": "Die freigegebene Auswahltabelle umfasst 12 V / 24 V × Bürstenmotor / bürstenlos × EP/PS / FF/PS. Alle Modellbezeichnungen und Artikelnummern unten sind als durchsuchbarer HTML-Text verfügbar.",
-    "standardModelHeaders": [
-      "Nr.",
-      "Artikelnummer",
-      "Standardmodell",
-      "Spannung",
-      "Motor",
-      "Membran",
-      "Ventil",
-      "Pumpenkopf"
-    ],
-    "standardModelRows": [
-      [
-        "1",
-        "459003",
-        "DPL60-24DB-EP/PS",
-        "24 V",
-        "Mit Bürstenmotor",
-        "EPDM",
-        "EPDM",
-        "PPS"
-      ],
-      [
-        "2",
-        "459004",
-        "DPL60-24BB-EP/PS",
-        "24 V",
-        "Bürstenlos",
-        "EPDM",
-        "EPDM",
-        "PPS"
-      ],
-      [
-        "3",
-        "459015",
-        "DPL60-12DB-EP/PS",
-        "12 V",
-        "Mit Bürstenmotor",
-        "EPDM",
-        "EPDM",
-        "PPS"
-      ],
-      [
-        "4",
-        "459016",
-        "DPL60-12BB-EP/PS",
-        "12 V",
-        "Bürstenlos",
-        "EPDM",
-        "EPDM",
-        "PPS"
-      ],
-      [
-        "5",
-        "459030",
-        "DPL60-24DB-FF/PS",
-        "24 V",
-        "Mit Bürstenmotor",
-        "PTFE",
-        "FFKM",
-        "PPS"
-      ],
-      [
-        "6",
-        "459031",
-        "DPL60-24BB-FF/PS",
-        "24 V",
-        "Bürstenlos",
-        "PTFE",
-        "FFKM",
-        "PPS"
-      ],
-      [
-        "7",
-        "459032",
-        "DPL60-12DB-FF/PS",
-        "12 V",
-        "Mit Bürstenmotor",
-        "PTFE",
-        "FFKM",
-        "PPS"
-      ],
-      [
-        "8",
-        "459033",
-        "DPL60-12BB-FF/PS",
-        "12 V",
-        "Bürstenlos",
-        "PTFE",
-        "FFKM",
-        "PPS"
-      ]
-    ]
-  },
-  "section9": {
-    "title": "9. Vollständiger Auswahlablauf für die DPL60",
-    "steps": [
-      [
-        "Erforderliche Fördermenge im Betrieb festlegen",
-        "Unterscheiden Sie 600 mL/min bei nahezu freiem Auslauf von der Fördermenge, die bei einem bestimmten Systemdruck benötigt wird."
-      ],
-      [
-        "Systemdruck bestimmen",
-        "Leitungen, Fittings, Filter, Ventile, Engstellen, unterschiedliche Flüssigkeitsspiegel und Druck am Ende des Fluidpfads berücksichtigen."
-      ],
-      [
-        "Freigegebene Kennlinie lesen",
-        "Zielbetriebspunkt ermitteln und ausreichende Leistungsreserve bestätigen."
-      ],
-      [
-        "Fördermedium festlegen",
-        "Stoffbezeichnung, Zusammensetzung, Konzentration, Temperatur, Viskosität, Partikel und Kontaktzeit angeben."
-      ],
-      [
-        "Ansaugbedingungen festlegen",
-        "Ansaughöhe, Länge und Durchmesser der Saugleitung, Luftdichtheit und Zustand beim ersten Start erfassen."
-      ],
-      [
-        "Spannung und Motor auswählen",
-        "12 V oder 24 V und Bürstenmotor oder bürstenlosen Motor anhand von Versorgung, Betriebszyklus, Nutzungsdauer und Ansteuerung wählen."
-      ],
-      [
-        "Medienberührte Werkstoffe auswählen",
-        "EP/PS oder FF/PS für die vollständigen Medienbedingungen prüfen."
-      ],
-      [
-        "Einbau und Anschlüsse prüfen",
-        "Schlauch mit 3.2 mm Innendurchmesser, Zeichnungsmaße, Anschlussrichtung, Leitungsbaum und Wartungszugang prüfen."
-      ],
-      [
-        "Im Gerät validieren",
-        "Fördermenge, Ansaugen, Geräusch, Temperaturanstieg, Stabilität und Langzeitbetrieb im tatsächlichen Fluidpfad prüfen."
-      ]
-    ]
-  },
-  "section10": {
-    "title": "10. Geeignete Aufgaben und Einsatzgrenzen",
-    "intro": "Die DPL60 kann für die Förderung größerer Flüssigkeitsmengen in IVD-Geräten, Laborautomationssystemen und Analysegeräten geprüft werden. Typische Aufgaben sind Waschflüssigkeitsversorgung, Leitungsspülung, Umwälzung, Förderung größerer Volumina und Abtransport von Abfallflüssigkeit.",
-    "headers": [
-      "Thema",
-      "Auslegungsgrenze"
-    ],
-    "rows": [
-      [
-        "600 mL/min",
-        "Referenzwert bei freiem Auslauf. Im eingebauten Zustand hängt die Fördermenge vom Betriebspunkt ab."
-      ],
-      [
-        "100 kPa",
-        "Der Nenndruck ist eine separate Angabe. Entnehmen Sie der Kennlinie die Fördermenge beim Zieldruck."
-      ],
-      [
-        "Andere Flüssigkeiten",
-        "Gereinigtes Wasser ist das spezifizierte Medium. Andere Flüssigkeiten erfordern eine Verträglichkeitsprüfung und Prüfungen mit Mustern."
-      ],
-      [
-        "Selbstansaugung",
-        "3 mH₂O gelten für festgelegte Bedingungen. Das tatsächliche Anlaufverhalten hängt vom vollständigen saugseitigen Fluidpfad ab."
-      ],
-      [
-        "Nutzungsdauer",
-        "3.000 h mit Bürstenmotor und 10.000 h bürstenlos gelten jeweils bei Nennspannung im Dauerbetrieb."
-      ],
-      [
-        "Abschließende Validierung",
-        "Spezifikationen, Kennlinien, Zeichnungen und Werkstoffe unterstützen die Auswahl. Bestätigen Sie die Leistung im tatsächlichen Gerät."
-      ]
-    ]
-  },
-  "section11": {
-    "title": "Fazit",
-    "paragraphs": [
-      "Unterscheiden Sie zur Auswahl der DPL60 die 600-mL/min-Klasse von der tatsächlich erforderlichen Fördermenge im Gerät. Legen Sie die Ausführung anhand des Nenndrucks von 100 kPa, der freigegebenen Kennlinie, des Mediums, der Ansaugbedingungen, der Werkstoffe, der Stromversorgung, der Motornutzungsdauer und des Bauraums fest.",
-      "Muss das Gerät bei nennenswertem Gegendruck annähernd 600 mL/min fördern, legen Sie den Kennlinienwert beim Zieldruck und die Prüfung des gesamten Fluidpfads zugrunde. Die Fördermenge bei freiem Auslauf allein reicht hierfür nicht aus."
-    ]
-  },
-  "internalLinks": {
-    "dpl30Prefix": "Den vollständigen Pumpzyklus mit Membran und Rückschlagventilen sowie den Vergleich mit der 300-mL/min-Klasse finden Sie im",
-    "dpl30Label": "Auswahlleitfaden für die Flüssigkeits-Membranpumpe DPL30",
-    "dpl30Suffix": ".",
-    "productPrefix": "Verfügbare Ausführungen, Zeichnungen und Downloads finden Sie auf der",
-    "productLabel": "Produktseite der Membranpumpe für Flüssigkeiten DPL60",
-    "productSuffix": ".",
-    "categoryPrefix": "Weitere Fördermengen- und Druckklassen finden Sie in der",
-    "categoryLabel": "Kategorie für Membranpumpen für Flüssigkeiten",
-    "categorySuffix": "."
   }
-};
-
-export const dpl60ArticleDeFaq: Dpl30FaqCopy = {
-  "title": "Häufige Fragen",
-  "items": [
-    {
-      "question": "Sind 600 mL/min die Fördermenge der DPL60 im eingebauten Zustand?",
-      "answer": "Der angegebene Wert gilt bei freiem Auslauf. Im Gerät hängt die Fördermenge von Unterdruck am Einlass, Auslassdruck, Leitungen, Ventilen, Filtern, Fittings, Flüssigkeitsspiegel und Eigenschaften des Mediums ab."
-    },
-    {
-      "question": "Fördert die DPL60 bei 100 kPa noch 600 mL/min?",
-      "answer": "Die Angaben von 600 mL/min bei freiem Auslauf und 100 kPa Nenndruck beschreiben verschiedene Betriebspunkte. Lesen Sie die freigegebene Fördermengen-Druck-Kennlinie und prüfen Sie den eingebauten Fluidpfad beim benötigten Druck."
-    },
-    {
-      "question": "Wie wähle ich bei der DPL60 zwischen Bürstenmotor und bürstenlosem Motor?",
-      "answer": "Die angegebene Nutzungsdauer beträgt 3.000 h mit Bürstenmotor und 10.000 h bei der bürstenlosen Ausführung, jeweils bei Nennspannung im Dauerbetrieb. Prüfen Sie bürstenlose Ausführungen für längere Laufzeiten oder wenn PWM, Drehrichtungssteuerung oder Drehzahlrückmeldung erforderlich sind."
-    }
-  ]
 };

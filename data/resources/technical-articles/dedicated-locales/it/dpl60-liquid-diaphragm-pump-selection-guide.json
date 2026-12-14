@@ -1,547 +1,466 @@
 {
-  "copy": {
-    "metadata": {
-      "title": "Come scegliere una pompa a membrana per liquidi da 600 mL/min: portata, pressione e modelli DPL60",
-      "seoTitle": "Scelta di una pompa a membrana per liquidi da 600 mL/min: punto di lavoro e modelli DPL60",
-      "seoDescription": "Scegli una pompa a membrana miniaturizzata FOREACH DPL60 per liquidi considerando portata a scarico libero, pressione nominale di 100 kPa, curva portata-pressione, motore, materiali bagnati, codice modello e criteri di configurazione e selezione."
-    },
-    "diagram": {
-      "ariaLabel": "Spiegazione del punto di lavoro della pompa a membrana DPL60 per liquidi",
-      "suctionTitle": "Condizione all’ingresso",
-      "dischargeTitle": "Condizione all’uscita",
-      "inletOpen": "Vuoto all’ingresso",
-      "outletClosed": "Resistenza del circuito",
-      "suctionDescription": "Le condizioni di aspirazione cambiano la portata erogata",
-      "inletClosed": "Contropressione all’uscita",
-      "outletOpen": "Portata erogata",
-      "dischargeDescription": "Le curve della pompa e del sistema definiscono il punto di lavoro",
-      "caption": "Spiegazione del punto di lavoro di DPL60"
-    },
-    "section1": {
-      "title": "1. Quale esigenza soddisfa DPL60 da 600 mL/min?",
-      "paragraphs": [
-        "DPL60 è la pompa a membrana miniaturizzata FOREACH per liquidi destinata ai circuiti strumentali a portata più elevata. È pensata per lavaggio, risciacquo, circolazione, trasferimento di volumi più grandi e rimozione dei liquidi di scarto quando il ricambio deve essere più rapido rispetto a un circuito della classe da 300 mL/min.",
-        "600 mL/min è la portata di riferimento a scarico libero. La pressione nominale è 100 kPa e l’altezza di autoadescamento 3 mH₂O. Le opzioni standard comprendono DC 12 V o 24 V, motori a spazzole o brushless e combinazioni di materiali bagnati EP/PS o FF/PS.",
-        "Come le altre pompe a membrana miniaturizzate per liquidi, usa il moto alternato della membrana e valvole di non ritorno. Per scegliere DPL60, il criterio determinante è il punto di lavoro una volta montata la pompa nel circuito fluidico effettivo.",
-        "Se l’applicazione richiede soprattutto una portata attorno a 300 mL/min, confronta DPL30. Se il limite è la contropressione, valuta una pompa per pressioni maggiori. La sola portata a scarico libero non basta per scegliere."
-      ]
-    },
-    "section2": {
-      "title": "2. Che cosa confermare prima di scegliere una pompa da 600 mL/min?",
-      "intro": "La classe di portata da sola non è una specifica di selezione. Definisci insieme punto di lavoro, fluido, condizioni di aspirazione, materiali bagnati, motore, ciclo di lavoro e resistenza totale del circuito.",
-      "headers": [
-        "Criterio di selezione",
-        "Che cosa confermare",
-        "Errore comune"
-      ],
-      "rows": [
-        [
-          "Portata obiettivo",
-          "Portata a scarico libero o portata richiesta a una pressione specificata",
-          "Trattare 600 mL/min come una portata fissa a montaggio avvenuto"
-        ],
-        [
-          "Pressione del sistema",
-          "Perdite di carico di filtri, valvole, raccordi, tubi stretti, ugelli e punto di erogazione",
-          "Leggere 100 kPa senza controllare la portata alla pressione obiettivo"
-        ],
-        [
-          "Condizioni di aspirazione",
-          "Dislivello del liquido, lunghezza della linea di aspirazione, tenuta all’aria e primo avvio",
-          "Presumere che 3 mH₂O siano garantiti in ogni installazione"
-        ],
-        [
-          "Materiali bagnati",
-          "Testa della pompa, membrana, valvole e condizioni del fluido nel loro insieme",
-          "Dedurre la compatibilità di tutta la pompa dalla sola presenza di PTFE o FFKM"
-        ],
-        [
-          "Motore e alimentazione",
-          "12 V o 24 V, a spazzole o brushless e segnali di comando richiesti",
-          "Scegliere solo in base al prezzo o alla vita utile nominale"
-        ],
-        [
-          "Configurazione del circuito",
-          "Lunghezza, curve e componenti usati con tubi dal diametro interno di 3.2 mm",
-          "Ignorare resistenza e perdite nel circuito montato"
-        ],
-        [
-          "Ciclo di lavoro",
-          "Funzionamento continuo o intermittente, ore giornaliere, avvii e condizioni termiche",
-          "Confrontare la durata senza considerare le condizioni di prova"
-        ]
-      ]
-    },
-    "section3": {
-      "title": "3. Perché 600 mL/min non è una portata fissa nel sistema?",
-      "paragraphs": [
-        "Il valore di 600 mL/min di DPL60 è il riferimento a scarico libero, nell’area con differenza di pressione minima. I 100 kPa sono una specifica di pressione separata. I due valori non indicano lo stesso punto di lavoro.",
-        "Dopo il montaggio, tubi, filtri, valvole, raccordi, restrizioni, dislivelli e proprietà del fluido determinano il vuoto all’ingresso e la pressione all’uscita. Al variare della pressione differenziale, la portata erogata segue la curva portata-pressione ufficiale.",
-        "Se uno strumento deve mantenere circa 600 mL/min, determina la pressione del sistema a quella portata, verifica il margine disponibile sulla curva e prova l’intero circuito."
-      ],
-      "noticeStrong": "DPL60 rientra nella classe da 600 mL/min. La sua portata in esercizio varia con la pressione.",
-      "noticeText": "Non combinare «600 mL/min a scarico libero» e «pressione nominale di 100 kPa» in una dichiarazione di 600 mL/min a 100 kPa."
-    },
-    "section4": {
-      "title": "4. Specifiche tecniche complete di DPL60",
-      "intro": "I valori seguenti provengono dalla specifica DPL60 attuale. Le versioni a spazzole e brushless condividono la classe di prestazioni, ma differiscono per massa e durata specificata.",
-      "headers": [
-        "Parametro",
-        "Versione a spazzole",
-        "Versione brushless"
-      ],
-      "rows": [
+  "metadata": {
+    "title": "Come scegliere una pompa a membrana miniaturizzata per liquidi e perché la DPL60 eroga meno di 600 mL/min sotto carico",
+    "seoTitle": "Scelta della DPL60 in base alla portata libera e sotto carico",
+    "seoDescription": "La DPL60 ha una portata libera di 600 mL/min e una pressione nominale di 100 kPa. Stima la portata a 40 kPa, verifica il margine e scegli l’altezza di aspirazione, i materiali a contatto con il liquido e il motore."
+  },
+  "coverAlt": "Pompe a membrana miniaturizzate per liquidi FOREACH DPL60 con motore a spazzole e senza spazzole, portata libera di 600 mL/min",
+  "introduction": "Una stazione di lavaggio deve erogare 100 mL di soluzione detergente in 10 secondi. Serve quindi una portata media di 600 mL/min, esattamente la portata libera indicata nella scheda tecnica della DPL60. Una volta collegati filtro, tubo e ugello, basteranno ancora 10 secondi?",
+  "summary": "I 600 mL/min della DPL60 indicano la portata libera. Per verificare se la pompa rispetta i tempi del ciclo di lavaggio, leggi la portata alla pressione richiesta e misura il volume erogato per ciclo nel circuito reale. La pressione nominale di 100 kPa e la portata libera si riferiscono a condizioni di esercizio diverse.",
+  "sections": [
+    {
+      "anchor": "section-1",
+      "title": "Quando conviene una pompa a membrana miniaturizzata per liquidi da 600 mL/min?",
+      "tocLabel": "Applicazioni della DPL60",
+      "blocks": [
         {
-          "label": "Prodotto",
-          "value": "Pompa a membrana per liquidi DPL60"
+          "type": "paragraph",
+          "text": "Valuta la FOREACH DPL60 per il lavaggio, il risciacquo delle tubazioni, il ricircolo, il travaso di grandi volumi e lo scarico dei liquidi di scarto. Per queste applicazioni occorre innanzitutto stabilire quanto liquido si riesce a sostituire nel tempo disponibile. Se è richiesta anche la precisione di ogni dose, verifica separatamente il volume erogato per dose e la sua ripetibilità."
         },
         {
-          "label": "Esempi di modelli",
-          "brushed": "DPL60-24DB, DPL60-12DB",
-          "brushless": "DPL60-24BB, DPL60-12BB"
+          "type": "paragraph",
+          "text": "Il fluido specificato è acqua purificata a una temperatura compresa tra +5 °C e +80 °C. La DPL60 è disponibile con alimentazione a 12 V o 24 V CC e motore a spazzole o senza spazzole. Le due combinazioni standard di materiali a contatto con il liquido sono EP/PS e FF/PS."
         },
         {
-          "label": "Motore",
-          "brushed": "Motore a spazzole in corrente continua",
-          "brushless": "Motore brushless in corrente continua"
-        },
-        {
-          "label": "Tensione nominale",
-          "value": "DC 12 V ±10% o DC 24 V ±10%"
-        },
-        {
-          "label": "Potenza nominale",
-          "value": "≤8.4 W"
-        },
-        {
-          "label": "Portata a scarico libero",
-          "value": "600 mL/min"
-        },
-        {
-          "label": "Pressione nominale",
-          "value": "100 kPa"
-        },
-        {
-          "label": "Altezza di autoadescamento",
-          "value": "3 mH₂O"
-        },
-        {
-          "label": "Fluido specificato",
-          "value": "Acqua purificata. Gli altri liquidi richiedono una valutazione dell’applicazione"
-        },
-        {
-          "label": "Temperatura del fluido",
-          "value": "da +5°C a +80°C"
-        },
-        {
-          "label": "Tubo",
-          "value": "Diametro interno di 3.2 mm"
-        },
-        {
-          "label": "Testa della pompa",
-          "value": "PPS"
-        },
-        {
-          "label": "Membrana",
-          "value": "EPDM o PTFE, secondo il modello"
-        },
-        {
-          "label": "Valvola",
-          "value": "EPDM o FFKM, secondo il modello"
-        },
-        {
-          "label": "Massa",
-          "brushed": "Circa 170 g",
-          "brushless": "Circa 195 g"
-        },
-        {
-          "label": "Vita utile specificata",
-          "brushed": "3 000 h alla tensione nominale, in funzionamento continuo",
-          "brushless": "10 000 h alla tensione nominale, in funzionamento continuo"
+          "type": "links",
+          "items": [
+            {
+              "prefix": "Se il circuito richiede solo circa 300 mL/min, consulta la ",
+              "label": "guida alla scelta della pompa a membrana per liquidi DPL30",
+              "href": "/resources/technical-articles/dpl30-liquid-diaphragm-pump-selection-guide/",
+              "suffix": " per confrontare le due pompe nelle stesse condizioni."
+            }
+          ]
         }
       ]
     },
-    "section5": {
-      "title": "5. Come leggere la curva portata-pressione di DPL60?",
-      "paragraphs": [
-        "La curva ufficiale mostra l’andamento della portata al variare del vuoto all’ingresso o della pressione positiva all’uscita. La portata è massima vicino a una pressione differenziale nulla e cambia se l’aspirazione diventa più difficile o aumenta la contropressione all’uscita.",
-        "Usa la curva per ricavare la portata disponibile alla pressione obiettivo. Il solo dato di 600 mL/min non è sufficiente. Nei circuiti con filtri, valvole a foro piccolo, tubi lunghi e stretti o camere in pressione, stima o misura prima la perdita di carico."
-      ],
-      "figureAlt": "Curva portata-pressione ufficiale della pompa a membrana per liquidi DPL60",
-      "figureCaption": "Curva portata-pressione DPL60. 600 mL/min è la portata di riferimento a scarico libero",
-      "notice": "La curva è uno dei dati di selezione. Viscosità, posa dei tubi, raccordi, valvole, filtri, montaggio e livello del liquido possono spostare il punto di lavoro effettivo. Verifica il circuito completo."
-    },
-    "section6": {
-      "title": "6. Come scegliere i materiali bagnati di DPL60?",
-      "intro": "Le principali parti bagnate sono testa della pompa in solfuro di polifenilene (PPS), membrana e valvole. Valuta la compatibilità per l’intera combinazione di materiali e nelle condizioni effettive del fluido.",
-      "headers": [
-        "Combinazione di materiali",
-        "Membrana / valvola",
-        "Testa della pompa e verifica"
-      ],
-      "rows": [
-        [
-          "EP/PS",
-          "Membrana EPDM + valvola EPDM",
-          "Testa in PPS. Conferma fluido, concentrazione, temperatura e tempo di contatto"
-        ],
-        [
-          "FF/PS",
-          "Membrana PTFE + valvola FFKM",
-          "Testa in PPS. Conferma fluido, concentrazione, temperatura e tempo di contatto"
-        ]
-      ],
-      "epTitle": "Combinazione di materiali EP/PS",
-      "epText": "EP/PS indica membrana e valvole in EPDM e testa della pompa in PPS. È una configurazione di partenza per acqua purificata e alcuni liquidi convenzionali, da valutare.",
-      "ffTitle": "Combinazione di materiali FF/PS",
-      "ffText": "FF/PS indica membrana in PTFE, valvole in FFKM e testa della pompa in PPS. Si può valutare per requisiti di compatibilità più severi. Verifica comunque la resistenza chimica dell’intera pompa per il fluido specifico.",
-      "noticeStrong": "Il fluido di esercizio specificato è acqua purificata.",
-      "noticeText": "Per un altro liquido, indica tipo, composizione, concentrazione, temperatura, durata del contatto continuo e procedura di pulizia. Valuta poi l’intero percorso bagnato e convalida un campione."
-    },
-    "section7": {
-      "title": "7. DPL60 a spazzole o brushless?",
-      "intro": "Le versioni si distinguono per vita utile specificata, massa, ingombro del motore, cablaggio e comando. Riserva lo spazio di montaggio indicato nel disegno ufficiale applicabile.",
-      "headers": [
-        "Confronto",
-        "A spazzole",
-        "Brushless"
-      ],
-      "rows": [
-        [
-          "Motore",
-          "A spazzole in corrente continua",
-          "Brushless in corrente continua"
-        ],
-        [
-          "Vita utile specificata",
-          "3 000 h",
-          "10 000 h"
-        ],
-        [
-          "Condizione di durata",
-          "Tensione nominale, funzionamento continuo",
-          "Tensione nominale, funzionamento continuo"
-        ],
-        [
-          "Impiego tipico",
-          "Tempo di funzionamento limitato, comando semplice e apparecchiature sensibili ai costi",
-          "Servizio prolungato, obiettivi di durata più elevati oppure comando e retroazione"
-        ],
-        [
-          "Massa",
-          "Circa 170 g",
-          "Circa 195 g"
-        ],
-        [
-          "Comando",
-          "Alimentazione di base / avvio e arresto",
-          "Funzioni PWM, DIR e FG in base alla configurazione"
-        ]
-      ],
-      "afterTable": "La durata va letta insieme alle condizioni di prova. Contropressione, variazioni dell’alimentazione, temperatura ambiente, frequenza di avvio, raffreddamento e stato del fluido possono cambiare la durata effettiva.",
-      "brushedTitle": "Dimensioni della versione a spazzole",
-      "brushedAlt": "Estratto del disegno quotato della pompa a membrana per liquidi DPL60 a spazzole",
-      "brushedCaption": "Disegno della versione DPL60 a spazzole. Per le quote di montaggio usa il disegno 2D ufficiale",
-      "brushedText": "Controlla sul disegno della versione a spazzole lunghezza totale, testa della pompa, fori di montaggio, portagomma e direzione del tubo. Non ricavare gli ingombri da DPL30 o dalla versione brushless.",
-      "brushlessTitle": "Dimensioni della versione brushless",
-      "brushlessAlt": "Estratto del disegno quotato della pompa a membrana per liquidi DPL60 brushless",
-      "brushlessCaption": "Disegno della versione DPL60 brushless. Per le quote di montaggio usa il disegno 2D ufficiale",
-      "brushlessText": "Il corpo del motore brushless, la lunghezza totale e il cablaggio differiscono dalla versione a spazzole. Le varianti equivalenti del motore elencate nella documentazione ufficiale possono avere differenze locali di montaggio. Conferma la versione di produzione prima dell’approvazione."
-    },
-    "section8": {
-      "title": "8. Codifica e interpretazione del modello DPL60",
-      "intro": "Un codice DPL60 completo identifica serie, tensione, motore, cablaggio, collegamento, orientamento delle porte, materiali di membrana, valvole e testa ed eventuali personalizzazioni.",
-      "noticeStrong": "DPL60 - 24 - D - 2 - B - C - EP/PS - X",
-      "noticeText": "Serie · Tensione · Motore · Cablaggio · Collegamento · Orientamento delle porte · Materiali bagnati · Personalizzazione",
-      "headers": [
-        "Campo",
-        "Codice",
-        "Significato"
-      ],
-      "rows": [
-        [
-          "Serie",
-          "DPL60",
-          "Pompa a membrana DPL60 per liquidi della classe da 600 mL/min"
-        ],
-        [
-          "Tensione",
-          "24 / 12",
-          "DC 24 V / DC 12 V"
-        ],
-        [
-          "Motore",
-          "D / B / C / BP",
-          "D: a spazzole in corrente continua. B: brushless in corrente continua. C: senza nucleo. BP: brushless in corrente continua con PWM esterno"
-        ],
-        [
-          "Fili",
-          "2 / 3 / 5",
-          "2, 3 o 5 fili. I campi predefiniti possono essere omessi dai nomi dei modelli standard"
-        ],
-        [
-          "Collegamento",
-          "B / S",
-          "B: portagomma. S: attacco filettato"
-        ],
-        [
-          "Orientamento delle porte",
-          "3 / 6 / 9 / C",
-          "3: destra. 6: basso. 9: sinistra. C: alto, omissibile quando è l’orientamento predefinito"
-        ],
-        [
-          "Materiali bagnati",
-          "EP/PS / FF/PS",
-          "EPDM + EPDM + PPS / PTFE + FFKM + PPS"
-        ],
-        [
-          "Personalizzazione",
-          "X",
-          "Codice specifico del progetto. È assente quando non si applicano personalizzazioni"
-        ]
-      ],
-      "exampleTitle": "Esempio: DPL60-24DB-EP/PS",
-      "exampleText": "Il modello standard si può espandere in DPL60-24-D-2-B-C-EP/PS. I campi predefiniti per due fili e porte verso l’alto sono omessi.",
-      "exampleHeaders": [
-        "Campo",
-        "Interpretazione"
-      ],
-      "exampleRows": [
-        [
-          "DPL60",
-          "Serie del prodotto, pompa a membrana per liquidi della classe da 600 mL/min"
-        ],
-        [
-          "24",
-          "DC 24 V"
-        ],
-        [
-          "D",
-          "Motore a spazzole in corrente continua"
-        ],
-        [
-          "2 (predefinito, omesso)",
-          "Due fili"
-        ],
-        [
-          "B",
-          "Attacco portagomma"
-        ],
-        [
-          "C (predefinito, omesso)",
-          "Porte verso l’alto"
-        ],
-        [
-          "EP/PS",
-          "Membrana EPDM + valvola EPDM + testa della pompa PPS"
-        ]
-      ],
-      "notice": "«DB» contiene due codici. D indica il motore a spazzole e B l’attacco portagomma. In DPL60-24BB-EP/PS, la prima B indica il motore brushless e la seconda B l’attacco portagomma.",
-      "standardModelsTitle": "Otto modelli standard DPL60 attuali",
-      "standardModelsIntro": "La tabella di selezione ufficiale copre 12 V / 24 V × a spazzole / brushless × EP/PS / FF/PS. Tutti i modelli e codici articolo sottostanti sono riportati come testo HTML ricercabile.",
-      "standardModelHeaders": [
-        "N.",
-        "Codice articolo",
-        "Modello standard",
-        "Tensione",
-        "Motore",
-        "Membrana",
-        "Valvola",
-        "Testa"
-      ],
-      "standardModelRows": [
-        [
-          "1",
-          "459003",
-          "DPL60-24DB-EP/PS",
-          "24 V",
-          "A spazzole",
-          "EPDM",
-          "EPDM",
-          "PPS"
-        ],
-        [
-          "2",
-          "459004",
-          "DPL60-24BB-EP/PS",
-          "24 V",
-          "Brushless",
-          "EPDM",
-          "EPDM",
-          "PPS"
-        ],
-        [
-          "3",
-          "459015",
-          "DPL60-12DB-EP/PS",
-          "12 V",
-          "A spazzole",
-          "EPDM",
-          "EPDM",
-          "PPS"
-        ],
-        [
-          "4",
-          "459016",
-          "DPL60-12BB-EP/PS",
-          "12 V",
-          "Brushless",
-          "EPDM",
-          "EPDM",
-          "PPS"
-        ],
-        [
-          "5",
-          "459030",
-          "DPL60-24DB-FF/PS",
-          "24 V",
-          "A spazzole",
-          "PTFE",
-          "FFKM",
-          "PPS"
-        ],
-        [
-          "6",
-          "459031",
-          "DPL60-24BB-FF/PS",
-          "24 V",
-          "Brushless",
-          "PTFE",
-          "FFKM",
-          "PPS"
-        ],
-        [
-          "7",
-          "459032",
-          "DPL60-12DB-FF/PS",
-          "12 V",
-          "A spazzole",
-          "PTFE",
-          "FFKM",
-          "PPS"
-        ],
-        [
-          "8",
-          "459033",
-          "DPL60-12BB-FF/PS",
-          "12 V",
-          "Brushless",
-          "PTFE",
-          "FFKM",
-          "PPS"
-        ]
+    {
+      "anchor": "section-2",
+      "previousAnchor": "section-4",
+      "title": "Che cosa indicano la portata libera, la pressione nominale e l’altezza di aspirazione della DPL60?",
+      "tocLabel": "Tre dati essenziali",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Dato della DPL60",
+            "Definizione",
+            "Che cosa indica",
+            "Che cosa verificare"
+          ],
+          "rows": [
+            [
+              "Portata libera di 600 mL/min",
+              "Portata con differenza di pressione quasi nulla tra aspirazione e mandata",
+              "Capacità di trasferimento con bassa resistenza al flusso",
+              "Portata alla pressione richiesta con il circuito collegato"
+            ],
+            [
+              "Pressione nominale di 100 kPa",
+              "Pressione nominale di esercizio riportata nella scheda tecnica",
+              "Pressione di esercizio per cui è progettata la pompa",
+              "Portata a questa pressione, da leggere sulla curva"
+            ],
+            [
+              "Altezza di aspirazione di 3 mH₂O",
+              "Dislivello verticale superabile nelle condizioni specificate",
+              "Capacità di aspirare il liquido all’avviamento",
+              "Possibilità di riadescamento al livello minimo del liquido con la lunghezza e il diametro interno effettivi del tubo"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Considera i tre dati separatamente. Anche se la pompa riesce ad aspirare il liquido, verifica che, dopo aver percorso l’intero circuito, la soluzione detergente arrivi all’uscita in quantità sufficiente entro il tempo previsto."
+        }
       ]
     },
-    "section9": {
-      "title": "9. Sequenza completa di selezione di DPL60",
-      "steps": [
-        [
-          "Definisci la portata di lavoro richiesta",
-          "Distingui un obiettivo di 600 mL/min in condizioni prossime allo scarico libero dalla portata richiesta a una pressione di sistema specificata."
-        ],
-        [
-          "Determina la pressione del sistema",
-          "Considera tubi, raccordi, filtri, valvole, restrizioni, dislivelli del liquido e pressione nel punto di erogazione."
-        ],
-        [
-          "Leggi la curva ufficiale",
-          "Individua il punto di lavoro obiettivo e conferma che il margine prestazionale sia adeguato."
-        ],
-        [
-          "Definisci il liquido",
-          "Indica tipo, composizione, concentrazione, temperatura, viscosità, particelle e durata del contatto."
-        ],
-        [
-          "Definisci le condizioni di aspirazione",
-          "Registra dislivello, lunghezza e diametro della linea di aspirazione, tenuta all’aria e condizioni al primo avvio."
-        ],
-        [
-          "Scegli tensione e motore",
-          "Scegli 12 V o 24 V e motore a spazzole o brushless in funzione di alimentazione, ciclo di lavoro, durata e requisiti di comando."
-        ],
-        [
-          "Scegli i materiali bagnati",
-          "Valuta EP/PS o FF/PS in base alle condizioni complessive del fluido."
-        ],
-        [
-          "Controlla montaggio e porte",
-          "Verifica tubi con diametro interno di 3.2 mm, quote a disegno, orientamento delle porte, cablaggio e accesso per la manutenzione."
-        ],
-        [
-          "Convalida nello strumento",
-          "Prova portata, adescamento, rumorosità, aumento di temperatura, stabilità e funzionamento prolungato nel circuito effettivo."
-        ]
+    {
+      "anchor": "section-3",
+      "title": "Perché la DPL60 eroga meno di 600 mL/min in un circuito di lavaggio?",
+      "tocLabel": "Portata e punto di lavoro",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tubi, valvole, raccordi, filtri e ugelli oppongono resistenza al flusso. All’aumentare della portata cresce in genere anche la perdita di carico di questi componenti. La portata della DPL60 diminuisce all’aumentare della pressione di mandata o della depressione in aspirazione. Il punto di lavoro si raggiunge quando, a parità di pressione, la portata erogata dalla pompa coincide con quella che attraversa il circuito."
+        },
+        {
+          "type": "figure",
+          "src": "/images/resources/technical-articles/dpl60-liquid-diaphragm-pump/dpl60-operating-point-it.svg",
+          "width": 840,
+          "height": 554,
+          "alt": "Curva portata-pressione della DPL60. Con pressione differenziale prossima a zero la portata è di 600 mL/min. Le curve della pompa e del circuito di esempio si intersecano a una pressione di mandata di 40 kPa e a una portata di circa 480 mL/min.",
+          "caption": "La linea continua rappresenta la curva della DPL60 e quella tratteggiata la curva di un ipotetico circuito di lavaggio. L’intersezione indica il punto di lavoro dell’esempio. Quello effettivo dipende dal fluido, dalle tubazioni e dal livello del liquido."
+        },
+        {
+          "type": "paragraph",
+          "text": "Consideriamo un circuito di lavaggio con un filtro, un tubo lungo 1,2 m con diametro interno di 3,2 mm e un ugello. Supponiamo che la pressione in aspirazione sia prossima a quella atmosferica e la pressione relativa in mandata si mantenga a 40 kPa. Dalla curva della scheda tecnica si ricava una portata di circa 480 mL/min, quasi un quinto in meno rispetto alla portata libera."
+        },
+        {
+          "type": "notice",
+          "label": "Quanta acqua arriva all’uscita in 10 secondi?",
+          "text": "A una portata costante di 480 mL/min, la pompa eroga circa 80 mL in 10 secondi. Per erogare 100 mL occorrono circa 12,5 secondi, esclusi l’avviamento e lo spurgo dell’aria. Se il ciclo deve concludersi in 10 secondi, riduci le perdite di carico o scegli una pompa con una portata maggiore alla pressione richiesta."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "prefix": "Verifica il dato sulla ",
+              "label": "curva portata-pressione a pagina 5 della scheda tecnica della DPL60 in inglese",
+              "href": "/downloads/resources/datasheets/en/Pumps/PS-150B-2607-00001_A00_en_DPL60%20Diaphragm%20Pump%20Specification%20Sheet.pdf#page=5",
+              "suffix": ". La curva fornisce una stima. Per il collaudo usa i valori misurati.",
+              "hrefLang": "en"
+            }
+          ]
+        }
       ]
     },
-    "section10": {
-      "title": "10. Impieghi e limiti di applicazione",
-      "intro": "DPL60 si può valutare per la gestione di liquidi a portata più elevata in strumenti IVD, sistemi di automazione di laboratorio e strumenti analitici, compresi erogazione di liquido di lavaggio, risciacquo delle linee, circolazione, trasferimento di volumi maggiori e gestione dei liquidi di scarto.",
-      "headers": [
-        "Voce",
-        "Limite di impiego"
-      ],
-      "rows": [
-        [
-          "600 mL/min",
-          "Valore di riferimento a scarico libero. La portata cambia nelle diverse condizioni di montaggio."
-        ],
-        [
-          "100 kPa",
-          "Pressione nominale distinta dalla portata a scarico libero. Leggi la curva alla pressione obiettivo."
-        ],
-        [
-          "Altri liquidi",
-          "Il fluido specificato è acqua purificata. Per gli altri liquidi servono valutazione di compatibilità e prove su campioni."
-        ],
-        [
-          "Autoadescamento",
-          "Il valore di 3 mH₂O si riferisce alle condizioni specificate. L’avvio effettivo dipende dall’intero percorso di aspirazione."
-        ],
-        [
-          "Vita utile",
-          "Sia 3 000 h per la versione a spazzole sia 10 000 h per la brushless si riferiscono alla tensione nominale in funzionamento continuo."
-        ],
-        [
-          "Validazione finale",
-          "Specifiche, curve, disegni e materiali aiutano nella scelta. Conferma le prestazioni nello strumento effettivo."
-        ]
+    {
+      "anchor": "section-5",
+      "title": "Come si legge la curva della DPL60 e si calcola il margine di portata?",
+      "tocLabel": "Lettura della curva",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Calcola la portata richiesta a partire dal volume per ciclo e dal tempo disponibile. A questa portata somma le perdite di carico di filtro, tubi, raccordi, valvole e ugello. Considera il dislivello e la pressione richiesta all’uscita. Se disponi di un prototipo, misura la pressione sia in aspirazione sia in mandata sulla pompa.",
+            "L’asse orizzontale riporta a sinistra la depressione in aspirazione e a destra la pressione positiva in mandata. L’asse verticale indica la portata. Se la pressione in aspirazione è prossima a quella atmosferica, parti dal valore della pressione di mandata, sali fino alla curva della pompa e leggi la portata sull’asse a sinistra. In presenza di una depressione significativa in aspirazione, la sola pressione all’ugello non basta a individuare il punto di lavoro.",
+            "Confronta la stima con la portata richiesta. Se occorrono 470 mL/min e dalla curva si leggono circa 480 mL/min a 40 kPa, il margine è di appena 10 mL/min circa. Ripeti la prova con un elemento filtrante già utilizzato per verificare se la portata è ancora sufficiente."
+          ]
+        },
+        {
+          "type": "subheading",
+          "title": "Che cosa può esaurire il margine di portata?"
+        },
+        {
+          "type": "list",
+          "items": [
+            "L’elemento filtrante si intasa progressivamente, aumentando la perdita di carico del filtro.",
+            "Il liquido è più viscoso dell’acqua, contiene particelle o tende a formare depositi.",
+            "Il livello nel serbatoio scende e aumenta l’altezza di aspirazione.",
+            "L’apertura o la chiusura dei rami in parallelo e le variazioni della loro resistenza modificano la distribuzione della portata tra gli ugelli.",
+            "Tubi lunghi e stretti con numerose curve, raccordi e valvole aumentano la resistenza del circuito."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Il margine dipende dall’applicazione e dai requisiti di progetto. Se, ad esempio, il progetto richiede un margine dal 20 % al 30 % oltre la portata prevista di 470 mL/min, verifica che la pompa possa erogare da 564 a 611 mL/min alla pressione richiesta. Le percentuali sono solo indicative. Ripeti il calcolo con il livello minimo del liquido e la massima perdita di carico ammessa sul filtro, quindi prova la pompa installata."
+        }
       ]
     },
-    "section11": {
-      "title": "Conclusione",
-      "paragraphs": [
-        "Per scegliere DPL60, distingui la classe della pompa da 600 mL/min dalla portata effettiva nel sistema. Definisci la configurazione considerando pressione nominale di 100 kPa, curva ufficiale, fluido, condizioni di aspirazione, materiali, alimentazione, durata del motore e ingombri di montaggio.",
-        "Se l’apparecchiatura deve mantenere una portata vicina a 600 mL/min con una contropressione significativa, usa come base il valore della curva alla pressione obiettivo e una prova dell’intero circuito. La portata a scarico libero da sola non basta."
+    {
+      "anchor": "self-priming",
+      "title": "Come si verifica l’altezza di aspirazione di 3 mH₂O della DPL60?",
+      "tocLabel": "Adescamento e riavvio",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "L’altezza di aspirazione indica il dislivello che la pompa può superare nelle condizioni specificate per aspirare il liquido da una quota inferiore. Il valore di 3 mH₂O è espresso in metri di colonna d’acqua. Misura la distanza verticale tra il livello minimo del liquido e l’ingresso della pompa e annota separatamente la lunghezza totale del tubo di aspirazione."
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Porta il liquido nel serbatoio al livello minimo consentito. Annota il dislivello tra la superficie del liquido e l’ingresso della pompa.",
+            "Misura la lunghezza e il diametro interno del tubo di aspirazione. In genere la resistenza aumenta al crescere della lunghezza e al diminuire del diametro interno.",
+            "Controlla l’accoppiamento del tubo con i raccordi e i portagomma. Anche una piccola infiltrazione d’aria può impedire alla pompa di creare una depressione sufficiente.",
+            "Prova separatamente le condizioni di avviamento previste. Misura il tempo necessario a stabilizzare la portata al primo adescamento a secco, all’avviamento con il tubo pieno e al riavvio dopo una lunga sosta durante la quale il tubo si è svuotato.",
+            "Ripeti la prova con il fluido effettivo. Gas disciolti o trascinati, volatilità e formazione di bolle possono modificare l’adescamento rispetto all’acqua purificata."
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "prefix": "Se la pompa funziona quando è piena ma non riesce a riadescarsi dopo un arresto, segui la ",
+              "label": "guida all’adescamento delle pompe a membrana miniaturizzate per liquidi",
+              "href": "/resources/technical-articles/self-priming-miniature-liquid-diaphragm-pump-selection/",
+              "suffix": " per controllare passo dopo passo il lato aspirazione."
+            }
+          ]
+        }
       ]
     },
-    "internalLinks": {
-      "dpl30Prefix": "Per la sequenza completa di funzionamento di membrana e valvole di non ritorno o per un confronto con la classe da 300 mL/min, consulta la",
-      "dpl30Label": "guida alla scelta della pompa a membrana per liquidi DPL30",
-      "dpl30Suffix": ".",
-      "productPrefix": "Per configurazioni disponibili, disegni e documenti, apri la",
-      "productLabel": "scheda della pompa a membrana per liquidi DPL60",
-      "productSuffix": ".",
-      "categoryPrefix": "Per confrontare altre classi di portata e pressione, torna alla categoria delle",
-      "categoryLabel": "pompe a membrana per liquidi",
-      "categorySuffix": "."
+    {
+      "anchor": "section-6",
+      "title": "Come scegliere i materiali a contatto con il liquido per la DPL60? EPDM, PTFE e FFKM",
+      "tocLabel": "Materiali a contatto",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "La testa della pompa, la membrana e le valvole sono a contatto con il liquido. Entrambe le configurazioni standard hanno una testa in PPS. I materiali della membrana e delle valvole variano in base al modello, come indicato nella tabella di selezione a pagina 6 della scheda tecnica."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Codice materiali",
+            "Membrana, valvole e testa della pompa",
+            "Quando valutarli"
+          ],
+          "rows": [
+            [
+              "EP/PS",
+              "Membrana in EPDM, valvole in EPDM, testa in PPS",
+              "Prima opzione da valutare per l’acqua purificata. Verifica la compatibilità anche per altri liquidi di uso comune."
+            ],
+            [
+              "FF/PS",
+              "Membrana in PTFE, valvole in FFKM, testa in PPS",
+              "Per applicazioni che richiedono una maggiore resistenza chimica. Verifica ogni componente a contatto con il liquido."
+            ]
+          ]
+        },
+        {
+          "type": "subheading",
+          "title": "Quali dati servono per valutare un reagente o una soluzione detergente?"
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "prefix": "Indica il tipo di fluido, la composizione, la concentrazione, la temperatura di esercizio, la viscosità, la presenza di particelle e la durata del contatto continuo. Specifica anche il detergente, la temperatura e la frequenza di lavaggio. Per una prima selezione usa lo ",
+              "label": "strumento di verifica della compatibilità dei materiali",
+              "href": "/resources/material-compatibility/",
+              "suffix": ". L’immersione prolungata, le temperature più elevate e le variazioni di concentrazione possono influire sulle prestazioni dei materiali. Prova l’intero circuito con il fluido effettivo, inclusi tubi, raccordi e guarnizioni."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": "section-7",
+      "title": "Quale versione della DPL60 scegliere, con o senza spazzole?",
+      "tocLabel": "Scelta del motore",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Parti dalle ore di funzionamento giornaliere e dal numero di avviamenti e arresti. Verifica se la scheda di controllo deve regolare la velocità o ricevere un segnale di retroazione della velocità. Confronta la durata nelle stesse condizioni."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Caratteristica",
+            "Versione a spazzole",
+            "Versione senza spazzole"
+          ],
+          "rows": [
+            [
+              "Durata dichiarata",
+              "3 000 h",
+              "10 000 h"
+            ],
+            [
+              "Condizioni di prova",
+              "Funzionamento continuo alla tensione nominale",
+              "Funzionamento continuo alla tensione nominale"
+            ],
+            [
+              "Uso tipico",
+              "Apparecchi con vincoli di costo, tempi di funzionamento limitati e semplice comando di avvio e arresto",
+              "Strumenti con tempi di funzionamento prolungati, requisiti di durata elevati o controllo in retroazione"
+            ],
+            [
+              "Comando e retroazione",
+              "Alimentazione e comando di avvio e arresto",
+              "In base alla configurazione, regolazione della velocità tramite PWM, comando del senso di rotazione tramite DIR e retroazione della velocità tramite FG"
+            ],
+            [
+              "Peso",
+              "Circa 170 g",
+              "Circa 195 g"
+            ]
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "prefix": "Per la regolazione o la retroazione della velocità, verifica l’assegnazione dei segnali sul cablaggio scelto. Consulta il ",
+              "label": "confronto tra pompe a membrana senza spazzole a 2 e 5 fili",
+              "href": "/resources/technical-articles/brushless-diaphragm-pump-2-wire-vs-5-wire/",
+              "suffix": "."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Contropressione, variazioni dell’alimentazione, temperatura ambiente, frequenza dei cicli, dissipazione del calore e condizioni del fluido incidono sulla durata. In caso di avviamenti frequenti o temperature elevate, esegui le prove di durata con il ciclo di lavoro reale. Le sole ore di funzionamento continuo non consentono di prevedere quanti anni durerà la pompa nello strumento."
+        }
+      ]
+    },
+    {
+      "anchor": "section-8",
+      "title": "Come si legge il codice della DPL60? L’esempio della DPL60-24DB-EP/PS",
+      "tocLabel": "Codici e opzioni",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Il codice DPL60-24DB-EP/PS si scompone in DPL60-24-D-2-B-C-EP/PS. Questa versione ha un motore CC a spazzole da 24 V, 2 fili, raccordi portagomma rivolti verso l’alto, membrana in EPDM, valvole in EPDM e testa in PPS. Il codice standard omette i valori predefiniti 2 e C."
+        },
+        {
+          "type": "notice",
+          "label": "Formato completo del codice modello",
+          "text": "DPL60-24-D-2-B-C-EP/PS-X"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Campo",
+            "Codice",
+            "Significato"
+          ],
+          "rows": [
+            [
+              "Serie",
+              "DPL60",
+              "Pompa a membrana per liquidi da 600 mL/min"
+            ],
+            [
+              "Tensione di alimentazione",
+              "24 / 12",
+              "24 V CC o 12 V CC"
+            ],
+            [
+              "Motore",
+              "D / B / C / BP",
+              "D indica un motore CC a spazzole, B un motore CC senza spazzole, C un motore con rotore senza ferro e BP un motore CC senza spazzole con comando PWM esterno"
+            ],
+            [
+              "Cablaggio",
+              "2 / 3 / 5",
+              "2, 3 o 5 fili. Il codice della configurazione predefinita a 2 fili è omesso."
+            ],
+            [
+              "Tipo di attacco",
+              "B / S",
+              "B indica raccordi portagomma e S attacchi filettati"
+            ],
+            [
+              "Orientamento degli attacchi",
+              "3 / 6 / 9 / C",
+              "3 a destra, 6 in basso, 9 a sinistra e C in alto. L’orientamento predefinito verso l’alto è omesso."
+            ],
+            [
+              "Materiali a contatto con il liquido",
+              "EP/PS o FF/PS",
+              "Materiali della membrana, delle valvole e della testa della pompa, in quest’ordine. Vedi le combinazioni indicate sopra."
+            ],
+            [
+              "Opzione personalizzata",
+              "X",
+              "Codice personalizzato, omesso per le configurazioni standard"
+            ]
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "prefix": "Nel codice della ",
+              "label": "pompa a membrana per liquidi DPL60-DB con motore a spazzole",
+              "href": "/products/pumps/miniature-diaphragm-pumps/dpl60-db/",
+              "suffix": ", D indica il motore a spazzole e B i raccordi portagomma."
+            },
+            {
+              "prefix": "Nel codice della ",
+              "label": "pompa a membrana per liquidi DPL60-BB con motore senza spazzole",
+              "href": "/products/pumps/miniature-diaphragm-pumps/dpl60-bb/",
+              "suffix": ", la prima B indica il motore senza spazzole e la seconda B i raccordi portagomma. La tabella dei codici elenca le opzioni disponibili. Per le combinazioni standard consulta la tabella di selezione."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": "section-9",
+      "title": "Come scegliere una pompa per un circuito di lavaggio da 600 mL/min?",
+      "tocLabel": "Scelta del modello",
+      "blocks": [
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            "Definisci il volume per lavaggio e il tempo disponibile. La stazione dell’esempio richiede 100 mL in 10 secondi, pari a una portata media di 600 mL/min nel circuito installato.",
+            "Alla portata richiesta, calcola le perdite di carico di filtro, tubi, raccordi, valvole, strozzature e ugelli. Considera il dislivello del liquido e la pressione necessaria all’uscita.",
+            "Verifica portata e margine sulla curva della scheda tecnica. Se il circuito eroga solo circa 480 mL/min a 40 kPa, il ciclo richiederà più tempo del previsto. Modifica il circuito o scegli un’altra pompa.",
+            "Verifica il tipo di fluido, la composizione, la concentrazione, la temperatura, la viscosità, la presenza di particelle e la durata del contatto continuo. Includi le condizioni di lavaggio nella valutazione dei materiali.",
+            "Annota il livello minimo del liquido, la lunghezza e il diametro interno del tubo di aspirazione, la tenuta dei raccordi e le condizioni del primo avviamento. Verifica che la pompa riesca a riadescarsi se il tubo si svuota durante una sosta.",
+            "Quando il punto di lavoro soddisfa i requisiti, scegli tensione, motore e materiali a contatto con il liquido. Se l’apparecchio fornisce 24 V, basta il comando di avvio e arresto di un motore a spazzole e la combinazione EP/PS ha superato le prove di compatibilità con il fluido, valuta la DPL60-24DB-EP/PS. Controlla il disegno, l’orientamento degli attacchi, il cablaggio e lo spazio per la manutenzione.",
+            "Installa una pompa campione nel circuito effettivo. Misura il volume per ciclo, il tempo di adescamento, la rumorosità e l’aumento di temperatura. Verifica la stabilità in funzionamento continuo e con avviamenti e arresti ripetuti."
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": "section-10",
+      "title": "Come verificare la portata di lavaggio dopo l’installazione?",
+      "tocLabel": "Prove sull’apparecchio",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Esegui il programma di lavaggio effettivo. Avvia il cronometro al comando di avvio e raccogli il liquido in uscita per un ciclo completo. Misura più cicli consecutivi. Ripeti la prova al livello minimo del liquido, con il filtro prossimo alla soglia di sostituzione e dopo una lunga sosta. In presenza di più aghi di lavaggio, raccogli il liquido di ciascun ramo separatamente. Un volume totale sufficiente può nascondere una portata insufficiente in un ramo."
+        },
+        {
+          "type": "paragraph",
+          "text": "Se la stazione deve erogare 100 mL in 10 secondi, controlla il volume raccolto in quei 10 secondi. Se la portata a regime è sufficiente ma il primo ciclo eroga troppo poco liquido, misura separatamente i tempi di avviamento, adescamento e spurgo dell’aria."
+        }
+      ]
+    },
+    {
+      "anchor": "section-11",
+      "title": "Dove trovare i disegni e i dati per la scelta della DPL60?",
+      "tocLabel": "Disegni e dati",
+      "blocks": [
+        {
+          "type": "links",
+          "items": [
+            {
+              "prefix": "La ",
+              "label": "pagina della pompa a membrana per liquidi DPL60",
+              "href": "/products/pumps/miniature-diaphragm-pumps/dpl60-liquid-diaphragm-pump/",
+              "suffix": " contiene le specifiche complete, i disegni di ingombro e i documenti da scaricare. Verifica la lunghezza totale, i fori di fissaggio e il percorso dei tubi per la versione di motore scelta."
+            },
+            {
+              "prefix": "Per confrontare altre portate e pressioni nominali, consulta la ",
+              "label": "gamma di pompe a membrana miniaturizzate",
+              "href": "/products/pumps/miniature-diaphragm-pumps/",
+              "suffix": "."
+            }
+          ]
+        }
+      ]
     }
-  },
+  ],
+  "models": "Vedi tutti gli 8 modelli standard della DPL60 e i relativi codici prodotto",
+  "modelHeaders": [
+    "Modello standard",
+    "Codice prodotto"
+  ],
+  "swipe": "Scorri per vedere tutta la tabella",
   "faq": {
-    "title": "Domande frequenti",
+    "title": "Domande frequenti sulla scelta della DPL60",
     "items": [
       {
-        "question": "600 mL/min è la portata di DPL60 a montaggio avvenuto?",
-        "answer": "No. È il valore di riferimento a scarico libero. La portata nel sistema varia in funzione di vuoto all’ingresso, pressione all’uscita, tubi, valvole, filtri, raccordi, livello del liquido e proprietà del fluido."
+        "question": "La DPL60 erogherà 600 mL/min nel mio impianto?",
+        "answer": "I 600 mL/min indicano la portata libera. Una volta collegati filtro, valvole, tubi e ugello, consulta la curva in base alle pressioni di aspirazione e mandata della pompa. Raccogli il liquido all’estremità della linea per un ciclo completo per verificare la portata effettiva."
       },
       {
-        "question": "DPL60 eroga ancora 600 mL/min a 100 kPa?",
-        "answer": "La portata di 600 mL/min a scarico libero e la pressione nominale di 100 kPa non indicano lo stesso punto di lavoro. Leggi la curva portata-pressione ufficiale e verifica il circuito montato alla pressione richiesta."
+        "question": "La DPL60 può erogare 600 mL/min a 100 kPa?",
+        "answer": "Non dimensionare la pompa contando su 600 mL/min a questa pressione. La pressione nominale è di 100 kPa. Il tratto della curva relativo alle pressioni positive indica circa 420 mL/min a 100 kPa. Misura la portata effettiva nel circuito."
       },
       {
-        "question": "Come scegliere tra le versioni DPL60 a spazzole e brushless?",
-        "answer": "La durata specificata è di 3 000 h per la versione a spazzole e 10 000 h per la brushless, entrambe alla tensione nominale in funzionamento continuo. Valuta le configurazioni brushless per servizi prolungati o quando servono PWM, comando del senso di rotazione o retroazione della velocità."
+        "question": "Un’altezza di aspirazione di 3 mH₂O garantisce l’adescamento da 3 m sotto la pompa?",
+        "answer": "Il valore di 3 mH₂O vale nelle condizioni specificate. Tubi di aspirazione lunghi e stretti, infiltrazioni d’aria dai raccordi e svuotamento del tubo per riflusso possono rallentare o impedire l’adescamento. Prova separatamente il primo adescamento e il riavvio al livello minimo del liquido."
+      },
+      {
+        "question": "Che cosa devo controllare per prima cosa se la portata di lavaggio diminuisce gradualmente?",
+        "answer": "Controlla lo sfiato del serbatoio e verifica che non entri aria dai raccordi di aspirazione. Misura quindi la perdita di carico del filtro. Se la portata totale è normale ma alcuni aghi di lavaggio erogano poco liquido, controlla la lunghezza dei tubi di ciascun ramo e cerca eventuali strozzature o ugelli ostruiti."
+      },
+      {
+        "question": "La DPL60 può pompare reagenti o soluzioni detergenti?",
+        "answer": "Il fluido specificato è acqua purificata. Prima di usare un reagente o una soluzione detergente, verifica la compatibilità della testa della pompa, della membrana, delle valvole e degli altri componenti a contatto con il liquido in base a composizione, concentrazione, temperatura e tempo di contatto. Prova un prototipo con il fluido effettivo. Controllare solo la membrana non basta."
       }
     ]
-  },
-  "coverAlt": "Pompe a membrana FOREACH DPL60 per liquidi, a spazzole e brushless, da 600 mL/min"
+  }
 }

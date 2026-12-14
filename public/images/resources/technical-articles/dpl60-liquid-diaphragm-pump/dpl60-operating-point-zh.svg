@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 554" width="840" height="554" xml:lang="zh-CN"
+     role="img" aria-labelledby="title desc" font-family="Arial, 'Microsoft YaHei', 'PingFang SC', sans-serif"
+     font-size="23" fill="#000">
+  <title id="title">DPL60 流量压力曲线与清洗回路工作点</title>
+  <desc id="desc">实线据 DPL60 规格书 A02 第 5 页估读，虚线为假设的清洗回路阻力曲线。空载流量为 600 mL/min。示例工作点在出口正压 40 kPa 处，流量约为 480 mL/min。</desc>
+  <rect width="840" height="554" fill="#fff"/>
+
+  <path d="M115 29h70" stroke="#000" stroke-width="3.8"/>
+  <text x="198" y="37">DPL60 泵曲线</text>
+  <path d="M410 29h70" stroke="#000" stroke-width="3" stroke-dasharray="13 6"/>
+  <text x="493" y="37">清洗回路阻力曲线（示例）</text>
+
+  <!-- Linear axes: x = 300 + 5P (kPa), y = 449 - 0.56Q (mL/min). -->
+  <g fill="none" stroke="#000" stroke-width="1.6">
+    <path stroke="#999" stroke-width="1" d="M200 85V449 M400 85V449 M500 85V449 M600 85V449 M700 85V449
+      M100 113H800 M100 169H800 M100 225H800 M100 281H800 M100 337H800 M100 393H800"/>
+    <path d="M100 85H800V449H100Z M300 85V449"/>
+    <path d="M93 113h7 M93 169h7 M93 225h7 M93 281h7 M93 337h7 M93 393h7 M93 449h7
+      M100 449v7 M200 449v7 M300 449v7 M400 449v7 M500 449v7 M600 449v7 M700 449v7 M800 449v7"/>
+  </g>
+  <g text-anchor="end">
+    <text x="85" y="121">600</text>
+    <text x="85" y="177">500</text>
+    <text x="85" y="233">400</text>
+    <text x="85" y="289">300</text>
+    <text x="85" y="345">200</text>
+    <text x="85" y="401">100</text>
+    <text x="85" y="457">0</text>
+  </g>
+  <g text-anchor="middle">
+    <text transform="translate(28 267) rotate(-90)">流量 (mL/min)</text>
+    <text x="100" y="483">−40</text>
+    <text x="200" y="483">−20</text>
+    <text x="300" y="483">0</text>
+    <text x="400" y="483">20</text>
+    <text x="500" y="483">40</text>
+    <text x="600" y="483">60</text>
+    <text x="700" y="483">80</text>
+    <text x="800" y="483">100</text>
+    <text x="200" y="528">入口负压 (kPa)</text>
+    <text x="550" y="528">出口正压 (kPa)</text>
+  </g>
+
+  <g fill="none" stroke="#000">
+    <path d="M100 180.2H500V449" stroke-width="1.8" stroke-dasharray="3 5"/>
+    <!-- Illustrative circuit only: P = 40 (Q / 480)^2, from 0 to 70 kPa. -->
+    <path d="M300 449Q300 271.2055 650 93.411" stroke-width="3" stroke-dasharray="13 6"/>
+    <polyline points="100,197 200,180.2 300,113 400,149.4 500,180.2 600,191.4 700,202.6 800,213.8"
+              stroke-width="3.8" stroke-linejoin="round"/>
+    <path d="M505 187L556 252H578" stroke-width="1.8"/>
+  </g>
+  <circle cx="300" cy="113" r="5.5"/>
+  <text x="300" y="73" text-anchor="middle">空载 600</text>
+  <circle cx="500" cy="180.2" r="8.5" fill="#fff" stroke="#000" stroke-width="2.5"/>
+  <circle cx="500" cy="180.2" r="4"/>
+
+  <rect x="578" y="232" width="194" height="112" fill="#fff"/>
+  <g>
+    <text x="590" y="260" font-weight="bold">示例工作点</text>
+    <text x="590" y="296">40 kPa</text>
+    <text x="590" y="331">约 480 mL/min</text>
+  </g>
+</svg>
