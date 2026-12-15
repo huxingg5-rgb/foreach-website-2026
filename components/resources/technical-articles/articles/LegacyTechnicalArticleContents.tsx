@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { TechnicalArticleLocale } from "@/data/resources/technical-articles/technical-articles.types";
 import { rplArticleUi } from "@/data/resources/technical-articles/rpl-selection-locales/ui";
+import { ArticleTocDisclosure } from "./ArticleTocDisclosure";
 import editorial from "./RplSelectionArticle.module.css";
 import styles from "./TechnicalArticleBody.module.css";
 
@@ -10,7 +11,11 @@ type Entry = { id: string; label: string; numbered: boolean };
 const numberedPrefix = /^(?:\d+[.、．)）\s]|[一二三四五六七八九十]+[、．.])/;
 
 /** Optional navigation enhancement. The full original article is server rendered. */
-export default function LegacyTechnicalArticleContents({ articleId, locale }: { articleId: string; locale: TechnicalArticleLocale | "de" | "it" | "hi" }) {
+export default function LegacyTechnicalArticleContents({ articleId, locale, responsive }: {
+  articleId: string;
+  locale: TechnicalArticleLocale | "de" | "it" | "hi";
+  responsive: boolean;
+}) {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [activeId, setActiveId] = useState("");
   useEffect(() => {
@@ -61,10 +66,13 @@ export default function LegacyTechnicalArticleContents({ articleId, locale }: { 
       window.removeEventListener("hashchange", onHashChange);
     };
   }, [articleId, locale]);
-  const label = locale === "de" ? "Inhalt" : locale === "hi" ? "विषय-सूची" : rplArticleUi[locale].contents;
-  const links = entries.map((entry, index) => <a key={entry.id} href={`#${entry.id}`} aria-current={entry.id === activeId ? "location" : undefined}>
+  const label = !responsive && locale === "de" ? "Inhalt" : !responsive && locale === "hi" ? "विषय-सूची" : rplArticleUi[locale].contents;
+  const links = entries.map((entry, index) => <a key={entry.id} href={`#${entry.id}`} data-toc-link={responsive || undefined} aria-current={entry.id === activeId ? "location" : undefined}>
     {!entry.numbered && <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>}{entry.label}
   </a>);
+  if (responsive) return <nav className={editorial.toc} data-legacy-toc aria-label={label}>
+    <ArticleTocDisclosure label={label}>{links}</ArticleTocDisclosure>
+  </nav>;
   return <div className={editorial.toc} data-legacy-toc>
     <nav className={styles.desktopToc} aria-label={label}>
       <p className={editorial.tocLabel}>{label}</p>{links}

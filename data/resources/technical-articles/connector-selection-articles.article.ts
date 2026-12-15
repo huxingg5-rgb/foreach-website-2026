@@ -1,10 +1,13 @@
 import { FITTING_PUBLISHED_PRODUCTS } from "@/data/products/selection/fitting-publication.generated";
+import { getFittingTypeSelectionHref, type FittingTypeSelectionId } from "@/data/products/selection/fitting-selection-paths";
 import type { RelatedResourcesData } from "@/components/common/related-resources/related-resources.types";
 import type { EngineeringArticleBlock } from "./diaphragm-pump-engineering-article.types";
 import type { TechnicalArticleItem, TechnicalArticleLocale } from "./technical-articles.types";
 import { quickDisconnectFittingSlug, threadedHoseBarbFittingsSlug, barbedFittingExpansionRatioSlug, fittingMaterialSelectionSlug, femaleThreadAdaptersSlug, isTechnicalArticleLocaleAvailable } from "./technical-article-availability";
 import { femaleThreadAdaptersCopy, femaleThreadAdaptersNavigation } from "./female-thread-adapters.zh";
-import { bulkheadBarbedFittingSlug } from "./technical-article-availability";
+import { bulkheadBarbedFittingSlug, commonHoseBarbSlug } from "./technical-article-availability";
+import { commonHoseBarbCopy, commonHoseBarbNavigation } from "./common-hose-barb-fittings.zh";
+import { localizeCommonHoseBarb } from "./common-hose-barb-locales";
 import { bulkheadBarbedFittingCopy, bulkheadBarbedFittingNavigation } from "./bulkhead-barbed-fitting.zh";
 import { quickDisconnectFittingCopy, quickDisconnectFittingNavigation } from "./quick-disconnect-fitting.zh";
 import { threadedHoseBarbFittingsCopy, threadedHoseBarbFittingsNavigation } from "./threaded-hose-barb-fittings.zh";
@@ -18,7 +21,57 @@ import { fittingArticleImage } from "./fitting-article-images";
 import { panelFittingCards } from "./fitting-selection-locales/panel-fitting-cards";
 import { withEnglishPanelFittingImages } from "./panel-fitting-images";
 
+function fittingTypeCard(type: FittingTypeSelectionId, title: string, photo: string, imageAlt: string) {
+  return {
+    id: type, title, href: getFittingTypeSelectionHref(type),
+    imageSrc: `/images/products/fittings/${type}/photos/${photo}.webp`,
+    imageAlt, imageAspectRatio: 1,
+  };
+}
+
 const articles = [
+  {
+    slug: commonHoseBarbSlug,
+    date: "2026-12-15",
+    copy: commonHoseBarbCopy,
+    navigation: commonHoseBarbNavigation,
+    relationKeys: [
+      "series:ba", "series:bl", "series:bt", "series:by", "series:sa", "series:sal", "series:sbr",
+      "series:ls", "series:lpr", "series:pmb", "product:q2002-pnv-sacn", "product:q2002-snv-sacn",
+    ],
+    subject: {
+      about: ["宝塔接头", "软管倒刺接头", "仪器液路连接方式"],
+      mentions: ["螺纹转宝塔接头", "鲁尔转宝塔接头", "快插式宝塔接头", "穿板式宝塔接头"],
+    },
+    sidebarCards: [
+      {
+        id: "hose-barb-straight", title: "软管直通宝塔接头",
+        href: "/products/fittings/selection/barbed-fittings/straight/",
+        imageSrc: "/images/resources/technical-articles/fitting-material-selection-guide/barbed-fittings-group.webp",
+        imageAlt: "不同尺寸的直通倒刺接头实物", imageFill: true,
+      },
+      {
+        id: "hose-barb-quick-connect", title: "软管宝塔快插接头",
+        href: "/products/fittings/quick-connect-fittings/",
+        imageSrc: "/images/products/fittings/quick-connect-fittings/photos/straight-hose-barb-quick-connect-fittings-photo.webp",
+        imageAlt: "两端带倒刺的直通快插接头实物", imageFill: true,
+      },
+    ],
+    showFooterProducts: true,
+    models: [],
+    productTypeCards: [
+      fittingTypeCard("barbed-fittings", "普通宝塔接头",
+        "equal-straight-barbed-fittings-mixed-lineup-dark", "多种接管尺寸的直通宝塔接头实拍"),
+      fittingTypeCard("thread-to-barbed-fittings", "螺纹转宝塔接头",
+        "sa-male-thread-to-hose-barb-straight-fittings-photo", "不同规格的外螺纹转宝塔直通接头实拍"),
+      fittingTypeCard("luer-fittings", "鲁尔转宝塔接头",
+        "one-piece-male-luer-fitting-mated-assembly-side-view", "一体式公鲁尔与母鲁尔对接实拍，两侧均带宝塔端"),
+      fittingTypeCard("quick-connect-fittings", "快插式宝塔接头",
+        "straight-hose-barb-quick-connect-fittings-photo", "多款两端带倒刺的直通快插接头实拍"),
+      fittingTypeCard("bulkhead-barbed-fittings", "穿板式宝塔接头",
+        "pmb-bulkhead-barbed-fittings-assembled-family-group", "不同规格的穿板式宝塔接头与固定螺母装配实拍"),
+    ],
+  },
   {
     slug: quickDisconnectFittingSlug,
     copy: quickDisconnectFittingCopy,
@@ -194,9 +247,17 @@ const articles = [
   },
 ];
 
+export function getCommonHoseBarbEdition(locale: "de" | "it" | "hi") {
+  const article = articles.find(item => item.slug === commonHoseBarbSlug);
+  if (!article?.productTypeCards) throw new Error("Missing hose barb article or product categories");
+  const { copy, navigation, subject, productTypeCards } = localizeCommonHoseBarb(article, locale);
+  return { kind: "selection" as const, copy, navigation, subject, footerProducts: productTypeCards };
+}
+
 function articlesForLocale(locale: TechnicalArticleLocale) {
   return articles.filter(article => isTechnicalArticleLocaleAvailable(article.slug, locale)).map(article => {
     if (locale === "zh-CN") return { ...article, copy: addFittingContextLinks(article.copy, article.slug, locale) };
+    if (article.slug === commonHoseBarbSlug) return localizeCommonHoseBarb(article, locale);
     if (article.slug === quickDisconnectFittingSlug) {
       const translation = quickDisconnectTranslations[locale];
       return {
@@ -260,15 +321,15 @@ function blockText(block: EngineeringArticleBlock): string {
 }
 
 export function getConnectorSelectionArticles(locale: TechnicalArticleLocale): TechnicalArticleItem[] {
-  return articlesForLocale(locale).map(({ slug, copy, relationKeys }) => ({
+  return articlesForLocale(locale).map(({ slug, copy, relationKeys, date }) => ({
     id: slug, slug, category: "fittings-tubing",
-    ...copy.metadata, summary: copy.deck, date: slug === femaleThreadAdaptersSlug || slug === bulkheadBarbedFittingSlug ? "2026-10-21" : "2026-10-20",
+    ...copy.metadata, summary: copy.deck, date: date ?? (slug === femaleThreadAdaptersSlug || slug === bulkheadBarbedFittingSlug ? "2026-10-21" : "2026-10-20"),
     ...(slug === femaleThreadAdaptersSlug || slug === bulkheadBarbedFittingSlug ? { dateModified: "2026-10-21" } : {}),
     relationKeys, relationPriority: 150,
     content: [
       { title: "", content: copy.leadBlocks.map(blockText).join("\n\n") },
       ...copy.sections.map(section => ({ title: section.title, content: section.blocks.map(blockText).join("\n\n") })),
-      { title: copy.faqTitle, content: copy.faqItems.map(item => `${item.question}\n${item.answer}`).join("\n\n") },
+      ...(copy.faqItems.length ? [{ title: copy.faqTitle, content: copy.faqItems.map(item => `${item.question}\n${item.answer}`).join("\n\n") }] : []),
     ],
   }));
 }
@@ -276,7 +337,7 @@ export function getConnectorSelectionArticles(locale: TechnicalArticleLocale): T
 export function getConnectorSelectionArticle(slug: string, locale: TechnicalArticleLocale) {
   const article = articlesForLocale(locale).find(item => item.slug === slug);
   if (!article) return null;
-  const products: RelatedResourcesData["products"] = article.models.flatMap(({ model, title }) => {
+  const products: RelatedResourcesData["products"] = article.productTypeCards ?? article.models.flatMap(({ model, title }) => {
     const product = FITTING_PUBLISHED_PRODUCTS.find(item => item.foreachModel === model);
     // A later withdrawal must also remove related-product links without breaking the article.
     return product ? [{

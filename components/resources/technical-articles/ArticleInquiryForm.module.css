@@ -1,0 +1,86 @@
+.rail {
+  min-width: 0;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.panel {
+  max-width: 420px;
+}
+
+.rail .panel > p,
+.rail .panel form > label > span:first-child {
+  color: var(--ink, #171717);
+}
+
+.rail .panel form {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* Give longer localized examples room without filling the entire sidebar. */
+.rail .panel textarea {
+  field-sizing: content;
+  min-height: calc(5lh + 18px);
+  max-height: calc(10lh + 18px);
+}
+
+/* Long translations can wrap in the attachment and submit controls. */
+.rail .panel label:has(input[type="file"]) {
+  min-height: 34px;
+  height: auto;
+  padding-block: 6px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.rail .panel button[type="submit"] {
+  min-height: 38px;
+  height: auto;
+  padding-block: 6px;
+}
+
+.rail .panel input::placeholder,
+.rail .panel textarea::placeholder {
+  color: #72777d;
+}
+
+@media (max-width: 560px) {
+  .rail { padding-right: 52px; }
+  .rail .panel input, .rail .panel textarea { font-size: 16px; }
+}
+
+@media (width > 900px) {
+  .rail {
+    grid-column: -2;
+    grid-row: 3 / span 4;
+    align-self: stretch;
+    margin: 0;
+    border: 0;
+    padding-top: calc((var(--share-size) - var(--toc-label-line-height)) / 2);
+  }
+  .panel {
+    position: sticky;
+    top: calc(var(--site-header-height, 90px) + 24px);
+    max-height: calc(100dvh - var(--site-header-height, 90px) - 48px);
+    overflow-y: auto;
+    padding-right: 4px;
+    scrollbar-width: thin;
+  }
+}
+
+@media (min-width: 1440px) {
+  .rail { grid-row: 3 / span 3; }
+}
+
+@media (width > 900px) and (max-height: 820px) {
+  .rail .panel form { gap: 8px; }
+  .rail .panel input:not([type="file"]) { padding-block: 4px; }
+  .rail .panel textarea { margin-top: 0; }
+}
+
+@media print {
+  .rail { display: none; }
+}

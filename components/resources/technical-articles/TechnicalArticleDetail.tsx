@@ -1,4 +1,5 @@
 import { samplingProbeSectionIds, samplingProbeSelectionSlug, tubingAssemblyConfiguratorSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import TechnicalArticleInquiry from "./TechnicalArticleInquiry";
 import { samplingProbeMentions } from "@/data/resources/technical-articles/sampling-probe-selection-locales";
 import Link from "next/link";
 import { getFittingAssemblyLinks, withFittingArticleLinks } from "@/data/resources/technical-articles/fitting-article-relations";
@@ -9,16 +10,14 @@ import { getInstrumentFluidicsArticle } from "@/data/resources/technical-article
 import { getTubingMaterialArticle } from "@/data/resources/technical-articles/ptfe-tubing.article";
 import RelatedProducts from "@/components/common/related-resources/RelatedProducts";
 import { getConnectorSelectionArticle } from "@/data/resources/technical-articles/connector-selection-articles.article";
-import ArticleRelatedProducts from "./ArticleRelatedProducts";
 import FemaleThreadOverviewVideo from "./articles/FemaleThreadOverviewVideo";
 import TubingAssemblyArticleConfigurator from "./articles/TubingAssemblyArticleConfigurator";
-import { representativeModelsTitle } from "@/data/resources/technical-articles/fitting-selection-locales/panel-fitting-cards";
 import { getArticleRelatedProducts } from "@/services/resources/technical-articles/getArticleRelatedProducts";
 import { getArticleFooterResources } from "@/services/resources/technical-articles/getArticleFooterResources";
 import { getCompressionRingFittingCopy, getCompressionRingFittingNavigation, compressionRingFittingSlug } from "@/data/resources/technical-articles/what-is-a-compression-ring-fitting.zh";
 import { getFerruleFittingCopy, getFerruleFittingNavigation, ferruleFittingSlug } from "@/data/resources/technical-articles/what-is-a-ferrule-fitting.zh";
 import { getLuerFittingCopy, getLuerFittingNavigation, luerFittingSlug } from "@/data/resources/technical-articles/what-is-a-luer-fitting.zh";
-import { getBarbedFittingCopy, getBarbedFittingNavigation, getBarbedFittingSubject, barbedFittingSlug, getBarbedFittingRelatedProducts } from "@/data/resources/technical-articles/what-is-a-barbed-fitting.zh";
+import { getBarbedFittingCopy, getBarbedFittingNavigation, getBarbedFittingSubject, barbedFittingSlug } from "@/data/resources/technical-articles/what-is-a-barbed-fitting.zh";
 import {
   getHardTubeFittingsCopy,
   getHardTubeFittingsNavigation,
@@ -404,7 +403,6 @@ function GermanSelectionArticle({
   pageData,
   breadcrumb,
   structuredData,
-  sidebar,
   footer,
   previousArticle,
   nextArticle,
@@ -414,7 +412,6 @@ function GermanSelectionArticle({
   pageData: GermanTechnicalArticlesPageData;
   breadcrumb: ReactNode;
   structuredData: ReturnType<typeof buildTechnicalArticleStructuredData>;
-  sidebar: ReturnType<typeof getGermanArticleRelatedResources>["sidebar"];
   footer: ReturnType<typeof getGermanArticleRelatedResources>["footer"];
   previousArticle: TechnicalArticlePagerItem | null;
   nextArticle: TechnicalArticlePagerItem | null;
@@ -446,17 +443,13 @@ function GermanSelectionArticle({
     sections: sourceCopy.sections.map((section) => ({ ...section, blocks: section.blocks.map(resolveBlock) })),
   };
   const products = getGermanArticleContentLink(getLocalizedInternalHref(copy.cta.productsHref ?? "/products/", "en"), copy.cta.productsLabel);
-  const useRepresentativeTitle = ["what-is-a-bulkhead-barbed-fitting", "female-thread-adapters-selection-guide"].includes(article.slug);
-  const relatedProducts = sidebar.length ? (
-    <ArticleRelatedProducts products={sidebar} locale="de" title={useRepresentativeTitle ? "Beispielmodelle" : undefined} />
-  ) : null;
 
   return (
     <div className={`newsArticleDetailPage ${rplArticleStyles.pageSurface}`} data-locale="de" data-article-slug={article.slug} lang="de">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <div className="newsArticleBreadcrumbShell">{breadcrumb}</div>
       <RplSelectionArticle
-        relatedProducts={relatedProducts}
+        inquiryForm={<TechnicalArticleInquiry article={article} pageData={pageData} />}
         copy={copy}
         className={isPipetting ? pipettingBasicsStyles.article : isValve ? valveArticleStyles.article : isFittingLayout ? hardTubeFittingsStyles.article : undefined}
         date={article.date}
@@ -547,7 +540,7 @@ export function GermanTechnicalArticleDetail({ pageData, article, edition, previ
   if (edition.kind === "selection") {
     return <GermanSelectionArticle article={article} edition={edition} pageData={pageData}
       breadcrumb={<BreadcrumbComponent items={breadcrumbs} breadcrumbs={breadcrumbs} breadcrumbItems={breadcrumbs} />}
-      structuredData={structuredData} sidebar={sidebar} footer={footer} previousArticle={previousArticle} nextArticle={nextArticle} />;
+      structuredData={structuredData} footer={footer} previousArticle={previousArticle} nextArticle={nextArticle} />;
   }
   const applicationCoverImage = edition.kind === "engineering"
     ? getPumpApplicationArticleCopy(article.slug, "en")?.metadata.coverImage
@@ -593,7 +586,7 @@ export function GermanTechnicalArticleDetail({ pageData, article, edition, previ
         }}
         previousArticle={previousArticle}
         nextArticle={nextArticle}
-        relatedProducts={<ArticleRelatedProducts products={sidebar} locale="de" />}
+        inquiryForm={<TechnicalArticleInquiry article={article} pageData={pageData} />}
         afterContent={<RelatedResourcesLoader {...footer} />}
       >
         {edition.kind === "piston"
@@ -716,30 +709,7 @@ export function ItalianTechnicalArticleDetail({
       };
     }),
   };
-  const barbedTitles = selection?.copy.relatedProductTitles;
-  const sidebarSource = selection?.sidebarProducts
-    ?? (article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug
-      ? getInstrumentFluidicsArticle(article.slug, "en")?.sidebarProducts : undefined)
-    ?? (article.slug === barbedFittingSlug
-    ? getBarbedFittingRelatedProducts("en").products
-    : getArticleRelatedProducts(article, "en"));
-  const sidebar = sidebarSource.map(item => {
-    const barbedTitle = item.id === "barbed-equal-tee-pa" ? barbedTitles?.tee
-      : item.id === "barbed-equal-elbow-pa" ? barbedTitles?.elbow : undefined;
-    if (barbedTitle) return localizeProduct({ ...item, title: barbedTitle, imageAlt: `FOREACH ${barbedTitle}` });
-    if (article.slug === luerFittingSlug) return localizeProduct({
-      ...item,
-      imageAlt: item.title === "LPS-32-PP-U"
-        ? "Raccordi Luer colorati con ghiera di bloccaggio blu al centro"
-        : "Luer maschio LPR-32-PP-Y con ghiera girevole gialla e vista in sezione",
-    });
-    const label = selection?.copy.relatedProductLabel;
-    return localizeProduct(label ? { ...item, imageAlt: `FOREACH ${item.title} ${label}` } : item);
-  });
-  const representativeModels = ["what-is-a-bulkhead-barbed-fitting", "female-thread-adapters-selection-guide"].includes(article.slug);
-  const relatedProducts = sidebar.length ? (
-    <ArticleRelatedProducts products={sidebar} locale="it" title={representativeModels ? "Modelli rappresentativi" : undefined} />
-  ) : null;
+  const inquiryForm = <TechnicalArticleInquiry article={article} pageData={pageData} />;
   const relatedFooter = <RelatedResourcesLoader {...related} />;
   if (edition.kind === "selection") {
     const copy = isSpecializedFittingArticle(article.slug)
@@ -764,7 +734,7 @@ export function ItalianTechnicalArticleDetail({
         footerIntro={edition.footerIntro}
         breadcrumb={<BreadcrumbComponent items={breadcrumbs} breadcrumbs={breadcrumbs} breadcrumbItems={breadcrumbs} />}
         structuredData={structuredData}
-        relatedProducts={relatedProducts}
+        inquiryForm={inquiryForm}
         footer={footer}
         pager={<NewsArticlePager locale="it" previousArticle={previousArticle} nextArticle={nextArticle} contentType="article" />}
       />
@@ -791,7 +761,7 @@ export function ItalianTechnicalArticleDetail({
       <LegacyTechnicalArticleLayout
         articleId={article.slug}
         locale="it"
-        coverProducts={edition.kind === "dpl60" ? sidebar : undefined}
+        coverProducts={edition.kind === "dpl60" ? getArticleRelatedProducts(article, "en").map(localizeProduct) : undefined}
         article={{
           summaryParagraphs: edition.kind === "dpl60" ? [edition.copy.introduction, edition.copy.summary] : undefined,
           title: article.title, date: article.date,
@@ -813,7 +783,7 @@ export function ItalianTechnicalArticleDetail({
         }}
         previousArticle={previousArticle}
         nextArticle={nextArticle}
-        relatedProducts={relatedProducts}
+        inquiryForm={inquiryForm}
         afterContent={relatedFooter}
       >
         {edition.kind === "piston" ? <PistonPumpLocalizedArticle copy={edition.copy} locale="it" />
@@ -1607,14 +1577,7 @@ export default function TechnicalArticleDetail({
       : "Article",
   );
 
-  const sidebarProducts = connectorArticle
-    ? connectorArticle.sidebarProducts
-    : isBarbedFittingArticle
-    ? getBarbedFittingRelatedProducts(locale).products
-    : getArticleRelatedProducts(article, locale);
-  const relatedProductsSidebar = sidebarProducts.length
-    ? <ArticleRelatedProducts products={sidebarProducts} locale={locale}
-        title={["what-is-a-bulkhead-barbed-fitting", "female-thread-adapters-selection-guide"].includes(article.slug) ? representativeModelsTitle[locale] : undefined} /> : null;
+  const inquiryForm = <TechnicalArticleInquiry article={article} pageData={pageData} />;
   const footerResources = getArticleFooterResources(article, locale);
 
   if (connectorArticle || isBarbedFittingArticle || isLuerFittingArticle || isCompressionRingFittingArticle || isFerruleFittingArticle || isHardTubeFittingsArticle || isFlangedTubingAssembliesArticle) {
@@ -1629,7 +1592,7 @@ export default function TechnicalArticleDetail({
         <script type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
         <div className="newsArticleBreadcrumbShell"><BreadcrumbComponent {...breadcrumbData} /></div>
-        <RplSelectionArticle relatedProducts={relatedProductsSidebar} copy={copy} className={hardTubeFittingsStyles.article}
+        <RplSelectionArticle inquiryForm={inquiryForm} copy={copy} className={hardTubeFittingsStyles.article}
           date={article.date} locale={locale} listHref={listHref} backText={getBackText(locale)}
           articleId={article.slug} sectionNavigation={navigation} modelLinks={new Map()}
           afterLeadContent={article.slug === tubingAssemblyConfiguratorSlug
@@ -1669,7 +1632,7 @@ export default function TechnicalArticleDetail({
         <script type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
         <div className="newsArticleBreadcrumbShell"><BreadcrumbComponent {...breadcrumbData} /></div>
-        <RplSelectionArticle relatedProducts={relatedProductsSidebar} copy={valveArticle.copy} className={valveArticleStyles.article}
+        <RplSelectionArticle inquiryForm={inquiryForm} copy={valveArticle.copy} className={valveArticleStyles.article}
           date={article.date} locale={locale} listHref={listHref} backText={getBackText(locale)}
           articleId={article.slug} sectionNavigation={valveArticle.navigation} modelLinks={new Map()}
           faq={{ id: "faq", label: valveArticle.copy.faqTitle, items: valveArticle.copy.faqItems }} />
@@ -1701,7 +1664,7 @@ export default function TechnicalArticleDetail({
         <div className="newsArticleBreadcrumbShell">
           <BreadcrumbComponent {...breadcrumbData} />
         </div>
-        <RplSelectionArticle relatedProducts={relatedProductsSidebar}
+        <RplSelectionArticle inquiryForm={inquiryForm}
           copy={pipettingBasicsCopy}
           className={pipettingBasicsStyles.article}
           leadContent={<PipettingBasicsLead blocks={pipettingBasicsCopy.leadBlocks} workflows={getPipettingBasicsWorkflows(locale)} />}
@@ -1736,7 +1699,7 @@ export default function TechnicalArticleDetail({
         <div className="newsArticleBreadcrumbShell">
           <BreadcrumbComponent {...breadcrumbData} />
         </div>
-        <RplSelectionArticle relatedProducts={relatedProductsSidebar}
+        <RplSelectionArticle inquiryForm={inquiryForm}
           copy={programmableSyringeCopy}
           date={article.date}
           locale={locale}
@@ -1770,7 +1733,7 @@ export default function TechnicalArticleDetail({
         <div className="newsArticleBreadcrumbShell">
           <BreadcrumbComponent {...breadcrumbData} />
         </div>
-        <RplSelectionArticle relatedProducts={relatedProductsSidebar}
+        <RplSelectionArticle inquiryForm={inquiryForm}
           copy={programmablePipettingCopy}
           date={article.date}
           locale={locale}
@@ -1806,7 +1769,7 @@ export default function TechnicalArticleDetail({
         <div className="newsArticleBreadcrumbShell">
           <BreadcrumbComponent {...breadcrumbData} />
         </div>
-        <RplSelectionArticle relatedProducts={relatedProductsSidebar}
+        <RplSelectionArticle inquiryForm={inquiryForm}
           copy={meteringPumpAccuracyRepeatabilityCopy}
           date={article.date}
           locale={locale}
@@ -1852,7 +1815,7 @@ export default function TechnicalArticleDetail({
         <div className="newsArticleBreadcrumbShell">
           <BreadcrumbComponent {...breadcrumbData} />
         </div>
-        <RplSelectionArticle relatedProducts={relatedProductsSidebar}
+        <RplSelectionArticle inquiryForm={inquiryForm}
           copy={rplSelectionCopy}
           date={article.date}
           locale={locale}
@@ -1889,7 +1852,7 @@ export default function TechnicalArticleDetail({
         <div className="newsArticleBreadcrumbShell">
           <BreadcrumbComponent {...breadcrumbData} />
         </div>
-        <RplSelectionArticle relatedProducts={relatedProductsSidebar}
+        <RplSelectionArticle inquiryForm={inquiryForm}
           copy={valvelessMeteringPumpOverviewCopy}
           date={article.date}
           locale={locale}
@@ -1933,7 +1896,7 @@ export default function TechnicalArticleDetail({
         <div className="newsArticleBreadcrumbShell">
           <BreadcrumbComponent {...breadcrumbData} />
         </div>
-        <RplSelectionArticle relatedProducts={relatedProductsSidebar}
+        <RplSelectionArticle inquiryForm={inquiryForm}
           copy={pistonPumpRplStyleCopy}
           date={article.date}
           locale={locale}
@@ -1977,8 +1940,8 @@ export default function TechnicalArticleDetail({
         <BreadcrumbComponent {...breadcrumbData} />
       </div>
 
-      <LegacyTechnicalArticleLayout relatedProducts={relatedProductsSidebar}
-        coverProducts={isDpl60Article ? sidebarProducts : undefined}
+      <LegacyTechnicalArticleLayout inquiryForm={inquiryForm}
+        coverProducts={isDpl60Article ? getArticleRelatedProducts(article, locale) : undefined}
         articleId={article.slug}
         locale={locale}
         article={adaptedArticle}

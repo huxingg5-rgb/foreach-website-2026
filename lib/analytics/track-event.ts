@@ -46,6 +46,18 @@ export type ProductAnalyticsInput = {
   locale: string;
 };
 
+export type InquiryFieldName =
+  | "name"
+  | "company"
+  | "email"
+  | "phone"
+  | "request_type"
+  | "product_type"
+  | "project_stage"
+  | "target_model"
+  | "message"
+  | "attachments";
+
 export type InquiryErrorType =
   | "validation_error"
   | "captcha_error"
@@ -524,6 +536,22 @@ export function trackFormStart(input: {
     locale: input.locale,
     item_count: input.itemCount,
     product_id: input.productId,
+  });
+}
+
+export function trackInquiryFieldFilled(input: {
+  formId: string;
+  formType: string;
+  sourceSection: string;
+  locale: string;
+  field: InquiryFieldName;
+}) {
+  trackEvent("inquiry_field_filled", {
+    form_id: input.formId,
+    form_type: input.formType,
+    source_section: input.sourceSection,
+    locale: input.locale,
+    inquiry_field: input.field,
   });
 }
 

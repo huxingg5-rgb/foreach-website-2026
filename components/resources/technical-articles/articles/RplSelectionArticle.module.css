@@ -1,6 +1,6 @@
 /* Opt-in black-and-white article with brand-colored links. No global or site layout overrides. */
 .pageSurface { background: #fff; }
-@media (min-width: 1280px) {
+@media (1280px <= width < 1440px) {
   .pageSurface:has([data-article-products]) .layout[data-has-related-products] {
     max-width: 1400px; padding-inline: 28px;
     grid-template-columns: 180px minmax(0, 1fr) 220px; column-gap: 28px;
@@ -8,10 +8,14 @@
   .pageSurface:has([data-article-products]) .backNav { max-width: 1400px; padding-inline: 28px; }
 }
 @media (min-width: 1440px) {
-  .pageSurface:has([data-article-products]) .layout[data-has-related-products] {
-    padding-inline: 40px; grid-template-columns: 208px minmax(0, 800px) 240px; column-gap: 36px;
+  .pageSurface:has([data-article-products], [data-article-inquiry]) .layout[data-has-related-products] {
+    max-width: 1400px; padding-inline: 40px; grid-template-columns: 208px minmax(0, 800px) 240px; column-gap: 36px;
   }
-  .pageSurface:has([data-article-products]) .backNav { padding-inline: 40px; }
+  .pageSurface:has([data-article-products], [data-article-inquiry]) .backNav { max-width: 1400px; padding-inline: 40px; }
+  /* Keep form controls clear of the fixed list and back-to-top buttons. */
+  .pageSurface .layout[data-has-related-products]:has(> [data-article-inquiry]) {
+    padding-right: clamp(40px, 796px - 50vw, 96px);
+  }
 }
 .root {
   --ink: #171717;
@@ -46,6 +50,15 @@
 .sidebar { grid-column: 1; grid-row: 3 / span 3; align-self: stretch; min-width: 0; padding-top: calc((var(--share-size) - var(--toc-label-line-height)) / 2); }
 .toc { position: sticky; top: calc(var(--site-header-height, 90px) + 24px); max-height: calc(100dvh - var(--site-header-height, 90px) - 48px); overflow-y: auto; padding-right: 4px; }
 .root .tocLabel { color: var(--muted); font-size: 14px; line-height: var(--toc-label-line-height); font-weight: 400; letter-spacing: .05em; margin: 0 0 18px; }
+.tocDisclosure summary { display: flex; align-items: center; justify-content: space-between; list-style: none; cursor: pointer; }
+.tocDisclosure summary::-webkit-details-marker { display: none; }
+.tocDisclosure summary::after {
+  content: ""; flex-shrink: 0; width: 8px; height: 8px; margin: 0 6px 4px 0;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+.tocDisclosure[open] summary::after { transform: rotate(225deg); margin-block: 4px 0; }
+.tocDisclosure { overflow-wrap: anywhere; }
+.tocDisclosure summary:focus-visible { outline-offset: -2px; }
 .root .toc a { display: flex; align-items: baseline; gap: 12px; padding: 11px 0 11px 13px; border-left: 2px solid var(--line); font-size: 14px; line-height: 1.6; color: var(--brand-blue, #173368); text-decoration: none; }
 .toc a span { flex-shrink: 0; font-size: 12px; }
 .root .toc a[aria-current="location"] { border-left-color: var(--brand-blue, #173368); }
@@ -109,6 +122,7 @@
 .root[id="what-is-a-bulkhead-barbed-fitting-article"] section[id="dimensions"] table { min-width: 800px; }
 .root[id="what-is-a-bulkhead-barbed-fitting-article"] section[id="dimensions"] th:first-child { white-space: nowrap; }
 .gallery figcaption { border-top: 1px solid var(--line); padding-top: 10px; text-align: center; font-size: 15px; font-weight: 400; }
+.root[id="common-hose-barb-fittings-article"] :is([id="luer-port"], [id="bottle-change"]) .gallery img { aspect-ratio: 1; }
 .root[id="what-is-a-barbed-fitting-article"] section[id="types"] .gallery:has(> figure:nth-child(6)) { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .root[id="what-is-a-barbed-fitting-article"] section[id="types"] .gallery:has(> figure:nth-child(6)) img { aspect-ratio: 1; }
 .root[id="what-is-a-barbed-fitting-article"] section[id="types"] .gallery:has(> figure:nth-child(6)) figcaption { font-size: 14px; white-space: normal; overflow-wrap: anywhere; }
@@ -179,10 +193,66 @@
   .body > section { margin-top: 32px; padding-top: 30px; }
   .root table { min-width: 570px; font-size: 15px; }
   .root th, .root td { padding: 12px 10px; }
+  .root[id="common-hose-barb-fittings-article"] section[id="comparison"] table {
+    min-width: 0;
+    table-layout: fixed;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .root[id="common-hose-barb-fittings-article"] section[id="comparison"] :is(th, td) {
+    padding: 11px 4px;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  .root[id="common-hose-barb-fittings-article"] section[id="comparison"] thead th:first-child { width: 27%; }
+  .root[id="common-hose-barb-fittings-article"] section[id="comparison"] thead th:nth-child(2) { width: 30%; }
   .tableWrap { margin: 18px 0; }
   .gallery { gap: 8px; margin: 22px 0; }
   .gallery figcaption { font-size: 13px; }
+  .root[id="common-hose-barb-fittings-article"] :is([id="luer-port"], [id="bottle-change"]) .gallery {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .root[id="common-hose-barb-fittings-article"] :is([id="luer-port"], [id="bottle-change"]) .gallery figure {
+    display: grid;
+    grid-template-columns: 48% minmax(0, 1fr);
+    align-items: center;
+    gap: 16px;
+  }
+  .root[id="common-hose-barb-fittings-article"] :is([id="luer-port"], [id="bottle-change"]) .gallery figcaption {
+    border-top: 0;
+    padding: 0;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    &:lang(zh) { padding-right: 42px; }
+    text-align: left;
+    text-wrap: balance;
+    font-size: 15px;
+  }
   .formula { padding-left: 15px; }
+}
+/* With an inquiry form, move the directory above the first section before stacking the form. */
+@media screen and (900px < width < 1440px) {
+  .pageSurface:has([data-article-inquiry]) .backNav { max-width: 1128px; padding-inline: 28px; }
+  .layout:has(> [data-article-inquiry]) {
+    max-width: 1128px;
+    padding-inline: 28px clamp(28px, 660px - 50vw, 96px);
+    grid-template-columns: minmax(0, 1fr) 240px;
+    column-gap: 32px;
+  }
+  .layout:has(> [data-article-inquiry]) .header { grid-column: 1; }
+  .layout:has(> [data-article-inquiry]) .sidebar { grid-row: 5; padding-top: 0; }
+  .layout:has(> [data-article-inquiry]) .body { grid-column: 1; grid-row: 6; }
+}
+@media screen and (width < 1440px) {
+  .toc:has(.tocDisclosure) {
+    position: static; max-height: none; overflow: visible;
+    margin: 26px 0 0; padding: 0; border-block: 1px solid var(--line);
+  }
+  .root .tocDisclosure .tocLabel { margin: 0; min-height: 48px; color: var(--brand-blue, #173368); font-size: 15px; }
+  .tocDisclosure[open] { padding-bottom: 12px; }
+  .root .tocDisclosure a { padding-block: 8px; }
+  .layout:has(> [data-article-inquiry]) .body > section:first-child { border-top: 0; margin-top: 0; padding-top: 28px; }
 }
 @media print {
   .backNav, .sidebar, .share, .shareFeedback { display: none; }

@@ -34,6 +34,10 @@
   aspect-ratio: 4 / 3;
 }
 
+.thumbnail[data-square] {
+  aspect-ratio: 1 / 1;
+}
+
 .thumbnail img {
   object-fit: cover;
   object-position: center;

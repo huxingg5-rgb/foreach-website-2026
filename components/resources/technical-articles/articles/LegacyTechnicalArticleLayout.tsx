@@ -29,7 +29,7 @@ const coverProductLinkText = {
 
 /** Keep the original body and footer data; only replace the legacy news layout. */
 export default function LegacyTechnicalArticleLayout({
-  articleId, locale, article, pageData, previousArticle, nextArticle, showPager = true, children, afterContent, relatedProducts, coverProducts,
+  articleId, locale, article, pageData, previousArticle, nextArticle, showPager = true, children, afterContent, relatedProducts, inquiryForm, coverProducts,
 }: {
   articleId: string;
   locale: TechnicalArticleLocale | "de" | "it" | "hi";
@@ -45,6 +45,7 @@ export default function LegacyTechnicalArticleLayout({
   children: ReactNode;
   afterContent?: ReactNode;
   relatedProducts?: ReactNode;
+  inquiryForm?: ReactNode;
   coverProducts?: readonly ArticleRelatedProduct[];
 }) {
   const primary = pageData.bottomBanner.actions?.[0];
@@ -55,7 +56,7 @@ export default function LegacyTechnicalArticleLayout({
       <ArticleBackLink className={newsStyles.backLink} href={pageData.listHref}>{`< ${pageData.backText}`}</ArticleBackLink>
     </div>
     <main className={`${editorial.root} ${styles.root}`} id={`${articleId}-article`} data-editorial-article data-legacy-editorial>
-      <article className={editorial.layout} data-has-related-products={relatedProducts ? true : undefined}>
+      <article className={editorial.layout} data-has-related-products={relatedProducts || inquiryForm ? true : undefined}>
         <header className={editorial.header} data-article-header>
           {locale === "zh-CN" && articleId === "dpl60-liquid-diaphragm-pump-selection-guide"
             ? <div className={styles.coverTitle}>{title}</div>
@@ -90,10 +91,10 @@ export default function LegacyTechnicalArticleLayout({
           </div>
         </header>
         <aside className={editorial.sidebar} data-article-sidebar>
-          <LegacyTechnicalArticleContents articleId={articleId} locale={locale} />
+          <LegacyTechnicalArticleContents articleId={articleId} locale={locale} responsive={Boolean(inquiryForm)} />
         </aside>
         <div className={`${editorial.body} ${styles.body}`} data-article-body>{children}</div>
-        {relatedProducts}
+        {inquiryForm ?? relatedProducts}
       </article>
     </main>
     <div className={newsStyles.page} data-legacy-article-footer>

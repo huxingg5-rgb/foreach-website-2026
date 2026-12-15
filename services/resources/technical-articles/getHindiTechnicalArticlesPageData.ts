@@ -2,7 +2,9 @@ import { getHindiDraftLink, hindiEnglishFallbackSuffix } from "@/lib/i18n/draft-
 import type { TechnicalArticlePrimaryCategory, TechnicalArticleSecondaryCategory, TechnicalArticlesPageData } from "@/data/resources/technical-articles/technical-articles.types";
 import { getCouplingSealLifeEdition } from "@/data/resources/technical-articles/instrument-fluidics/coupling-seal-life-locales";
 import { getPipettingPumpVolumeErrorEdition } from "@/data/resources/technical-articles/pipetting-pump-volume-error-locales";
-import { couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { commonHoseBarbSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { getCommonHoseBarbEdition } from "@/data/resources/technical-articles/connector-selection-articles.article";
+import { getHoseBarbTagLabels } from "@/data/resources/technical-articles/common-hose-barb-locales";
 import type { DiaphragmPumpEngineeringArticleCopy, EngineeringArticleBlock } from "@/data/resources/technical-articles/diaphragm-pump-engineering-article.types";
 import waterVsReagent from "@/data/resources/technical-articles/engineering-locales/hi/300-ml-min-micro-liquid-diaphragm-pump-water-vs-reagent.json";
 import selfPrimingLoss from "@/data/resources/technical-articles/engineering-locales/hi/300-ml-min-micro-liquid-diaphragm-pump-self-priming-loss.json";
@@ -167,6 +169,7 @@ type HindiSelectionEdition = {
 
 const selectionEditions = new Map<string, HindiSelectionEdition>([
   [pipettingPumpVolumeErrorSlug, getPipettingPumpVolumeErrorEdition("hi")],
+  [commonHoseBarbSlug, getCommonHoseBarbEdition("hi")],
   [couplingSealLifeSlug, getCouplingSealLifeEdition("hi")],
   ["what-is-a-diaphragm-pump", hindiDiaphragmOverview as HindiSelectionEdition],
   ["what-is-a-compression-ring-fitting", hindiCompressionRing as HindiSelectionEdition],
@@ -310,6 +313,11 @@ function getEngineeringSearchText(block: EngineeringArticleBlock): string {
 }
 
 const hindiArticleTags: Readonly<Record<string, string>> = {
+  ...getHoseBarbTagLabels("hi"),
+  "Fittings": "फिटिंग",
+  "Selection": "चयन",
+  "Tubing": "ट्यूबिंग",
+  "Installation": "स्थापना",
   "Stepper Motor": "स्टेपर मोटर",
   "Motion Control": "गति नियंत्रण",
   "Piston pump": "पिस्टन पंप",

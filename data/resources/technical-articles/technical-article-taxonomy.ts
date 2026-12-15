@@ -8,7 +8,7 @@ import type {
 } from "./technical-articles.types";
 import { meteringPumpAccuracyRepeatabilitySlug } from "./metering-pump-accuracy-repeatability.article";
 import { rplSelectionArticleSlug, rplSelectionRelationKeys } from "./rpl-selection-links";
-import { pipettingPumpVolumeErrorSlug } from "./technical-article-availability";
+import { commonHoseBarbSlug, pipettingPumpVolumeErrorSlug } from "./technical-article-availability";
 import { valvelessMeteringPumpOverviewSlug } from "./what-is-a-valveless-metering-pump.article";
 
 type LocalizedLabel = Record<TechnicalArticleLocale, string>;
@@ -531,6 +531,19 @@ const articleClassifications: Record<string, ArticleClassificationDefinition> = 
       "ko": ["무플랜지 페룰 피팅", "HN", "HN6", "HNF", "HNF6"],
       "ru": ["Фитинги с феррулой без отбортовки", "HN", "HN6", "HNF", "HNF6"],
     }, relatedProducts: ["HN-M6-16-PV-N", "HN6-M6-16-PV-N", "HNF-M6-16-PV-N", "HNF6-M6-16-PS-B"] },
+  [commonHoseBarbSlug]: {
+    primaryCategory: "fittings-tubing", secondaryCategory: "fittings",
+    tagKeys: ["fittings", "selection", "tubing", "installation"],
+    localizedLiteralTags: {
+      "zh-CN": ["宝塔接头", "软管倒刺接头", "螺纹转宝塔", "鲁尔转宝塔", "宝塔快插接头", "穿板宝塔接头"],
+      en: ["Hose barb fittings", "Barbed fittings for flexible tubing", "Thread-to-barb adapters", "Luer-to-barb adapters", "Barbed quick disconnects", "Bulkhead hose barbs"],
+      es: ["Racores de espiga", "Racores de espiga para tubo flexible", "Racores con rosca y espiga", "Adaptadores Luer con espiga", "Acoplamientos rápidos con espiga", "Racores pasamuros con espigas"],
+      fr: ["Raccords cannelés", "Raccords cannelés pour tubes souples", "Raccords filetés à embout cannelé", "Adaptateurs Luer à embout cannelé", "Raccords rapides cannelés", "Raccords cannelés traversants"],
+      ko: ["호스 바브 피팅", "유연한 튜브용 바브 피팅", "나사식 바브 피팅", "루어 바브 어댑터", "바브 퀵 커플링", "벌크헤드 바브 피팅"],
+      ru: ["Штуцеры-ёлочки", "Штуцеры-ёлочки для гибких трубок", "Резьбовые переходники со штуцером-ёлочкой", "Переходники Луер со штуцером-ёлочкой", "Быстроразъёмные соединения со штуцерами-ёлочками", "Переборочные штуцеры-ёлочки"],
+    },
+    relatedProducts: ["BA-32F-PP-N", "SA-U28-32D-PP-N", "SBR-U28-32-PP-N", "LS-32D-PP-N", "LPR-32-PP-N", "Q2002-PNV-SACN", "Q2002-SNV-SACN", "PMB-U28-32D-PP-N"],
+  },
   "what-is-a-barbed-fitting": {
     primaryCategory: "fittings-tubing", secondaryCategory: "fittings",
     tagKeys: ["fittings", "selection", "sealing-leakage", "tubing", "installation"],

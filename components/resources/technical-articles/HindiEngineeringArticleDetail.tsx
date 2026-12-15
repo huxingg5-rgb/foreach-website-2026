@@ -1,10 +1,8 @@
 import Link from "next/link";
-import { getBarbedFittingRelatedProducts } from "@/data/resources/technical-articles/what-is-a-barbed-fitting.zh";
 import { getFittingAssemblyLinks, withFittingArticleLinks } from "@/data/resources/technical-articles/fitting-article-relations";
 import { getTubingAssemblySelectionContent } from "@/data/products/tubing-assemblies/localized";
 import { couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getPipettingPumpVolumeErrorDraftProductAlt } from "@/data/resources/technical-articles/pipetting-pump-volume-error-locales";
-import { getInstrumentFluidicsArticle } from "@/data/resources/technical-articles/instrument-fluidics-articles.article";
 import { getPumpDiagnosticsArticleCopy } from "@/data/resources/technical-articles/pump-diagnostics-articles.article";
 import { getPumpApplicationChildArticles, isPumpApplicationArticleSlug } from "@/data/resources/technical-articles/pump-application-articles.article";
 import { PISTON_APPLICATION_GUIDES } from "@/data/applications/analytical-documents/piston-link-network";
@@ -24,7 +22,7 @@ import BrushlessDiaphragmPumpWiringArticle from "./articles/BrushlessDiaphragmPu
 import PistonPumpLocalizedArticle from "./articles/PistonPumpLocalizedArticle";
 import SpecializedSelectionArticle, { isSpecializedFittingArticle } from "./articles/ItalianSpecializedSelectionArticle";
 import { NewsArticlePager } from "@/components/resources/news/NewsArticleClient";
-import ArticleRelatedProducts from "./ArticleRelatedProducts";
+import TechnicalArticleInquiry from "./TechnicalArticleInquiry";
 import { EngineeringArticleContent } from "./articles/DiaphragmPumpEngineeringArticle";
 import LegacyTechnicalArticleLayout from "./articles/LegacyTechnicalArticleLayout";
 import rplArticleStyles from "./articles/RplSelectionArticle.module.css";
@@ -100,26 +98,13 @@ export default function HindiEngineeringArticleDetail({
           : item,
       item.href.includes("/products/tubing-assemblies/") ? getAssemblies() : undefined,
     );
-  const barbed = article.slug === "what-is-a-barbed-fitting";
-  const luer = article.slug === "what-is-a-luer-fitting";
-  const sidebarSource = selection?.sidebarProducts ?? (selection?.family === "instrument" ? getInstrumentFluidicsArticle(article.slug, "en")?.sidebarProducts : undefined)
-    ?? (barbed ? getBarbedFittingRelatedProducts("en").products : getArticleRelatedProducts(article, "en"));
-  const sidebar = sidebarSource.map(item => {
-    const titles = selection?.copy.relatedProductTitles;
-    const title = item.id === "barbed-equal-tee-pa" ? titles?.tee : item.id === "barbed-equal-elbow-pa" ? titles?.elbow : undefined;
-    if (title) return localizeCard({ ...item, title, imageAlt: "FOREACH " + title });
-    if (edition.kind === "dpl60") {
-      const model = item.id === "diaphragm-dpl60-brushed" ? "DPL60-DB" : "DPL60-BB";
-      const title = model === "DPL60-DB"
-        ? "600 mL/min ब्रश वाला द्रव डायाफ्राम पंप | OEM के लिए अनुकूलन"
-        : "600 mL/min ब्रशलेस द्रव डायाफ्राम पंप | 5 तारों वाला PWM विकल्प";
-      return { ...localizeCard(item), title, imageAlt: `FOREACH ${model} डायाफ्राम पंप की तस्वीर` };
-    }
-    if (!luer) return localizeCard(item);
-    const imageAlt = item.title === "LPS-32-PP-U" ? "बीच में नीली लॉकिंग रिंग के साथ रंगीन ल्यूअर फिटिंग"
-      : "पीली घूमती लॉकिंग रिंग और अनुभाग दृश्य के साथ LPR-32-PP-Y मेल ल्यूअर";
-    return localizeCard({ ...item, imageAlt });
-  });
+  const coverProducts = edition.kind === "dpl60" ? getArticleRelatedProducts(article, "en").map(item => {
+    const model = item.id === "diaphragm-dpl60-brushed" ? "DPL60-DB" : "DPL60-BB";
+    const title = model === "DPL60-DB"
+      ? "600 mL/min ब्रश वाला द्रव डायाफ्राम पंप | OEM के लिए अनुकूलन"
+      : "600 mL/min ब्रशलेस द्रव डायाफ्राम पंप | 5 तारों वाला PWM विकल्प";
+    return { ...localizeProduct(item), title, imageAlt: `FOREACH ${model} डायाफ्राम पंप की तस्वीर` };
+  }) : undefined;
   const related = {
     ...baseline,
     uiLocale: "hi" as const,
@@ -142,8 +127,7 @@ export default function HindiEngineeringArticleDetail({
     }),
   };
   const breadcrumb = <SiteBreadcrumb items={breadcrumbs} ariaLabel="पेज का नेविगेशन पथ" />;
-  const representative = ["what-is-a-bulkhead-barbed-fitting", "female-thread-adapters-selection-guide"].includes(article.slug);
-  const relatedProducts = sidebar.length ? <ArticleRelatedProducts products={sidebar} locale="hi" title={representative ? "प्रतिनिधि मॉडल" : undefined} /> : null;
+  const inquiryForm = <TechnicalArticleInquiry article={article} pageData={pageData} />;
   const productFooter = selection?.family === "tubing" || selection?.family === "instrument" || article.slug === "what-is-a-solenoid-valve";
   const footer = productFooter ? (
     <>
@@ -158,7 +142,7 @@ export default function HindiEngineeringArticleDetail({
     return (
     <SpecializedSelectionArticle article={article} locale="hi" copy={copy} navigation={selection.navigation} family={selection.family}
       workflows={selection.workflows} footerIntro={selection.footerIntro} modelLinks={selection.modelLinks} breadcrumb={breadcrumb} structuredData={structuredData}
-      relatedProducts={relatedProducts} footer={footer}
+      inquiryForm={inquiryForm} footer={footer}
       pager={<NewsArticlePager locale="hi" contentType="article" previousArticle={previousArticle} nextArticle={nextArticle} />} />
     );
   }
@@ -177,12 +161,12 @@ export default function HindiEngineeringArticleDetail({
       <LegacyTechnicalArticleLayout
         articleId={article.slug}
         locale="hi"
-        coverProducts={edition.kind === "dpl60" ? sidebar : undefined}
+        coverProducts={coverProducts}
         article={{
           summaryParagraphs: edition.kind === "dpl60" ? [edition.copy.introduction, edition.copy.summary] : undefined,
           title: article.title, date: article.date,
           summary: showSummary ? article.summary : undefined,
-          coverImage: dedicatedPump || isPumpApplicationGuide || edition.kind === "cv-kv" || article.slug === "micro-plunger-pump-selection" ? article.coverImage : undefined,
+          coverImage: article.slug === "micro-plunger-pump-selection" || dedicatedPump || isPumpApplicationGuide || edition.kind === "cv-kv" ? article.coverImage : undefined,
           coverAlt: article.coverAlt,
         }}
         pageData={{
@@ -199,7 +183,7 @@ export default function HindiEngineeringArticleDetail({
         }}
         previousArticle={previousArticle}
         nextArticle={nextArticle}
-        relatedProducts={relatedProducts}
+        inquiryForm={inquiryForm}
         afterContent={footer}
       >
         {edition.kind === "piston" ? <PistonPumpLocalizedArticle copy={edition.copy} locale="hi" />

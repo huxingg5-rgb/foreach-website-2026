@@ -8,6 +8,7 @@ import {
   tubingAssemblyConfiguratorSlug as configurator,
   ferruleFittingSlug as ferrule, compressionRingFittingSlug as ring,
   barbedFittingSlug as barbed, luerFittingSlug as luer,
+  commonHoseBarbSlug as commonBarbs,
   quickDisconnectFittingSlug as quick, threadedHoseBarbFittingsSlug as threaded,
   barbedFittingExpansionRatioSlug as expansion, fittingMaterialSelectionSlug as material,
   femaleThreadAdaptersSlug as female, bulkheadBarbedFittingSlug as bulkhead,
@@ -18,6 +19,11 @@ type ArticleEndpoint = readonly [slug: string, sectionId: string];
 // Each editorial relationship is declared once, with a relevant section at both
 // ends. Product-series matching alone cannot connect comparisons across families.
 export const fittingArticleRelations: readonly (readonly [ArticleEndpoint, ArticleEndpoint])[] = [
+  [[commonBarbs, "tube-to-tube"], [barbed, "types"]],
+  [[commonBarbs, "threaded-port"], [threaded, "two-seals"]],
+  [[commonBarbs, "luer-port"], [luer, "connection"]],
+  [[commonBarbs, "bottle-change"], [quick, "selection-example"]],
+  [[commonBarbs, "panel-mount"], [bulkhead, "comparison"]],
   [[hard, "structures"], [flanged, "sealing"]],
   [[hard, "structures"], [ferrule, "comparison"]],
   [[hard, "structures"], [ring, "comparison"]],

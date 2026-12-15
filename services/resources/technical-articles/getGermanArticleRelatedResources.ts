@@ -6,7 +6,8 @@ import { virtualLeaksArticleSlug } from "@/data/resources/technical-articles/ins
 import type { TechnicalArticleItem } from "@/data/resources/technical-articles/technical-articles.types";
 import { getGermanArticleDestination } from "@/lib/i18n/german-article-link";
 import { samplingProbeProductNames } from "@/data/resources/technical-articles/sampling-probe-selection-locales";
-import { couplingSealLifeSlug, pipettingPumpVolumeErrorSlug, samplingProbeSelectionSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { commonHoseBarbSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug, samplingProbeSelectionSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { getCommonHoseBarbEdition } from "@/data/resources/technical-articles/connector-selection-articles.article";
 import { getPipettingPumpVolumeErrorDraftProductAlt } from "@/data/resources/technical-articles/pipetting-pump-volume-error-locales";
 import { getInstallationGuidePageData } from "@/services/resources/installation-guide/getInstallationGuidePageData";
 import { getArticleFooterResources } from "./getArticleFooterResources";
@@ -54,6 +55,8 @@ export function getGermanArticleRelatedResources(article: TechnicalArticleItem):
   footer: RelatedResourcesData;
 } {
   const baseline = getArticleFooterResources(article, "en");
+  const footerProducts = article.slug === commonHoseBarbSlug
+    ? getCommonHoseBarbEdition("de").footerProducts : baseline.products;
   const translatedVideos = new Map(getInstallationGuidePageData("de").guides.map((guide) => [guide.id, guide]));
   const instrumentArticle = article.slug === virtualLeaksArticleSlug || article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug
     ? getInstrumentFluidicsArticle(article.slug, "en") : null;
@@ -71,7 +74,7 @@ export function getGermanArticleRelatedResources(article: TechnicalArticleItem):
       ...baseline,
       uiLocale: "de",
       videoLocale: "de",
-      products: baseline.products.map(localizeProduct),
+      products: footerProducts.map(localizeProduct),
       videos: baseline.videos.map((guide) => translatedVideos.get(guide.id) ?? guide),
     },
   };

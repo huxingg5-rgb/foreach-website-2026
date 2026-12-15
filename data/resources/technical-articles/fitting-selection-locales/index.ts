@@ -45,8 +45,15 @@ const dictionaries: Record<FittingTranslationKey, Record<ForeignLocale, Record<s
 // A changed Chinese sentence must receive a reviewed translation: never silently
 // render a Chinese fallback in a foreign-language article.
 export function localizeFittingArticle<T>(key: FittingTranslationKey, value: T, locale: ForeignLocale): T {
-  const source = sources[key];
-  const dictionary = dictionaries[key][locale];
+  return translateFittingArticle(value, key, locale, sources[key], dictionaries[key][locale]);
+}
+
+export function translateFittingArticle<T>(
+  value: T, key: string, locale: ForeignLocale | "de" | "it" | "hi",
+  source: readonly string[], dictionary: Record<string, string>,
+): T {
+  // Draft pages resolve the English paths against their localized route lists.
+  const linkLocale = locale === "de" || locale === "it" || locale === "hi" ? "en" : locale;
   const translations = new Map(source.map((text, index) => [text, dictionary[String(index)]]));
   if (Object.keys(dictionary).length !== source.length) {
     throw new Error(`Incomplete fitting translation: ${key}/${locale}`);
@@ -54,9 +61,12 @@ export function localizeFittingArticle<T>(key: FittingTranslationKey, value: T, 
   function walk(input: unknown, field = ""): unknown {
     if (typeof input === "string") {
       if (["href", "captionHref", "productsHref"].includes(field) && /^\/(products|resources|applications|contact)(\/|$)/.test(input)) {
-        return `/${locale}${input}`;
+        return `/${linkLocale}${input}`;
       }
-      if (/\p{Script=Han}/u.test(input)) {
+      if (field === "src" && input.endsWith("/details-zh/pmb-panel-assembly.webp")) {
+        return input.replace("/details-zh/", `/details-${locale}/`);
+      }
+      if (translations.has(input) || /\p{Script=Han}/u.test(input)) {
         const translated = translations.get(input);
         if (!translated) throw new Error(`Untranslated ${key}/${locale}/${field}: ${input}`);
         return translated;

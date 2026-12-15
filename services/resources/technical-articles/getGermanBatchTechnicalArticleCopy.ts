@@ -21,8 +21,8 @@ import type { DiaphragmPumpEngineeringArticleCopy, EngineeringArticleFaqItem, En
 import type { RplArticleSectionNavigationItem } from "@/components/resources/technical-articles/articles/RplSelectionArticle";
 import { getCouplingSealLifeEdition } from "@/data/resources/technical-articles/instrument-fluidics/coupling-seal-life-locales";
 import { getPipettingPumpVolumeErrorEdition } from "@/data/resources/technical-articles/pipetting-pump-volume-error-locales";
-import { couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
-import { getConnectorSelectionArticle } from "@/data/resources/technical-articles/connector-selection-articles.article";
+import { commonHoseBarbSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { getCommonHoseBarbEdition, getConnectorSelectionArticle } from "@/data/resources/technical-articles/connector-selection-articles.article";
 import { getInstrumentFluidicsArticle } from "@/data/resources/technical-articles/instrument-fluidics-articles.article";
 import { getPistonPumpArticleCopy } from "@/data/resources/technical-articles/piston-pump-articles.article";
 import { getTubingMaterialArticle } from "@/data/resources/technical-articles/ptfe-tubing.article";
@@ -245,6 +245,10 @@ function englishSpecialtySelection({ slug, dictionary }: { slug: string; diction
 }
 
 export function getGermanBatchTechnicalArticleCopy(slug: string) {
+  if (slug === commonHoseBarbSlug) {
+    const edition: SelectionEdition = { ...getCommonHoseBarbEdition("de"), family: "connector" };
+    return edition;
+  }
   if (slug === pipettingPumpVolumeErrorSlug) {
     const edition: SelectionEdition = getPipettingPumpVolumeErrorEdition("de");
     return edition;

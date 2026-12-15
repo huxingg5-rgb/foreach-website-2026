@@ -9,6 +9,7 @@ import type {
   EngineeringArticleFaqItem,
 } from "@/data/resources/technical-articles/diaphragm-pump-engineering-article.types";
 import { ArticleEnhancements, ArticleShare } from "./RplSelectionArticleControls";
+import { ArticleTocDisclosure } from "./ArticleTocDisclosure";
 import type { TechnicalArticleLocale } from "@/data/resources/technical-articles/technical-articles.types";
 import { rplArticleUi } from "@/data/resources/technical-articles/rpl-selection-locales/ui";
 import { getRplSelectionProducts } from "@/data/resources/technical-articles/rpl-valveless-metering-pump-selection.article";
@@ -181,6 +182,7 @@ export default function RplSelectionArticle({
   leadContent,
   afterLeadContent,
   relatedProducts,
+  inquiryForm,
   afterBody,
 }: {
   copy: DiaphragmPumpEngineeringArticleCopy;
@@ -196,6 +198,8 @@ export default function RplSelectionArticle({
   leadContent?: ReactNode;
   afterLeadContent?: ReactNode;
   relatedProducts?: ReactNode;
+  /** One form after the body in reading order, promoted to the right column on wide screens. */
+  inquiryForm?: ReactNode;
   /** Optional content rendered after the last section (e.g. a booking call to action). */
   afterBody?: ReactNode;
 }) {
@@ -214,6 +218,20 @@ export default function RplSelectionArticle({
   const fullNavigation: readonly RplArticleSectionNavigationItem[] = faq?.items.length
     ? [...sectionNavigation, { id: faq.id, label: copy.faqTocLabel ?? faq.label }]
     : sectionNavigation;
+  const tocLinks = fullNavigation.some(item => item.children?.length) ? (
+    <ul className={styles.tocList}>
+      {fullNavigation.map((item, index) => (
+        <li key={item.id}>
+          <a href={`#${item.id}`} data-toc-link aria-current={index === 0 ? "location" : undefined}><span>{String(index + 1).padStart(2, "0")}</span>{item.label}</a>
+          {item.children?.length ? (
+            <ul className={styles.tocChildren}>
+              {item.children.map(child => <li key={child.id}><a href={`#${child.id}`} data-toc-link>{child.label}</a></li>)}
+            </ul>
+          ) : null}
+        </li>
+      ))}
+    </ul>
+  ) : fullNavigation.map((item, index) => <a key={item.id} href={`#${item.id}`} data-toc-link aria-current={index === 0 ? "location" : undefined}><span>{String(index + 1).padStart(2, "0")}</span>{item.label}</a>);
   const titleId = `${articleId}-article-title`;
   const formattedDate = new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
   return (
@@ -224,7 +242,7 @@ export default function RplSelectionArticle({
         </ArticleBackLink>
       </div>
     <main className={[styles.root, className].filter(Boolean).join(" ")} id={`${articleId}-article`} data-editorial-article>
-      <article className={styles.layout} aria-labelledby={titleId} data-has-related-products={relatedProducts ? true : undefined}>
+      <article className={styles.layout} aria-labelledby={titleId} data-has-related-products={relatedProducts || inquiryForm ? true : undefined}>
         <header className={styles.header} data-article-header>
           <h1 id={titleId}>{copy.metadata.title}</h1>
           <time className={styles.date} dateTime={date}>{formattedDate}</time>
@@ -239,24 +257,17 @@ export default function RplSelectionArticle({
         </header>
         <aside className={styles.sidebar} data-article-sidebar>
           <nav className={styles.toc} aria-label={ui.contents}>
-            <p className={styles.tocLabel} data-toc-label>{ui.contents}</p>
-            {fullNavigation.some(item => item.children?.length) ? (
-              <ul className={styles.tocList}>
-                {fullNavigation.map((item, index) => (
-                  <li key={item.id}>
-                    <a href={`#${item.id}`} data-toc-link aria-current={index === 0 ? "location" : undefined}><span>{String(index + 1).padStart(2, "0")}</span>{item.label}</a>
-                    {item.children?.length ? (
-                      <ul className={styles.tocChildren}>
-                        {item.children.map(child => <li key={child.id}><a href={`#${child.id}`} data-toc-link>{child.label}</a></li>)}
-                      </ul>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-            ) : fullNavigation.map((item, index) => <a key={item.id} href={`#${item.id}`} data-toc-link aria-current={index === 0 ? "location" : undefined}><span>{String(index + 1).padStart(2, "0")}</span>{item.label}</a>)}
+            {inquiryForm ? (
+              <ArticleTocDisclosure label={ui.contents}>{tocLinks}</ArticleTocDisclosure>
+            ) : (
+              <>
+                <p className={styles.tocLabel} data-toc-label>{ui.contents}</p>
+                {tocLinks}
+              </>
+            )}
           </nav>
         </aside>
-        {relatedProducts}
+        {!inquiryForm && relatedProducts}
         <div className={styles.body} data-article-body>
           {copy.sections.map((section, index) => {
             const id = sectionNavigation[index].id;
@@ -280,6 +291,7 @@ export default function RplSelectionArticle({
           ) : null}
           {afterBody}
         </div>
+        {inquiryForm}
       </article>
       <ArticleEnhancements articleId={articleId} locale={locale} />
     </main>

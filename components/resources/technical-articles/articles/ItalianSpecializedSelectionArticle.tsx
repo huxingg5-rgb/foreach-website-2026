@@ -9,7 +9,7 @@ import rplStyles from "./RplSelectionArticle.module.css";
 import PipettingBasicsLead from "./PipettingBasicsLead";
 import FemaleThreadOverviewVideo from "./FemaleThreadOverviewVideo";
 import TubingAssemblyArticleConfigurator from "./TubingAssemblyArticleConfigurator";
-import { tubingAssemblyConfiguratorSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { commonHoseBarbSlug, tubingAssemblyConfiguratorSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import pipettingStyles from "./PipettingBasicsLead.module.css";
 import fittingStyles from "./HardTubeFittingsArticle.module.css";
 import valveStyles from "./ValveEngineeringArticle.module.css";
@@ -25,13 +25,14 @@ type LocalizedSpecializedSelectionArticleProps = {
   modelLinks?: readonly { name: string; href: string }[];
   breadcrumb: ReactNode;
   structuredData: object;
-  relatedProducts?: ReactNode;
+  inquiryForm: ReactNode;
   footer?: ReactNode;
   pager?: ReactNode;
   footerIntro?: string;
 };
 
 const fittingArticles = new Set([
+  commonHoseBarbSlug,
   "what-is-a-barbed-fitting", "what-is-a-luer-fitting", "what-is-a-ferrule-fitting",
   "what-is-a-compression-ring-fitting", "flanged-tubing-assemblies-selection-guide",
   "hard-tube-fittings-selection-guide", "barbed-fitting-expansion-ratio",
@@ -61,7 +62,7 @@ function localizedArticleLink(href: string, label: string, locale: "it" | "hi") 
 
 export default function LocalizedSpecializedSelectionArticle({
   locale = "it", article, copy: source, navigation, family, workflows, modelLinks = [], breadcrumb,
-  structuredData, relatedProducts, footer, pager, footerIntro,
+  structuredData, inquiryForm, footer, pager, footerIntro,
 }: LocalizedSpecializedSelectionArticleProps) {
   const isHindi = locale === "hi";
   const localizeLink = (href: string, label: string) => localizedArticleLink(href, label, locale);
@@ -113,7 +114,7 @@ export default function LocalizedSpecializedSelectionArticle({
         articleId={article.slug}
         sectionNavigation={navigation}
         modelLinks={new Map([...modelDestinations.values()].map(link => [link.label, link.href]))}
-        relatedProducts={relatedProducts}
+        inquiryForm={inquiryForm}
         className={articleStyle}
         leadContent={workflows ? <PipettingBasicsLead blocks={copy.leadBlocks} workflows={workflows} /> : undefined}
         afterLeadContent={article.slug === tubingAssemblyConfiguratorSlug
