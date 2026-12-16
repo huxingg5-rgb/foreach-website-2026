@@ -1,6 +1,6 @@
 import { getDegassingRelatedGuide } from "@/data/products/detail/degassing-related-guide";
 import { getCouplingSealLifeCopy } from "@/data/resources/technical-articles/instrument-fluidics/coupling-seal-life-locales";
-import { couplingSealLifeSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { couplingPanelInstallationSlug, couplingSealLifeSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getHindiDraftLink } from "@/lib/i18n/draft-languages";
 import { hindiHardTubeRelatedArticles } from "@/data/products/detail/hard-tube-related-articles.hi";
 import { hindiProductDetailText } from "@/data/products/detail/product-detail.hi";
@@ -57,12 +57,16 @@ export default function FittingRelatedResources({
     const articles = data.articles.map(article => {
       const link = getHindiDraftLink(article.href ?? "/en/resources/technical-articles/" + article.slug + "/");
       const sealLife = article.slug === couplingSealLifeSlug ? getCouplingSealLifeCopy("hi") : null;
-      const hindiEdition = link.hrefLang === "hi" && (productTypeId === "filters" || productTypeId === "check-valves")
+      const hindiEdition = link.hrefLang === "hi" && (article.slug === couplingPanelInstallationSlug || productTypeId === "filters" || productTypeId === "check-valves")
         ? getHindiTechnicalArticleEdition(article.slug)
         : undefined;
       const localizedFields = hindiEdition ? getHindiTechnicalArticleFields(hindiEdition) : undefined;
       const copy = localizedFields
-        ? { title: localizedFields.title, summary: localizedFields.summary }
+        ? {
+            title: localizedFields.title, summary: localizedFields.summary,
+            ...(article.slug === couplingPanelInstallationSlug && "coverImage" in localizedFields
+              ? { coverImage: localizedFields.coverImage } : {}),
+          }
         : sealLife
           ? { title: sealLife.metadata.title, summary: sealLife.deck }
           : hindiHardTubeRelatedArticles[article.slug];

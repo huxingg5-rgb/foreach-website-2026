@@ -1,0 +1,151 @@
+{
+  "seoDescription": "¿Acoplamiento rápido recto o a 90° para manguera de 12,7 mm de diámetro interior? Antes de taladrar, revise el radio de curvatura, el acceso a la tuerca y el espacio para extraer el macho.",
+  "deck": "La hembra acodada Q60 mide 2 mm más que la recta. ¿Por qué puede caber en una carcasa de menor profundidad? Siga el recorrido de la manguera desde el panel hasta la bomba y compruebe cuánto espacio necesita para desconectarla.",
+  "coverAlt": "Vista en sección de dos acoplamientos desconectados. Arriba se cierran ambas válvulas. Abajo pueden caer gotas de los extremos abiertos.",
+  "artwork": {
+    "straight": "Recto",
+    "elbow": "Codo de 90°",
+    "valved": "Dos válvulas",
+    "open": "Sin válvulas",
+    "shut": "Cierre automático",
+    "drip": "Posible goteo",
+    "flow": "En circulación"
+  },
+  "lead": "El espacio necesario detrás del panel depende de dónde cambie de dirección la manguera.",
+  "intro": "Si la entrada de la bomba está justo debajo de la conexión del panel, una hembra acodada a 90° permite que la manguera baje en línea recta. Si la entrada está alineada con la conexión, una hembra recta ofrece un recorrido directo. Con un acoplamiento rápido de pulsador puede cambiar el depósito de enjuague sin desmontar las tuberías internas. Detenga el flujo, aísle la fuente de presión y descargue la presión residual. Presione el pulsador de la hembra y extraiga el macho junto con la manguera del depósito.",
+  "options": "En la serie Q60 de FOREACH puede elegir por separado el macho y la hembra con o sin válvula. Cada mitad con válvula se cierra automáticamente al desconectarla. Las espigas admiten mangueras de 9,5, 12,7 o 19,0 mm de diámetro interior. Hay hembras para montaje en panel y en línea, con versiones rectas y acodadas a 90° para mangueras de 9,5 y 12,7 mm. La serie Q60 utiliza cuerpos de PP y juntas de EPDM. Las series Q20 y Q40 también incluyen cuerpos de POM con juntas de NBR.",
+  "parts": {
+    "title": "¿Qué mantiene el acoplamiento rápido en su sitio?",
+    "toc": "Macho y hembra",
+    "alt": "Despiece del Q60 con el macho, la junta tórica, la hembra, el mecanismo de desbloqueo y la tuerca de fijación al panel",
+    "caption": "Fig. 1   Componentes del Q60. 1 Cuerpo del macho, 2 junta tórica del macho, 3 pulsador de desbloqueo y pestillo, 4 cuerpo de la hembra, 5 tuerca de fijación al panel.",
+    "pair": "A la izquierda, el macho [[Q6008-PNV-SPPE]] lleva una junta tórica negra en una ranura del extremo que se introduce en la hembra para panel [[Q6008-SMV-SPPE]], a la derecha. El pulsador superior libera el pestillo. Las espigas de los extremos exteriores se conectan a las mangueras.",
+    "nut": "El pestillo situado en la boca de la hembra retiene el macho. La tuerca junto a la espiga fija la hembra al panel. Al extraer el macho, la tuerca y la manguera interior permanecen en su sitio.",
+    "photos": [
+      {
+        "alt": "Acoplamientos rápidos para panel con roscas de montaje y tuercas de fijación",
+        "caption": "Montaje en panel",
+        "description": "La tuerca sujeta la hembra para que pueda desconectar la manguera desde el exterior."
+      },
+      {
+        "alt": "Cuatro acoplamientos en línea con espigas en ambos extremos y sin tuerca de fijación al panel",
+        "caption": "Espigas para conexión en línea",
+        "description": "El acoplamiento une dos tramos de manguera y se desplaza con ellos."
+      },
+      {
+        "alt": "Acoplamientos acodados con salida de manguera a 90°",
+        "caption": "Codo de 90°",
+        "description": "La salida lateral reduce la profundidad necesaria para curvar la manguera."
+      },
+      {
+        "alt": "Roscas macho NPT en los extremos de los acoplamientos rápidos",
+        "caption": "Rosca NPT",
+        "description": "El extremo roscado permanece en el equipo al cambiar la manguera."
+      }
+    ]
+  },
+  "operation": {
+    "title": "¿Cómo funcionan el bloqueo, el sellado y el corte de flujo en un acoplamiento rápido?",
+    "toc": "Bloqueo y estanqueidad",
+    "connect": "Introduzca el macho en la hembra siguiendo su eje hasta que el pestillo encaje en la ranura. Antes de desconectar, detenga el flujo, aísle la fuente de presión y descargue la presión residual. Sujete el cuerpo del acoplamiento, presione el pulsador de desbloqueo y extraiga el macho siguiendo el mismo eje.",
+    "connectAlt": "El macho con su manguera de PVC transparente entra en la hembra fijada al panel y se retira al accionar el desbloqueo",
+    "connectCaption": "Fig. 2   A la izquierda, el macho y la manguera se mueven juntos. A la derecha, la hembra permanece fija en el panel.",
+    "leakTitle": "¿Por qué puede haber fugas aunque el pestillo haya encajado?",
+    "leak": "El pestillo resiste la fuerza axial que tiende a separar las dos mitades. El alojamiento de la hembra comprime radialmente la junta tórica del macho y asegura la estanqueidad. Aunque el pestillo haya encajado por completo, una raya en la junta o una partícula atrapada entre las superficies de contacto puede dejar pasar líquido.",
+    "sectionAlt": "Corte longitudinal del Q60 con el pulsador de desbloqueo, el pestillo encajado en la ranura del macho y la zona de sellado de la junta tórica",
+    "sectionCaption": "Fig. 3   Corte axial. 1 Pulsador de desbloqueo, 2 pestillo en la ranura del macho, 3 junta tórica del macho. Para mayor claridad se han omitido los obturadores de ambas válvulas.",
+    "valveTitle": "¿Qué ocurre al desconectar un acoplamiento con válvula?",
+    "valves": "Una vez conectado, el acoplamiento deja pasar el líquido en ambas versiones. Al desconectarlo, cada mitad con válvula se cierra automáticamente. Una mitad sin válvula queda abierta y el líquido puede salir de la manguera.",
+    "flowAlt": "En la fila superior se cierran las dos válvulas. En la inferior aparecen gotas en los extremos abiertos del acoplamiento sin válvulas.",
+    "flowCaption": "Arriba se muestran el macho Q6008-PNV-SPPE y la hembra Q6008-SMV-SPPE. El movimiento de las válvulas y el flujo de líquido se representan de forma esquemática.",
+    "residue": "Puede quedar algo de líquido entre dos válvulas cerradas. Si persiste la fuga en una mitad con válvula, consulte [[cómo comprobar la estanqueidad y la vida útil de los acoplamientos rápidos]]."
+  },
+  "routing": {
+    "title": "¿Cuánto espacio ocupa la curva de la manguera detrás del panel?",
+    "toc": "Recto o acodado a 90°",
+    "route": "Supongamos que la manguera baja desde el panel trasero hasta la entrada de la bomba. Mantengamos la conexión del panel y el macho exterior en la misma posición y cambiemos solo la hembra. Con una hembra recta, la manguera se adentra en la carcasa antes de curvarse. Con una hembra acodada, el flujo cambia de dirección dentro del acoplamiento.",
+    "alt": "Arriba, la manguera transparente se curva hacia abajo a la salida de la hembra Q6008-SMV-SPPE. Abajo, la hembra Q6008-SMV-LPPE orienta la manguera directamente hacia abajo.",
+    "caption": "Fig. 4   En la imagen superior, la manguera se curva a la salida de la hembra recta. En la inferior, la hembra acodada a 90° dirige la manguera hacia abajo. El recorrido de la manguera de PVC transparente es ilustrativo.",
+    "table": "Dimensiones según plano y orientación de la salida de dos hembras Q60 con válvula para montaje en panel",
+    "headers": [
+      "Característica",
+      "Hembra recta",
+      "Hembra acodada a 90°"
+    ],
+    "model": "Modelo",
+    "diameter": "Diámetro interior de la manguera",
+    "length": "Longitud axial total",
+    "direction": [
+      "Salida de la manguera",
+      "En el eje del macho",
+      "Perpendicular al eje del macho"
+    ],
+    "check": [
+      "Primera comprobación",
+      "Distancia desde la espiga hasta el obstáculo más próximo situado detrás",
+      "Orientación del codo y espacio lateral junto a la conexión"
+    ],
+    "lead": "La hembra acodada mide 2 mm más en sentido axial.",
+    "depth": "Aun así, en este montaje necesita menos profundidad porque la manguera baja directamente. Si la entrada de la bomba está alineada con la conexión del panel, una hembra recta permite llevar la manguera directamente a la bomba.",
+    "drawings": "Tanto en el [[plano de la hembra recta]] como en el [[plano de la hembra acodada]], la longitud total incluye las partes situadas a ambos lados del panel. Para determinar la profundidad de la carcasa, mida desde la cara interior del panel hasta el punto más alejado del conjunto con la manguera instalada.",
+    "pressure": "Una vez definido el recorrido, compruebe el [[caudal y la pérdida de carga]] del conjunto de conexión al caudal previsto. Dos mangueras con el mismo diámetro interior pueden ofrecer distinta resistencia al paso del líquido una vez instaladas."
+  },
+  "mount": {
+    "title": "¿Cuándo conviene fijar la hembra del acoplamiento rápido al panel?",
+    "toc": "En panel o en línea",
+    "choice": "Decida qué mitad debe permanecer fija al desconectar. Una unión entre dos mangueras flexibles puede moverse con ellas. Si cambia a menudo el depósito desde el mismo punto exterior de la carcasa, fije una mitad al panel.",
+    "alt": "A la izquierda, hembra en línea. A la derecha, hembra fijada al panel mediante un hombro y una tuerca. Las espigas se ven a través de ambas mangueras de PVC transparente.",
+    "caption": "Fig. 5   A es una hembra en línea y B una hembra para panel. Ambas son rectas y llevan válvula.",
+    "inline": "A   Utilice la hembra en línea [[Q6008-SNV-SPPE]] para unir dos mangueras. Apoye ambas mangueras y, al desconectar, sujete el cuerpo del macho con una mano y el de la hembra con la otra para evitar tirar de las mangueras.",
+    "panel": "B   Para un depósito de enjuague externo, pase la parte roscada de la hembra [[Q6008-SMV-SPPE]] por el panel. Coloque la tuerca por detrás para sujetar el panel entre el hombro y la tuerca. Antes de apretar, oriente el pulsador de desbloqueo de forma que quede al alcance del dedo.",
+    "hole": "La hembra Q60 de este ejemplo requiere un orificio circular de 30,5–31,0 mm de diámetro y admite paneles de hasta 7,5 mm de espesor. La forma del orificio y el espesor máximo son distintos en las series Q20 y Q40. Antes de taladrar, consulte la [[tabla de aberturas y espesores máximos del panel por serie]]."
+  },
+  "clearance": {
+    "title": "¿Cuánto espacio libre necesita el acoplamiento a cada lado del panel?",
+    "toc": "Acceso y distancia entre centros",
+    "assembly": "Aunque la rosca de montaje pase por el orificio, hay que comprobar el acceso. Incluya en el plano de montaje el macho correspondiente, la manguera que va a utilizar, la herramienta y el espacio para un dedo.",
+    "alt": "Acoplamiento en panel con manguera de PVC transparente a ambos lados. Se indican el pulsador, la trayectoria de extracción del macho, la tuerca y la curva de la manguera.",
+    "caption": "Fig. 6   Por delante del panel, compruebe el acceso al pulsador y el recorrido del macho. Por detrás, revise la tuerca y la manguera. Las flechas indican el sentido del movimiento.",
+    "steps": [
+      "Presione el pulsador. Con la tapa y los acoplamientos contiguos instalados, compruebe que puede alcanzarlo con un dedo y presionarlo hasta el fondo.",
+      "Extraiga el macho. Tire en línea recta hasta que la punta quede completamente fuera de la hembra. Deje suficiente holgura en la manguera exterior para que la primera abrazadera permita completar el movimiento.",
+      "Apriete la tuerca. Compruebe que puede colocar y girar la herramienta desde atrás. Verifique que aún puede retirar la tuerca después de montar los soportes y el cableado cercanos.",
+      "Tienda la manguera. Respete el radio mínimo de curvatura que indica el proveedor para su material y espesor de pared. Cierre la tapa y compruebe que la manguera no se aplaste, se pliegue ni tire continuamente del acoplamiento hacia un lado."
+    ],
+    "spacingTitle": "¿Qué distancia debe haber entre los centros de dos orificios del panel?",
+    "example": "En la vista frontal de los planos, las dos hembras de la fig. 4 miden 42 mm de ancho cada una. Si se montan con la misma orientación, una junto a otra en la dirección de esa anchura, con 50 mm entre centros, la separación nominal entre los cuerpos es de 50 − 42 = 8 mm.",
+    "notice": "Los 8 mm corresponden al espacio entre los cuerpos",
+    "test": "Para comprobar el espacio de maniobra, conecte ambas líneas e intente desconectar una sin tocar la otra. Si necesita desconectar primero la contigua, cambie la distancia entre centros, la orientación del pulsador o la posición de la conexión."
+  },
+  "comparison": {
+    "title": "¿Cómo distinguir un acoplamiento rápido de un conector Luer Lock?",
+    "toc": "Acoplamiento rápido o Luer",
+    "lock": "Las dos parejas de la fig. 7 tienen espigas para manguera. Fíjese en dónde se bloquean las dos mitades. Arriba, la hembra Q60 lleva un pulsador de desbloqueo. Abajo, el macho Luer tiene un collarín giratorio azul.",
+    "alt": "Arriba, hembra Q60 con pulsador de desbloqueo. Abajo, macho Luer con collarín de bloqueo azul.",
+    "caption": "Fig. 7   1 Acoplamiento rápido Q60 con pulsador. 2 Macho Luer con collarín giratorio y hembra Luer. Las dos parejas se muestran a distinta escala.",
+    "headers": [
+      "Conexión",
+      "Estanqueidad",
+      "Desconexión"
+    ],
+    "rows": [
+      [
+        "1   Acoplamiento con pulsador",
+        "La junta tórica del macho sella contra el alojamiento de la hembra",
+        "Presione el pulsador y extraiga el macho"
+      ],
+      [
+        "2   Luer Lock",
+        "Las superficies cónicas del macho y la hembra encajan entre sí",
+        "Desenrosque el collarín y separe los conos"
+      ]
+    ],
+    "related": "Si el equipo ya tiene una conexión cónica, compruebe el [[cono Luer y su collarín de bloqueo]]. Para cambiar el depósito sin mover la manguera interior, utilice el [[selector de acoplamientos rápidos]] y elija un macho y una hembra de la misma serie. Determine qué extremos necesitan válvula, qué mitad se fija al panel y hacia dónde debe salir la manguera."
+  },
+  "cta": {
+    "title": "¿Necesita ayuda para revisar la distribución de las conexiones del panel?",
+    "description": "Indíquenos el espesor del panel, las dimensiones de los orificios, la distancia entre centros, las medidas y el recorrido de las mangueras a ambos lados y qué lado debe cerrarse al desconectar. Podemos comprobar la compatibilidad de las dos mitades y el espacio de maniobra.",
+    "contactLabel": "Consultar sobre el montaje",
+    "productsLabel": "Ver acoplamientos rápidos"
+  }
+}

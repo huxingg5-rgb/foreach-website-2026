@@ -6,10 +6,11 @@ import { getSolenoidConfigurationImage } from "@/data/products/detail/solenoid-i
 import type { RelatedResourcesData } from "@/components/common/related-resources/related-resources.types";
 import type { TechnicalArticleItem, TechnicalArticleLocale } from "@/data/resources/technical-articles/technical-articles.types";
 import { FITTING_PUBLISHED_PRODUCTS } from "@/data/products/selection/fitting-publication.generated";
+import { fittingSelectionTypes, getFittingTypeCatalogue } from "@/data/products/selection/fitting-group-selection.zh";
 import { controlModuleSelectionProducts } from "@/data/products/selection/control-module-selection.generated";
 import { getControlModulePath } from "@/data/products/selection/control-module-routes";
 import { getTubingAssemblySelectionContent } from "@/data/products/tubing-assemblies/localized";
-import { couplingSealLifeSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { couplingPanelInstallationSlug, couplingSealLifeSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { couplingSealLifeVideoId } from "@/data/resources/technical-articles/instrument-fluidics/coupling-seal-life-locales";
 import { getInstrumentFluidicsArticle } from "@/data/resources/technical-articles/instrument-fluidics-articles.article";
 import { getConnectorSelectionArticle } from "@/data/resources/technical-articles/connector-selection-articles.article";
@@ -46,14 +47,57 @@ function selectArticleResources(data: RelatedResourcesData): RelatedResourcesDat
   return { ...data, products, articles: [] };
 }
 
+type PreviewLocale = "de" | "it" | "hi";
+const panelCardTitles = {
+  en: ["90° quick disconnects", "Straight hose barbs", "Male thread to hose barb", "Panel-mount quick disconnects", "Valved quick disconnects", "Luer locks with rotating collar"],
+  es: ["Acoplamientos a 90°", "Uniones rectas de espiga", "Rosca macho a espiga", "Acoplamientos pasamuros", "Acoplamientos con válvula", "Luer Lock con collar giratorio"],
+  fr: ["Raccords rapides coudés à 90°", "Raccords cannelés droits", "Filetage mâle vers embout cannelé", "Raccords passe-cloison", "Raccords rapides à clapet", "Luer Lock à bague tournante"],
+  ko: ["90° 엘보형 퀵 커넥터", "직선형 호스 바브", "수나사–호스 바브 어댑터", "패널 장착형 퀵 커넥터", "밸브형 퀵 커넥터", "회전 칼라형 루어 락"],
+  ru: ["Угловые БРС 90°", "Прямые штуцеры для шлангов", "Наружная резьба — ёлочка", "БРС для монтажа на панели", "БРС с клапаном", "Луер с вращающимся кольцом"],
+  de: ["90°-Schnellkupplungen", "Gerade Schlauchverbinder", "Schlauchtüllen mit Außengewinde", "Schott-Schnellkupplungen", "Schnellkupplungen mit Ventil", "Luer-Lock mit Drehring"],
+  it: ["Innesti rapidi a 90°", "Portagomma diritti", "Portagomma con filetto maschio", "Innesti rapidi a pannello", "Innesti rapidi con valvola", "Luer Lock con ghiera girevole"],
+  hi: ["90° एल्बो कपलिंग", "सीधे होज़ बार्ब", "मेल थ्रेड से होज़ बार्ब", "पैनल-माउंट कपलिंग", "वाल्व वाली कपलिंग", "घूमने वाले कॉलर के साथ ल्यूअर लॉक"],
+} as const;
+
+function panelInstallationTypeCards(locale: TechnicalArticleLocale, preview?: PreviewLocale): RelatedResourcesData["products"] {
+  // Use square gallery photos for types whose catalogue covers are landscape.
+  const choices = [
+    { typeId: "quick-connect-fittings", slug: "elbow" },
+    { typeId: "barbed-fittings", slug: "straight", title: "直通倒刺接头",
+      photo: "straight-reducing-barbed-fittings-black-background-group.webp", alt: "不同规格的直通变径倒刺接头实拍" },
+    { typeId: "thread-to-barbed-fittings", slug: "thread-seal", title: "外螺纹转倒刺接头" },
+    { typeId: "quick-connect-fittings", slug: "bulkhead" },
+    { typeId: "quick-connect-fittings", slug: "valved" },
+    { typeId: "luer-fittings", slug: "inline-rotating",
+      photo: "male-luer-lock-fitting-assembly-group.webp", alt: "配有不同颜色旋转锁圈的公鲁尔接头实拍" },
+  ];
+  return choices.flatMap(({ typeId, slug, title, photo, alt }, index) => {
+    const type = fittingSelectionTypes.find(item => item.id === typeId);
+    const group = type && getFittingTypeCatalogue(type).groups.find(item => item.slug === slug);
+    if (!group?.href) return [];
+    const image = photo && alt
+      ? { src: `/images/products/fittings/${typeId}/photos/${photo}`, alt }
+      : group.catalogueImage ?? group.image;
+    if (!image) return [];
+    const localizedTitle = locale === "zh-CN" ? undefined : panelCardTitles[preview ?? locale][index];
+    return [{
+      id: `${typeId}-${slug}`, title: localizedTitle ?? title ?? group.name,
+      href: locale === "zh-CN" ? group.href : `/${locale}${group.href}`,
+      imageSrc: image.src, imageAlt: localizedTitle ?? image.alt, imageAspectRatio: 1,
+    }];
+  });
+}
+
 /** Shared footer selection for both editorial templates, independent of the sidebar. */
-export function getArticleFooterResources(article: TechnicalArticleItem, locale: TechnicalArticleLocale): RelatedResourcesData {
+export function getArticleFooterResources(article: TechnicalArticleItem, locale: TechnicalArticleLocale, preview?: PreviewLocale): RelatedResourcesData {
   let data: RelatedResourcesData = { locale, products: [], articles: [], videos: [] };
   const connector = getConnectorSelectionArticle(article.slug, locale)
     ?? getInstrumentFluidicsArticle(article.slug, locale)
     ?? getTubingMaterialArticle(article.slug, locale);
   if (connector) {
-    data.products = connector.products;
+    data.products = article.slug === couplingPanelInstallationSlug
+      ? panelInstallationTypeCards(locale, preview)
+      : connector.products;
     if (article.slug.startsWith("quick-disconnect-coupling-")) {
       data.videos = getRelatedResourcesData({ sourceType: "article", sourceId: article.id,
         sourceSlug: article.slug, relationKeys: article.relationKeys, locale }).videos;

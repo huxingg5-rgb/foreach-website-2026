@@ -78,6 +78,7 @@ export type EngineeringArticleBlock =
       samplingProbeDiagram?: "dimensions" | "tips";
       captionHref?: string;
       captionHrefLang?: string;
+      captionDescription?: string;
       quickDisconnectDiagram?: "pair" | "valves" | "panel";
       barbExpansionDiagram?: "assembly" | "comparison" | "profiles";
       link?: { href: string; label: string; hrefLang?: string };

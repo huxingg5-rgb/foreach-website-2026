@@ -35,7 +35,7 @@ const navigationFactories: Record<string, (locale: TechnicalArticleLocale) => re
 const hrefs = (blocks: readonly EngineeringArticleBlock[]) => blocks.flatMap(block =>
   block.type === "links" ? block.items.map(item => item.href) : block.type === "figure" && block.link ? [block.link.href] : []);
 const slugs = [...new Set(fittingArticleRelations.flatMap(pair => pair.map(endpoint => endpoint[0])))];
-assert.equal(slugs.length, 14, "The complete recent fitting cluster must be covered");
+assert.equal(slugs.length, 15, "The complete recent fitting cluster must be covered");
 assert.equal(getFittingArticleRelations(commonHoseBarbSlug).length, 5);
 
 const hoseBarbSource = getConnectorSelectionArticle(commonHoseBarbSlug, "zh-CN")!;

@@ -82,7 +82,10 @@ function renderBlock(block: EngineeringArticleBlock, key: number, headerLinks?: 
           height={block.height}
           sizes={block.width === block.height ? "(max-width: 700px) 100vw, 620px" : "(max-width: 820px) 100vw, 790px"}
         />}
-        <figcaption>{block.captionHref ? <a href={block.captionHref} hrefLang={block.captionHrefLang}>{block.caption}</a> : block.caption}</figcaption>
+        <figcaption>
+          {block.captionHref ? <a href={block.captionHref} hrefLang={block.captionHrefLang}>{block.caption}</a> : block.caption}
+          {block.captionDescription && <span className={styles.captionDescription}>{block.captionDescription}</span>}
+        </figcaption>
         {block.link && <Link className={styles.figureLink} href={block.link.href} hrefLang={block.link.hrefLang}>{block.link.label}<span aria-hidden="true"> →</span></Link>}
       </figure>
     );

@@ -8,8 +8,9 @@ import type {
 import { getItalianDraftLink } from "@/lib/i18n/draft-languages";
 import itSelectionWhatIsACompressionRingFitting from "@/data/resources/technical-articles/selection-locales/it/what-is-a-compression-ring-fitting.json";
 import { getCouplingSealLifeEdition } from "@/data/resources/technical-articles/instrument-fluidics/coupling-seal-life-locales";
+import { getPanelInstallationEdition } from "@/data/resources/technical-articles/instrument-fluidics/coupling-panel-installation-locales";
 import { getPipettingPumpVolumeErrorEdition } from "@/data/resources/technical-articles/pipetting-pump-volume-error-locales";
-import { commonHoseBarbSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getCommonHoseBarbEdition } from "@/data/resources/technical-articles/connector-selection-articles.article";
 import { getHoseBarbTagLabels } from "@/data/resources/technical-articles/common-hose-barb-locales";
 import itEngineeringWhiteInkCirculationPumpSelectionSedimentation from "@/data/resources/technical-articles/engineering-locales/it/white-ink-circulation-pump-selection-sedimentation.json";
@@ -198,6 +199,7 @@ const italianSelectionArticles = new Map<string, ItalianSelectionArticleEdition>
   [pipettingPumpVolumeErrorSlug, getPipettingPumpVolumeErrorEdition("it")],
   [commonHoseBarbSlug, getCommonHoseBarbEdition("it")],
   [couplingSealLifeSlug, getCouplingSealLifeEdition("it")],
+  [couplingPanelInstallationSlug, getPanelInstallationEdition("it")],
   ["what-is-a-diaphragm-pump", itSelectionDiaphragmOverview as ItalianSelectionArticleEdition],
   ["virtual-leaks-causes-diagnosis-prevention", itSelectionVirtualLeaks as ItalianSelectionArticleEdition],
   ["tubing-assembly-configurator-guide", itSelectionTubingAssemblyConfigurator as ItalianSelectionArticleEdition],
@@ -380,6 +382,7 @@ const secondaryLabels: Record<TechnicalArticleSecondaryCategory, string> = {
   "oem-fluidic-systems": "Sistemi fluidici OEM",
 };
 const italianArticleTags: Readonly<Record<string, string>> = {
+  "Panel-mount quick disconnect": "Innesto rapido a pannello", "90° elbow": "Gomito a 90°",
   ...getHoseBarbTagLabels("it"),
   "Tubing": "Tubi",
   "Cleaning": "Pulizia",

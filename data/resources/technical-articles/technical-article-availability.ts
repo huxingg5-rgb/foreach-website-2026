@@ -8,6 +8,7 @@ export const compressionRingFittingSlug = "what-is-a-compression-ring-fitting";
 export const luerFittingSlug = "what-is-a-luer-fitting";
 export const barbedFittingSlug = "what-is-a-barbed-fitting";
 export const commonHoseBarbSlug = "common-hose-barb-fittings";
+export const couplingPanelInstallationSlug = "quick-disconnect-coupling-panel-installation";
 export const couplingSealLifeSlug = "quick-disconnect-coupling-seal-life";
 export const quickDisconnectFittingSlug = "what-is-a-quick-disconnect-fitting";
 export const threadedHoseBarbFittingsSlug = "threaded-hose-barb-fittings-selection-guide";

@@ -1,0 +1,151 @@
+{
+  "seoDescription": "Innesto rapido diritto o a 90° per tubi con diametro interno di 12,7 mm? Prima di forare verificate raggio di curvatura, accesso al dado e spazio di sgancio.",
+  "deck": "Il corpo femmina Q60 a gomito è più lungo di 2 mm rispetto a quello diritto. Come può entrare in un contenitore meno profondo? Seguite il percorso del tubo dal pannello alla pompa e verificate quanto spazio serve per scollegarlo.",
+  "coverAlt": "Sezione di due innesti scollegati. In alto si chiudono entrambe le valvole. In basso può gocciolare liquido dalle estremità aperte.",
+  "artwork": {
+    "straight": "Diritto",
+    "elbow": "Gomito a 90°",
+    "valved": "Due valvole",
+    "open": "Senza valvole",
+    "shut": "Chiusura automatica",
+    "drip": "Può gocciolare",
+    "flow": "Flusso attivo"
+  },
+  "lead": "Lo spazio necessario dietro il pannello dipende da dove il tubo cambia direzione.",
+  "intro": "Se l’ingresso della pompa si trova subito sotto l’attacco sul pannello, con un corpo femmina a gomito a 90° il tubo può scendere in verticale. Se l’ingresso è in asse con l’attacco, un corpo diritto consente un collegamento diretto. Con un innesto rapido a pulsante potete sostituire la tanica di risciacquo lasciando al loro posto i tubi interni. Interrompete il flusso, isolate la sorgente di pressione e scaricate la pressione residua. Premete il pulsante di sgancio sul corpo femmina ed estraete il maschio insieme al tubo della tanica.",
+  "options": "Nella serie Q60 di FOREACH potete scegliere separatamente il maschio e la femmina con o senza valvola. Allo sgancio, ciascuna metà dotata di valvola si chiude automaticamente. I portagomma sono disponibili per tubi con diametro interno di 9,5, 12,7 o 19,0 mm. I corpi femmina sono disponibili per montaggio a pannello o in linea, con uscita diritta o a gomito a 90° per i tubi da 9,5 e 12,7 mm. La serie Q60 ha corpi in PP e guarnizioni in EPDM. Le serie Q20 e Q40 comprendono anche corpi in POM con guarnizioni in NBR.",
+  "parts": {
+    "title": "Quali componenti tengono in posizione l’innesto rapido?",
+    "toc": "Maschio e femmina",
+    "alt": "Vista esplosa del Q60 con maschio, O-ring, corpo femmina, meccanismo di sgancio e dado di fissaggio al pannello",
+    "caption": "Fig. 1   Componenti del Q60. 1 Corpo maschio, 2 O-ring del maschio, 3 pulsante di sgancio e piastrina di bloccaggio, 4 corpo femmina, 5 dado di fissaggio al pannello.",
+    "pair": "A sinistra, il maschio [[Q6008-PNV-SPPE]] ha un O-ring nero alloggiato in una gola all’estremità di innesto. Questa estremità si inserisce nel corpo femmina da pannello [[Q6008-SMV-SPPE]], a destra. Il pulsante superiore sblocca la piastrina. I due portagomma alle estremità esterne collegano i tubi flessibili.",
+    "nut": "La piastrina all’imbocco del corpo femmina trattiene il maschio. Il dado vicino al portagomma fissa il corpo femmina al pannello. Quando estraete il maschio, il dado e il tubo dietro il pannello rimangono al loro posto.",
+    "photos": [
+      {
+        "alt": "Innesti rapidi da pannello con filettature di montaggio e dadi di fissaggio",
+        "caption": "Montaggio passaparete",
+        "description": "Il dado fissa il corpo femmina al pannello e consente di scollegare il tubo dall’esterno."
+      },
+      {
+        "alt": "Quattro innesti in linea con portagomma a entrambe le estremità, senza dado di fissaggio al pannello",
+        "caption": "Innesti in linea con portagomma",
+        "description": "L’innesto unisce due tratti di tubo flessibile e può muoversi insieme ai tubi."
+      },
+      {
+        "alt": "Innesti a gomito con uscita del tubo a 90°",
+        "caption": "Gomito a 90°",
+        "description": "L’uscita laterale riduce lo spazio in profondità richiesto dalla curva del tubo."
+      },
+      {
+        "alt": "Filettature maschio NPT alle estremità degli innesti rapidi",
+        "caption": "Filettatura NPT",
+        "description": "L’estremità filettata rimane sull’apparecchiatura quando sostituite il tubo."
+      }
+    ]
+  },
+  "operation": {
+    "title": "Come funzionano il bloccaggio, la tenuta e l’arresto del flusso in un innesto rapido?",
+    "toc": "Bloccaggio e tenuta",
+    "connect": "Spingete il maschio in asse con il corpo femmina finché la piastrina non si impegna nella gola. Prima dello sgancio, interrompete il flusso, isolate la sorgente di pressione e scaricate la pressione residua. Afferrate il corpo dell’innesto, premete il pulsante di sgancio ed estraete il maschio lungo lo stesso asse.",
+    "connectAlt": "Il maschio con il tubo in PVC trasparente entra nel corpo femmina fissato al pannello e si sfila dopo lo sgancio",
+    "connectCaption": "Fig. 2   A sinistra, il maschio e il tubo si muovono insieme. A destra, il corpo femmina rimane fissato al pannello.",
+    "leakTitle": "Perché un innesto può perdere anche se è bloccato?",
+    "leak": "La piastrina contrasta la forza assiale che tende a separare le due metà. Il foro del corpo femmina comprime radialmente l’O-ring del maschio e assicura la tenuta. Anche con la piastrina completamente inserita nella gola, un graffio sull’O-ring o una particella tra le superfici di accoppiamento può lasciar passare il liquido.",
+    "sectionAlt": "Sezione longitudinale del Q60 con pulsante di sgancio, piastrina inserita nella gola del maschio e zona di tenuta dell’O-ring",
+    "sectionCaption": "Fig. 3   Sezione assiale. 1 Pulsante di sgancio, 2 piastrina inserita nella gola del maschio, 3 O-ring del maschio. Per chiarezza sono stati omessi gli otturatori di entrambe le valvole.",
+    "valveTitle": "Che cosa succede quando si scollega un innesto con valvola?",
+    "valves": "A innesto collegato, entrambe le versioni lasciano passare il liquido. Allo sgancio, ciascuna metà dotata di valvola si chiude automaticamente. Una metà senza valvola resta aperta e il liquido può fuoriuscire dal tubo.",
+    "flowAlt": "Nella fila superiore si chiudono entrambe le valvole. Nella fila inferiore compaiono gocce alle estremità aperte dell’innesto senza valvole.",
+    "flowCaption": "In alto sono raffigurati il maschio Q6008-PNV-SPPE e il corpo femmina Q6008-SMV-SPPE. Il movimento delle valvole e il flusso del liquido sono rappresentati schematicamente.",
+    "residue": "Tra due valvole chiuse può rimanere una piccola quantità di liquido. Se una metà con valvola continua a perdere, consultate la guida su [[come verificare la tenuta e la durata degli innesti rapidi]]."
+  },
+  "routing": {
+    "title": "Quanto spazio occupa la curva del tubo dietro il pannello?",
+    "toc": "Diritto o a gomito a 90°",
+    "route": "Consideriamo un tubo che scende dal pannello posteriore all’ingresso della pompa. Manteniamo nella stessa posizione l’attacco sul pannello e il maschio esterno e cambiamo solo il corpo femmina. Con il modello diritto, il tubo prosegue verso l’interno del contenitore prima di curvare. Con quello a gomito, il flusso cambia direzione all’interno dell’innesto.",
+    "alt": "In alto, il tubo trasparente curva verso il basso all’uscita del Q6008-SMV-SPPE. In basso, il Q6008-SMV-LPPE orienta il tubo direttamente in verticale.",
+    "caption": "Fig. 4   Nella figura superiore il tubo curva all’uscita del corpo femmina diritto. Nella figura inferiore il gomito a 90° orienta il tubo direttamente verso il basso. Il percorso del tubo in PVC trasparente è indicativo.",
+    "table": "Quote di disegno e orientamento dell’uscita di due corpi femmina Q60 da pannello con valvola",
+    "headers": [
+      "Caratteristica",
+      "Corpo femmina diritto",
+      "Corpo femmina a gomito a 90°"
+    ],
+    "model": "Modello",
+    "diameter": "Diametro interno del tubo",
+    "length": "Lunghezza assiale totale",
+    "direction": [
+      "Uscita del tubo",
+      "In asse con il maschio",
+      "Perpendicolare all’asse del maschio"
+    ],
+    "check": [
+      "Prima verifica",
+      "Distanza dal portagomma al primo ostacolo dietro di esso",
+      "Orientamento del gomito e spazio a lato dell’attacco"
+    ],
+    "lead": "Il corpo femmina a gomito è più lungo di 2 mm in direzione assiale.",
+    "depth": "In questa configurazione richiede comunque meno spazio in profondità perché il tubo scende subito. Se l’ingresso della pompa è in asse con l’attacco sul pannello, il corpo diritto consente di portare il tubo direttamente alla pompa.",
+    "drawings": "Sia nel [[disegno del corpo femmina diritto]] sia nel [[disegno del corpo femmina a gomito]], la lunghezza totale comprende le parti su entrambi i lati del pannello. Per determinare la profondità del contenitore, misurate la distanza dalla faccia interna del pannello al punto più lontano dell’assieme con il tubo montato.",
+    "pressure": "Una volta definito il percorso, verificate [[portata e perdita di carico]] dell’intero collegamento alla portata di esercizio prevista. Dopo il montaggio, due tubi con lo stesso diametro interno possono opporre una resistenza diversa al passaggio del liquido."
+  },
+  "mount": {
+    "title": "Quando conviene fissare al pannello il corpo femmina dell’innesto rapido?",
+    "toc": "A pannello o in linea",
+    "choice": "Stabilite quale metà deve restare in posizione allo sgancio. Una giunzione fra due tubi flessibili può seguirne i movimenti. Se cambiate spesso la tanica dallo stesso punto all’esterno del contenitore, fissate una delle due metà al pannello.",
+    "alt": "A sinistra, corpo femmina in linea. A destra, corpo femmina fissato al pannello con spallamento e dado. I portagomma sono visibili attraverso i due tubi in PVC trasparente.",
+    "caption": "Fig. 5   A indica il corpo femmina in linea e B quello da pannello. Entrambi sono diritti e dotati di valvola.",
+    "inline": "A   Per unire due tubi flessibili usate il corpo femmina in linea [[Q6008-SNV-SPPE]]. Sostenete entrambi i tubi e, al momento dello sgancio, afferrate il corpo maschio con una mano e il corpo femmina con l’altra per evitare di tirare i tubi.",
+    "panel": "B   Per una tanica di risciacquo esterna, inserite la parte filettata del corpo femmina [[Q6008-SMV-SPPE]] nel foro del pannello. Avvitate il dado dal retro in modo da bloccare il pannello fra lo spallamento e il dado. Prima di serrare, orientate il pulsante di sgancio in modo da raggiungerlo facilmente con un dito.",
+    "hole": "Il corpo femmina Q60 di questo esempio richiede un foro circolare di diametro compreso tra 30,5 e 31,0 mm e ammette uno spessore del pannello fino a 7,5 mm. La forma del foro e lo spessore massimo cambiano per le serie Q20 e Q40. Prima di forare, consultate la [[tabella delle forature e degli spessori massimi del pannello per serie]]."
+  },
+  "clearance": {
+    "title": "Quanto spazio libero richiede l’innesto rapido su ciascun lato del pannello?",
+    "toc": "Accesso e interasse",
+    "assembly": "Anche se la parte filettata passa nel foro, resta da verificare l’accesso all’innesto. Nel disegno di assieme includete il maschio abbinato, il tubo che userete, l’utensile e lo spazio per un dito.",
+    "alt": "Innesto a pannello con tubo in PVC trasparente da entrambi i lati. Sono indicati il pulsante, la corsa di estrazione del maschio, il dado e la curva del tubo.",
+    "caption": "Fig. 6   Davanti al pannello verificate l’accesso al pulsante e la corsa del maschio. Sul retro controllate il dado e il percorso del tubo. Le frecce indicano la direzione del movimento.",
+    "steps": [
+      "Premete il pulsante. Con il coperchio e gli innesti adiacenti già montati, verificate di poterlo raggiungere con un dito e di poterlo premere a fondo.",
+      "Estraete il maschio. Tirate lungo l’asse finché l’estremità non è completamente fuori dal corpo femmina. Lasciate al tubo esterno un margine di lunghezza sufficiente perché la prima fascetta non limiti la corsa.",
+      "Serrate il dado. Controllate che dal retro si possa inserire e ruotare l’utensile. Verificate di poter ancora rimuovere il dado dopo aver montato le staffe e i cablaggi vicini.",
+      "Posate il tubo. Rispettate il raggio minimo di curvatura indicato dal fornitore per il materiale e lo spessore di parete del tubo scelto. Chiudete il coperchio e verificate che il tubo non si schiacci, non formi pieghe e non eserciti una trazione laterale continua sull’innesto."
+    ],
+    "spacingTitle": "Come si determina l’interasse fra due fori sul pannello?",
+    "example": "Nella vista frontale dei disegni, i due corpi femmina della fig. 4 misurano entrambi 42 mm in larghezza. Se li montate con lo stesso orientamento, affiancati lungo questa dimensione con un interasse di 50 mm, lo spazio nominale tra i corpi è di 50 − 42 = 8 mm.",
+    "notice": "Gli 8 mm indicano lo spazio fra i corpi",
+    "test": "Per verificare lo spazio di manovra, collegate entrambe le linee e provate a scollegarne una sola. Se dovete prima scollegare quella accanto, modificate l’interasse dei fori, l’orientamento del pulsante o la posizione dell’attacco."
+  },
+  "comparison": {
+    "title": "Come si distingue un innesto rapido da un raccordo Luer Lock?",
+    "toc": "Innesto rapido o Luer",
+    "lock": "Entrambe le coppie nella fig. 7 hanno attacchi portagomma. Osservate dove si bloccano le due metà. In alto, il corpo femmina Q60 ha un pulsante di sgancio. In basso, il Luer maschio ha una ghiera girevole blu.",
+    "alt": "In alto, corpo femmina Q60 con pulsante di sgancio. In basso, Luer maschio con ghiera di bloccaggio blu.",
+    "caption": "Fig. 7   1 Innesto rapido Q60 a pulsante. 2 Luer maschio con ghiera girevole e Luer femmina. Le due coppie sono rappresentate in scale diverse.",
+    "headers": [
+      "Collegamento",
+      "Tenuta",
+      "Scollegamento"
+    ],
+    "rows": [
+      [
+        "1   Innesto a pulsante",
+        "L’O-ring del maschio fa tenuta contro la parete del foro del corpo femmina",
+        "Premete il pulsante di sgancio ed estraete il maschio"
+      ],
+      [
+        "2   Luer Lock",
+        "Contatto fra le superfici coniche del maschio e della femmina",
+        "Svitate la ghiera e separate i due coni"
+      ]
+    ],
+    "related": "Se l’apparecchiatura ha già un attacco conico, verificate il [[cono Luer e la ghiera di bloccaggio]]. Per sostituire la tanica senza spostare il tubo interno, usate il [[selettore di innesti rapidi]] per abbinare maschio e femmina della stessa serie. Stabilite quali estremità richiedono una valvola, quale metà fissare al pannello e in che direzione deve uscire il tubo."
+  },
+  "cta": {
+    "title": "Serve aiuto per verificare la disposizione degli innesti sul pannello?",
+    "description": "Indicateci lo spessore del pannello, le dimensioni e l’interasse dei fori, le misure e il percorso dei tubi su entrambi i lati e quale lato deve chiudersi allo sgancio. Possiamo verificare l’abbinamento tra maschio e femmina e lo spazio di manovra.",
+    "contactLabel": "Richiedi assistenza per il montaggio",
+    "productsLabel": "Vedi gli innesti rapidi"
+  }
+}

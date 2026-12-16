@@ -1,8 +1,9 @@
 import { getHindiDraftLink, hindiEnglishFallbackSuffix } from "@/lib/i18n/draft-languages";
 import type { TechnicalArticlePrimaryCategory, TechnicalArticleSecondaryCategory, TechnicalArticlesPageData } from "@/data/resources/technical-articles/technical-articles.types";
 import { getCouplingSealLifeEdition } from "@/data/resources/technical-articles/instrument-fluidics/coupling-seal-life-locales";
+import { getPanelInstallationEdition } from "@/data/resources/technical-articles/instrument-fluidics/coupling-panel-installation-locales";
 import { getPipettingPumpVolumeErrorEdition } from "@/data/resources/technical-articles/pipetting-pump-volume-error-locales";
-import { commonHoseBarbSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getCommonHoseBarbEdition } from "@/data/resources/technical-articles/connector-selection-articles.article";
 import { getHoseBarbTagLabels } from "@/data/resources/technical-articles/common-hose-barb-locales";
 import type { DiaphragmPumpEngineeringArticleCopy, EngineeringArticleBlock } from "@/data/resources/technical-articles/diaphragm-pump-engineering-article.types";
@@ -171,6 +172,7 @@ const selectionEditions = new Map<string, HindiSelectionEdition>([
   [pipettingPumpVolumeErrorSlug, getPipettingPumpVolumeErrorEdition("hi")],
   [commonHoseBarbSlug, getCommonHoseBarbEdition("hi")],
   [couplingSealLifeSlug, getCouplingSealLifeEdition("hi")],
+  [couplingPanelInstallationSlug, getPanelInstallationEdition("hi")],
   ["what-is-a-diaphragm-pump", hindiDiaphragmOverview as HindiSelectionEdition],
   ["what-is-a-compression-ring-fitting", hindiCompressionRing as HindiSelectionEdition],
   ["flanged-tubing-assemblies-selection-guide", hindiFlangedAssemblies as HindiSelectionEdition],
@@ -313,6 +315,7 @@ function getEngineeringSearchText(block: EngineeringArticleBlock): string {
 }
 
 const hindiArticleTags: Readonly<Record<string, string>> = {
+  "Panel-mount quick disconnect": "पैनल-माउंट क्विक रिलीज़ कपलिंग", "90° elbow": "90° एल्बो",
   ...getHoseBarbTagLabels("hi"),
   "Fittings": "फिटिंग",
   "Selection": "चयन",

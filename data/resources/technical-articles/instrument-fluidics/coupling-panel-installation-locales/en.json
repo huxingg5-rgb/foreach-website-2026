@@ -1,0 +1,151 @@
+{
+  "seoDescription": "Compare straight and 90° panel-mount quick disconnects on 12.7 mm ID hose. Check bend radius, nut access and plug clearance before drilling the panel.",
+  "deck": "The Q60 elbow is 2 mm longer than the straight socket. Why can it still fit in a shallower enclosure? Follow the hose from the panel to the pump and check the space needed to disconnect it.",
+  "coverAlt": "Two disconnected couplings in section. Both valves close in the upper pair. The open ends of the lower pair can drip.",
+  "artwork": {
+    "straight": "Straight",
+    "elbow": "90° elbow",
+    "valved": "Both ends valved",
+    "open": "Both ends unvalved",
+    "shut": "Automatic shutoff",
+    "drip": "May drip",
+    "flow": "Flowing"
+  },
+  "lead": "Where the hose turns determines how much space you need behind the panel.",
+  "intro": "If the pump inlet sits directly below the port, a 90° socket lets the hose run straight down. If the pump lines up with the port, a straight socket gives a direct run. With a push-button quick disconnect, you can change a rinse tank while leaving the internal plumbing in place. Stop the flow, isolate the pressure source and relieve residual pressure. Press the release button on the socket and pull out the plug with the tank hose.",
+  "options": "FOREACH Q60 plugs and sockets are each available with or without a valve. A valved half closes automatically on disconnection. Hose barbs fit 9.5, 12.7 or 19.0 mm ID hose. Sockets come in panel-mount and inline versions, with straight and 90° options for 9.5 and 12.7 mm hose. Q60 bodies are PP with EPDM seals. The Q20 and Q40 ranges also include POM bodies with NBR seals.",
+  "parts": {
+    "title": "What holds the quick disconnect in place?",
+    "toc": "Plug and socket",
+    "alt": "Exploded view of the Q60 plug, O-ring, socket, release mechanism and panel nut",
+    "caption": "Fig. 1   Q60 components. 1 Plug body, 2 plug O-ring, 3 release button and latch, 4 socket body, 5 panel nut.",
+    "pair": "On the left, the nose of plug [[Q6008-PNV-SPPE]] carries a black O-ring in a groove. It slides into panel-mount socket [[Q6008-SMV-SPPE]] on the right. The button on top releases the latch. The barbs at the outer ends connect to the hoses.",
+    "nut": "The latch at the mouth of the socket holds the plug. The nut near the hose barb secures the socket to the panel. When you disconnect the plug, the nut and the hose behind the panel stay in place.",
+    "photos": [
+      {
+        "alt": "Panel-mount quick disconnects with mounting threads and retaining nuts",
+        "caption": "Panel mount",
+        "description": "The nut holds the socket in place so you can disconnect the hose from outside."
+      },
+      {
+        "alt": "Four inline couplings with barbs at both ends and no panel nut",
+        "caption": "Inline hose barbs",
+        "description": "Join two lengths of hose and let the coupling move with them."
+      },
+      {
+        "alt": "Elbow couplings with hose outlets turned through 90°",
+        "caption": "90° elbow",
+        "description": "A side outlet reduces the depth needed for the hose bend."
+      },
+      {
+        "alt": "Male NPT threads on the ends of quick disconnects",
+        "caption": "NPT thread",
+        "description": "The threaded end stays on the equipment when you change the hose."
+      }
+    ]
+  },
+  "operation": {
+    "title": "How does the coupling lock, seal and stop flow?",
+    "toc": "Latching and sealing",
+    "connect": "Push the plug straight into the socket until the latch engages the groove. Before disconnecting, stop the flow, isolate the pressure source and relieve residual pressure. Hold the coupling body, press the release button and withdraw the plug along the same axis.",
+    "connectAlt": "A plug and clear PVC hose slide into a panel-mounted socket and pull free when released",
+    "connectCaption": "Fig. 2   The plug and hose on the left move together. The socket on the right remains fixed to the panel.",
+    "leakTitle": "Why can a latched coupling still leak?",
+    "leak": "The latch resists the axial force that pulls the halves apart. The socket bore compresses the plug O-ring radially to form the seal. A scratch in the O-ring or a particle trapped between the mating surfaces can leave a path for liquid even when the latch is fully engaged.",
+    "sectionAlt": "Longitudinal section of a Q60 showing the release button, latch in the plug groove and O-ring sealing position",
+    "sectionCaption": "Fig. 3   Axial section. 1 Release button, 2 latch in the plug groove, 3 plug O-ring. Both valve elements are omitted for clarity.",
+    "valveTitle": "What changes when you disconnect a valved coupling?",
+    "valves": "Both versions allow flow when connected. On disconnection, each valved half closes automatically. An unvalved half stays open and liquid can drain from the hose.",
+    "flowAlt": "Both valves close in the top row. Drops appear at the open ends of the unvalved pair below.",
+    "flowCaption": "The upper pair is Q6008-PNV-SPPE and Q6008-SMV-SPPE. Valve motion and liquid flow are schematic.",
+    "residue": "A little liquid can remain between two closed valves. If a valved half keeps leaking, see [[how to check quick disconnect seals and service life]]."
+  },
+  "routing": {
+    "title": "How much room does the hose bend take?",
+    "toc": "Straight vs. 90°",
+    "route": "Consider a hose running down from the rear panel to a pump inlet. Keep the port and the external plug in the same position and change only the socket. With a straight socket, the hose extends into the enclosure before it bends. With an elbow, the flow turns inside the fitting.",
+    "alt": "Clear hose bends down from Q6008-SMV-SPPE above. Q6008-SMV-LPPE below points the hose straight down.",
+    "caption": "Fig. 4   A straight socket needs a hose bend here (top). The 90° socket points down (bottom). The clear PVC hose path is illustrative.",
+    "table": "Drawing dimensions and outlet directions for two valved Q60 panel-mount sockets",
+    "headers": [
+      "Feature",
+      "Straight socket",
+      "90° socket"
+    ],
+    "model": "Model",
+    "diameter": "Hose ID",
+    "length": "Overall axial length",
+    "direction": [
+      "Hose outlet",
+      "Along the plug axis",
+      "Perpendicular to the plug axis"
+    ],
+    "check": [
+      "Check first",
+      "Distance from the barb to the nearest obstruction behind it",
+      "Elbow orientation and space beside the port"
+    ],
+    "lead": "The elbow socket is 2 mm longer along the axis.",
+    "depth": "It still saves depth in this layout because the hose drops immediately. When the pump inlet lines up with the panel port, a straight socket can connect directly to the pump.",
+    "drawings": "On the [[straight socket drawing]] and the [[elbow socket drawing]], overall length includes the portions on both sides of the panel. To check enclosure depth, measure from the inner face of the panel to the farthest point of the assembly with the hose installed.",
+    "pressure": "Once the route is set, check [[flow and pressure drop]] across the complete connection at the required flow rate. Two hoses with the same bore can have different flow resistance once installed."
+  },
+  "mount": {
+    "title": "When should you mount the socket on the panel?",
+    "toc": "Panel or inline",
+    "choice": "Decide which half should stay in place when you disconnect. A joint between two flexible hoses can move with them. For repeated tank changes at the same point outside the enclosure, fix one half to the panel.",
+    "alt": "Inline socket on the left and panel-mounted socket on the right with a shoulder and nut. The barbs are visible through both clear PVC hoses.",
+    "caption": "Fig. 5   A is an inline socket. B is a panel-mount socket. Both are straight and valved.",
+    "inline": "A   Use inline socket [[Q6008-SNV-SPPE]] between two hoses. Support both hoses and hold the plug and socket bodies in separate hands when disconnecting to avoid pulling on the hoses.",
+    "panel": "B   For an external rinse tank, pass the mounting thread of socket [[Q6008-SMV-SPPE]] through the panel. Fit the nut from the back to clamp the panel between the shoulder and nut. Orient the release button within easy reach before tightening.",
+    "hole": "The Q60 panel socket shown here takes a round hole 30.5–31.0 mm in diameter and a panel up to 7.5 mm thick. Hole shapes and thickness limits differ for Q20 and Q40. Check the [[panel cutouts and thickness limits by series]] before drilling."
+  },
+  "clearance": {
+    "title": "How much clearance do you need on each side?",
+    "toc": "Access and spacing",
+    "assembly": "A hole that fits the mounting thread tells you little about access. Include the mating plug, actual hose, tool and space for a finger in the assembly layout.",
+    "alt": "A panel-mounted coupling with clear PVC hose on both sides, showing the button, plug withdrawal path, nut and hose bend",
+    "caption": "Fig. 6   Check button access and plug travel in front of the panel, then the nut and hose behind it. Arrows show the direction of movement.",
+    "steps": [
+      "Press the button. With the cover and adjacent couplings in place, make sure a finger can reach the button and press it all the way down.",
+      "Withdraw the plug. Pull it straight back until the nose clears the socket. Leave enough slack in the external hose so the first clamp does not stop the movement.",
+      "Tighten the nut. Check that the tool fits and can turn from behind. Verify that you can still remove the nut after fitting nearby brackets and wiring.",
+      "Route the hose. Use the supplier’s minimum bend radius for the actual hose material and wall thickness. Close the cover and check for flattening, kinks or a continuous sideways pull on the fitting."
+    ],
+    "spacingTitle": "How far apart should two panel holes be?",
+    "example": "The front views of both sockets in Fig. 4 show a width of 42 mm. With the sockets oriented the same way and spaced across that width on 50 mm centers, the nominal gap between the bodies is 50 − 42 = 8 mm.",
+    "notice": "8 mm is the gap between the bodies",
+    "test": "To check working clearance, connect both lines and try to remove one independently. If you have to disconnect its neighbor first, change the hole spacing, button orientation or port location."
+  },
+  "comparison": {
+    "title": "How can you tell a quick disconnect from a Luer lock?",
+    "toc": "Quick disconnect or Luer",
+    "lock": "Both pairs in Fig. 7 have hose barbs. Look at where the halves lock together. The Q60 socket in the top row has a release button. The male Luer below has a blue rotating collar.",
+    "alt": "Q60 socket with a release button above and a male Luer with a blue locking collar below",
+    "caption": "Fig. 7   1 Q60 push-button quick disconnect. 2 Male Luer with rotating collar and female Luer. The two pairs are shown at different scales.",
+    "headers": [
+      "Connection",
+      "Seal",
+      "How to disconnect"
+    ],
+    "rows": [
+      [
+        "1   Push-button coupling",
+        "Plug O-ring against the socket bore",
+        "Press the release button and pull out the plug"
+      ],
+      [
+        "2   Luer lock",
+        "Mating male and female tapers",
+        "Unscrew the collar and separate the tapers"
+      ]
+    ],
+    "related": "For an existing tapered port, check the [[Luer taper and locking collar]]. For tank changes that leave the internal hose in place, use the [[quick disconnect selector]] to match halves from the same series. Choose which ends need valves, which half mounts on the panel and where the hose should exit."
+  },
+  "cta": {
+    "title": "Need help checking your panel layout?",
+    "description": "Share the panel thickness, cutout and spacing, the hose sizes and routes on both sides, and which side needs to close on disconnection. We can check the pairing and working clearance.",
+    "contactLabel": "Ask about installation",
+    "productsLabel": "View quick disconnects"
+  }
+}

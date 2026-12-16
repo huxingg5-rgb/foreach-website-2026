@@ -5,7 +5,7 @@ import { germanGeneralArticleCards } from "@/data/resources/technical-articles/t
 import { germanPumpArticleCards } from "@/data/resources/technical-articles/technical-article-cards.de.pumps";
 import { germanTechnicalArticleSlugs } from "@/data/resources/technical-articles/technical-article-slugs.de";
 import { getGermanTechnicalArticleCopy } from "./getGermanTechnicalArticleCopy";
-import { commonHoseBarbSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug, samplingProbeSelectionSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug, samplingProbeSelectionSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getHoseBarbTagLabels } from "@/data/resources/technical-articles/common-hose-barb-locales";
 import type { EngineeringArticleBlock } from "@/data/resources/technical-articles/diaphragm-pump-engineering-article.types";
 import { pistonPumpCopyToArticle } from "@/data/resources/technical-articles/piston-pump-articles.types";
@@ -31,14 +31,14 @@ const cardCopy: Record<string, readonly [title: string, summary: string]> = {
 };
 
 export function getGermanTechnicalArticleCardText(slug: string) {
-  if (slug === commonHoseBarbSlug || slug === couplingSealLifeSlug || slug === pipettingPumpVolumeErrorSlug) {
+  if (slug === commonHoseBarbSlug || slug === couplingPanelInstallationSlug || slug === couplingSealLifeSlug || slug === pipettingPumpVolumeErrorSlug) {
     const edition = getGermanTechnicalArticleCopy(slug);
     if (edition?.kind === "selection") {
       const { title, coverImage } = edition.copy.metadata;
       return {
         title,
         summary: edition.copy.deck,
-        ...(slug === pipettingPumpVolumeErrorSlug ? { coverImage } : {}),
+        ...(slug === pipettingPumpVolumeErrorSlug || slug === couplingPanelInstallationSlug ? { coverImage } : {}),
       };
     }
   }
@@ -93,6 +93,7 @@ const secondaryLabels: Record<TechnicalArticleSecondaryCategory, string> = {
 };
 
 const tagLabels: Record<string, string> = {
+  "Panel-mount quick disconnect": "Schott-Schnellkupplung", "90° elbow": "90°-Winkel",
   ...getHoseBarbTagLabels("de"),
   "2-wire": "2-adrig", "2D drawings": "2D-Zeichnungen", "5-wire": "5-adrig",
   "Air in ink lines": "Luft in Tintenleitungen",
@@ -258,7 +259,7 @@ export function getGermanTechnicalArticlesPageData(): GermanTechnicalArticlesPag
           seoTitle: edition.copy.seoTitle,
           seoDescription: edition.copy.seoDescription,
         } : {}),
-        ...(((article.slug === commonHoseBarbSlug || article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug) && edition?.kind === "selection") || (article.slug === samplingProbeSelectionSlug && edition?.kind === "engineering") || edition?.kind === "cv-kv" || edition?.kind === "dpl30h" || edition?.kind === "dpgl800" || edition?.kind === "standard-diaphragm" ? {
+        ...(((article.slug === commonHoseBarbSlug || article.slug === couplingPanelInstallationSlug || article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug) && edition?.kind === "selection") || (article.slug === samplingProbeSelectionSlug && edition?.kind === "engineering") || edition?.kind === "cv-kv" || edition?.kind === "dpl30h" || edition?.kind === "dpgl800" || edition?.kind === "standard-diaphragm" ? {
           seoTitle: edition.copy.metadata.seoTitle,
           seoDescription: edition.copy.metadata.seoDescription,
         } : {}),

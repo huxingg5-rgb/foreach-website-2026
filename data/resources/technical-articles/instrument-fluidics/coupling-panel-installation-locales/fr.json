@@ -1,0 +1,151 @@
+{
+  "seoDescription": "Raccord rapide droit ou coudé à 90° pour tuyau de 12,7 mm de diamètre intérieur ? Avant de percer, vérifiez le rayon de courbure, l’accès à l’écrou et le recul de l’embout.",
+  "deck": "Le corps femelle coudé Q60 mesure 2 mm de plus que le modèle droit. Comment peut-il tenir dans un boîtier moins profond ? Suivez le tuyau du panneau à la pompe et vérifiez l’espace nécessaire pour le débrancher.",
+  "coverAlt": "Vue en coupe de deux raccords débranchés. En haut, les deux clapets se ferment. En bas, des gouttes peuvent s’échapper des extrémités ouvertes.",
+  "artwork": {
+    "straight": "Droit",
+    "elbow": "Coude à 90°",
+    "valved": "Deux clapets",
+    "open": "Sans clapet",
+    "shut": "Fermeture auto.",
+    "drip": "Gouttes possibles",
+    "flow": "En circulation"
+  },
+  "lead": "L’espace nécessaire derrière le panneau dépend de l’endroit où le tuyau change de direction.",
+  "intro": "Si l’entrée de la pompe se trouve juste sous l’orifice du panneau, un corps femelle coudé à 90° permet au tuyau de descendre à la verticale. Si l’entrée est dans l’axe de l’orifice, un corps droit permet un raccordement direct. Un raccord rapide à bouton-poussoir permet de changer le bidon de rinçage en laissant les tuyaux internes en place. Arrêtez l’écoulement, isolez la source de pression et évacuez la pression résiduelle. Appuyez sur le bouton de déverrouillage du corps femelle et retirez l’embout mâle avec le tuyau du bidon.",
+  "options": "Dans la série Q60 de FOREACH, l’embout mâle et le corps femelle sont disponibles indépendamment avec ou sans clapet. Chaque demi-raccord à clapet se ferme automatiquement au débranchement. Les embouts cannelés acceptent des tuyaux de 9,5, 12,7 ou 19,0 mm de diamètre intérieur. Les corps femelles se montent sur panneau ou en ligne. Pour les tuyaux de 9,5 et 12,7 mm, vous avez le choix entre une sortie droite et une sortie coudée à 90°. La série Q60 associe un corps en PP à des joints en EPDM. Les séries Q20 et Q40 proposent aussi des corps en POM avec des joints en NBR.",
+  "parts": {
+    "title": "Quelles pièces maintiennent le raccord rapide en place ?",
+    "toc": "Embout mâle et corps femelle",
+    "alt": "Vue éclatée du Q60 montrant l’embout mâle, le joint torique, le corps femelle, le mécanisme de déverrouillage et l’écrou de fixation au panneau",
+    "caption": "Fig. 1   Composants du Q60. 1 Corps de l’embout mâle, 2 joint torique de l’embout, 3 bouton de déverrouillage et verrou, 4 corps femelle, 5 écrou de fixation au panneau.",
+    "pair": "À gauche, une gorge à l’extrémité de l’embout mâle [[Q6008-PNV-SPPE]] reçoit un joint torique noir. Cet embout s’insère dans le corps femelle pour panneau [[Q6008-SMV-SPPE]], à droite. Le bouton situé sur le dessus libère le verrou. Les tuyaux s’emmanchent sur les deux extrémités cannelées.",
+    "nut": "Le verrou à l’entrée du corps femelle retient l’embout mâle. L’écrou près de l’embout cannelé fixe le corps femelle au panneau. Quand vous retirez l’embout mâle, l’écrou et le tuyau derrière le panneau restent en place.",
+    "photos": [
+      {
+        "alt": "Raccords rapides pour panneau avec filetages de montage et écrous de fixation",
+        "caption": "Montage en traversée de cloison",
+        "description": "L’écrou maintient le corps femelle sur le panneau pour permettre le débranchement du tuyau depuis l’extérieur."
+      },
+      {
+        "alt": "Quatre raccords en ligne à extrémités cannelées, sans écrou de fixation au panneau",
+        "caption": "Raccords cannelés en ligne",
+        "description": "Le raccord relie deux longueurs de tuyau et peut se déplacer avec elles."
+      },
+      {
+        "alt": "Raccords coudés avec sortie de tuyau à 90°",
+        "caption": "Coude à 90°",
+        "description": "La sortie latérale réduit la profondeur nécessaire pour la courbe du tuyau."
+      },
+      {
+        "alt": "Filetages mâles NPT aux extrémités des raccords rapides",
+        "caption": "Filetage NPT",
+        "description": "L’extrémité filetée reste sur l’appareil lors du changement de tuyau."
+      }
+    ]
+  },
+  "operation": {
+    "title": "Comment fonctionnent le verrouillage, l’étanchéité et la coupure du débit d’un raccord rapide ?",
+    "toc": "Verrouillage et étanchéité",
+    "connect": "Poussez l’embout mâle dans l’axe du corps femelle jusqu’à ce que le verrou s’engage dans la gorge. Avant de débrancher, arrêtez l’écoulement, isolez la source de pression et évacuez la pression résiduelle. Tenez le corps du raccord, appuyez sur le bouton de déverrouillage et retirez l’embout dans le même axe.",
+    "connectAlt": "L’embout mâle relié au tuyau en PVC transparent s’insère dans le corps femelle fixé au panneau, puis se retire après déverrouillage",
+    "connectCaption": "Fig. 2   À gauche, l’embout mâle et le tuyau se déplacent ensemble. À droite, le corps femelle reste fixé au panneau.",
+    "leakTitle": "Pourquoi un raccord verrouillé peut-il encore fuir ?",
+    "leak": "Le verrou résiste à l’effort axial qui tend à séparer les deux demi-raccords. L’alésage du corps femelle comprime radialement le joint torique de l’embout mâle pour assurer l’étanchéité. Même si le verrou est entièrement engagé, une rayure sur le joint ou une particule coincée entre les surfaces en contact peut laisser passer du liquide.",
+    "sectionAlt": "Coupe longitudinale du Q60 montrant le bouton de déverrouillage, le verrou engagé dans la gorge de l’embout et la zone d’étanchéité du joint torique",
+    "sectionCaption": "Fig. 3   Coupe axiale. 1 Bouton de déverrouillage, 2 verrou engagé dans la gorge de l’embout mâle, 3 joint torique de l’embout. Pour plus de clarté, les deux obturateurs ne sont pas représentés.",
+    "valveTitle": "Que se passe-t-il au débranchement d’un raccord à clapet ?",
+    "valves": "Une fois raccordées, les deux versions laissent passer le liquide. Au débranchement, chaque demi-raccord à clapet se ferme automatiquement. Un demi-raccord sans clapet reste ouvert et le liquide peut s’écouler du tuyau.",
+    "flowAlt": "En haut, les deux clapets se ferment. En bas, des gouttes se forment aux extrémités ouvertes des deux demi-raccords sans clapet.",
+    "flowCaption": "En haut figurent l’embout Q6008-PNV-SPPE et le corps femelle Q6008-SMV-SPPE. Le mouvement des clapets et l’écoulement du liquide sont représentés schématiquement.",
+    "residue": "Un peu de liquide peut rester entre deux clapets fermés. Si un demi-raccord à clapet continue de fuir, consultez le guide sur [[le contrôle de l’étanchéité et de la durée de vie des raccords rapides]]."
+  },
+  "routing": {
+    "title": "Quelle place prévoir derrière le panneau pour la courbure du tuyau ?",
+    "toc": "Sortie droite ou coudée à 90°",
+    "route": "Prenons un tuyau qui descend du panneau arrière vers l’entrée d’une pompe. Gardons l’orifice et l’embout mâle extérieur à la même position et changeons uniquement le corps femelle. Avec un corps droit, le tuyau avance dans le boîtier avant de s’incurver. Avec un corps coudé, le liquide change de direction dans le raccord.",
+    "alt": "En haut, le tuyau transparent s’incurve vers le bas à la sortie du Q6008-SMV-SPPE. En bas, le Q6008-SMV-LPPE oriente le tuyau directement à la verticale.",
+    "caption": "Fig. 4   Sur la vue du haut, le tuyau se courbe à la sortie du corps droit. Sur celle du bas, le coude à 90° oriente directement le tuyau vers le bas. Le tracé du tuyau en PVC transparent est donné à titre indicatif.",
+    "table": "Cotes sur plan et orientation de la sortie de deux corps femelles Q60 à clapet pour montage sur panneau",
+    "headers": [
+      "Caractéristique",
+      "Corps femelle droit",
+      "Corps femelle coudé à 90°"
+    ],
+    "model": "Référence",
+    "diameter": "Diamètre intérieur du tuyau",
+    "length": "Longueur axiale hors tout",
+    "direction": [
+      "Sortie du tuyau",
+      "Dans l’axe de l’embout mâle",
+      "Perpendiculaire à l’axe de l’embout mâle"
+    ],
+    "check": [
+      "À vérifier en premier",
+      "Distance entre l’embout cannelé et le premier obstacle à l’arrière",
+      "Orientation du coude et dégagement latéral près de l’orifice"
+    ],
+    "lead": "Dans le sens de l’axe, le corps femelle coudé mesure 2 mm de plus.",
+    "depth": "Dans cette configuration, il réduit tout de même la profondeur nécessaire car le tuyau descend dès la sortie. Si l’entrée de la pompe est dans l’axe de l’orifice du panneau, un corps droit permet de raccorder le tuyau directement à la pompe.",
+    "drawings": "Sur le [[plan du corps femelle droit]] comme sur le [[plan du corps femelle coudé]], la longueur hors tout inclut les parties situées de chaque côté du panneau. Pour déterminer la profondeur du boîtier, mesurez la distance entre la face intérieure du panneau et le point le plus éloigné de l’ensemble, tuyau en place.",
+    "pressure": "Une fois le tracé défini, vérifiez le [[débit et la perte de charge]] de l’ensemble du raccordement au débit de service prévu. Après montage, deux tuyaux de même diamètre intérieur peuvent opposer des résistances différentes à l’écoulement."
+  },
+  "mount": {
+    "title": "Quand faut-il fixer le corps femelle du raccord rapide au panneau ?",
+    "toc": "Sur panneau ou en ligne",
+    "choice": "Déterminez quel demi-raccord doit rester en place au débranchement. Une jonction entre deux tuyaux souples peut suivre leurs mouvements. Si vous changez régulièrement le bidon au même endroit à l’extérieur du boîtier, fixez l’un des demi-raccords au panneau.",
+    "alt": "Corps femelle en ligne à gauche et corps femelle fixé au panneau entre un épaulement et un écrou à droite. Les embouts cannelés sont visibles à travers les deux tuyaux en PVC transparent.",
+    "caption": "Fig. 5   A désigne le corps femelle en ligne et B le corps femelle pour panneau. Les deux modèles sont droits et munis d’un clapet.",
+    "inline": "A   Pour relier deux tuyaux, utilisez le corps femelle en ligne [[Q6008-SNV-SPPE]]. Prévoyez un support pour chaque tuyau. Au débranchement, tenez l’embout mâle d’une main et le corps femelle de l’autre pour éviter de tirer sur les tuyaux.",
+    "panel": "B   Pour un bidon de rinçage externe, passez la partie filetée du corps femelle [[Q6008-SMV-SPPE]] à travers le panneau. Montez l’écrou par l’arrière pour serrer le panneau entre l’épaulement et l’écrou. Avant de serrer, orientez le bouton de déverrouillage pour qu’il soit à portée de doigt.",
+    "hole": "Le corps femelle Q60 présenté ici nécessite un trou circulaire de 30,5 à 31,0 mm de diamètre dans un panneau de 7,5 mm d’épaisseur maximale. La forme de la découpe et les limites d’épaisseur diffèrent pour les séries Q20 et Q40. Avant de percer, consultez le [[tableau des découpes et des épaisseurs maximales de panneau par série]]."
+  },
+  "clearance": {
+    "title": "Quel dégagement prévoir pour le raccord rapide de chaque côté du panneau ?",
+    "toc": "Accès et entraxe",
+    "assembly": "Même si le filetage passe dans le trou, il reste à vérifier l’accès au raccord. Faites figurer sur le plan d’ensemble l’embout mâle correspondant, le tuyau retenu, l’outil et l’espace nécessaire au passage d’un doigt.",
+    "alt": "Raccord fixé au panneau avec un tuyau en PVC transparent de chaque côté. Le bouton, la course de retrait de l’embout, l’écrou et la courbe du tuyau sont repérés.",
+    "caption": "Fig. 6   À l’avant du panneau, vérifiez l’accès au bouton et la course de l’embout. À l’arrière, contrôlez l’accès à l’écrou et le passage du tuyau. Les flèches indiquent le sens du mouvement.",
+    "steps": [
+      "Appuyez sur le bouton. Avec le capot et les raccords voisins en place, vérifiez que vous pouvez l’atteindre et l’enfoncer à fond avec un doigt.",
+      "Retirez l’embout mâle. Tirez dans l’axe jusqu’à ce que son extrémité soit entièrement dégagée du corps femelle. Laissez assez de mou au tuyau extérieur pour que le premier collier ne limite pas la course.",
+      "Serrez l’écrou. Vérifiez que vous pouvez engager et tourner l’outil par l’arrière. Assurez-vous de pouvoir encore retirer l’écrou après la pose des supports et du câblage à proximité.",
+      "Mettez le tuyau en place. Respectez le rayon de courbure minimal indiqué par le fournisseur pour le matériau et l’épaisseur de paroi retenus. Fermez le capot et vérifiez que le tuyau ne s’aplatit pas, ne forme pas de pli et n’exerce pas de traction latérale continue sur le raccord."
+    ],
+    "spacingTitle": "Quel entraxe prévoir pour deux perçages sur le panneau ?",
+    "example": "En vue de face, les plans des deux corps femelles de la fig. 4 indiquent chacun une largeur de 42 mm. Si les deux corps ont la même orientation et sont disposés côte à côte dans le sens de cette largeur avec un entraxe de 50 mm, l’écart nominal entre eux est de 50 − 42 = 8 mm.",
+    "notice": "Les 8 mm correspondent à l’écart entre les corps",
+    "test": "Pour vérifier le dégagement nécessaire à la manœuvre, branchez les deux lignes et essayez d’en débrancher une seule. Si vous devez d’abord débrancher sa voisine, modifiez l’entraxe, l’orientation du bouton ou la position de l’orifice."
+  },
+  "comparison": {
+    "title": "Comment distinguer un raccord rapide d’un raccord Luer Lock ?",
+    "toc": "Raccord rapide ou Luer",
+    "lock": "Les deux ensembles de la fig. 7 ont des embouts cannelés. Repérez le mécanisme qui verrouille les deux parties. En haut, le corps femelle Q60 possède un bouton de déverrouillage. En bas, le Luer mâle porte une bague rotative bleue.",
+    "alt": "En haut, corps femelle Q60 avec bouton de déverrouillage. En bas, Luer mâle avec bague de verrouillage bleue.",
+    "caption": "Fig. 7   1 Raccord rapide Q60 à bouton-poussoir. 2 Luer mâle à bague rotative et Luer femelle. Les deux ensembles sont représentés à des échelles différentes.",
+    "headers": [
+      "Raccord",
+      "Étanchéité",
+      "Débranchement"
+    ],
+    "rows": [
+      [
+        "1   Raccord à bouton-poussoir",
+        "Contact du joint torique de l’embout mâle avec l’alésage du corps femelle",
+        "Appuyez sur le bouton et retirez l’embout mâle"
+      ],
+      [
+        "2   Luer Lock",
+        "Contact des deux surfaces coniques mâle et femelle",
+        "Dévissez la bague et séparez les deux cônes"
+      ]
+    ],
+    "related": "Si l’appareil dispose déjà d’un orifice conique, vérifiez le [[cône Luer et sa bague de verrouillage]]. Pour changer le bidon en laissant le tuyau interne en place, utilisez le [[sélecteur de raccords rapides]] pour associer deux demi-raccords de la même série. Déterminez quels côtés nécessitent un clapet, quel demi-raccord fixer au panneau et dans quelle direction orienter la sortie du tuyau."
+  },
+  "cta": {
+    "title": "Besoin d’aide pour vérifier l’implantation des raccords sur le panneau ?",
+    "description": "Indiquez-nous l’épaisseur du panneau, les dimensions des découpes, leur entraxe, les dimensions et le tracé des tuyaux de chaque côté, ainsi que le côté à obturer au débranchement. Nous pourrons vérifier la compatibilité des deux demi-raccords et le dégagement nécessaire à la manœuvre.",
+    "contactLabel": "Poser une question sur le montage",
+    "productsLabel": "Voir les raccords rapides"
+  }
+}

@@ -54,7 +54,7 @@ export function getGermanArticleRelatedResources(article: TechnicalArticleItem):
   sidebar: ArticleRelatedProduct[];
   footer: RelatedResourcesData;
 } {
-  const baseline = getArticleFooterResources(article, "en");
+  const baseline = getArticleFooterResources(article, "en", "de");
   const footerProducts = article.slug === commonHoseBarbSlug
     ? getCommonHoseBarbEdition("de").footerProducts : baseline.products;
   const translatedVideos = new Map(getInstallationGuidePageData("de").guides.map((guide) => [guide.id, guide]));

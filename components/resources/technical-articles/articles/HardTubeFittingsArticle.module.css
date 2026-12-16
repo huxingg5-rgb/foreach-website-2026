@@ -1,3 +1,31 @@
+.article[id="quick-disconnect-coupling-panel-installation-article"] [id="components"] [data-article-gallery]:has(> figure:nth-child(4)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.article[id="quick-disconnect-coupling-panel-installation-article"] [id="components"] figure[data-square] img {
+  aspect-ratio: 1;
+}
+
+@media (max-width: 600px) {
+  .article[id="quick-disconnect-coupling-panel-installation-article"] [id="components"] [data-article-gallery]:has(> figure:nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+  .article[id="quick-disconnect-coupling-panel-installation-article"] :is(h1, h2 > span:last-child) { text-wrap: balance; }
+  .article[id="quick-disconnect-coupling-panel-installation-article"] table {
+    min-width: 0;
+    table-layout: fixed;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .article[id="quick-disconnect-coupling-panel-installation-article"] :is(th, td) {
+    padding: 10px 5px;
+    overflow-wrap: anywhere;
+  }
+  .article[id="quick-disconnect-coupling-panel-installation-article"] th:first-child { width: 26%; }
+}
+
 /* Keep the Chinese assembly labels readable at their original aspect ratio. */
 .article[id="what-is-a-luer-fitting-article"] [data-article-gallery] {
   grid-template-columns: repeat(2, minmax(0, 1fr));

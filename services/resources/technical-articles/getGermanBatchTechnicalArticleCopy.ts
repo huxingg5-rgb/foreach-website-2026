@@ -20,8 +20,9 @@ import { getTubingAssemblySelectionContent } from "@/data/products/tubing-assemb
 import type { DiaphragmPumpEngineeringArticleCopy, EngineeringArticleFaqItem, EngineeringArticleLink } from "@/data/resources/technical-articles/diaphragm-pump-engineering-article.types";
 import type { RplArticleSectionNavigationItem } from "@/components/resources/technical-articles/articles/RplSelectionArticle";
 import { getCouplingSealLifeEdition } from "@/data/resources/technical-articles/instrument-fluidics/coupling-seal-life-locales";
+import { getPanelInstallationEdition } from "@/data/resources/technical-articles/instrument-fluidics/coupling-panel-installation-locales";
 import { getPipettingPumpVolumeErrorEdition } from "@/data/resources/technical-articles/pipetting-pump-volume-error-locales";
-import { commonHoseBarbSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getCommonHoseBarbEdition, getConnectorSelectionArticle } from "@/data/resources/technical-articles/connector-selection-articles.article";
 import { getInstrumentFluidicsArticle } from "@/data/resources/technical-articles/instrument-fluidics-articles.article";
 import { getPistonPumpArticleCopy } from "@/data/resources/technical-articles/piston-pump-articles.article";
@@ -251,6 +252,10 @@ export function getGermanBatchTechnicalArticleCopy(slug: string) {
   }
   if (slug === pipettingPumpVolumeErrorSlug) {
     const edition: SelectionEdition = getPipettingPumpVolumeErrorEdition("de");
+    return edition;
+  }
+  if (slug === couplingPanelInstallationSlug) {
+    const edition: SelectionEdition = getPanelInstallationEdition("de");
     return edition;
   }
   if (slug === couplingSealLifeSlug) {

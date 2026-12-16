@@ -85,7 +85,7 @@ export default function HindiEngineeringArticleDetail({
 }) {
   const selection = edition.kind === "selection" ? edition : undefined;
   const breadcrumbs = pageData.breadcrumbs.map(item => item.href ? item : { ...item, href: listHref });
-  const baseline = getArticleFooterResources(article, "en");
+  const baseline = getArticleFooterResources(article, "en", "hi");
   const articles = new Map(pageData.articles.map(item => [item.slug, item]));
   let assemblyContent: ReturnType<typeof getTubingAssemblySelectionContent> | undefined;
   const getAssemblies = () => (assemblyContent ??= getTubingAssemblySelectionContent("hi"));

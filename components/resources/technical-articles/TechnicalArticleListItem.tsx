@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import type { TechnicalArticleItem } from "@/data/resources/technical-articles/technical-articles.types";
-import { commonHoseBarbSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { commonHoseBarbSlug, couplingPanelInstallationSlug } from "@/data/resources/technical-articles/technical-article-availability";
 
 import styles from "./TechnicalArticleListItem.module.css";
 import { rememberArticleSource } from "./articleNavigation";
@@ -46,7 +46,7 @@ export default function TechnicalArticleListItem({
       {showImage && coverImage ? (
         <div
           className={`${styles.thumbnail}${isQuickDisconnectPhoto ? ` ${styles.quickDisconnectPhoto}` : ""}${preserveFullCover ? ` ${styles.diagramCover}` : ""}`}
-          data-square={article.slug === commonHoseBarbSlug || undefined}
+          data-square={article.slug === commonHoseBarbSlug || article.slug === couplingPanelInstallationSlug || undefined}
         >
           <Image
             src={coverImage}

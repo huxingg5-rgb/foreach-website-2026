@@ -677,7 +677,7 @@ export function ItalianTechnicalArticleDetail({
   const structuredData = buildTechnicalArticleStructuredData(
     pageData, article, "it", faq, subject, "TechArticle", edition.kind === "selection" ? edition.sources : undefined,
   );
-  const baseline = getArticleFooterResources(article, "en");
+  const baseline = getArticleFooterResources(article, "en", "it");
   const localizeProduct = <T extends { id: string; href: string; title: string; imageAlt: string },>(item: T) => {
     const destination = getItalianDraftLink(item.href);
     const title = italianArticleCardTitles[item.title] ?? italianDiaphragmText(item.title);

@@ -8,7 +8,7 @@ import type {
 } from "./technical-articles.types";
 import { meteringPumpAccuracyRepeatabilitySlug } from "./metering-pump-accuracy-repeatability.article";
 import { rplSelectionArticleSlug, rplSelectionRelationKeys } from "./rpl-selection-links";
-import { commonHoseBarbSlug, pipettingPumpVolumeErrorSlug } from "./technical-article-availability";
+import { commonHoseBarbSlug, couplingPanelInstallationSlug, pipettingPumpVolumeErrorSlug } from "./technical-article-availability";
 import { valvelessMeteringPumpOverviewSlug } from "./what-is-a-valveless-metering-pump.article";
 
 type LocalizedLabel = Record<TechnicalArticleLocale, string>;
@@ -241,6 +241,19 @@ interface ArticleClassificationDefinition {
 
 const articleClassifications: Record<string, ArticleClassificationDefinition> = {
   "quick-disconnect-coupling-flow-pressure-drop": {"primaryCategory": "fittings-tubing", "secondaryCategory": "fittings", "tagKeys": ["fittings", "selection", "testing-validation"], "relatedProducts": ["Q20", "Q40", "Q60"]},
+  [couplingPanelInstallationSlug]: {
+    primaryCategory: "fittings-tubing", secondaryCategory: "fittings",
+    tagKeys: ["fittings", "installation", "tubing"],
+    localizedLiteralTags: {
+      "zh-CN": ["快速接头", "快插接头", "穿板", "直通", "90° 弯头", "Q60"],
+      en: ["Panel-mount quick disconnect", "90° elbow", "Q60"],
+      es: ["Acoplamiento rápido pasamuros", "Codo de 90°", "Q60"],
+      fr: ["Raccord rapide passe-cloison", "Coude à 90°", "Q60"],
+      ko: ["패널 장착형 퀵 커넥터", "90° 엘보", "Q60"],
+      ru: ["Панельная муфта БРС", "Угол 90°", "Q60"],
+    },
+    relatedProducts: ["Q6008-SMV-SPPE", "Q6008-SMV-LPPE", "Q6008-PNV-SPPE", "Q6008-SNV-SPPE"],
+  },
   "quick-disconnect-coupling-seal-life": { primaryCategory: "fittings-tubing", secondaryCategory: "fittings", tagKeys: ["fittings", "testing-validation"], relatedProducts: ["Q20", "Q40", "Q60"] },
   "quick-disconnect-coupling-pressure-rating": {"primaryCategory": "fittings-tubing", "secondaryCategory": "fittings", "tagKeys": ["fittings", "selection", "testing-validation"], "relatedProducts": ["Q20", "Q40", "Q60"]},
   "diaphragm-pump-noise-test-conditions": {"primaryCategory": "pumps", "secondaryCategory": "miniature-diaphragm-pumps", "tagKeys": ["noise-vibration", "testing-validation", "installation"], "relatedProducts": ["DPL30", "DPL60"]},

@@ -1,0 +1,151 @@
+{
+  "seoDescription": "Schnellkupplung am Schott für 12,7 mm Schlauchinnendurchmesser – gerade oder 90°? Prüfen Sie vor dem Bohren Biegeradius, Zugang zur Mutter und Abziehweg.",
+  "deck": "Die gewinkelte Q60-Buchse ist 2 mm länger als die gerade. Warum passt sie trotzdem in ein flacheres Gehäuse? Entscheidend ist, wie der Schlauch von der Gehäusewand zur Pumpe verläuft und wie viel Platz zum Abkuppeln bleibt.",
+  "coverAlt": "Zwei getrennte Schnellkupplungen im Schnitt. Oben schließen beide Ventile. Unten kann Flüssigkeit aus den offenen Enden tropfen.",
+  "artwork": {
+    "straight": "Gerade",
+    "elbow": "90°-Winkel",
+    "valved": "Beidseitig mit Ventil",
+    "open": "Beidseitig ohne Ventil",
+    "shut": "Schließt selbsttätig",
+    "drip": "Kann tropfen",
+    "flow": "Durchfluss"
+  },
+  "lead": "Wie viel Platz hinter der Gehäusewand nötig ist, hängt davon ab, wo der Schlauch die Richtung ändert.",
+  "intro": "Liegt der Pumpeneinlass direkt unter dem Anschluss, führt eine um 90° gewinkelte Kupplungsbuchse den Schlauch senkrecht nach unten. Fluchtet der Einlass mit dem Anschluss, bietet eine gerade Buchse den kürzesten Weg. Mit einer Schnellkupplung lässt sich der Spülbehälter per Tastendruck abkuppeln. Die Leitungen im Gerät bleiben beim Wechsel montiert. Stoppen Sie den Durchfluss, sperren Sie die Druckquelle ab und bauen Sie den Restdruck ab. Drücken Sie die Entriegelungstaste an der Buchse und ziehen Sie den Stecker mit dem Schlauch des Behälters heraus.",
+  "options": "Stecker und Buchsen der Baureihe Q60 von FOREACH sind jeweils mit oder ohne Ventil erhältlich. Jede Hälfte mit Ventil schließt beim Trennen automatisch. Die Schlauchtüllen passen zu Schläuchen mit 9,5, 12,7 oder 19,0 mm Innendurchmesser. Die Buchsen gibt es für die Schottmontage und für den Einbau in die Schlauchleitung. Für 9,5 und 12,7 mm stehen gerade und um 90° gewinkelte Ausführungen zur Wahl. Die Gehäuse der Q60 bestehen aus PP, die Dichtungen aus EPDM. Für Q20 und Q40 gibt es auch Gehäuse aus POM mit NBR-Dichtungen.",
+  "parts": {
+    "title": "Wie werden Stecker und Buchse einer Schnellkupplung fixiert?",
+    "toc": "Stecker und Buchse",
+    "alt": "Explosionszeichnung der Q60 mit Stecker, O-Ring, Buchse, Entriegelungsmechanismus und Befestigungsmutter",
+    "caption": "Abb. 1   Bauteile der Q60. 1 Steckerkörper, 2 O-Ring des Steckers, 3 Entriegelungstaste und Riegel, 4 Buchsenkörper, 5 Befestigungsmutter.",
+    "pair": "Vorn am Stecker [[Q6008-PNV-SPPE]] links sitzt ein schwarzer O-Ring in einer Nut. Dieses Ende wird in die Schottbuchse [[Q6008-SMV-SPPE]] rechts eingeführt. Die Taste oben an der Buchse löst den Riegel. Auf die beiden äußeren Tüllen werden die Schläuche gesteckt.",
+    "nut": "Der Riegel an der Öffnung der Buchse hält den Stecker fest. Die Mutter neben der Schlauchtülle befestigt die Buchse an der Gehäusewand. Wenn Sie den Stecker abziehen, bleiben die Mutter und der innenliegende Schlauch montiert.",
+    "photos": [
+      {
+        "alt": "Schnellkupplungen für die Schottmontage mit Montagegewinde und Befestigungsmuttern",
+        "caption": "Schottmontage",
+        "description": "Die Mutter hält die Buchse fest. So lässt sich der Schlauch von außen abkuppeln."
+      },
+      {
+        "alt": "Vier Inline-Kupplungen mit beidseitigen Schlauchtüllen und ohne Befestigungsmutter",
+        "caption": "Inline-Kupplung mit Schlauchtüllen",
+        "description": "Die Kupplung verbindet zwei Schlauchstücke und bewegt sich mit ihnen."
+      },
+      {
+        "alt": "Winkelkupplungen mit um 90° abgewinkelten Schlauchabgängen",
+        "caption": "90°-Winkelkupplung",
+        "description": "Der seitliche Abgang spart Platz in der Tiefe, weil der Schlauch keinen Bogen beschreiben muss."
+      },
+      {
+        "alt": "Schnellkupplungen mit NPT-Außengewinde am Anschlussende",
+        "caption": "NPT-Gewinde",
+        "description": "Beim Schlauchwechsel bleibt das Gewindeende am Gerät verschraubt."
+      }
+    ]
+  },
+  "operation": {
+    "title": "Wie funktionieren Verriegelung, Dichtung und Absperrung einer Schnellkupplung?",
+    "toc": "Verriegelung und Abdichtung",
+    "connect": "Schieben Sie den Stecker gerade in die Buchse, bis der Riegel in die Nut einrastet. Stoppen Sie vor dem Trennen den Durchfluss, sperren Sie die Druckquelle ab und bauen Sie den Restdruck ab. Halten Sie den Kupplungskörper fest, drücken Sie die Entriegelungstaste und ziehen Sie den Stecker entlang der Steckachse heraus.",
+    "connectAlt": "Der Stecker mit transparentem PVC-Schlauch gleitet in die Schottbuchse und wird nach dem Entriegeln wieder herausgezogen.",
+    "connectCaption": "Abb. 2   Links bewegen sich Stecker und Schlauch zusammen. Rechts bleibt die Buchse fest an der Gehäusewand montiert.",
+    "leakTitle": "Warum kann eine verriegelte Schnellkupplung undicht sein?",
+    "leak": "Der Riegel nimmt die Axialkraft auf, die beide Hälften auseinanderzieht. In der Bohrung der Buchse wird der O-Ring am Stecker radial zusammengedrückt und dichtet so die Verbindung ab. Selbst wenn der Riegel vollständig eingerastet ist, kann Flüssigkeit durch einen Kratzer im O-Ring oder an einem Partikel zwischen den Dichtflächen vorbeisickern.",
+    "sectionAlt": "Längsschnitt durch die Q60 mit Entriegelungstaste, eingerastetem Riegel in der Steckernut und Dichtstelle am O-Ring",
+    "sectionCaption": "Abb. 3   Längsschnitt. 1 Entriegelungstaste, 2 Riegel in der Steckernut, 3 O-Ring des Steckers. Beide Ventileinsätze sind zur besseren Übersicht ausgeblendet.",
+    "valveTitle": "Was passiert beim Trennen einer Schnellkupplung mit Ventil?",
+    "valves": "Im gekuppelten Zustand lassen beide Ausführungen Flüssigkeit durch. Beim Trennen schließt jede Hälfte mit Ventil automatisch. Eine Hälfte ohne Ventil bleibt offen, sodass Flüssigkeit aus dem Schlauch ablaufen kann.",
+    "flowAlt": "Oben schließen beide Ventile. Unten bilden sich Tropfen an den offenen Enden der Kupplung ohne Ventile.",
+    "flowCaption": "Oben sind der Stecker Q6008-PNV-SPPE und die Buchse Q6008-SMV-SPPE zu sehen. Ventilbewegung und Flüssigkeitsstrom sind schematisch dargestellt.",
+    "residue": "Zwischen zwei geschlossenen Ventilen kann etwas Flüssigkeit zurückbleiben. Tritt an einer Hälfte mit Ventil weiterhin Flüssigkeit aus, lesen Sie, [[wie Sie Dichtheit und Lebensdauer einer Schnellkupplung prüfen]]."
+  },
+  "routing": {
+    "title": "Wie viel Platz braucht der Schlauchbogen hinter der Gehäusewand?",
+    "toc": "Gerade oder 90°",
+    "route": "Ein Schlauch soll von der Rückwand nach unten zum Pumpeneinlass führen. Die Position des Anschlusses und der äußere Stecker bleiben gleich. Nur die Buchse wird ausgetauscht. Bei einer geraden Buchse ragt der Schlauch zunächst ins Gehäuse hinein, bevor er sich nach unten biegt. Bei einer Winkelbuchse ändert sich die Strömungsrichtung schon in der Buchse.",
+    "alt": "Oben biegt sich der transparente Schlauch hinter der Q6008-SMV-SPPE nach unten. Unten führt die Q6008-SMV-LPPE den Schlauch direkt nach unten.",
+    "caption": "Abb. 4   Die gerade Buchse oben erfordert hier einen Schlauchbogen. Der Abgang der 90°-Buchse unten zeigt direkt nach unten. Der Verlauf des transparenten PVC-Schlauchs dient der Veranschaulichung.",
+    "table": "Zeichnungsmaße und Abgangsrichtungen zweier Q60-Schottbuchsen mit Ventil",
+    "headers": [
+      "Merkmal",
+      "Gerade Buchse",
+      "90°-Buchse"
+    ],
+    "model": "Modell",
+    "diameter": "Innendurchmesser des Schlauchs",
+    "length": "Axiale Gesamtlänge",
+    "direction": [
+      "Schlauchabgang",
+      "In Richtung der Steckachse",
+      "Senkrecht zur Steckachse"
+    ],
+    "check": [
+      "Zuerst prüfen",
+      "Abstand von der Tülle zum nächsten Bauteil dahinter",
+      "Ausrichtung des Winkels und Platz seitlich am Anschluss"
+    ],
+    "lead": "Entlang der Steckachse ist die Winkelbuchse 2 mm länger.",
+    "depth": "Bei der gezeigten Anordnung spart sie dennoch Einbautiefe, weil der Schlauch sofort nach unten führt. Fluchtet der Pumpeneinlass mit dem Anschluss an der Gehäusewand, führt der Schlauch von einer geraden Buchse direkt zur Pumpe.",
+    "drawings": "Die Gesamtlänge in der [[Zeichnung der geraden Buchse]] und der [[Zeichnung der Winkelbuchse]] umfasst jeweils die Abschnitte auf beiden Seiten der Gehäusewand. Messen Sie für die erforderliche Gehäusetiefe von der Innenseite der Wand bis zu dem Punkt der Baugruppe, der mit montiertem Schlauch am weitesten ins Gehäuse ragt.",
+    "pressure": "Prüfen Sie nach Festlegung der Schlauchführung [[Durchfluss und Druckverlust]] an der gesamten Verbindung beim vorgesehenen Volumenstrom. Zwei Schläuche mit gleichem Innendurchmesser können im eingebauten Zustand unterschiedliche Strömungswiderstände aufweisen."
+  },
+  "mount": {
+    "title": "Wann empfiehlt sich die Schottmontage einer Schnellkupplung?",
+    "toc": "Schott- oder Inline-Montage",
+    "choice": "Überlegen Sie zuerst, welche Hälfte beim Trennen an ihrem Platz bleiben soll. Zwischen zwei flexiblen Schläuchen kann die Kupplung der Schlauchbewegung folgen. Wechseln Sie den Behälter immer an derselben Stelle außen am Gehäuse, befestigen Sie eine Hälfte an der Gehäusewand.",
+    "alt": "Links eine Inline-Buchse, rechts eine mit Bund und Mutter an der Gehäusewand befestigte Buchse. Durch die transparenten PVC-Schläuche sind die Tüllen zu sehen.",
+    "caption": "Abb. 5   A zeigt eine Inline-Buchse, B eine Schottbuchse. Beide Buchsen sind gerade und haben ein Ventil.",
+    "inline": "A   Verbinden Sie zwei Schläuche mit der Inline-Buchse [[Q6008-SNV-SPPE]]. Stützen Sie beide Schläuche ab. Greifen Sie beim Trennen mit einer Hand den Stecker und mit der anderen die Buchse jeweils am Gehäuse, um Zug auf die Schläuche zu vermeiden.",
+    "panel": "B   Für einen externen Spülbehälter führen Sie das Montagegewinde der Buchse [[Q6008-SMV-SPPE]] durch die Gehäusewand. Schrauben Sie die Mutter von hinten auf, sodass die Wand zwischen Bund und Mutter sitzt. Richten Sie die Entriegelungstaste vor dem Festziehen so aus, dass sie gut erreichbar ist.",
+    "hole": "Die abgebildete Q60-Schottbuchse benötigt eine runde Bohrung mit 30,5–31,0 mm Durchmesser. Die Wand darf höchstens 7,5 mm dick sein. Für Q20 und Q40 gelten andere Öffnungsformen und Wandstärken. Prüfen Sie vor dem Bohren die [[Einbauöffnungen und zulässigen Wandstärken je Baureihe]]."
+  },
+  "clearance": {
+    "title": "Wie viel Freiraum braucht eine Schnellkupplung vor und hinter der Gehäusewand?",
+    "toc": "Zugang und Bohrungsabstand",
+    "assembly": "Auch wenn das Montagegewinde durch die Bohrung passt, kann der Zugang eingeschränkt sein. Berücksichtigen Sie in der Einbauzeichnung den passenden Stecker, den vorgesehenen Schlauch, das Werkzeug und den Platz für einen Finger.",
+    "alt": "Schottkupplung mit transparenten PVC-Schläuchen auf beiden Seiten. Markiert sind Taste, Abziehweg des Steckers, Mutter und Schlauchbogen.",
+    "caption": "Abb. 6   Prüfen Sie vor der Gehäusewand den Zugang zur Taste und den Abziehweg des Steckers, dahinter den Platz für Mutter und Schlauch. Die Pfeile zeigen die Bewegungsrichtung.",
+    "steps": [
+      "Taste drücken. Prüfen Sie bei montiertem Deckel und eingebauten Nachbarkupplungen, ob Sie die Taste mit einem Finger erreichen und vollständig herunterdrücken können.",
+      "Stecker abziehen. Ziehen Sie den Stecker gerade zurück, bis sein vorderes Ende die Buchse vollständig verlassen hat. Lassen Sie am äußeren Schlauch bis zur ersten Halterung genügend Spiel für den gesamten Abziehweg.",
+      "Mutter festziehen. Prüfen Sie, ob sich das Werkzeug von hinten ansetzen und drehen lässt. Die Mutter muss sich auch nach dem Einbau benachbarter Halterungen und Kabelbäume noch entfernen lassen.",
+      "Schlauch verlegen. Halten Sie den vom Lieferanten für das verwendete Schlauchmaterial und die Wanddicke angegebenen Mindestbiegeradius ein. Schließen Sie den Deckel und prüfen Sie, ob der Schlauch gequetscht oder geknickt wird oder dauerhaft seitlich an der Kupplung zieht."
+    ],
+    "spacingTitle": "Welchen Abstand brauchen zwei Bohrungen für Schottkupplungen?",
+    "example": "In der Vorderansicht sind beide Buchsen aus Abb. 4 jeweils 42 mm breit. Werden sie gleich ausgerichtet und in Breitenrichtung mit einem Mittenabstand von 50 mm nebeneinander montiert, bleibt zwischen den Gehäusen ein rechnerischer Abstand von 50 − 42 = 8 mm.",
+    "notice": "Die 8 mm gelten für den Abstand zwischen den Gehäusen",
+    "test": "Schließen Sie beide Leitungen an und prüfen Sie, ob Sie eine davon einzeln abkuppeln können. Müssen Sie zuerst die Nachbarleitung lösen, ändern Sie den Bohrungsabstand, die Ausrichtung der Taste oder die Position des Anschlusses."
+  },
+  "comparison": {
+    "title": "Wie unterscheidet sich eine Schnellkupplung von einem Luer-Lock-Verbinder?",
+    "toc": "Schnellkupplung oder Luer-Lock",
+    "lock": "Beide Verbindungspaare in Abb. 7 haben Schlauchtüllen. Achten Sie darauf, wo die beiden Hälften verriegeln. Oben sitzt die Entriegelungstaste an der Q60-Buchse. Unten trägt der männliche Luer-Anschluss einen blauen, drehbaren Verriegelungsring.",
+    "alt": "Oben die Q60-Buchse mit Entriegelungstaste, unten ein männlicher Luer-Anschluss mit blauem Verriegelungsring",
+    "caption": "Abb. 7   1 Q60-Schnellkupplung mit Drucktaste. 2 Männlicher Luer-Anschluss mit drehbarem Verriegelungsring und weiblicher Luer-Anschluss. Die Maßstäbe der beiden Darstellungen sind unterschiedlich.",
+    "headers": [
+      "Verbindung",
+      "Dichtstelle",
+      "Trennen"
+    ],
+    "rows": [
+      [
+        "1   Schnellkupplung mit Drucktaste",
+        "O-Ring am Stecker gegen die Bohrung der Buchse",
+        "Entriegelungstaste drücken und Stecker abziehen"
+      ],
+      [
+        "2   Luer-Lock",
+        "Kontaktfläche zwischen Außen- und Innenkonus",
+        "Verriegelungsring lösen und die beiden Konen trennen"
+      ]
+    ],
+    "related": "Bei einem vorhandenen konischen Anschluss prüfen Sie zuerst [[Luer-Konus und Verriegelungsring]]. Soll der Schlauch beim Behälterwechsel im Gerät bleiben, wählen Sie über die [[Auswahlhilfe für Schnellkupplungen]] passende Hälften derselben Baureihe. Legen Sie fest, welche Seiten ein Ventil brauchen, welche Hälfte Sie an der Gehäusewand befestigen und in welche Richtung der Schlauch abgehen soll."
+  },
+  "cta": {
+    "title": "Möchten Sie die Anordnung Ihrer Schottkupplungen prüfen lassen?",
+    "description": "Nennen Sie uns Wandstärke, Maße und Abstände der Öffnungen sowie Schlauchgrößen und Leitungsführung auf beiden Seiten. Geben Sie an, welche Seite beim Trennen schließen soll. Wir prüfen die Kombination aus Stecker und Buchse und den Platz zum Abkuppeln.",
+    "contactLabel": "Frage zur Montage stellen",
+    "productsLabel": "Schnellkupplungen ansehen"
+  }
+}

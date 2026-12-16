@@ -1,5 +1,22 @@
 /* Opt-in black-and-white article with brand-colored links. No global or site layout overrides. */
 .pageSurface { background: #fff; }
+
+/* Keep complete quick-connect categories in view between the carousel arrows. */
+@media (min-width: 761px) {
+  .pageSurface[data-article-slug="quick-disconnect-coupling-panel-installation"] [data-related-products-section] {
+    --type-columns: 3;
+    @media (min-width: 1100px) { --type-columns: 4; }
+    @media (min-width: 1500px) { --type-columns: 6; }
+
+    & :has(> [data-related-track-item]) {
+      column-gap: 18px;
+      grid-auto-columns: calc((100% + 18px) / var(--type-columns) - 18px);
+    }
+    & [data-related-track-item] a { height: 100%; }
+    & [data-related-track-item] h3 { text-wrap: balance; }
+  }
+}
+
 @media (1280px <= width < 1440px) {
   .pageSurface:has([data-article-products]) .layout[data-has-related-products] {
     max-width: 1400px; padding-inline: 28px;
@@ -122,6 +139,14 @@
 .root[id="what-is-a-bulkhead-barbed-fitting-article"] section[id="dimensions"] table { min-width: 800px; }
 .root[id="what-is-a-bulkhead-barbed-fitting-article"] section[id="dimensions"] th:first-child { white-space: nowrap; }
 .gallery figcaption { border-top: 1px solid var(--line); padding-top: 10px; text-align: center; font-size: 15px; font-weight: 400; }
+.captionDescription {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: min(1em, 14px);
+  line-height: 1.65;
+  text-wrap: balance;
+}
 .root[id="common-hose-barb-fittings-article"] :is([id="luer-port"], [id="bottle-change"]) .gallery img { aspect-ratio: 1; }
 .root[id="what-is-a-barbed-fitting-article"] section[id="types"] .gallery:has(> figure:nth-child(6)) { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .root[id="what-is-a-barbed-fitting-article"] section[id="types"] .gallery:has(> figure:nth-child(6)) img { aspect-ratio: 1; }

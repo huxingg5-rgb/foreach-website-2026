@@ -1,5 +1,7 @@
 import { getCouplingSealLifeCopy, couplingSealLifeAnchors, couplingSealLifeModels } from "./instrument-fluidics/coupling-seal-life-locales";
-import { couplingSealLifeSlug } from "./technical-article-availability";
+import { panelInstallationCopy, panelInstallationAnchors, panelInstallationModels } from "./instrument-fluidics/quick-disconnect-coupling-panel-installation.zh";
+import { getPanelInstallationCopy } from "./instrument-fluidics/coupling-panel-installation-locales";
+import { couplingPanelInstallationSlug, couplingSealLifeSlug } from "./technical-article-availability";
 import { flowTranslations } from "./instrument-fluidics/flow-locales";
 import { isTechnicalArticleLocaleAvailable, pipettingPumpVolumeErrorSlug, samplingProbeSectionIds, samplingProbeSelectionSlug, tubingAssemblyConfiguratorSlug } from "./technical-article-availability";
 import { probeIntrosZh } from "@/data/products/selection/probe-selection.zh";
@@ -35,6 +37,16 @@ import { getPipettingPumpVolumeErrorCopy, pipettingPumpVolumeErrorAnchors } from
 
 // Model cards are configuration examples, not the unidentified catalogue test samples.
 const definitions = [
+  {
+    slug: couplingPanelInstallationSlug,
+    copy: panelInstallationCopy,
+    category: "fittings-tubing",
+    series: "q60",
+    date: "2026-12-16",
+    models: panelInstallationModels,
+    pumpIds: [],
+    anchors: panelInstallationAnchors,
+  },
   {
     slug: pipettingPumpVolumeErrorSlug,
     copy: getPipettingPumpVolumeErrorCopy("zh-CN"),
@@ -95,7 +107,7 @@ function blockText(block: EngineeringArticleBlock): string {
     case "paragraph": return block.text;
     case "notice": return `${block.label ?? ""} ${block.text}`;
     case "table": return [block.headers, ...block.rows].map(row => row.join(" | ")).join("\n");
-    case "figure": return `${block.alt} ${block.caption}`;
+    case "figure": return [block.alt, block.caption, block.captionDescription].filter(Boolean).join(" ");
     case "formula": return `${block.expression} ${block.note ?? ""}`;
     case "subheading": return block.title;
     case "list": return block.items.join("\n");
@@ -125,8 +137,10 @@ const translatedArticles = {
 function definitionsForLocale(locale: TechnicalArticleLocale) {
   return definitions
     .filter(item => isTechnicalArticleLocaleAvailable(item.slug, locale))
-    .filter(item => locale === "zh-CN" || item.slug === couplingSealLifeSlug || item.slug === pipettingPumpVolumeErrorSlug || item.slug in translatedArticles)
+    .filter(item => locale === "zh-CN" || item.slug === couplingPanelInstallationSlug
+      || item.slug === couplingSealLifeSlug || item.slug === pipettingPumpVolumeErrorSlug || item.slug in translatedArticles)
     .map(item => ({ ...item, copy: locale === "zh-CN" ? item.copy
+      : item.slug === couplingPanelInstallationSlug ? getPanelInstallationCopy(locale)
       : item.slug === couplingSealLifeSlug ? getCouplingSealLifeCopy(locale)
       : item.slug === pipettingPumpVolumeErrorSlug ? getPipettingPumpVolumeErrorCopy(locale)
       : translatedArticles[item.slug as keyof typeof translatedArticles]?.[locale] ?? item.copy }));
@@ -251,7 +265,7 @@ export function getInstrumentFluidicsArticle(slug: string, locale: TechnicalArti
         : article.series ? article.series.toUpperCase().split(",") : pumpMentions[locale] },
     navigation: copy.sections.map((section, index) => ({
       id: article.anchors[index],
-      label: article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug
+      label: article.slug === couplingPanelInstallationSlug || article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug
         ? section.tocLabel ?? section.title
         : section.title,
     })),
