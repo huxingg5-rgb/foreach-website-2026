@@ -1,3 +1,5 @@
+import { germanPtfeCopy } from "./what-is-ptfe-tubing.de";
+
 export const germanGeneralArticleCards = {
   "pvc-tubing-cleaning-fluid-compatibility": [
     "Sind transparente PVC-Schläuche mit Reinigungsflüssigkeiten verträglich? Trübungen und IVD-Validierung",
@@ -7,10 +9,7 @@ export const germanGeneralArticleCards = {
     "Warum lösen sich PVC-Schläuche von Schlauchtüllen? Druck- und Abzugstests",
     "Eine Verbindung kann sich lösen, bevor der PVC-Schlauch platzt. Auch eine hohe Abzugskraft belegt keinen bestimmten Betriebsdruck. FOREACH-Tests mit zwei Schlauchgrößen zeigen, wie sich der Druck und der Halt nach Alterung vor der Validierung im eingebauten IVD-Flüssigkeitskreislauf messen und einordnen lassen.",
   ],
-  "what-is-ptfe-tubing": [
-    "Was sind PTFE-Schläuche? Eigenschaften, Grenzen und Auswahl für die Gerätefluidik",
-    "PTFE-Schläuche bestehen aus Polytetrafluorethylen und kommen für Reagenzien, Waschflüssigkeiten und Lösungsmittel in Geräten infrage. Stimmen Sie Medienverträglichkeit, Innen- und Außendurchmesser, Temperatur, Druck und Fittings auf die Anforderungen an Transport, Dichtheit und Innenvolumen ab.",
-  ],
+  "what-is-ptfe-tubing": [germanPtfeCopy.metadata.title, germanPtfeCopy.deck],
   "what-is-fep-tubing": [
     "Was sind FEP-Schläuche? Eigenschaften, Abmessungen und Anschlüsse",
     "FEP ist ein chemisch beständiges Fluorpolymer aus fluoriertem Ethylen-Propylen. Transparente Schläuche mit kleinem Innendurchmesser ermöglichen die Beobachtung des Mediums. Berücksichtigen Sie für die Gerätefluidik die Medienverträglichkeit, Innen- und Außendurchmesser, Länge und Endanschlüsse gemeinsam.",

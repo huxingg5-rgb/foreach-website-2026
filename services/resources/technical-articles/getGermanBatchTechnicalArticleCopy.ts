@@ -1,3 +1,4 @@
+import { germanPtfeCopy, germanPtfeNavigation, germanPtfeSlug } from "@/data/resources/technical-articles/what-is-ptfe-tubing.de";
 import { brushlessWiringArticleSlug, getBrushlessWiringArticleCopy } from "@/data/resources/technical-articles/brushless-diaphragm-pump-2-wire-vs-5-wire.article";
 import {
   getFlangedTubingCopy, getFlangedTubingNavigation, flangedTubingRelatedIntro,
@@ -247,6 +248,20 @@ function englishSpecialtySelection({ slug, dictionary }: { slug: string; diction
 }
 
 export function getGermanBatchTechnicalArticleCopy(slug: string) {
+  if (slug === germanPtfeSlug) {
+    const edition: SelectionEdition = {
+      kind: "selection",
+      family: "tubing",
+      copy: germanPtfeCopy,
+      navigation: germanPtfeNavigation,
+      subject: {
+        about: ["PTFE-Schläuche", "Gerätefluidik"],
+        mentions: ["TH1", "TH2", "Biegeradius", "Druckverlust", "Betriebsdruck", "Klemmring", "Klemmkonus"],
+      },
+      faq: germanPtfeCopy.faqItems,
+    };
+    return edition;
+  }
   if (slug === commonHoseBarbSlug) {
     const edition: SelectionEdition = { ...getCommonHoseBarbEdition("de"), family: "connector" };
     return edition;
