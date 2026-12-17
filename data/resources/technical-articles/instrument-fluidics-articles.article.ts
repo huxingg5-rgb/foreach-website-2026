@@ -1,7 +1,8 @@
+import { getSyringePumpCommunicationCopy } from "./instrument-fluidics/syringe-pump-communication-locales";
 import { getCouplingSealLifeCopy, couplingSealLifeAnchors, couplingSealLifeModels } from "./instrument-fluidics/coupling-seal-life-locales";
 import { panelInstallationCopy, panelInstallationAnchors, panelInstallationModels } from "./instrument-fluidics/quick-disconnect-coupling-panel-installation.zh";
 import { getPanelInstallationCopy } from "./instrument-fluidics/coupling-panel-installation-locales";
-import { couplingPanelInstallationSlug, couplingSealLifeSlug } from "./technical-article-availability";
+import { couplingPanelInstallationSlug, couplingSealLifeSlug, syringePumpCommunicationSlug } from "./technical-article-availability";
 import { flowTranslations } from "./instrument-fluidics/flow-locales";
 import { isTechnicalArticleLocaleAvailable, pipettingPumpVolumeErrorSlug, samplingProbeSectionIds, samplingProbeSelectionSlug, tubingAssemblyConfiguratorSlug } from "./technical-article-availability";
 import { probeIntrosZh } from "@/data/products/selection/probe-selection.zh";
@@ -32,11 +33,29 @@ import { virtualLeaksMentions } from "./instrument-fluidics/virtual-leaks-locale
 import { getHardTubeGuideProducts } from "./hard-tube-fittings-related-products";
 import { getPipettingModelPath } from "@/data/products/selection/pipetting-pump-routes";
 import { pipettingPumpSelectionProducts } from "@/data/products/selection/pipetting-pump-selection.generated";
+import { getSyringeModelPath } from "@/data/products/selection/syringe-pump-routes";
+import { syringePumpSelectionProducts } from "@/data/products/selection/syringe-pump-selection.generated";
+import {
+  syringePumpCommunicationAnchors,
+  syringePumpCommunicationCopy,
+  syringePumpCommunicationModels,
+} from "./instrument-fluidics/oem-syringe-pump-communication-interfaces.zh";
 import { pipettingPumpVolumeErrorModels } from "./pipetting-pump-volume-error-troubleshooting.zh";
 import { getPipettingPumpVolumeErrorCopy, pipettingPumpVolumeErrorAnchors } from "./pipetting-pump-volume-error-locales";
 
 // Model cards are configuration examples, not the unidentified catalogue test samples.
 const definitions = [
+  {
+    slug: syringePumpCommunicationSlug,
+    copy: syringePumpCommunicationCopy,
+    category: "pumps-valves",
+    series: "hmd3,hmd6",
+    date: "2026-12-17",
+    models: [],
+    pumpIds: [],
+    syringeModels: syringePumpCommunicationModels,
+    anchors: syringePumpCommunicationAnchors,
+  },
   {
     slug: couplingPanelInstallationSlug,
     copy: panelInstallationCopy,
@@ -138,8 +157,9 @@ function definitionsForLocale(locale: TechnicalArticleLocale) {
   return definitions
     .filter(item => isTechnicalArticleLocaleAvailable(item.slug, locale))
     .filter(item => locale === "zh-CN" || item.slug === couplingPanelInstallationSlug
-      || item.slug === couplingSealLifeSlug || item.slug === pipettingPumpVolumeErrorSlug || item.slug in translatedArticles)
+      || item.slug === syringePumpCommunicationSlug || item.slug === couplingSealLifeSlug || item.slug === pipettingPumpVolumeErrorSlug || item.slug in translatedArticles)
     .map(item => ({ ...item, copy: locale === "zh-CN" ? item.copy
+      : item.slug === syringePumpCommunicationSlug ? getSyringePumpCommunicationCopy(locale)
       : item.slug === couplingPanelInstallationSlug ? getPanelInstallationCopy(locale)
       : item.slug === couplingSealLifeSlug ? getCouplingSealLifeCopy(locale)
       : item.slug === pipettingPumpVolumeErrorSlug ? getPipettingPumpVolumeErrorCopy(locale)
@@ -233,11 +253,27 @@ export function getInstrumentFluidicsArticle(slug: string, locale: TechnicalArti
         }];
       })
     : [];
+  const syringePumps: RelatedResourcesData["products"] = "syringeModels" in article
+    ? article.syringeModels.flatMap(model => {
+        const product = syringePumpSelectionProducts.find(item => item.detailSlug === model);
+        const href = getSyringeModelPath(locale, model);
+        if (!product?.imageCard || !href) return [];
+        const title = product.cardTitle[locale === "zh-CN" ? "zh" : locale];
+        return [{
+          id: product.productId,
+          title,
+          href,
+          imageSrc: product.imageCard,
+          imageAlt: title,
+          imageAspectRatio: 1,
+        }];
+      })
+    : [];
   const products = "assemblyMaterials" in article
     ? article.assemblyMaterials.map(material => tubingAssemblyCard(material, locale))
     : isVirtualLeaksArticle
       ? getHardTubeGuideProducts(locale).products.map(product => ({ ...product, imageAspectRatio: 1 }))
-      : [...fittings, ...pumps, ...probes, ...pipettingPumps];
+      : [...fittings, ...pumps, ...probes, ...pipettingPumps, ...syringePumps];
   const sidebarProducts = isVirtualLeaksArticle
     ? products.filter((_, index) => index === 0 || index === 2).map(product => ({ ...product, imageFill: true }))
     : products.slice(0, 2).map(product => article.slug === couplingSealLifeSlug ? { ...product, imageFill: true } : product);
@@ -265,7 +301,7 @@ export function getInstrumentFluidicsArticle(slug: string, locale: TechnicalArti
         : article.series ? article.series.toUpperCase().split(",") : pumpMentions[locale] },
     navigation: copy.sections.map((section, index) => ({
       id: article.anchors[index],
-      label: article.slug === couplingPanelInstallationSlug || article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug
+      label: article.slug === syringePumpCommunicationSlug || article.slug === couplingPanelInstallationSlug || article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug
         ? section.tocLabel ?? section.title
         : section.title,
     })),

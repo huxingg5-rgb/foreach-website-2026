@@ -177,6 +177,21 @@
           ]
         }
       ]
+    },
+    {
+      "title": "और पढ़ें",
+      "parts": [
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/resources/technical-articles/oem-syringe-pump-communication-interfaces/#interface-and-protocol",
+              "label": "एक ही RS-485 बस पर जुड़े दो HMD3 सिरिंज पंपों की स्थिति नियंत्रक अलग-अलग कैसे जाँचता है?",
+              "suffix": " इस उदाहरण में DT प्रोटोकॉल का उपयोग किया गया है। अनुरोध और उत्तर के बाइट से समझें कि नियंत्रक Modbus रजिस्टर का उपयोग किए बिना पंप कैसे चुनता है और उसकी स्थिति कैसे पढ़ता है।"
+            }
+          ]
+        }
+      ]
     }
   ],
   "referencesTitle": "संदर्भ",

@@ -132,5 +132,6 @@
   "Coefficient of variation CV": "Variationskoeffizient (CV)",
   "What is pipetting?": "Was ist Pipettieren?",
   "Transfer a specified volume from a source to a destination": "Ein festgelegtes Flüssigkeitsvolumen von der Quelle zum Ziel übertragen",
-  "Check volume settings, action sequence and actual results separately.": "Prüfen Sie Volumeneinstellung, Ablauf und tatsächliches Ergebnis getrennt."
+  "Check volume settings, action sequence and actual results separately.": "Prüfen Sie Volumeneinstellung, Ablauf und tatsächliches Ergebnis getrennt.",
+  "How do syringe pumps communicate with an instrument controller? Comparing RS-232, RS-485 and CAN": "Wie kommuniziert eine Spritzenpumpe mit der Gerätesteuerung? RS-232, RS-485 und CAN im Vergleich"
 }

@@ -18,6 +18,7 @@ import styles from "./RplSelectionArticle.module.css";
 import QuickDisconnectDiagram from "./QuickDisconnectDiagram";
 import BarbedExpansionDiagram from "./BarbedExpansionDiagram";
 import SamplingProbeDiagram from "./SamplingProbeDiagram";
+import HmdDiagram from "./HmdDiagram";
 
 const germanFigureSources: Readonly<Partial<Record<string, string>>> = {
   "/images/resources/technical-articles/what-is-a-programmable-pipetting-pump/tip-interface-reference-en.png":
@@ -57,8 +58,8 @@ function renderBlock(block: EngineeringArticleBlock, key: number, headerLinks?: 
     case "formula": return <div className={styles.formula} key={key}><p>{getLocalizedTechnicalFormula(block.expression, locale)}</p>{block.note && <p className={styles.note}>{block.note}</p>}</div>;
     case "notice": return <aside className={styles.notice} key={key}>{block.label && <p>{block.label}</p>}<p>{block.text}</p></aside>;
     case "figure": return (
-      <figure key={key} data-article-figure aria-label={block.flowNodes ? block.alt : undefined} data-square={block.width === block.height ? "true" : undefined}>
-        {block.samplingProbeDiagram && diagramLocale !== "zh-CN"
+      <figure key={key} data-article-figure aria-label={block.flowNodes || block.hmdDiagram ? block.alt : undefined} data-square={block.width === block.height ? "true" : undefined}>
+        {block.hmdDiagram ? <HmdDiagram kind={block.hmdDiagram} locale={locale} /> : block.samplingProbeDiagram && diagramLocale !== "zh-CN"
           ? <SamplingProbeDiagram kind={block.samplingProbeDiagram} locale={diagramLocale} src={block.src} alt={block.alt} width={block.width} height={block.height} />
           : block.barbExpansionDiagram ? <BarbedExpansionDiagram kind={block.barbExpansionDiagram} locale={locale} /> : block.quickDisconnectDiagram ? <QuickDisconnectDiagram kind={block.quickDisconnectDiagram} locale={locale} /> : block.flowNodes ? <ol className={styles.flowDiagram} data-nodes={block.flowNodes.length} aria-label={block.alt}>
           {block.flowNodes.map((node, index) => <li key={node.label}>
@@ -218,9 +219,10 @@ export default function RplSelectionArticle({
       };
     return { ...navigation, label: section.tocLabel ?? navigation.label };
   });
-  const fullNavigation: readonly RplArticleSectionNavigationItem[] = faq?.items.length
-    ? [...sectionNavigation, { id: faq.id, label: copy.faqTocLabel ?? faq.label }]
-    : sectionNavigation;
+  const fullNavigation = [...sectionNavigation];
+  if (faq?.items.length) fullNavigation.push({ id: faq.id, label: copy.faqTocLabel ?? faq.label });
+  const reading = copy.furtherReading;
+  if (reading) fullNavigation.push({ id: "further-reading", label: reading.tocLabel ?? reading.title });
   const tocLinks = fullNavigation.some(item => item.children?.length) ? (
     <ul className={styles.tocList}>
       {fullNavigation.map((item, index) => (
@@ -292,6 +294,15 @@ export default function RplSelectionArticle({
               </div>
             </section>
           ) : null}
+          {reading && (
+            <section id="further-reading" aria-labelledby="further-reading-title">
+              <h2 className={styles.numberedHeading} id="further-reading-title">
+                <span className={styles.sectionNumber}>{String(fullNavigation.length).padStart(2, "0")}</span>
+                <span>{reading.title}</span>
+              </h2>
+              {renderBlocks(reading.blocks, undefined, undefined, locale)}
+            </section>
+          )}
           {afterBody}
         </div>
         {inquiryForm}

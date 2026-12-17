@@ -76,6 +76,7 @@ export type EngineeringArticleBlock =
       /** Localized title displayed over the whitespace title band of an original test chart. */
       imageTitle?: string;
       samplingProbeDiagram?: "dimensions" | "tips";
+      hmdDiagram?: "connections" | "cascade" | "dt" | "can" | "valves" | "timing";
       captionHref?: string;
       captionHrefLang?: string;
       captionDescription?: string;
@@ -120,6 +121,8 @@ export type DiaphragmPumpEngineeringArticleCopy = {
   faqTitle: string;
   faqTocLabel?: string;
   faqItems: readonly EngineeringArticleFaqItem[];
+  /** Optional final numbered section, displayed after the FAQ. */
+  furtherReading?: EngineeringArticleSection;
   cta: {
     title: string;
     description: string;

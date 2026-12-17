@@ -1,4 +1,4 @@
-export const motionReadingLinks: Record<string, { after: string; target: string; label: string; prefix: string; suffix: string }[]> = {
+export const motionReadingLinks: Record<string, { after: string; target: string; anchor?: string; label: string; prefix: string; suffix: string }[]> = {
   "piston-pump-acceleration-deceleration-curves": [
     {
       "after": "失步与振动：先区分原因",
@@ -89,6 +89,14 @@ export const motionReadingLinks: Record<string, { after: string; target: string;
       "label": "精密柱塞泵应用指南：间隙补偿",
       "prefix": "吸液与排液切换时的补偿时序见《",
       "suffix": "》。"
+    },
+    {
+      "after": "延伸阅读",
+      "target": "oem-syringe-pump-communication-interfaces",
+      "anchor": "interface-and-protocol",
+      "label": "两台 HMD3 注射泵共用 RS-485，主控如何分别查询状态？",
+      "prefix": "",
+      "suffix": " 这个示例采用 DT 协议，可对照请求与应答报文，了解设备地址和状态字的含义。"
     }
   ]
 };

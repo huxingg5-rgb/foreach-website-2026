@@ -1,3 +1,4 @@
+import { getSyringeGuideReading } from "./syringe-pump-guide-reading";
 import type { DiaphragmPumpEngineeringArticleCopy, EngineeringArticleBlock } from "./diaphragm-pump-engineering-article.types";
 import type { TechnicalArticleItem, TechnicalArticleLocale } from "./technical-articles.types";
 import { getSyringeModelPath } from "@/data/products/selection/syringe-pump-routes";
@@ -58,6 +59,17 @@ export function getProgrammableSyringeCopy(slug: string, locale: TechnicalArticl
     sections,
     faqTitle: text.faqTitle,
     faqItems: text.faq.map(([question, answer]) => ({ question, answer })),
+    furtherReading: locale === "zh-CN" ? {
+      title: "注射泵延伸阅读",
+      blocks: [{
+        type: "links",
+        items: [{
+          href: "/resources/technical-articles/oem-syringe-pump-communication-interfaces/",
+          label: "OEM 注射泵通信控制指南：RS-232、RS-485 与 CAN 对比",
+          suffix: "。以 HMD3 和 HMD6 为例，介绍单泵接线、多泵地址设置，以及主控如何判断加液是否完成。",
+        }],
+      }],
+    } : getSyringeGuideReading(locale, "pump"),
     cta: { ...text.cta, productsHref: `${prefix}/products/pumps/syringe-pumps/` },
   };
 }
@@ -85,6 +97,7 @@ export function getProgrammableSyringeArticles(locale: TechnicalArticleLocale): 
       { title: "", content: copy.leadBlocks.map(blockText).join("\n\n") },
       ...copy.sections.map(section => ({ title: section.title, content: section.blocks.map(blockText).join("\n\n") })),
       { title: copy.faqTitle, content: copy.faqItems.map(item => `${item.question}\n${item.answer}`).join("\n\n") },
+      ...(copy.furtherReading ? [{ title: copy.furtherReading.title, content: copy.furtherReading.blocks.map(blockText).join("\n\n") }] : []),
     ],
   }];
 }

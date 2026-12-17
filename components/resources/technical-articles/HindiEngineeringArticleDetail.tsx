@@ -55,6 +55,7 @@ const articleProductTerms = [
   [/\bProgrammable Pipetting Module\b/gi, "प्रोग्राम योग्य पाइपेटिंग मॉड्यूल"],
   [/\bProgrammable Syringe Pump\b/gi, "प्रोग्राम योग्य सिरिंज पंप"],
   [/\bPipetting Pumps?\b/gi, "पाइपेटिंग पंप"],
+  [/\bSolenoid Valve Syringe Pump\b/gi, "सोलनॉइड वाल्व वाला सिरिंज पंप"],
   [/\bSyringe Pumps?\b/gi, "सिरिंज पंप"],
   [/\bSV10 Series Solenoid Valve\b/gi, "SV10 श्रृंखला का सोलनॉइड वाल्व"],
   [/\bABD Air Bubble Detector\b/gi, "ABD हवा के बुलबुले का डिटेक्टर"],

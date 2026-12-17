@@ -21,8 +21,9 @@ import type { DiaphragmPumpEngineeringArticleCopy, EngineeringArticleFaqItem, En
 import type { RplArticleSectionNavigationItem } from "@/components/resources/technical-articles/articles/RplSelectionArticle";
 import { getCouplingSealLifeEdition } from "@/data/resources/technical-articles/instrument-fluidics/coupling-seal-life-locales";
 import { getPanelInstallationEdition } from "@/data/resources/technical-articles/instrument-fluidics/coupling-panel-installation-locales";
+import { getSyringePumpCommunicationEdition } from "@/data/resources/technical-articles/instrument-fluidics/syringe-pump-communication-locales";
 import { getPipettingPumpVolumeErrorEdition } from "@/data/resources/technical-articles/pipetting-pump-volume-error-locales";
-import { commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { syringePumpCommunicationSlug, commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getCommonHoseBarbEdition, getConnectorSelectionArticle } from "@/data/resources/technical-articles/connector-selection-articles.article";
 import { getInstrumentFluidicsArticle } from "@/data/resources/technical-articles/instrument-fluidics-articles.article";
 import { getPistonPumpArticleCopy } from "@/data/resources/technical-articles/piston-pump-articles.article";
@@ -248,6 +249,10 @@ function englishSpecialtySelection({ slug, dictionary }: { slug: string; diction
 export function getGermanBatchTechnicalArticleCopy(slug: string) {
   if (slug === commonHoseBarbSlug) {
     const edition: SelectionEdition = { ...getCommonHoseBarbEdition("de"), family: "connector" };
+    return edition;
+  }
+  if (slug === syringePumpCommunicationSlug) {
+    const edition: SelectionEdition = getSyringePumpCommunicationEdition("de");
     return edition;
   }
   if (slug === pipettingPumpVolumeErrorSlug) {

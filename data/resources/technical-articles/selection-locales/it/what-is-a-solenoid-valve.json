@@ -398,6 +398,21 @@
       "contactLabel": "Contatta FOREACH",
       "productsLabel": "Visualizza le serie di valvole",
       "productsHref": "/en/products/valves/"
+    },
+    "furtherReading": {
+      "title": "Approfondimenti",
+      "blocks": [
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/it/resources/technical-articles/oem-syringe-pump-communication-interfaces/#sample-request",
+              "label": "Come coordinare l’erogazione e il lavaggio con due pompe a siringa",
+              "suffix": ". Se il reagente e il liquido di lavaggio hanno pompe separate, il controllore verifica che l’erogazione sia terminata prima di avviare la pompa di lavaggio."
+            }
+          ]
+        }
+      ]
     }
   },
   "navigation": [

@@ -326,11 +326,12 @@
           {
             "type": "paragraph",
             "text": "En el pipeteo manual, una persona aspira, transfiere y dispensa, con flexibilidad para hacer cambios. La automatización asigna las acciones repetitivas a componentes coordinados. La elección debe considerar la estabilidad de la tarea, el número de repeticiones y el tiempo de preparación y limpieza."
-          },
-          {
-            "type": "subheading",
-            "title": "Lecturas complementarias"
-          },
+          }
+        ]
+      },
+      {
+        "title": "Lecturas complementarias",
+        "blocks": [
           {
             "type": "links",
             "items": [
@@ -349,6 +350,10 @@
               {
                 "href": "/es/resources/technical-articles/what-is-a-programmable-syringe-pump/",
                 "label": "¿Qué es una bomba de jeringa programable? Coordinación entre bomba, válvula y accionamiento"
+              },
+              {
+                "href": "/es/resources/technical-articles/oem-syringe-pump-communication-interfaces/",
+                "label": "¿Cómo se comunica la bomba de jeringa con el controlador del instrumento? Comparación de RS-232, RS-485 y CAN"
               },
               {
                 "href": "/es/resources/technical-articles/what-is-a-programmable-pipetting-pump/",
@@ -407,12 +412,12 @@
         {
           "id": "automated-pipetting-verification",
           "label": "Verificación del volumen"
-        },
-        {
-          "id": "pipetting-further-reading",
-          "label": "Lecturas complementarias"
         }
       ]
+    },
+    {
+      "id": "pipetting-further-reading",
+      "label": "Lecturas complementarias"
     }
   ],
   "workflows": [

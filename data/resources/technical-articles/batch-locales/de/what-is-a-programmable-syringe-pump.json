@@ -86,5 +86,8 @@
   "Discuss syringe pump integration": "Integration einer Spritzenpumpe besprechen",
   "Share the liquid, volumes, fluid path and timing to evaluate a configuration.": "Nennen Sie Flüssigkeit, Volumina, Fluidpfad und zeitliche Anforderungen, damit wir eine passende Konfiguration prüfen können.",
   "Contact engineering": "Anwendungstechnik kontaktieren",
-  "Explore syringe pumps": "Spritzenpumpen ansehen"
+  "Explore syringe pumps": "Spritzenpumpen ansehen",
+  "Further reading on syringe pumps": "Weitere Informationen zu Spritzenpumpen",
+  "OEM syringe pump communication guide: RS-232, RS-485 and CAN": "Kommunikation mit OEM-Spritzenpumpen über RS-232, RS-485 und CAN",
+  ". See how to connect one pump, assign addresses to multiple pumps and check when dispensing is complete, using the HMD3 and HMD6 as examples.": ". Die Beispiele mit HMD3 und HMD6 zeigen, wie Sie eine Pumpe anschließen, mehreren Pumpen Adressen zuweisen und prüfen, ob die Dosierung abgeschlossen ist."
 }

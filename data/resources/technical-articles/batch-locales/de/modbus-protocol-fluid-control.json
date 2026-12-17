@@ -63,5 +63,8 @@
   "View piston pumps": "Kolbenpumpen ansehen",
   "Modbus communication": "Modbus-Kommunikation",
   "Commissioning fluid-control devices": "Inbetriebnahme von Fluidikgeräten",
-  "RS-485": "RS-485"
+  "RS-485": "RS-485",
+  "Further reading": "Weiterführende Informationen",
+  "How does a controller check the status of two HMD3 syringe pumps on one RS-485 bus?": "Wie fragt die Steuerung den Status zweier HMD3-Spritzenpumpen am selben RS-485-Bus ab?",
+  " This example uses the DT protocol. The request and response bytes show how the controller selects a pump and reads its status without using Modbus registers.": " Das Beispiel nutzt das DT-Protokoll. Die Bytes in Anfrage und Antwort zeigen, wie die Steuerung eine Pumpe adressiert und ihren Status ohne Modbus-Register ausliest."
 }

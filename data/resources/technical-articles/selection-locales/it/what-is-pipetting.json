@@ -327,11 +327,12 @@
           {
             "type": "paragraph",
             "text": "Il pipettaggio manuale consente all’operatore di adattare aspirazione, trasferimento ed erogazione. L’automazione assegna azioni ripetibili a componenti coordinati. Scegli in base alla stabilità del compito, alla frequenza di ripetizione e al tempo necessario per preparazione e pulizia."
-          },
-          {
-            "type": "subheading",
-            "title": "Approfondimenti"
-          },
+          }
+        ]
+      },
+      {
+        "title": "Approfondimenti",
+        "blocks": [
           {
             "type": "links",
             "items": [
@@ -350,6 +351,10 @@
               {
                 "href": "/en/resources/technical-articles/what-is-a-programmable-syringe-pump/",
                 "label": "Che cos’è una pompa a siringa programmabile? Come lavorano insieme pompa, valvola e azionamento"
+              },
+              {
+                "href": "/en/resources/technical-articles/oem-syringe-pump-communication-interfaces/",
+                "label": "Come comunica la pompa a siringa con il controllore dello strumento? RS-232, RS-485 e CAN a confronto"
               },
               {
                 "href": "/en/resources/technical-articles/what-is-a-programmable-pipetting-pump/",
@@ -408,12 +413,12 @@
         {
           "id": "automated-pipetting-verification",
           "label": "Verifica del volume"
-        },
-        {
-          "id": "pipetting-further-reading",
-          "label": "Approfondimenti"
         }
       ]
+    },
+    {
+      "id": "pipetting-further-reading",
+      "label": "Approfondimenti"
     }
   ],
   "workflows": [

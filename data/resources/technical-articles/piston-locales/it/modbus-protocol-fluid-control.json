@@ -177,6 +177,21 @@
           ]
         }
       ]
+    },
+    {
+      "title": "Approfondimenti",
+      "parts": [
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/resources/technical-articles/oem-syringe-pump-communication-interfaces/#interface-and-protocol",
+              "label": "Come fa il controllore a leggere lo stato di due pompe a siringa HMD3 sullo stesso bus RS-485?",
+              "suffix": " L’esempio utilizza il protocollo DT. I byte della richiesta e della risposta mostrano come selezionare ogni pompa e leggerne lo stato senza usare i registri Modbus."
+            }
+          ]
+        }
+      ]
     }
   ],
   "referencesTitle": "Riferimenti",

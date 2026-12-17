@@ -159,6 +159,21 @@ export const modbusProtocolArticles = {
           },
         ],
       },
+      {
+        title: "Further reading",
+        parts: [
+          {
+            type: "links",
+            items: [
+              {
+                label: "How does a controller check the status of two HMD3 syringe pumps on one RS-485 bus?",
+                href: "/resources/technical-articles/oem-syringe-pump-communication-interfaces/#interface-and-protocol",
+                suffix: " This example uses the DT protocol. The request and response bytes show how the controller selects a pump and reads its status without using Modbus registers.",
+              },
+            ],
+          },
+        ],
+      },
     ],
     referencesTitle: "References",
     references: [
@@ -342,6 +357,21 @@ export const modbusProtocolArticles = {
               {
                 label: "Compensación de holgura en bombas de pistón",
                 href: "/resources/technical-articles/precision-piston-pump-backlash-compensation/",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: "Lecturas complementarias",
+        parts: [
+          {
+            type: "links",
+            items: [
+              {
+                label: "¿Cómo consulta el controlador el estado de dos bombas de jeringa HMD3 en un mismo bus RS-485?",
+                href: "/resources/technical-articles/oem-syringe-pump-communication-interfaces/#interface-and-protocol",
+                suffix: " En este ejemplo se utiliza el protocolo DT. Los bytes de la solicitud y la respuesta muestran cómo seleccionar cada bomba y leer su estado sin utilizar registros Modbus.",
               },
             ],
           },
@@ -535,6 +565,21 @@ export const modbusProtocolArticles = {
           },
         ],
       },
+      {
+        title: "Pour aller plus loin",
+        parts: [
+          {
+            type: "links",
+            items: [
+              {
+                label: "Comment le contrôleur interroge-t-il deux pompes à seringue HMD3 sur un même bus RS-485 ?",
+                href: "/resources/technical-articles/oem-syringe-pump-communication-interfaces/#interface-and-protocol",
+                suffix: " Cet exemple utilise le protocole DT. Les octets de la requête et de la réponse montrent comment sélectionner chaque pompe et lire son état sans utiliser de registres Modbus.",
+              },
+            ],
+          },
+        ],
+      },
     ],
     referencesTitle: "Références",
     references: [
@@ -718,6 +763,21 @@ export const modbusProtocolArticles = {
           },
         ],
       },
+      {
+        title: "추가 읽기",
+        parts: [
+          {
+            type: "links",
+            items: [
+              {
+                label: "RS-485 버스 하나에 연결된 HMD3 시린지 펌프 두 대의 상태를 각각 어떻게 조회할까요?",
+                href: "/resources/technical-articles/oem-syringe-pump-communication-interfaces/#interface-and-protocol",
+                suffix: " 이 예에서는 DT 프로토콜을 사용합니다. 요청과 응답의 각 바이트를 살펴보면 Modbus 레지스터를 사용하지 않고 펌프를 지정하고 상태를 확인하는 방법을 알 수 있습니다.",
+              },
+            ],
+          },
+        ],
+      },
     ],
     referencesTitle: "참고 자료",
     references: [
@@ -893,6 +953,21 @@ export const modbusProtocolArticles = {
               {
                 label: "Компенсация люфта поршневого насоса",
                 href: "/resources/technical-articles/precision-piston-pump-backlash-compensation/",
+              },
+            ],
+          },
+        ],
+      },
+      {
+        title: "Дополнительные материалы",
+        parts: [
+          {
+            type: "links",
+            items: [
+              {
+                label: "Как контроллер опрашивает два шприцевых насоса HMD3 на одной шине RS-485?",
+                href: "/resources/technical-articles/oem-syringe-pump-communication-interfaces/#interface-and-protocol",
+                suffix: " В примере используется протокол DT. По байтам запроса и ответа можно проследить, как контроллер выбирает насос и считывает его состояние без обращения к регистрам Modbus.",
               },
             ],
           },

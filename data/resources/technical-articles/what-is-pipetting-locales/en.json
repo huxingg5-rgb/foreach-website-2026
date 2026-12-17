@@ -326,11 +326,12 @@
           {
             "type": "paragraph",
             "text": "Manual pipetting lets an operator aspirate, transfer and dispense with flexibility for changes. Automation assigns repeatable actions to coordinated equipment. Choose according to how fixed the task is, how often it repeats, and the time needed for preparation and cleaning."
-          },
-          {
-            "type": "subheading",
-            "title": "Further reading"
-          },
+          }
+        ]
+      },
+      {
+        "title": "Further reading",
+        "blocks": [
           {
             "type": "links",
             "items": [
@@ -349,6 +350,10 @@
               {
                 "href": "/en/resources/technical-articles/what-is-a-programmable-syringe-pump/",
                 "label": "What is a programmable syringe pump? How the pump, valve and drive work together"
+              },
+              {
+                "href": "/en/resources/technical-articles/oem-syringe-pump-communication-interfaces/",
+                "label": "How do syringe pumps communicate with an instrument controller? Comparing RS-232, RS-485 and CAN"
               },
               {
                 "href": "/en/resources/technical-articles/what-is-a-programmable-pipetting-pump/",
@@ -407,12 +412,12 @@
         {
           "id": "automated-pipetting-verification",
           "label": "Volume verification"
-        },
-        {
-          "id": "pipetting-further-reading",
-          "label": "Further reading"
         }
       ]
+    },
+    {
+      "id": "pipetting-further-reading",
+      "label": "Further reading"
     }
   ],
   "workflows": [

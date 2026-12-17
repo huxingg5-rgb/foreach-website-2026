@@ -326,11 +326,12 @@
           {
             "type": "paragraph",
             "text": "수동 방식은 작업자가 흡입, 이송, 분주를 수행하므로 임시 변경에 유연합니다. 자동 방식은 반복 가능한 동작을 서로 연동되는 장비에 맡깁니다. 작업의 고정성, 반복 횟수, 준비 및 세척 시간을 함께 고려해 선택해야 합니다."
-          },
-          {
-            "type": "subheading",
-            "title": "추가 읽기"
-          },
+          }
+        ]
+      },
+      {
+        "title": "추가 읽기",
+        "blocks": [
           {
             "type": "links",
             "items": [
@@ -349,6 +350,10 @@
               {
                 "href": "/ko/resources/technical-articles/what-is-a-programmable-syringe-pump/",
                 "label": "프로그래밍 가능한 시린지 펌프란? 펌프·밸브·구동 장치의 협동 동작"
+              },
+              {
+                "href": "/ko/resources/technical-articles/oem-syringe-pump-communication-interfaces/",
+                "label": "시린지 펌프는 장비 제어기와 어떻게 통신할까요? RS-232, RS-485, CAN 비교"
               },
               {
                 "href": "/ko/resources/technical-articles/what-is-a-programmable-pipetting-pump/",
@@ -407,12 +412,12 @@
         {
           "id": "automated-pipetting-verification",
           "label": "실제 부피 검증"
-        },
-        {
-          "id": "pipetting-further-reading",
-          "label": "추가 읽기"
         }
       ]
+    },
+    {
+      "id": "pipetting-further-reading",
+      "label": "추가 읽기"
     }
   ],
   "workflows": [

@@ -2,8 +2,9 @@ import { getHindiDraftLink, hindiEnglishFallbackSuffix } from "@/lib/i18n/draft-
 import type { TechnicalArticlePrimaryCategory, TechnicalArticleSecondaryCategory, TechnicalArticlesPageData } from "@/data/resources/technical-articles/technical-articles.types";
 import { getCouplingSealLifeEdition } from "@/data/resources/technical-articles/instrument-fluidics/coupling-seal-life-locales";
 import { getPanelInstallationEdition } from "@/data/resources/technical-articles/instrument-fluidics/coupling-panel-installation-locales";
+import { getSyringePumpCommunicationEdition } from "@/data/resources/technical-articles/instrument-fluidics/syringe-pump-communication-locales";
 import { getPipettingPumpVolumeErrorEdition } from "@/data/resources/technical-articles/pipetting-pump-volume-error-locales";
-import { commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { syringePumpCommunicationSlug, commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getCommonHoseBarbEdition } from "@/data/resources/technical-articles/connector-selection-articles.article";
 import { getHoseBarbTagLabels } from "@/data/resources/technical-articles/common-hose-barb-locales";
 import type { DiaphragmPumpEngineeringArticleCopy, EngineeringArticleBlock } from "@/data/resources/technical-articles/diaphragm-pump-engineering-article.types";
@@ -169,6 +170,7 @@ type HindiSelectionEdition = {
 };
 
 const selectionEditions = new Map<string, HindiSelectionEdition>([
+  [syringePumpCommunicationSlug, getSyringePumpCommunicationEdition("hi")],
   [pipettingPumpVolumeErrorSlug, getPipettingPumpVolumeErrorEdition("hi")],
   [commonHoseBarbSlug, getCommonHoseBarbEdition("hi")],
   [couplingSealLifeSlug, getCouplingSealLifeEdition("hi")],
@@ -371,6 +373,9 @@ export function getHindiTechnicalArticleFields(edition: HindiTechnicalArticleEdi
       { title: edition.copy.metadata.title, content: edition.copy.leadBlocks.map(getEngineeringSearchText).join("\n") },
       ...edition.copy.sections.map(section => ({ title: section.title, content: section.blocks.map(getEngineeringSearchText).join("\n") })),
       ...edition.copy.faqItems.map(item => ({ title: item.question, content: item.answer })),
+      ...(edition.kind === "selection" && edition.copy.furtherReading
+        ? [{ title: edition.copy.furtherReading.title, content: edition.copy.furtherReading.blocks.map(getEngineeringSearchText).join("\n") }]
+        : []),
     ],
   };
 }

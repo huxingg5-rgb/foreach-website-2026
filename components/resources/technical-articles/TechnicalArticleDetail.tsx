@@ -441,6 +441,10 @@ function GermanSelectionArticle({
     ...sourceCopy,
     leadBlocks: sourceCopy.leadBlocks.map(resolveBlock),
     sections: sourceCopy.sections.map((section) => ({ ...section, blocks: section.blocks.map(resolveBlock) })),
+    furtherReading: sourceCopy.furtherReading && {
+      ...sourceCopy.furtherReading,
+      blocks: sourceCopy.furtherReading.blocks.map(resolveBlock),
+    },
   };
   const products = getGermanArticleContentLink(getLocalizedInternalHref(copy.cta.productsHref ?? "/products/", "en"), copy.cta.productsLabel);
 

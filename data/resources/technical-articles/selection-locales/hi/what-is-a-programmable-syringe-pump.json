@@ -266,6 +266,21 @@
       "contactLabel": "इंजीनियरिंग टीम से संपर्क करें",
       "productsLabel": "सिरिंज पंप देखें",
       "productsHref": "/en/products/pumps/syringe-pumps/"
+    },
+    "furtherReading": {
+      "title": "सिरिंज पंप के बारे में और पढ़ें",
+      "blocks": [
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/hi/resources/technical-articles/oem-syringe-pump-communication-interfaces/",
+              "label": "OEM सिरिंज पंप में संचार के लिए RS-232, RS-485 और CAN की तुलना",
+              "suffix": "। HMD3 और HMD6 के उदाहरणों से जानें कि एक पंप कैसे जोड़ें, कई पंपों के अलग-अलग पते कैसे तय करें और डिस्पेंसिंग पूरी होने की पुष्टि कैसे करें।"
+            }
+          ]
+        }
+      ]
     }
   },
   "sources": [

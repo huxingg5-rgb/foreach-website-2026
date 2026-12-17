@@ -326,11 +326,12 @@
           {
             "type": "paragraph",
             "text": "En mode manuel, l’opérateur aspire, transfère et distribue avec une souplesse utile en cas de changement. L’automatisation confie les actions répétables à des composants coordonnés. Le choix dépend de la stabilité de la tâche, du nombre de répétitions et du temps de préparation et de nettoyage."
-          },
-          {
-            "type": "subheading",
-            "title": "Pour aller plus loin"
-          },
+          }
+        ]
+      },
+      {
+        "title": "Pour aller plus loin",
+        "blocks": [
           {
             "type": "links",
             "items": [
@@ -349,6 +350,10 @@
               {
                 "href": "/fr/resources/technical-articles/what-is-a-programmable-syringe-pump/",
                 "label": "Qu’est-ce qu’une pompe à seringue programmable ? Coordination de la pompe, de la vanne et de l’entraînement"
+              },
+              {
+                "href": "/fr/resources/technical-articles/oem-syringe-pump-communication-interfaces/",
+                "label": "Comment une pompe à seringue communique-t-elle avec le contrôleur de l’instrument ? Comparaison des interfaces RS-232, RS-485 et CAN"
               },
               {
                 "href": "/fr/resources/technical-articles/what-is-a-programmable-pipetting-pump/",
@@ -407,12 +412,12 @@
         {
           "id": "automated-pipetting-verification",
           "label": "Vérification du volume"
-        },
-        {
-          "id": "pipetting-further-reading",
-          "label": "Pour aller plus loin"
         }
       ]
+    },
+    {
+      "id": "pipetting-further-reading",
+      "label": "Pour aller plus loin"
     }
   ],
   "workflows": [

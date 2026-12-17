@@ -326,11 +326,12 @@
           {
             "type": "paragraph",
             "text": "При ручном способе оператор набирает, переносит и выдаёт жидкость, сохраняя гибкость при изменениях. Автоматизация передаёт повторяемые действия согласованно работающим компонентам. Выбор зависит от постоянства задачи, числа повторений и времени подготовки и очистки."
-          },
-          {
-            "type": "subheading",
-            "title": "Дополнительные материалы"
-          },
+          }
+        ]
+      },
+      {
+        "title": "Дополнительные материалы",
+        "blocks": [
           {
             "type": "links",
             "items": [
@@ -349,6 +350,10 @@
               {
                 "href": "/ru/resources/technical-articles/what-is-a-programmable-syringe-pump/",
                 "label": "Что такое программируемый шприцевой насос? Совместная работа насоса, клапана и привода"
+              },
+              {
+                "href": "/ru/resources/technical-articles/oem-syringe-pump-communication-interfaces/",
+                "label": "Как шприцевой насос обменивается данными с контроллером прибора? Сравнение RS-232, RS-485 и CAN"
               },
               {
                 "href": "/ru/resources/technical-articles/what-is-a-programmable-pipetting-pump/",
@@ -407,12 +412,12 @@
         {
           "id": "automated-pipetting-verification",
           "label": "Проверка объёма"
-        },
-        {
-          "id": "pipetting-further-reading",
-          "label": "Дополнительные материалы"
         }
       ]
+    },
+    {
+      "id": "pipetting-further-reading",
+      "label": "Дополнительные материалы"
     }
   ],
   "workflows": [

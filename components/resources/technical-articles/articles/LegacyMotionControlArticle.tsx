@@ -44,7 +44,7 @@ export default function LegacyMotionControlArticle({ slug }: { slug: string }) {
           ))}
           {motionReadingLinks[slug]?.filter((link) => link.after === section.title).map((link) => (
             <div className={styles.linkList} key={link.target}>
-              <p>{link.prefix}<Link href={`/resources/technical-articles/${link.target}/`}>{link.label}</Link>{link.suffix}</p>
+              <p>{link.prefix}<Link href={`/resources/technical-articles/${link.target}/${link.anchor ? "#" + link.anchor : ""}`}>{link.label}</Link>{link.suffix}</p>
             </div>
           ))}
         </section>

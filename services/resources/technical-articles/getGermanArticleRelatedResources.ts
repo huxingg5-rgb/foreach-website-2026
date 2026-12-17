@@ -6,7 +6,7 @@ import { virtualLeaksArticleSlug } from "@/data/resources/technical-articles/ins
 import type { TechnicalArticleItem } from "@/data/resources/technical-articles/technical-articles.types";
 import { getGermanArticleDestination } from "@/lib/i18n/german-article-link";
 import { samplingProbeProductNames } from "@/data/resources/technical-articles/sampling-probe-selection-locales";
-import { commonHoseBarbSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug, samplingProbeSelectionSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { syringePumpCommunicationSlug, commonHoseBarbSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug, samplingProbeSelectionSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getCommonHoseBarbEdition } from "@/data/resources/technical-articles/connector-selection-articles.article";
 import { getPipettingPumpVolumeErrorDraftProductAlt } from "@/data/resources/technical-articles/pipetting-pump-volume-error-locales";
 import { getInstallationGuidePageData } from "@/services/resources/installation-guide/getInstallationGuidePageData";
@@ -24,6 +24,8 @@ const pumpCopy: Record<string, readonly [model: string, title: string]> = {
 };
 
 const productCopy: Record<string, string> = {
+  "hmd3-30mm-solenoid-syringe-pump": "HMD3 Spritzenpumpe mit Magnetventil",
+  "hmd6-60mm-solenoid-syringe-pump": "HMD6 Spritzenpumpe mit Magnetventil",
   "sampling-probes": samplingProbeProductNames.de[0],
   "piercing-probes": samplingProbeProductNames.de[1],
   "6010-solenoid-valve": "Magnetventil der Baureihe SV10",
@@ -58,7 +60,7 @@ export function getGermanArticleRelatedResources(article: TechnicalArticleItem):
   const footerProducts = article.slug === commonHoseBarbSlug
     ? getCommonHoseBarbEdition("de").footerProducts : baseline.products;
   const translatedVideos = new Map(getInstallationGuidePageData("de").guides.map((guide) => [guide.id, guide]));
-  const instrumentArticle = article.slug === virtualLeaksArticleSlug || article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug
+  const instrumentArticle = article.slug === syringePumpCommunicationSlug || article.slug === virtualLeaksArticleSlug || article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug
     ? getInstrumentFluidicsArticle(article.slug, "en") : null;
   const sidebar = instrumentArticle?.sidebarProducts
     ?? (article.slug === samplingProbeSelectionSlug ? baseline.products : getArticleRelatedProducts(article, "en"));

@@ -326,11 +326,12 @@
           {
             "type": "paragraph",
             "text": "手持方式由人完成取液、转移和加液，便于临时调整；自动方式把适合重复执行的动作交给设备配合完成。选择时，应结合任务是否固定、重复次数以及准备和清洗所需的时间判断。"
-          },
-          {
-            "type": "subheading",
-            "title": "延伸阅读"
-          },
+          }
+        ]
+      },
+      {
+        "title": "延伸阅读",
+        "blocks": [
           {
             "type": "links",
             "items": [
@@ -349,6 +350,10 @@
               {
                 "href": "/resources/technical-articles/what-is-a-programmable-syringe-pump/",
                 "label": "什么是可编程注射泵？了解泵、阀与驱动机构的配合"
+              },
+              {
+                "href": "/resources/technical-articles/oem-syringe-pump-communication-interfaces/",
+                "label": "注射泵如何与仪器主控通信？RS-232、RS-485 与 CAN 对比"
               },
               {
                 "href": "/resources/technical-articles/what-is-a-programmable-pipetting-pump/",
@@ -407,12 +412,12 @@
         {
           "id": "automated-pipetting-verification",
           "label": "实际液量验证"
-        },
-        {
-          "id": "pipetting-further-reading",
-          "label": "延伸阅读"
         }
       ]
+    },
+    {
+      "id": "pipetting-further-reading",
+      "label": "延伸阅读"
     }
   ],
   "workflows": [

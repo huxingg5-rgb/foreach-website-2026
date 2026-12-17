@@ -398,6 +398,21 @@
       "contactLabel": "FOREACH से संपर्क करें",
       "productsLabel": "वाल्व शृंखला देखें",
       "productsHref": "/en/products/valves/"
+    },
+    "furtherReading": {
+      "title": "और पढ़ें",
+      "blocks": [
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/hi/resources/technical-articles/oem-syringe-pump-communication-interfaces/#sample-request",
+              "label": "दो सिरिंज पंपों से पहले डिस्पेंसिंग और फिर धुलाई कैसे करें?",
+              "suffix": " जब अभिकर्मक और धुलाई के द्रव के लिए अलग-अलग पंप हों, तो नियंत्रक पहले जाँचता है कि डिस्पेंसिंग पूरी हो गई है। उसके बाद ही वह धुलाई पंप चालू करता है।"
+            }
+          ]
+        }
+      ]
     }
   },
   "navigation": [

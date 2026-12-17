@@ -114,5 +114,8 @@
   "Normally open and normally closed": "Stromlos offen und stromlos geschlossen",
   "2-way and 3-way solenoid valves": "2- und 3-Wege-Magnetventile",
   "SV10": "SV10",
-  "Reagent/wash-fluid switching": "Umschalten zwischen Reagenz und Waschflüssigkeit"
+  "Reagent/wash-fluid switching": "Umschalten zwischen Reagenz und Waschflüssigkeit",
+  "Further reading": "Weiterführende Informationen",
+  "How to sequence dispensing and rinsing with two syringe pumps": "Dosieren und Spülen mit zwei Spritzenpumpen",
+  ". When separate pumps deliver reagent and rinse fluid, the controller checks that dispensing has finished before starting the rinse pump.": ". Bei getrennten Pumpen für Reagenz und Spülflüssigkeit prüft die Steuerung zunächst, ob die Dosierung abgeschlossen ist. Erst dann startet sie die Spülpumpe."
 }

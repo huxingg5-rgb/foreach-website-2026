@@ -8,7 +8,7 @@ import type {
 } from "./technical-articles.types";
 import { meteringPumpAccuracyRepeatabilitySlug } from "./metering-pump-accuracy-repeatability.article";
 import { rplSelectionArticleSlug, rplSelectionRelationKeys } from "./rpl-selection-links";
-import { commonHoseBarbSlug, couplingPanelInstallationSlug, pipettingPumpVolumeErrorSlug } from "./technical-article-availability";
+import { commonHoseBarbSlug, couplingPanelInstallationSlug, pipettingPumpVolumeErrorSlug, syringePumpCommunicationSlug } from "./technical-article-availability";
 import { valvelessMeteringPumpOverviewSlug } from "./what-is-a-valveless-metering-pump.article";
 
 type LocalizedLabel = Record<TechnicalArticleLocale, string>;
@@ -324,6 +324,13 @@ const articleClassifications: Record<string, ArticleClassificationDefinition> = 
     relatedProducts: [],
     relationKeys: ["category:syringe-pumps", "category:pipetting-pumps"],
     relationPriority: 100,
+  },
+  [syringePumpCommunicationSlug]: {
+    primaryCategory: "pumps",
+    secondaryCategory: "syringe-pumps",
+    tagKeys: ["oem-integration", "wiring-control", "selection"],
+    literalTags: ["RS232", "RS485", "CAN"],
+    relatedProducts: ["HMD3", "HMD6"],
   },
   "what-is-a-programmable-syringe-pump": {
     primaryCategory: "pumps",

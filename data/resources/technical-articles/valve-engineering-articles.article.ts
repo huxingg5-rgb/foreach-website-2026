@@ -1,3 +1,4 @@
+import { getSyringeGuideReading } from "./syringe-pump-guide-reading";
 import { rotaryValveArticles } from "./rotary-valve-articles.zh";
 import { getRotaryValveArticles } from "./rotary-valve-articles.intl";
 import { localizeValveEngineeringArticles } from "./valve-engineering-articles.intl";
@@ -208,14 +209,40 @@ export const valveEngineeringArticles: readonly ValveArticle[] = [
   },
 ];
 
+// Keep Chinese-only recommendations outside the source used by the translation dictionaries.
+const chineseValveArticles = valveEngineeringArticles.map((article): ValveArticle =>
+  article.slug !== "what-is-a-solenoid-valve" ? article : {
+    ...article,
+    copy: {
+      ...article.copy,
+      furtherReading: {
+        title: "延伸阅读",
+        blocks: [{
+          type: "links",
+          items: [{
+            prefix: "如果试剂和清洗液分别由两台注射泵输送，可参考",
+            href: "/resources/technical-articles/oem-syringe-pump-communication-interfaces/#sample-request",
+            label: "双注射泵先加液、后清洗的联调示例",
+            suffix: "，了解主控如何确认加液完成，再启动清洗泵。",
+          }],
+        }],
+      },
+    },
+  },
+);
+
 const localizedArticles = new Map<TechnicalArticleLocale, readonly ValveArticle[]>();
 function articlesForLocale(locale: TechnicalArticleLocale): readonly ValveArticle[] {
-  if (locale === "zh-CN") return valveEngineeringArticles;
+  if (locale === "zh-CN") return chineseValveArticles;
   const cached = localizedArticles.get(locale);
   if (cached) return cached;
   const articles = [
     ...getRotaryValveArticles(locale),
-    ...localizeValveEngineeringArticles(valveEngineeringArticles.slice(rotaryValveArticles.length), locale),
+    ...localizeValveEngineeringArticles(valveEngineeringArticles.slice(rotaryValveArticles.length), locale)
+      .map((article): ValveArticle => article.slug !== "what-is-a-solenoid-valve" ? article : {
+        ...article,
+        copy: { ...article.copy, furtherReading: getSyringeGuideReading(locale, "valve") },
+      }),
   ];
   localizedArticles.set(locale, articles);
   return articles;
@@ -248,6 +275,7 @@ export function getValveEngineeringArticles(locale: TechnicalArticleLocale): Tec
       { title: "", content: copy.leadBlocks.map(blockText).join("\n\n") },
       ...copy.sections.map(section => ({ title: section.title, content: section.blocks.map(blockText).join("\n\n") })),
       { title: copy.faqTitle, content: copy.faqItems.map(item => `${item.question}\n${item.answer}`).join("\n\n") },
+      ...(copy.furtherReading ? [{ title: copy.furtherReading.title, content: copy.furtherReading.blocks.map(blockText).join("\n\n") }] : []),
     ],
   }));
 }

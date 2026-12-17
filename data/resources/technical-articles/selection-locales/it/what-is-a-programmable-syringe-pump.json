@@ -266,6 +266,21 @@
       "contactLabel": "Contatta il team tecnico",
       "productsLabel": "Esplora le pompe a siringa",
       "productsHref": "/en/products/pumps/syringe-pumps/"
+    },
+    "furtherReading": {
+      "title": "Approfondimenti sulle pompe a siringa",
+      "blocks": [
+        {
+          "type": "links",
+          "items": [
+            {
+              "href": "/it/resources/technical-articles/oem-syringe-pump-communication-interfaces/",
+              "label": "Comunicazione con le pompe a siringa OEM tramite RS-232, RS-485 e CAN",
+              "suffix": ". Gli esempi con HMD3 e HMD6 mostrano come collegare una pompa, assegnare gli indirizzi a più pompe e verificare che l’erogazione sia terminata."
+            }
+          ]
+        }
+      ]
     }
   },
   "navigation": [

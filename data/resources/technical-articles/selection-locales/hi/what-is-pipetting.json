@@ -327,11 +327,12 @@
           {
             "type": "paragraph",
             "text": "मैन्युअल पाइपेटिंग में ऑपरेटर बदलाव के अनुसार द्रव खींच, पहुँचा और डिस्पेंस कर सकता है। स्वचालन में उपकरणों का समन्वय करके दोहराए जाने वाले काम किए जाते हैं। चयन इस पर करें कि काम कितना स्थिर है, कितनी बार दोहराया जाता है और तैयारी व सफ़ाई में कितना समय लगता है।"
-          },
-          {
-            "type": "subheading",
-            "title": "और पढ़ें"
-          },
+          }
+        ]
+      },
+      {
+        "title": "और पढ़ें",
+        "blocks": [
           {
             "type": "links",
             "items": [
@@ -350,6 +351,10 @@
               {
                 "href": "/en/resources/technical-articles/what-is-a-programmable-syringe-pump/",
                 "label": "प्रोग्राम योग्य सिरिंज पंप क्या है? पंप, वाल्व और ड्राइव साथ कैसे काम करते हैं"
+              },
+              {
+                "href": "/en/resources/technical-articles/oem-syringe-pump-communication-interfaces/",
+                "label": "सिरिंज पंप उपकरण के नियंत्रक से कैसे संचार करता है? RS-232, RS-485 और CAN की तुलना"
               },
               {
                 "href": "/en/resources/technical-articles/what-is-a-programmable-pipetting-pump/",
@@ -413,12 +418,12 @@
         {
           "id": "automated-pipetting-verification",
           "label": "आयतन का सत्यापन"
-        },
-        {
-          "id": "pipetting-further-reading",
-          "label": "और पढ़ें"
         }
       ]
+    },
+    {
+      "id": "pipetting-further-reading",
+      "label": "और पढ़ें"
     }
   ],
   "workflows": [

@@ -5,7 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 
 import type { TechnicalArticleItem } from "@/data/resources/technical-articles/technical-articles.types";
-import { commonHoseBarbSlug, couplingPanelInstallationSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import {
+  commonHoseBarbSlug,
+  couplingPanelInstallationSlug,
+  syringePumpCommunicationSlug,
+} from "@/data/resources/technical-articles/technical-article-availability";
 
 import styles from "./TechnicalArticleListItem.module.css";
 import { rememberArticleSource } from "./articleNavigation";
@@ -33,6 +37,9 @@ export default function TechnicalArticleListItem({
   const coverImage = article.coverImage?.trim();
   const showImage = Boolean(coverImage && failedImage !== coverImage);
   const isQuickDisconnectPhoto = coverImage?.includes("/quick-disconnect-fitting/");
+  const squareCover = article.slug === commonHoseBarbSlug
+    || article.slug === couplingPanelInstallationSlug
+    || article.slug === syringePumpCommunicationSlug;
   const preserveFullCover = coverImage?.endsWith("/barb-expansion-comparison-cover.webp")
     || coverImage?.endsWith("/fitting-materials-and-connection-types-cover.webp");
 
@@ -46,7 +53,7 @@ export default function TechnicalArticleListItem({
       {showImage && coverImage ? (
         <div
           className={`${styles.thumbnail}${isQuickDisconnectPhoto ? ` ${styles.quickDisconnectPhoto}` : ""}${preserveFullCover ? ` ${styles.diagramCover}` : ""}`}
-          data-square={article.slug === commonHoseBarbSlug || article.slug === couplingPanelInstallationSlug || undefined}
+          data-square={squareCover || undefined}
         >
           <Image
             src={coverImage}
