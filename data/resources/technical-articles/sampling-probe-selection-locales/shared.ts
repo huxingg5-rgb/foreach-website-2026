@@ -1,4 +1,5 @@
-import { samplingProbeSelectionCopy as source } from "../sampling-probe-selection.zh";
+import { probeIntrosZh } from "@/data/products/selection/probe-selection.zh";
+import { samplingProbeDimensionsFigure, samplingProbeSelectionCopy as source } from "../sampling-probe-selection.zh";
 
 import type {
   DiaphragmPumpEngineeringArticleCopy,
@@ -14,6 +15,8 @@ export type SamplingProbeTranslation = {
   coverAlt: string;
   deck: string;
   lead: string;
+  application?: readonly EngineeringArticleBlock[];
+  surfaceFinish?: DiaphragmPumpEngineeringArticleCopy["sections"][number];
   sectionLabels: readonly [SectionLabel, SectionLabel, SectionLabel, SectionLabel, SectionLabel, SectionLabel];
   dimensions: readonly [string, string];
   dimensionsFigure: FigureLabel;
@@ -62,11 +65,10 @@ function requireSourceBlock<B extends EngineeringArticleBlock>(block: B | undefi
   return block;
 }
 
-const sampleProbeBoreTable = requireSourceBlock(source.sections[1].blocks.find((block) => block.type === "table"));
-const dimensionsFigure = requireSourceBlock(source.sections[0].blocks.find((block) => block.type === "figure"));
-const tipFigure = requireSourceBlock(source.sections[4].blocks.find((block) => block.type === "figure"));
-const workingLengthFormula = requireSourceBlock(source.sections[3].blocks.find((block) => block.type === "formula"));
-const sideHoleFormula = requireSourceBlock(source.sections[5].blocks.find((block) => block.type === "formula"));
+const sampleProbeBoreTable = requireSourceBlock(source.sections[2].blocks.find((block) => block.type === "table"));
+const tipFigure = requireSourceBlock(source.sections[5].blocks.find((block) => block.type === "figure"));
+const workingLengthFormula = requireSourceBlock(source.sections[4].blocks.find((block) => block.type === "formula"));
+const sideHoleFormula = requireSourceBlock(source.sections[6].blocks.find((block) => block.type === "formula"));
 
 export function buildSamplingProbeSelectionCopy(
   t: SamplingProbeTranslation,
@@ -76,7 +78,7 @@ export function buildSamplingProbeSelectionCopy(
   const decimal = new Intl.NumberFormat(locale, { useGrouping: false, maximumFractionDigits: 2 });
   const rows = sampleProbeBoreTable.rows.map((row) => row.map((cell) => cell.replace(/\d+\.\d+/g, (value) => decimal.format(Number(value)))));
   const sections: readonly (readonly EngineeringArticleBlock[])[] = [
-    [...t.dimensions.map(paragraph), localizedFigure(dimensionsFigure, t.dimensionsFigure, "dimensions"),
+    [...(t.application ?? []), ...t.dimensions.map(paragraph), localizedFigure(samplingProbeDimensionsFigure, t.dimensionsFigure, "dimensions"),
       { type: "table", headers: t.dimensionHeaders, rows: t.dimensionRows }],
     [paragraph(t.boreIntro), list(t.boreFormulas), paragraph(t.boreExplanation),
       { type: "table", headers: t.boreHeaders, rows }, ...t.boreExample.map(paragraph), paragraph(t.boreStepsLabel), list(t.boreSteps)],
@@ -87,17 +89,22 @@ export function buildSamplingProbeSelectionCopy(
     [...t.sideHoleIntro.map(paragraph), sideHoleFormula, ...t.sideHoles.map(paragraph)],
   ];
 
+  const localizedSections: DiaphragmPumpEngineeringArticleCopy["sections"][number][] = t.sectionLabels.map(
+    ([title, tocLabel], index) => ({ title, tocLabel, blocks: sections[index] }),
+  );
+  if (t.surfaceFinish) localizedSections.splice(1, 0, t.surfaceFinish);
+
   return {
     metadata: {
       title: t.title,
       seoTitle: `${t.title} | FOREACH`,
       seoDescription: t.description,
-      coverImage: source.metadata.coverImage,
+      coverImage: locale === "en" ? source.metadata.coverImage : probeIntrosZh["sampling-probes"].image.src,
       coverAlt: t.coverAlt,
     },
     deck: t.deck,
     leadBlocks: [paragraph(t.deck), paragraph(t.lead)],
-    sections: t.sectionLabels.map(([title, tocLabel], index) => ({ title, tocLabel, blocks: sections[index] })),
+    sections: localizedSections,
     faqTitle: t.faqTitle,
     faqTocLabel: t.faqTitle,
     faqItems: t.faq.map(([question, answer]) => ({ question, answer })),

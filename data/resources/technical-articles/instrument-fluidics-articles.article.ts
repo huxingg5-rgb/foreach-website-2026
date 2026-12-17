@@ -293,14 +293,16 @@ export function getInstrumentFluidicsArticle(slug: string, locale: TechnicalArti
     }
   }
   const copy: DiaphragmPumpEngineeringArticleCopy = article.copy;
-  return { ...article, products, sidebarProducts, footerProducts: products,
+  const anchors = article.slug === samplingProbeSelectionSlug && (locale === "en" || locale === "zh-CN")
+    ? [samplingProbeSectionIds[0], "surface-finish", ...samplingProbeSectionIds.slice(1)] : article.anchors;
+  return { ...article, anchors, products, sidebarProducts, footerProducts: products,
     subject: { about: [article.copy.metadata.title], mentions: isVirtualLeaksArticle
       ? virtualLeaksMentions[locale]
       : "assemblyMaterials" in article ? ["FEP", assemblyText("管组件", locale), assemblyText("选型图纸", locale)]
         : "probeIds" in article ? samplingProbeMentions[locale]
         : article.series ? article.series.toUpperCase().split(",") : pumpMentions[locale] },
     navigation: copy.sections.map((section, index) => ({
-      id: article.anchors[index],
+      id: anchors[index],
       label: article.slug === syringePumpCommunicationSlug || article.slug === couplingPanelInstallationSlug || article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug
         ? section.tocLabel ?? section.title
         : section.title,

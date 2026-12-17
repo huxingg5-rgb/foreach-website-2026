@@ -39,7 +39,8 @@ export default function TechnicalArticleListItem({
   const isQuickDisconnectPhoto = coverImage?.includes("/quick-disconnect-fitting/");
   const squareCover = article.slug === commonHoseBarbSlug
     || article.slug === couplingPanelInstallationSlug
-    || article.slug === syringePumpCommunicationSlug;
+    || article.slug === syringePumpCommunicationSlug
+    || coverImage?.endsWith("/sampling-probes-white-square-cover.webp");
   const preserveFullCover = coverImage?.endsWith("/barb-expansion-comparison-cover.webp")
     || coverImage?.endsWith("/fitting-materials-and-connection-types-cover.webp");
 
