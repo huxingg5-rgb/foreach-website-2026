@@ -1,0 +1,187 @@
+.tool, .readings {
+  --navy: var(--brand-blue, #173368);
+  --border: var(--line-mid);
+  container-type: inline-size;
+  margin: 24px 0 0;
+  border: 1px solid var(--border);
+  padding: clamp(14px, 2vw, 24px);
+  background: var(--panel-bg);
+  color: var(--text-main);
+  font-size: 14px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  scroll-margin-top: calc(var(--site-header-height, 90px) + 16px);
+}
+.spread, .pressure, .actions, .actions > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.title { color: var(--navy); font-size: 18px; font-weight: 600; }
+.tool button, .tool select, .input input {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.tool button { text-decoration: none; }
+.tool button:enabled:not([aria-pressed="true"]):hover {
+  background-color: var(--line-soft);
+}
+/* Keep focus inside the controls instead of inheriting the article's outer ring. */
+.tool :is(select, input, button, textarea):focus,
+.readings input:focus {
+  outline: none;
+}
+.tool button:focus-visible { background-color: var(--line-mid); }
+.tool button[aria-pressed="true"]:focus-visible { box-shadow: inset 3px 0 currentColor; }
+.input select:focus, .tool textarea:focus, .input input:focus {
+  box-shadow: inset 0 -2px var(--navy);
+}
+.tool .reset, .actions button { color: var(--brand-blue, #173368); font-weight: 500; }
+.tool .reset { font-size: 13px; padding-block: 5px; }
+.tabs, .pressure > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--page-bg);
+}
+.tabs { margin: 16px 0; }
+.tabs button, .pressure button { overflow-wrap: anywhere; min-height: 40px; color: var(--navy); font-weight: 500; }
+.tabs button[aria-pressed="true"], .pressure button[aria-pressed="true"] {
+  background: var(--navy);
+  color: #fff;
+}
+.pair, .solution { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; }
+.field { min-width: 0; }
+.field label { display: block; margin-bottom: 5px; font-weight: 500; }
+.input {
+  display: flex;
+  background: var(--panel-bg);
+  align-items: center;
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+.input:focus-within { border-color: var(--navy); }
+.input input {
+  width: 0;
+  flex: 1;
+  min-width: 0;
+  cursor: text;
+  font-size: 16px;
+  color: var(--navy);
+  padding: 8px 10px;
+  height: 42px;
+}
+.input > span:not(.unitPicker) { font-size: 14px; color: var(--navy); padding: 0 10px; }
+.unitPicker {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  flex: none;
+  color: var(--navy);
+  font-size: 14px;
+}
+.unitPicker select {
+  padding: 4px 46px 4px 10px;
+  min-height: 34px;
+}
+.unitPicker svg {
+  position: absolute;
+  right: 10px;
+  pointer-events: none;
+}
+.input .unitPicker { border-left: 1px solid var(--border); }
+.input button { width: 30px; min-height: 34px; font-size: 18px; color: var(--navy); }
+.pressure { margin: 16px 0 10px; }
+.pressure button { padding-inline: 17px; min-height: 30px; }
+.pressure button:disabled { opacity: .5; cursor: default; }
+.pressure label { display: flex; gap: 10px; align-items: center; }
+.pressure select { border: 1px solid var(--border); }
+.pressure select:focus { border-color: var(--navy); }
+.hint, .note, .sub { color: var(--text-sub); font-size: 13px; }
+.hint { align-self: end; }
+.note { margin-top: 9px; }
+.solution {
+  margin: 20px 0 0;
+  background: var(--panel-soft);
+  padding: 16px 20px;
+  color: var(--navy);
+  align-items: center;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+}
+.value { font-size: clamp(28px, 5.5cqi, 40px); font-weight: 600; line-height: 1.2; margin: 6px 0; letter-spacing: -.03em; }
+.value span { font-size: 17px; font-weight: 500; letter-spacing: 0; white-space: nowrap; }
+.equation { margin-top: 12px; font-size: 14px; font-family: Georgia, serif; }
+.plot { min-width: 0; color: var(--navy); font-size: 12px; user-select: none; }
+.plot strong { font-weight: 600; color: var(--navy); }
+.graph { position: relative; margin: 4px 0; }
+.graph svg { display: block; width: 100%; height: clamp(88px, 17cqi, 128px); color: var(--navy); }
+.graph input { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; opacity: 0; margin: 0; }
+.graph:has(input:focus-visible) { box-shadow: inset 0 -2px var(--navy); }
+.actions { margin-top: 10px; color: var(--text-sub); font-size: 13px; }
+.actions > div { gap: 14px; }
+.actions button { min-height: 32px; }
+.tool textarea { display: block; width: 100%; margin-top: 8px; border-radius: 0; font: inherit; }
+.error { border-left: 3px solid #bb491c; color: #8f3613; padding: 12px 16px; margin-top: 20px; background: #fff5ef; }
+.readings .note { margin: 4px 0 14px; }
+.reading { display: grid; grid-template-columns: 70px 1fr 80px; align-items: center; gap: 10px; margin: 10px 0; }
+.reading span:last-child { text-align: right; }
+.reading > div { background: var(--page-bg); }
+.reading i { display: block; height: 10px; background: var(--text-muted); }
+.reading i[data-reached="true"] { background: var(--navy); }
+.readings .field { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; margin-top: 18px; border-top: 1px solid var(--border); gap: 12px; }
+.readings .field label { margin: 0; }
+.readings .input { max-width: 145px; flex: 1; }
+.verdict { color: var(--navy); margin-top: 14px; }
+@container (max-width: 490px) {
+  .title { font-size: 16px; }
+  .solution { grid-template-columns: minmax(0, 1fr); padding: 14px; }
+  .solution > div:first-child { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 10px; }
+  .equation { margin-top: 0; }
+  .pair { gap: 12px 10px; }
+  .pressure button { padding-inline: 11px; }
+  .unitPicker { font-size: 13px; }
+  .unitPicker select { padding-left: 5px; }
+  .input > span:not(.unitPicker) { padding-inline: 5px; font-size: 13px; }
+  .input input { padding: 6px; }
+  .input button { width: 24px; }
+  .plot { border-top: 1px solid var(--border); padding-top: 10px; }
+  .graph svg { height: 90px; }
+  .field label, .pressure label { font-size: 13px; }
+  .pressure label { gap: 5px; }
+  .hint { font-size: 12px; }
+  .reading { grid-template-columns: 60px 1fr 74px; gap: 6px; font-size: 13px; }
+}
+.tool:not(:lang(zh)) .pair .field { display: flex; flex-direction: column; justify-content: flex-end; }
+.tool:not(:lang(zh)) .tabs button { padding: 6px 8px; }
+.tool:not(:lang(zh)) .pressure > div { max-width: 100%; }
+@container (max-width: 520px) {
+  .tool:not(:lang(zh)) .pair { grid-template-columns: 1fr; }
+  .tool:not(:lang(zh)) .tabs button { padding: 6px; line-height: 1.35; }
+  .tool:not(:lang(zh)) .pressure > div { width: 100%; }
+  .tool:not(:lang(zh)) .pressure label { width: 100%; justify-content: space-between; }
+  .readings:not(:lang(zh)) .field { flex-wrap: wrap; }
+  .readings:not(:lang(zh)) .input { min-width: 94px; }
+}
+@container (max-width: 305px) {
+  .pair { grid-template-columns: 1fr; }
+  .tabs button { font-size: 13px; }
+  .title { font-size: 15px; }
+}
+@media (forced-colors: active) {
+  .tool :is(select, input, button, textarea):focus-visible, .readings input:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+@media print {
+  .tool .reset, .actions > div, .graph input { display: none; }
+  .tool, .readings { break-inside: avoid; }
+}

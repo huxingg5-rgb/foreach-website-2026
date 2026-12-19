@@ -1,3 +1,5 @@
+import { vacuumPumpDownSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { getPumpDownWidgets } from "./PumpDownArticle";
 import { getLocalizedTechnicalFormula } from "@/data/resources/technical-articles/localized-formula-text";
 import Image from "next/image";
 import Link from "next/link";
@@ -221,6 +223,7 @@ export default function RplSelectionArticle({
   });
   const fullNavigation = [...sectionNavigation];
   if (faq?.items.length) fullNavigation.push({ id: faq.id, label: copy.faqTocLabel ?? faq.label });
+  const pumpDown = articleId === vacuumPumpDownSlug ? getPumpDownWidgets(locale) : undefined;
   const reading = copy.furtherReading;
   if (reading) fullNavigation.push({ id: "further-reading", label: reading.tocLabel ?? reading.title });
   const tocLinks = fullNavigation.some(item => item.children?.length) ? (
@@ -246,7 +249,7 @@ export default function RplSelectionArticle({
           {`< ${backText}`}
         </ArticleBackLink>
       </div>
-    <main className={[styles.root, className].filter(Boolean).join(" ")} id={`${articleId}-article`} data-editorial-article>
+    <main className={[styles.root, className].filter(Boolean).join(" ")} id={`${articleId}-article`} lang={pumpDown ? locale : undefined} data-editorial-article>
       <article className={styles.layout} aria-labelledby={titleId} data-has-related-products={relatedProducts || inquiryForm ? true : undefined}>
         <header className={styles.header} data-article-header>
           <h1 id={titleId}>{copy.metadata.title}</h1>
@@ -257,7 +260,7 @@ export default function RplSelectionArticle({
           </div>
           <div className={styles.intro}>
             {leadContent ?? renderBlocks(copy.leadBlocks, undefined, undefined, locale)}
-            {afterLeadContent}
+            {pumpDown?.afterLeadContent ?? afterLeadContent}
           </div>
         </header>
         <aside className={styles.sidebar} data-article-sidebar>
@@ -276,7 +279,7 @@ export default function RplSelectionArticle({
         <div className={styles.body} data-article-body>
           {copy.sections.map((section, index) => {
             const id = sectionNavigation[index].id;
-            return <section id={id} key={id} aria-labelledby={`${id}-title`}><h2 className={styles.numberedHeading} id={`${id}-title`}><span className={styles.sectionNumber}>{String(index + 1).padStart(2, "0")}</span><span>{section.title}</span></h2>{renderSection(section.blocks, id, modelLinks, sectionNavigation[index].children?.map(child => child.id), locale)}</section>;
+            return <section id={id} key={id} aria-labelledby={`${id}-title`}><h2 className={styles.numberedHeading} id={`${id}-title`}><span className={styles.sectionNumber}>{String(index + 1).padStart(2, "0")}</span><span>{section.title}</span></h2>{renderSection(section.blocks, id, modelLinks, sectionNavigation[index].children?.map(child => child.id), locale)}{pumpDown?.sectionFooters[id]}</section>;
           })}
           {faq?.items.length ? (
             <section id={faq.id} aria-labelledby={`${faq.id}-title`}>

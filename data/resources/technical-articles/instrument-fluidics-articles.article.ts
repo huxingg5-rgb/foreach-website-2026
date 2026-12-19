@@ -4,7 +4,10 @@ import { panelInstallationCopy, panelInstallationAnchors, panelInstallationModel
 import { getPanelInstallationCopy } from "./instrument-fluidics/coupling-panel-installation-locales";
 import { couplingPanelInstallationSlug, couplingSealLifeSlug, syringePumpCommunicationSlug } from "./technical-article-availability";
 import { flowTranslations } from "./instrument-fluidics/flow-locales";
-import { isTechnicalArticleLocaleAvailable, pipettingPumpVolumeErrorSlug, samplingProbeSectionIds, samplingProbeSelectionSlug, tubingAssemblyConfiguratorSlug } from "./technical-article-availability";
+import { getPumpDownCopy } from "./instrument-fluidics/pump-down-locales";
+import { pumpDownEnCopy } from "./instrument-fluidics/vacuum-pump-down-time-calculator.en";
+import { pumpDownAnchors, pumpDownCopy } from "./instrument-fluidics/vacuum-pump-down-time-calculator.zh";
+import { vacuumPumpDownSlug, isTechnicalArticleLocaleAvailable, pipettingPumpVolumeErrorSlug, samplingProbeSectionIds, samplingProbeSelectionSlug, tubingAssemblyConfiguratorSlug } from "./technical-article-availability";
 import { probeIntrosZh } from "@/data/products/selection/probe-selection.zh";
 import { samplingProbeSelectionCopy } from "./sampling-probe-selection.zh";
 import { samplingProbeMentions, samplingProbeProductNames, samplingProbeTranslations } from "./sampling-probe-selection-locales";
@@ -45,6 +48,16 @@ import { getPipettingPumpVolumeErrorCopy, pipettingPumpVolumeErrorAnchors } from
 
 // Model cards are configuration examples, not the unidentified catalogue test samples.
 const definitions = [
+  {
+    slug: vacuumPumpDownSlug,
+    copy: pumpDownCopy,
+    category: "pumps-valves",
+    series: "dpgl800",
+    date: "2026-12-19",
+    models: [],
+    pumpIds: ["diaphragm-dpgl800-ff"],
+    anchors: pumpDownAnchors,
+  },
   {
     slug: syringePumpCommunicationSlug,
     copy: syringePumpCommunicationCopy,
@@ -143,7 +156,7 @@ function relationKeys(item: Pick<typeof definitions[number], "series" | "pumpIds
   });
 }
 
-// Articles with a full set of translations; every other article here stays Chinese-only.
+// Guides available in all supported translations. Partial editions are handled below.
 const translatedArticles = {
   [samplingProbeSelectionSlug]: samplingProbeTranslations,
   [tubingAssemblyConfiguratorSlug]: tubingAssemblyConfiguratorTranslations,
@@ -156,9 +169,11 @@ const translatedArticles = {
 function definitionsForLocale(locale: TechnicalArticleLocale) {
   return definitions
     .filter(item => isTechnicalArticleLocaleAvailable(item.slug, locale))
-    .filter(item => locale === "zh-CN" || item.slug === couplingPanelInstallationSlug
+    .filter(item => locale === "zh-CN" || item.slug === vacuumPumpDownSlug
+      || item.slug === couplingPanelInstallationSlug
       || item.slug === syringePumpCommunicationSlug || item.slug === couplingSealLifeSlug || item.slug === pipettingPumpVolumeErrorSlug || item.slug in translatedArticles)
     .map(item => ({ ...item, copy: locale === "zh-CN" ? item.copy
+      : item.slug === vacuumPumpDownSlug ? (locale === "en" ? pumpDownEnCopy : getPumpDownCopy(locale))
       : item.slug === syringePumpCommunicationSlug ? getSyringePumpCommunicationCopy(locale)
       : item.slug === couplingPanelInstallationSlug ? getPanelInstallationCopy(locale)
       : item.slug === couplingSealLifeSlug ? getCouplingSealLifeCopy(locale)
@@ -204,8 +219,7 @@ export function getInstrumentFluidicsArticle(slug: string, locale: TechnicalArti
     return product ? [{ id: product.productCode, title: model, href: `${locale === "zh-CN" ? "" : `/${locale}`}${product.detailHref}/`,
       imageSrc: `/images/resources/technical-articles/instrument-fluidics/products/${model.toLowerCase()}.webp`, imageAlt: locale === "zh-CN" ? `恒永达 ${model} 快插接头` : `FOREACH ${model} — ${couplingNames[locale]}`, imageAspectRatio: 1 }] : [];
   });
-  // The overview article shows the same card photos as the product category page.
-  const useCategoryCards = article.slug === "what-is-a-diaphragm-pump";
+  const useCategoryCards = article.slug === "what-is-a-diaphragm-pump" || article.slug === vacuumPumpDownSlug;
   const pumps: RelatedResourcesData["products"] = article.pumpIds.flatMap(id => {
     const product = diaphragmPumpSelectionProducts.find(item => item.productId === id);
     const ref = getDiaphragmPumpReferenceByProductId(id);
@@ -303,7 +317,7 @@ export function getInstrumentFluidicsArticle(slug: string, locale: TechnicalArti
         : article.series ? article.series.toUpperCase().split(",") : pumpMentions[locale] },
     navigation: copy.sections.map((section, index) => ({
       id: anchors[index],
-      label: article.slug === syringePumpCommunicationSlug || article.slug === couplingPanelInstallationSlug || article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug
+      label: article.slug === vacuumPumpDownSlug || article.slug === syringePumpCommunicationSlug || article.slug === couplingPanelInstallationSlug || article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug
         ? section.tocLabel ?? section.title
         : section.title,
     })),

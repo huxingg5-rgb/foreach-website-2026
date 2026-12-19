@@ -504,6 +504,7 @@ const articleClassifications: Record<string, ArticleClassificationDefinition> = 
       "ru": ["2 провода", "5 проводов"],
     }, relatedProducts: ["DPL30", "DPL60", "DPL30H", "DPGL800"] },
   "dpl30h-high-pressure-liquid-diaphragm-pump-selection-guide": { primaryCategory: "pumps", secondaryCategory: "miniature-diaphragm-pumps", tagKeys: ["liquid-pump", "high-pressure", "backpressure", "selection"], relatedProducts: ["DPL30H"] },
+  "vacuum-pump-down-time-calculator": { primaryCategory: "pumps", secondaryCategory: "miniature-diaphragm-pumps", tagKeys: ["pressure", "pump-curve", "selection", "testing-validation"], relatedProducts: ["DPGL800"] },
   "dpgl800-gas-liquid-diaphragm-pump-selection-guide": { primaryCategory: "pumps", secondaryCategory: "miniature-diaphragm-pumps", tagKeys: ["gas-liquid", "self-priming", "waste-handling", "selection"], relatedProducts: ["DPGL800"] },
   "diaphragm-pump-vs-peristaltic-pump": { primaryCategory: "pumps", secondaryCategory: "miniature-diaphragm-pumps", tagKeys: ["liquid-pump", "selection", "dosing", "testing-validation"], relatedProducts: ["DPL30", "DPL60"] },
   "dpl60-liquid-diaphragm-pump-selection-guide": { primaryCategory: "pumps", secondaryCategory: "miniature-diaphragm-pumps", tagKeys: ["liquid-pump", "flow", "operating-point", "selection"], relatedProducts: ["DPL60"] },

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">5 L 真空腔抽空时间计算</title>
+  <desc id="desc">当有效抽速恒为每分钟 2 升时，绝压从 100 千帕降到 20 千帕约需 4.02 分钟。</desc>
+  <defs>
+    <linearGradient id="glass">
+      <stop stop-color="#acc5d8"/><stop offset=".15" stop-color="#fff"/><stop offset=".65" stop-color="#edf6fb"/><stop offset="1" stop-color="#bed3e4"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="#0fa5ae" stop-opacity=".42"/><stop offset="1" stop-color="#0fa5ae" stop-opacity=".06"/>
+    </linearGradient>
+    <path id="line" d="M366.0 158.0 L371.3 166.2 L376.6 174.2 L381.9 182.0 L387.3 189.6 L392.6 197.0 L397.9 204.2 L403.2 211.3 L408.5 218.1 L413.8 224.8 L419.1 231.4 L424.4 237.7 L429.8 244.0 L435.1 250.0 L440.4 255.9 L445.7 261.7 L451.0 267.3 L456.3 272.8 L461.6 278.1 L466.9 283.4 L472.3 288.4 L477.6 293.4 L482.9 298.2 L488.2 302.9 L493.5 307.5 L498.8 312.0 L504.1 316.4 L509.4 320.6 L514.8 324.8 L520.1 328.9 L525.4 332.8 L530.7 336.7 L536.0 340.4 L541.3 344.1 L546.6 347.7 L551.9 351.1 L557.3 354.5 L562.6 357.9 L567.9 361.1 L573.2 364.2 L578.5 367.3 L583.8 370.3 L589.1 373.2 L594.4 376.1 L599.8 378.9 L605.1 381.6 L610.4 384.2 L615.7 386.8 L621.0 389.3 L626.3 391.8 L631.6 394.1 L636.9 396.5 L642.3 398.8 L647.6 401.0 L652.9 403.1 L658.2 405.2 L663.5 407.3 L668.8 409.3 L674.1 411.3 L679.4 413.2 L684.8 415.0 L690.1 416.8 L695.4 418.6 L700.7 420.3 L706.0 422.0"/>
+  </defs>
+  <path fill="#f0f5fa" d="M0 0h800v600H0z"/>
+  <g stroke="#bfd1de" stroke-width="2" stroke-dasharray="6 8">
+    <path d="M367 158H711M367 246H711M367 334H711M367 422H711M451 158V488M536 158V488M621 158V488M706 158V488"/>
+  </g>
+  <g stroke="#183b68" stroke-linejoin="round">
+    <path d="M366 127V488H739" stroke-width="6" fill="none"/>
+    <path d="M186 210V298M196 254H279Q301 254 301 232V202" stroke-width="15" fill="none"/>
+    <circle cx="186" cy="154" r="82" fill="#fff" stroke-width="11"/>
+    <path d="M133 182a60 60 0 1 1 106 0" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M186 154l36-35" stroke-width="10" stroke="#007a83" stroke-linecap="round"/>
+    <circle cx="186" cy="154" r="11" fill="#007a83" stroke="none"/>
+    <rect x="86" y="300" width="200" height="203" rx="28" fill="url(#glass)" stroke-width="7"/>
+    <rect x="74" y="282" width="224" height="34" rx="8" fill="#264e7b" stroke-width="6"/>
+    <rect x="74" y="483" width="224" height="30" rx="8" fill="#264e7b" stroke-width="6"/>
+  </g>
+  <path d="M366.0 158.0 L371.3 166.2 L376.6 174.2 L381.9 182.0 L387.3 189.6 L392.6 197.0 L397.9 204.2 L403.2 211.3 L408.5 218.1 L413.8 224.8 L419.1 231.4 L424.4 237.7 L429.8 244.0 L435.1 250.0 L440.4 255.9 L445.7 261.7 L451.0 267.3 L456.3 272.8 L461.6 278.1 L466.9 283.4 L472.3 288.4 L477.6 293.4 L482.9 298.2 L488.2 302.9 L493.5 307.5 L498.8 312.0 L504.1 316.4 L509.4 320.6 L514.8 324.8 L520.1 328.9 L525.4 332.8 L530.7 336.7 L536.0 340.4 L541.3 344.1 L546.6 347.7 L551.9 351.1 L557.3 354.5 L562.6 357.9 L567.9 361.1 L573.2 364.2 L578.5 367.3 L583.8 370.3 L589.1 373.2 L594.4 376.1 L599.8 378.9 L605.1 381.6 L610.4 384.2 L615.7 386.8 L621.0 389.3 L626.3 391.8 L631.6 394.1 L636.9 396.5 L642.3 398.8 L647.6 401.0 L652.9 403.1 L658.2 405.2 L663.5 407.3 L668.8 409.3 L674.1 411.3 L679.4 413.2 L684.8 415.0 L690.1 416.8 L695.4 418.6 L700.7 420.3 L706.0 422.0 V488H366Z" fill="url(#shade)"/>
+  <use href="#line" stroke="#007a83" fill="none" stroke-width="11" stroke-linecap="round"/>
+  <g fill="#173768" stroke="#fff" stroke-width="4"><circle cx="366" cy="158" r="14"/><circle cx="706" cy="422" r="14"/></g>
+  <g font-family="Arial, sans-serif" font-weight="bold" fill="#173768">
+    <text x="186" y="422" text-anchor="middle" font-size="67">5 L</text>
+    <text x="359" y="101" font-size="49">100 kPa</text>
+    <text x="567" y="360" font-size="42">20 kPa</text>
+    <text x="727" y="550" font-size="45" text-anchor="end">4.02 min</text>
+  </g>
+</svg>

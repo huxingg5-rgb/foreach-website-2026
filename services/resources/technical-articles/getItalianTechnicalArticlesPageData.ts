@@ -9,9 +9,10 @@ import { getItalianDraftLink } from "@/lib/i18n/draft-languages";
 import itSelectionWhatIsACompressionRingFitting from "@/data/resources/technical-articles/selection-locales/it/what-is-a-compression-ring-fitting.json";
 import { getCouplingSealLifeEdition } from "@/data/resources/technical-articles/instrument-fluidics/coupling-seal-life-locales";
 import { getPanelInstallationEdition } from "@/data/resources/technical-articles/instrument-fluidics/coupling-panel-installation-locales";
+import { getPumpDownEdition } from "@/data/resources/technical-articles/instrument-fluidics/pump-down-locales";
 import { getSyringePumpCommunicationEdition } from "@/data/resources/technical-articles/instrument-fluidics/syringe-pump-communication-locales";
 import { getPipettingPumpVolumeErrorEdition } from "@/data/resources/technical-articles/pipetting-pump-volume-error-locales";
-import { syringePumpCommunicationSlug, commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { vacuumPumpDownSlug, syringePumpCommunicationSlug, commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getCommonHoseBarbEdition } from "@/data/resources/technical-articles/connector-selection-articles.article";
 import { getHoseBarbTagLabels } from "@/data/resources/technical-articles/common-hose-barb-locales";
 import itEngineeringWhiteInkCirculationPumpSelectionSedimentation from "@/data/resources/technical-articles/engineering-locales/it/white-ink-circulation-pump-selection-sedimentation.json";
@@ -197,6 +198,7 @@ type ItalianSelectionArticleEdition = {
 };
 
 const italianSelectionArticles = new Map<string, ItalianSelectionArticleEdition>([
+  [vacuumPumpDownSlug, getPumpDownEdition("it")],
   [syringePumpCommunicationSlug, getSyringePumpCommunicationEdition("it")],
   [pipettingPumpVolumeErrorSlug, getPipettingPumpVolumeErrorEdition("it")],
   [commonHoseBarbSlug, getCommonHoseBarbEdition("it")],

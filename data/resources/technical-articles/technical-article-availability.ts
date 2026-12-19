@@ -18,6 +18,7 @@ export const femaleThreadAdaptersSlug = "female-thread-adapters-selection-guide"
 export const bulkheadBarbedFittingSlug = "what-is-a-bulkhead-barbed-fitting";
 export const samplingProbeSelectionSlug = "sampling-probe-selection-guide";
 export const pipettingPumpVolumeErrorSlug = "pipetting-pump-volume-error-troubleshooting";
+export const vacuumPumpDownSlug = "vacuum-pump-down-time-calculator";
 export const syringePumpCommunicationSlug = "oem-syringe-pump-communication-interfaces";
 export const samplingProbeSectionIds = ["selection-inputs", "inner-diameter", "outer-diameter", "effective-length", "tip-geometry", "side-holes"] as const;
 

@@ -1368,6 +1368,7 @@ export const italianLocalizedDraftPaths: ReadonlySet<string> = new Set([
   "/resources/technical-articles/what-is-a-ferrule-fitting/",
   "/resources/technical-articles/what-is-a-luer-fitting/",
   "/resources/technical-articles/what-is-a-programmable-pipetting-pump/",
+  "/resources/technical-articles/vacuum-pump-down-time-calculator/",
   "/resources/technical-articles/oem-syringe-pump-communication-interfaces/",
   "/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/",
   "/resources/technical-articles/what-is-a-programmable-syringe-pump/",

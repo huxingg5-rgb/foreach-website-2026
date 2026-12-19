@@ -99,6 +99,25 @@
 .body > section { padding-top: 40px; margin-top: 42px; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--site-header-height, 90px) + 24px); }
 .body > section:first-child { margin-top: 32px; }
 .intro { font-size: var(--body-size); }
+.pumpDownVideo { margin-top: 28px; }
+.pumpDownVideo iframe {
+  width: min(100%, 315px);
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+}
+.root .pumpDownProduct {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 6px clamp(16px, 3vw, 36px);
+  width: min(100%, clamp(272px, 35vw, 356px));
+  margin: 0 auto;
+  color: var(--brand-blue, #173368);
+  text-decoration: none;
+}
+.pumpDownProduct img { display: block; width: 100%; height: auto; object-fit: contain; }
+.pumpDownProduct > span { grid-column: 1 / -1; text-align: center; font-size: 14px; line-height: 1.6; }
+.root .pumpDownProduct:is(:hover, :focus-visible) { color: var(--brand-blue, #173368); }
 .meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 24px; row-gap: 4px; margin: 0 0 28px; }
 .metaWithoutShare { grid-template-columns: minmax(0, 1fr); min-height: var(--share-size); }
 .date { display: block; margin-bottom: 4px; font-size: 14px; color: var(--muted); font-weight: 400; }
@@ -218,6 +237,12 @@
   .body > section { margin-top: 32px; padding-top: 30px; }
   .root table { min-width: 570px; font-size: 15px; }
   .root th, .root td { padding: 12px 10px; }
+  .root[id="vacuum-pump-down-time-calculator-article"] table {
+    min-width: 0;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .root[id="vacuum-pump-down-time-calculator-article"] :is(th, td) { padding: 10px 4px; }
   .root[id="common-hose-barb-fittings-article"] section[id="comparison"] table {
     min-width: 0;
     table-layout: fixed;
