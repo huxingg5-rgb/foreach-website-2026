@@ -1,3 +1,4 @@
+import { valveBreadcrumbLabels } from "../selection/valve-routes";
 import zh from "./solenoid-locales/zh.json";
 import en from "./solenoid-locales/en.json";
 import de from "./solenoid-locales/de.json";
@@ -37,6 +38,10 @@ export const solenoidConnectionConfigurations = [
   { slug: "sv10-b16", key: "barbed", model: "SV10-B16", weight: "29 g" },
 ] as const;
 export {solenoidPageConfigurations} from "./solenoid-configurations";
+
+export function getSolenoidSeriesLabel(locale: Locale) {
+  return messages[locale].seriesLabel;
+}
 
 export function getSolenoidContent(slug: string, locale: string) {
   if (!isSolenoidLocale(locale)) return null;
@@ -120,7 +125,7 @@ export function getSolenoidContent(slug: string, locale: string) {
     h1Title: (c ? locale === "de" ? germanHeading ?? cardCopy?.heading : locale === "hi" ? cardCopy?.heading : getValveDetailHeading(slug, locale) : undefined) ?? title.replace(/^FOREACH\s+/i, ""),
     cardHeading: heading || f?.heading || m?.heading || t.seriesTitle, cardName: cardCopy?.name || familyName || shortModel,
     modelName: shortModel, displayModel: shortModel, modelDisplay: shortModel, productCode: shortModel,
-    breadcrumbLabel: c || connection ? shortModel : t.seriesLabel, breadcrumbCategoryLabel: t.valves, breadcrumbSeriesLabel: t.seriesLabel,
+    breadcrumbLabel: c || connection ? shortModel : t.seriesLabel, breadcrumbCategoryLabel: valveBreadcrumbLabels[locale].category, breadcrumbSeriesLabel: getSolenoidSeriesLabel(locale),
     breadcrumbCategoryHref: `${prefix}/products/valves/`, breadcrumbSeriesHref: selectionHref,
     seoTitle: heading ? `${heading} | ${shortModel} | FOREACH` : f ? `${f.heading} | ${shortModel} | FOREACH` : m ? `${shortModel} ${m.heading} | FOREACH` : `${t.seriesTitle} | FOREACH`,
     seoDescription: c ? joinSentences([t.metaFunction[c.state || c.key], t.metaConnection[c.connection]]) : t.seriesSeo,

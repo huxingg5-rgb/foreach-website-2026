@@ -17,6 +17,24 @@ import { getProbeGuide, type ProbeGuide } from "./probe-guide.zh";
 import type { ProductDetailPageData } from "./product-detail.types";
 
 export type ProbeLocale = "zh" | "de" | "it" | "hi" | "en" | "es" | "fr" | "ko" | "ru";
+// Short labels for the probe action row. Dialog headings keep their full wording.
+export const probeActionLabels: Partial<Record<ProbeLocale, {
+  download: string;
+  quote: string;
+  addToList: string;
+  addedToList: string;
+  custom: string;
+}>> = {
+  en: { download: "Download", quote: "Get Quote", addToList: "Add to List", addedToList: "Added", custom: "Customize" },
+  es: { download: "Descargar", quote: "Cotizar", addToList: "Añadir a lista", addedToList: "En la lista", custom: "A medida" },
+  fr: { download: "Fichiers", quote: "Devis", addToList: "Ajouter à la liste", addedToList: "Dans la liste", custom: "Sur mesure" },
+  ko: { download: "자료 받기", quote: "빠른 견적", addToList: "목록 추가", addedToList: "추가 완료", custom: "도면 맞춤" },
+  ru: { download: "Файлы", quote: "Узнать цену", addToList: "В список", addedToList: "В списке", custom: "По чертежу" },
+  de: { download: "Download", quote: "Angebot", addToList: "Zur Liste", addedToList: "In der Liste", custom: "Nach Maß" },
+  it: { download: "Scarica", quote: "Preventivo", addToList: "Metti in lista", addedToList: "In lista", custom: "Su misura" },
+  hi: { download: "डाउनलोड", quote: "कोटेशन", addToList: "सूची में जोड़ें", addedToList: "सूची में है", custom: "कस्टम डिज़ाइन" },
+};
+
 const foreignLocales = ["en", "es", "fr", "ko", "ru"] as const;
 const germanCopy: Record<string, string> = de;
 export const germanProbeDetailBody: Readonly<Partial<Record<string, {cardTitle:string; title:string; meta:string; paragraphs:string[]}>>> = germanProbeBody;

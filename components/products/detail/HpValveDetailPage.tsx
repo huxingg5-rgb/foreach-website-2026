@@ -298,9 +298,7 @@ export default function HpValveDetailPage({locale}:{locale:string}) {
   const germanDraft = locale === 'de' && languageDraftsEnabled;
   const draftLocale = locale === "it" || locale === "hi" ? locale : undefined;
   const language = normalizeValveLocale(germanDraft || draftLocale ? 'en' : locale);
-  const labels = germanDraft ? {category:'Ventile',hp:'HP-Hochdruck-Drehschaltventil'}
-    : draftLocale === "hi" ? { category: "वाल्व", hp: "HP उच्च-दाब रोटरी वाल्व" }
-    : draftLocale === "it" ? { category: "Valvole", hp: "Valvola rotativa ad alta pressione HP" } : valveBreadcrumbLabels[language];
+  const labels = valveBreadcrumbLabels[germanDraft ? "de" : draftLocale ?? language];
   const intro = germanDraft ? getHpValveIntro('de') : undefined;
   const germanDetail = intro ? {
     title:intro.title, description:germanHpValveCopy.description,

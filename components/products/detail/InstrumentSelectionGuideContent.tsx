@@ -23,7 +23,7 @@ function SelectionBlock({ guide, section, number, heading, columns, locale }: {
   </GuideBlock>;
 }
 
-export default function InstrumentSelectionGuideContent({ guide, locale = "zh" }: { guide: InstrumentProductGuide; locale?: string }) {
+export default function InstrumentSelectionGuideContent({ guide, locale = "zh", channels }: { guide: InstrumentProductGuide; locale?: string; channels?: readonly string[] }) {
   const profile = instrumentDetailProfiles[guide.family];
   if (!profile) return null;
 
@@ -41,7 +41,7 @@ export default function InstrumentSelectionGuideContent({ guide, locale = "zh" }
     <section className={styles.phase}>
       <h2>1 {ui.configuration}</h2>
       <p>{guide.lead}</p>
-      {syringeFamily && <SyringePumpModelCode family={syringeFamily} locale={locale} />}
+      {syringeFamily && <SyringePumpModelCode family={syringeFamily} locale={locale} channels={channels} />}
       {selection.map((section, index) => (
         <SelectionBlock key={section.id} guide={guide} section={section} number={`1.${index + (syringeFamily ? 2 : 1)}`} locale={locale}
           columns={index === 0 ? [guide.family === "mrv3" ? ui.model : ui.item, ui.checks] : undefined} />

@@ -11,7 +11,7 @@ type Props = {
   locale: string;
   name: string;
   breadcrumbs: { label: string; href?: string }[];
-  items?: { name: string; href: string }[];
+  items?: { name: string; href: string; image?: string }[];
   usePublicPath?: boolean;
 };
 
@@ -26,14 +26,17 @@ export default function ProductSelectionStructuredData({
   const publicPathname = usePathname();
   const contentPathname = useContentPathname();
   const byTypeBreadcrumbs = getByTypeFittingDetailBreadcrumbs(publicPathname);
-  const pathname = byTypeBreadcrumbs || usePublicPath || locale === "de-DE" || locale === "it-IT" ? publicPathname : contentPathname;
+  const productRoot = /^\/(?:de|it|hi)\/products\/?$/.test(publicPathname || "");
+  const pathname = productRoot || byTypeBreadcrumbs || usePublicPath || locale === "de-DE" || locale === "it-IT" ? publicPathname : contentPathname;
   if (!pathname) return null;
 
-  const breadcrumbItems = byTypeBreadcrumbs ?? breadcrumbs;
+  const breadcrumbItems: Props["breadcrumbs"] = productRoot
+    ? breadcrumbs.map((item, index) => index === 0 ? { ...item, href: pathname.replace(/products\/?$/, "") } : { label: item.label })
+    : byTypeBreadcrumbs ?? breadcrumbs;
   const url = getCanonicalUrl(pathname);
   const listId = `${url}#product-list`;
   const breadcrumbId = `${url}#breadcrumb`;
-  const isProductCenter = /^\/(?:en\/|es\/|fr\/|ko\/|ru\/|it\/)?products\/?$/.test(pathname);
+  const isProductCenter = /^\/(?:en\/|es\/|fr\/|ko\/|ru\/|de\/|hi\/|it\/)?products\/?$/.test(pathname);
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
@@ -68,6 +71,7 @@ export default function ProductSelectionStructuredData({
           position: index + 1,
           name: item.name,
           url: getCanonicalUrl(item.href),
+          ...(item.image ? { image: new URL(item.image, url).href } : {}),
         })),
       }] : []),
     ],

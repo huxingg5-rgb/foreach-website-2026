@@ -7,10 +7,13 @@ import { getValvelessPumpImageAlt } from "@/data/products/detail/valveless-pump-
 import { getFittingMainImageAlt, getDescriptiveFittingImageUrl } from "@/data/products/detail/fitting-image-description";
 import { hindiPipettingDetailText, hindiSyringeDetailText } from "@/data/products/detail/instrument-pumps.hi";
 import { getControlModuleCardCopy } from "@/data/products/selection/control-module-card-copy";
+import { isProbeSlug, probeLabels } from "@/data/products/selection/probe-routes";
 import { probeControlDetailCopyEn } from "@/data/products/selection/probe-control-selection.en";
-import { getTubingMaterialCopy } from "@/data/products/tubing/content";
+import { getTubingLabels, getTubingMaterialCopy } from "@/data/products/tubing/content";
 import { getTubingMaterialHeading } from "@/data/products/tubing/headings";
+import { getSyringePageCopy } from "@/data/products/selection/syringe-pump-page-copy";
 import { getSyringeModelRedirect } from "@/data/products/selection/syringe-pump-routes";
+import { getSyringePumpPhotoAlt, hmd6SingleCard } from "@/data/products/detail/syringe-pump-images";
 import { getPistonPumpMarketingCopy } from "@/data/products/piston-pump-marketing-copy";
 import { italianPistonCardText } from "@/data/products/detail/piston-pump-ui.intl";
 
@@ -69,6 +72,12 @@ const PRODUCT_SELECTION_LOCALES: SelectionLocale[] = [
   "ko",
   "ru",
 ];
+
+// Balance the two 30 mm pumps despite the different margins in their detail photos.
+const SYRINGE_PUMP_CARD_IMAGE_SCALE: Record<string, number> = {
+  "hmd3-30mm-solenoid-syringe-pump": 0.7,
+  "hld3-30mm-rotary-valve-syringe-pump": 0.8,
+};
 
 const QUICK_CONNECT_CARD_IMAGE_SCALE: Record<string, number> = {
   q20: 0.8,
@@ -220,13 +229,31 @@ function localizeCardDetailHref(
 }
 
 
+function getInstrumentCardCopy(
+  product: ProductSelectionProductItem,
+  locale: SelectionLocale,
+  displayLocale: string,
+) {
+  const slug = String(product.detailSlug || product.slug || "");
+  const syringe = product.productTypeId === "syringe-pump" && getSyringePageCopy(slug, displayLocale);
+  if (syringe) return { model: syringe.cardHeading, heading: syringe.cardHeading, specLabel: syringe.label };
+  // A configuration can share a model page while having its own catalogue copy.
+  if (product.productTypeId === "syringe-pump" && product.productId !== slug && product.cardTitle?.[displayLocale]) {
+    return { model: product.cardTitle[displayLocale], heading: product.cardSubtitle?.[displayLocale] };
+  }
+  return getPipettingCardCopy(locale, slug) || (locale === "zh" ? instrumentCardsZh : syringePumpCardsLocales[locale])?.[slug];
+}
+
 export function getProductSelectionCardName(
   product: ProductSelectionProductItem,
   locale: SelectionLocale,
   title: string,
+  displayLocale: string = locale,
 ) {
-  const tubingCopy = product.categoryId === "tubing" ? getTubingMaterialCopy(String(product.detailSlug || product.slug || product.productId), locale) : undefined;
-  if (tubingCopy) return tubingCopy.cardTitle;
+  if (product.categoryId === "tubing") {
+    const material = String(product.detailSlug || product.slug || product.productId);
+    return getTubingMaterialCopy(material, displayLocale)?.cardTitle ?? getTubingLabels(displayLocale, material).material;
+  }
   const valveCard = getValveCardCopy(product, locale);
   if (valveCard) return valveCard.model;
   if (product.seriesId === "MRV3" && /^mrv3-d(?:10|16|24)$/.test(product.productId)) {
@@ -236,10 +263,14 @@ export function getProductSelectionCardName(
   const controlCard = product.categoryId === "control"
     ? getControlModuleCardCopy(locale, slug) : undefined;
   if (controlCard) return controlCard.model;
+  if (product.categoryId === "needles" && isProbeSlug(slug)
+    && (displayLocale === "de" || displayLocale === "it" || displayLocale === "hi")) {
+    return probeLabels[displayLocale].types[slug];
+  }
   const probeControlCopy = locale === "en" && ["needles", "control"].includes(String(product.categoryId))
     ? probeControlDetailCopyEn[slug] : undefined;
   if (probeControlCopy) return probeControlCopy.cardTitle;
-  const authoredCard = getPipettingCardCopy(locale, slug) || (locale === "zh" ? instrumentCardsZh : syringePumpCardsLocales[locale])?.[slug];
+  const authoredCard = getInstrumentCardCopy(product, locale, displayLocale);
   return authoredCard?.model || toDisplayText(title) || product.productId;
 }
 
@@ -269,7 +300,9 @@ export default function ProductSelectionCard({
     ? getControlModuleCardCopy(contentLocale ?? locale, String(product.detailSlug || product.slug || "")) : undefined;
   const valveCard = contentLocale === "it" && product.seriesId === "MRV3" ? undefined : getValveCardCopy(product, isGermanDraft ? "de" : contentLocale === "it" ? "it" : locale);
   const slug = String(product.detailSlug || product.slug || "");
-  const authoredCard = getPipettingCardCopy(locale, slug) || (locale === "zh" ? instrumentCardsZh : syringePumpCardsLocales[locale])?.[slug];
+  const displayLocale = isGermanDraft ? "de" : contentLocale ?? locale;
+  const authoredCard = getInstrumentCardCopy(product, locale, displayLocale);
+  const specLabel = authoredCard && "specLabel" in authoredCard ? authoredCard.specLabel : undefined;
   const isDiaphragmPumpCard =
     product.productTypeId === "diaphragm-pump" ||
     product.productTypeSlug === "diaphragm-pumps";
@@ -290,7 +323,7 @@ export default function ProductSelectionCard({
   };
   const localizedTubingCopy = product.categoryId === "tubing" && (isGermanDraft || contentLocale === "it" || contentLocale === "hi")
     ? getTubingMaterialCopy(slug, isGermanDraft ? "de" : contentLocale ?? "en") : undefined;
-  const safeTitle = formatProductHeading(localizedTubingCopy?.cardTitle ?? localizeCardCopy(getProductSelectionCardName(product, locale, title)));
+  const safeTitle = formatProductHeading(localizedTubingCopy?.cardTitle ?? localizeCardCopy(getProductSelectionCardName(product, locale, title, displayLocale)));
   const tubingHeading = product.categoryId === "tubing" ? getTubingMaterialHeading(slug, locale) : undefined;
   const localizedTubingHeading = tubingHeading && (contentLocale === "it" || contentLocale === "hi") ? localizedTubingCopy?.cardHeading : undefined;
   const safeSubtitle = isDiaphragmPumpCard
@@ -322,7 +355,11 @@ export default function ProductSelectionCard({
   const localizedMrv3Alt = isMrv3Configuration && (isGermanDraft || contentLocale === "hi")
     ? getMrv3Content(product.productId, isGermanDraft ? "de" : "hi")?.imageAlt : undefined;
   const smtp4ImageAlt = getSmtp4MainPhotoAlt(slug, product.imageCard, isGermanDraft ? "de" : contentLocale ?? locale);
-  const imageAlt = smtp4ImageAlt || localizedTubingCopy?.imageAlt || localizedMrv3Alt || getSmtp2VariantCopy(product.detailSlug || "", locale)?.imageAlt || pistonImageAlt || getValvelessPumpImageAlt(product.imageCard || "", contentLocale ?? locale) || getFittingMainImageAlt(product, isGermanDraft ? "de" : locale) || ((isMrv3Configuration || isSolenoidConfiguration) && typeof product.imageAlt === "string" && product.imageAlt.trim()
+  const isSyringePump = product.productTypeId === "syringe-pump";
+  const syringeImageAlt = isSyringePump && product.imageCard
+    ? getSyringePumpPhotoAlt(product.imageCard, isGermanDraft ? "de" : contentLocale ?? locale)
+    : undefined;
+  const imageAlt = syringeImageAlt || smtp4ImageAlt || localizedTubingCopy?.imageAlt || localizedMrv3Alt || getSmtp2VariantCopy(product.detailSlug || "", locale)?.imageAlt || pistonImageAlt || getValvelessPumpImageAlt(product.imageCard || "", contentLocale ?? locale) || getFittingMainImageAlt(product, isGermanDraft ? "de" : locale) || ((isMrv3Configuration || isSolenoidConfiguration) && typeof product.imageAlt === "string" && product.imageAlt.trim()
     ? product.imageAlt
     : controlCard ? `FOREACH ${controlCard.model} ${controlCard.name}` : valveCard ? `FOREACH ${valveCard.model} ${valveCard.name}` : safeTitle);
   const valveHeading = contentLocale === "hi" && valveCard ? formatProductHeading(localizeCardCopy(valveCard.heading)) : valveCard?.heading;
@@ -334,11 +371,16 @@ export default function ProductSelectionCard({
   const usesDescriptionHeading = Boolean(descriptionHeading);
   const DescriptionHeading = product.categoryId === "valves" ? "h2" : "h3";
   const cardImage = getDescriptiveFittingImageUrl(product.imageCard || "");
-  const thumbnail = getProductCardThumbnail(cardImage, locale);
+  const isHmd6SingleCard = isSyringePump && cardImage === hmd6SingleCard;
+  const thumbnail = isSyringePump
+    ? { src: cardImage, width: isHmd6SingleCard ? 2000 : 1500, height: 1500 }
+    : getProductCardThumbnail(cardImage, locale);
   const usesSquareImage = product.seriesId === "6010" || product.productTypeId === "valveless-pump";
-  const cardImageScale = product.productTypeId === "quick-connect-fittings"
-    ? QUICK_CONNECT_CARD_IMAGE_SCALE[product.seriesId || ""]
-    : getBarbedFittingCardImageScale(product);
+  const cardImageScale = isSyringePump
+    ? SYRINGE_PUMP_CARD_IMAGE_SCALE[product.productId]
+    : product.productTypeId === "quick-connect-fittings"
+      ? QUICK_CONNECT_CARD_IMAGE_SCALE[product.seriesId || ""]
+      : getBarbedFittingCardImageScale(product);
 
   return (
     <article
@@ -362,7 +404,9 @@ export default function ProductSelectionCard({
         {tubingHeading ? (
           <p className="product-title">{contentLocale === "it" || contentLocale === "hi" ? localizedTubingCopy?.cardLabel ?? tubingHeading.label : tubingHeading.label}</p>
         ) : usesDescriptionHeading ? (
-          <p className="product-title">{smtp4Copy?.model ?? safeTitle}</p>
+          <p className="product-title" data-syringe-spec={specLabel ? "" : undefined}>
+            {specLabel ?? safeTitle}
+          </p>
         ) : (
           <h3 className="product-title">{safeTitle}</h3>
         )}

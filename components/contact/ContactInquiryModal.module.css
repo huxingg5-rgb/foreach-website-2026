@@ -29,7 +29,7 @@
 }
 .header h2 { margin: 0; color: #fff; font-size: 28px; font-weight: 500; line-height: 1.25; }
 .header p { margin: 8px 0 0; color: rgb(255 255 255 / 75%); font-size: 14px; line-height: 1.7; }
-.header > button {
+.contactClose {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -50,16 +50,16 @@
   line-height: 1;
   cursor: pointer;
 }
-.header > button svg { display: block; flex: 0 0 18px; }
-.header > button:hover { border-color: #09e9b4; color: #09e9b4; }
-.header > button[data-global-touch-pressed="true"] {
+.contactClose svg { display: block; flex: 0 0 18px; }
+.contactClose:hover { border-color: #09e9b4; color: #09e9b4; }
+.contactClose[data-global-touch-pressed="true"] {
   border: 2px solid #09e9b4 !important;
   background: #09e9b4 !important;
   color: #173368 !important;
   box-shadow: none !important;
   transform: none !important;
 }
-.header > button:focus-visible { outline: 2px solid #09e9b4; outline-offset: 3px; }
+.contactClose:focus-visible { outline: 2px solid #09e9b4; outline-offset: 3px; }
 
 .body { min-height: 0; padding: 24px 28px 28px; overflow-y: auto; overscroll-behavior: contain; }
 .body :global(.contact-form-panel) { border: 0; background: #fff; }
@@ -70,6 +70,64 @@
 .body :global(.contact-field):has(input[name="name"]) { grid-column: span 4; }
 .body :global(.contact-field):has(input[name="company"]) { grid-column: span 8; }
 .body :global(.contact-field-full) { grid-column: 1 / -1; }
+.body :global(.quote-quantities) {
+  grid-column: 1 / -1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.body :global(.quote-quantities) legend {
+  padding: 0;
+  color: var(--text-sub);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.body :global(.quote-quantities) > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 32px;
+}
+.body :global(.quote-quantities) label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  gap: 8px;
+  color: #172033;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.body :global(.quote-quantities) input[type="checkbox"] {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--contact-blue);
+  cursor: pointer;
+}
+.body :global(.quote-other-quantity) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.body :global(.quote-other-quantity) input[type="text"] {
+  box-sizing: border-box;
+  width: 116px;
+  min-width: 0;
+  height: 32px;
+  padding: 4px 8px;
+  border: 1px solid #cfd8e5;
+  border-radius: 0;
+  color: var(--brand-blue);
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+}
+.body :global(.quote-other-quantity) input::placeholder { color: #97a6b9; }
+.body :global(.quote-other-quantity) input:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 1px; }
 .body :global(.contact-field label) { color: #526781; font-size: 14px; line-height: 1.5; }
 .body :global(.contact-field label span) { margin-left: 3px; color: #d25151; }
 .body :global(.contact-field) :is(input, select, textarea) {
@@ -104,10 +162,7 @@
   box-shadow: none;
   background-color: #f8fafc;
 }
-.body :global(.contact-email-row) { display: grid; grid-template-columns: minmax(0, 2fr) 112px minmax(0, 1fr) 76px; gap: 10px; }
-:global(html:not([lang="zh-CN"])) .body :global(.contact-email-row) { grid-template-columns: minmax(0, 2fr) 132px minmax(0, 1fr) 100px; }
-.body :global(.contact-email-tip) { margin: 0; color: #7a8aa1; font-size: 12px; line-height: 1.6; }
-.body :is(:global(.contact-mini-button), :global(.contact-file-button), :global(.contact-submit-button), :global(.contact-success-button)) {
+.body :is(:global(.contact-file-button), :global(.contact-submit-button), :global(.contact-success-button)) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -124,7 +179,7 @@
 }
 .body :is(:global(.contact-submit-button), :global(.contact-success-button)) { background: #173368; color: #fff; }
 .body :global(.contact-submit-button) { min-width: 144px; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
-.body :is(:global(.contact-mini-button), :global(.contact-file-button), :global(.contact-submit-button), :global(.contact-success-button)):hover:not(:disabled) {
+.body :is(:global(.contact-file-button), :global(.contact-submit-button), :global(.contact-success-button)):hover:not(:disabled) {
   border-color: #09e9b4;
   background: #09e9b4;
   color: #173368;
@@ -147,6 +202,59 @@
 .body :global(.contact-inline-success) p { margin: 12px 0; color: #627189; line-height: 1.7; overflow-wrap: anywhere; }
 .body :global(.contact-success-button) { margin-top: 20px; }
 
+/* Match the CAD dialog, retaining the contact form's native dialog and uploads. */
+.dialog[data-quick-quote] {
+  --brand-blue: var(--contact-blue);
+  --brand-cyan: var(--contact-cyan);
+  --text-sub: #5f6b7a;
+  --line: #e5ebf2;
+  width: min(880px, calc(100vw - 48px));
+  max-height: calc(100dvh - 48px);
+  border: 1px solid var(--line);
+  color: #172033;
+  box-shadow: none;
+}
+.dialog[data-quick-quote]::backdrop { background: rgb(237 242 247 / 72%); }
+.dialog[data-quick-quote] .header {
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+.dialog[data-quick-quote] .header h2 { color: var(--brand-blue); font-size: 24px; line-height: 1.15; }
+.dialog[data-quick-quote] .header p { margin-top: 7px; color: var(--text-sub); font-size: 13px; line-height: 1.45; }
+.dialog[data-quick-quote] .body :global(.contact-submit-button):hover:not(:disabled) {
+  background: var(--brand-blue);
+  border-color: var(--brand-blue);
+  color: var(--brand-cyan);
+}
+.dialog[data-quick-quote] .body { padding: 18px 24px; }
+.dialog[data-quick-quote] .body :global(.contact-form-grid) { margin-top: 18px; gap: 14px 16px; }
+.dialog[data-quick-quote] .body :global(.contact-field) { gap: 4px; }
+@media (min-width: 601px) {
+  .dialog[data-quick-quote] .body :global(.contact-field):has(input) { grid-column: span 6; }
+}
+.dialog[data-quick-quote] .body :global(.contact-field label) { font-size: 12px; font-weight: 400; color: var(--text-sub); }
+.dialog[data-quick-quote] .body :global(.contact-field) :is(input, textarea) { min-height: 36px; padding: 5px 8px; border-color: #cfd8e5; }
+.dialog[data-quick-quote] .body :global(.contact-field) textarea { min-height: 82px; }
+.dialog[data-quick-quote] .body :global(.contact-submit-row) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  margin: 18px -24px -18px;
+  padding: 16px 24px;
+}
+.dialog[data-quick-quote] .body :global(.contact-submit-row) > p { flex: 1 1 240px; }
+.dialog[data-quick-quote] .body :global(.contact-submit-actions) { min-width: 0; max-width: 100%; margin-left: auto; }
+.dialog[data-quick-quote] .body :global(.contact-submit-buttons) :is(label, button) { min-width: 0; min-height: 42px; padding: 8px 14px; }
+.dialog[data-quick-quote] .body :global(.contact-submit-button) { transition: color .2s ease; }
+.dialog[data-quick-quote] .body [role="alert"] { color: #b54708; font-size: 13px; }
+@media (prefers-reduced-motion: reduce) {
+  .dialog[data-quick-quote] .body :global(.contact-submit-button) { transition: none; }
+}
+
 @media (max-width: 600px) {
   .dialog { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
   .header { padding: 20px; gap: 12px; }
@@ -156,9 +264,18 @@
   .body :global(.contact-field),
   .body :global(.contact-field):has(input[name="name"]),
   .body :global(.contact-field):has(input[name="company"]) { grid-column: 1 / -1; }
-  .body :global(.contact-email-row) { grid-template-columns: minmax(0, 1fr) 112px; }
-  :global(html:not([lang="zh-CN"])) .body :global(.contact-email-row) { grid-template-columns: minmax(0, 1fr) 112px; }
-  .body :global(.contact-mini-button) { padding-inline: 8px; }
   .body :global(.contact-submit-buttons) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
   .body :global(.contact-submit-button) { min-width: 0; }
+  .dialog[data-quick-quote] { width: 100%; max-height: 100dvh; border: 0; }
+  .dialog[data-quick-quote] .header, .dialog[data-quick-quote] .body { padding: 16px; }
+  .dialog[data-quick-quote] .header h2 { font-size: 21px; }
+  .dialog[data-quick-quote] .body :global(.contact-form-grid) { row-gap: 12px; }
+  .body :global(.quote-quantities) > div { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 0 12px; }
+  .body :global(.quote-quantities) label { min-height: 40px; }
+  .body :global(.quote-other-quantity) { flex-direction: column; align-items: flex-start; gap: 0; }
+  .body :global(.quote-other-quantity) input[type="text"] { width: 100%; height: 36px; }
+  .dialog[data-quick-quote] .body :global(.contact-submit-row) { padding: 12px 16px max(12px, env(safe-area-inset-bottom)); margin: 14px -16px -16px; }
+  .dialog[data-quick-quote] .body :global(.contact-submit-actions) { width: 100%; }
+  .dialog[data-quick-quote] .body :global(.contact-submit-buttons) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dialog[data-quick-quote] .body :global(.contact-submit-buttons) :is(label, button) { padding-inline: 8px; text-align: center; white-space: normal; }
 }

@@ -1,3 +1,5 @@
+import { getCanonicalUrl } from "@/lib/seo/site-url";
+import { getValveLanguageAlternates, getValveSelectionPath } from "@/data/products/selection/valve-routes";
 import { getFittingSelectionMetadata } from "@/lib/seo/fitting-selection-metadata";
 import type { Metadata } from "next";
 import { getTubingSeriesMetadata } from "@/data/products/tubing/metadata";
@@ -40,6 +42,12 @@ export async function generateMetadata({
   return {
     title: route.title,
     description: route.description,
+    ...(category === "valves" && {
+      alternates: {
+        canonical: getCanonicalUrl(getValveSelectionPath("zh")),
+        languages: getValveLanguageAlternates(),
+      },
+    }),
   };
 }
 

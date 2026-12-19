@@ -636,7 +636,10 @@ export function getInstrumentCategoryIntro(productTypeId:string, seriesValue:str
   if (productTypeId === "syringe-pump" && syringeSeriesIndex >= 0) {
     const copy = getSyringeSeriesCopy(locale, syringeSeriesIndex);
     const base = productTypeIntroMap["pumps:syringe-pump"];
-    return { ...base, ...copy, image: { ...base.image, alt: copy.imageAlt } };
+    const imagePath = syringeSeriesIndex === 0
+      ? "/images/products/pumps/product-types/syringe-pumps/foreach-hmd-solenoid-valve-syringe-pumps-intro.webp"
+      : "/images/products/pumps/product-types/syringe-pumps/foreach-hld-rotary-valve-syringe-pumps-intro.webp";
+    return { ...base, ...copy, imagePath, image: { src: imagePath, alt: copy.imageAlt } };
   }
   if (locale === "en" && productTypeId === "syringe-pump") {
     const copy = seriesValue === "HMD 电磁阀系列注射泵"

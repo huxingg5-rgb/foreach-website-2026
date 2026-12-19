@@ -35,6 +35,17 @@
 }
 
 @media (max-width: 760px) {
+  /* Long probe labels must fit inside the scrollable category row. */
+  [data-probe-selection] .tab.tab[aria-current="page"] {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
   .tab.tab:is(:hover, [aria-pressed="true"], [aria-current="page"], :global(.active)) {
     color: #ffffff;
   }

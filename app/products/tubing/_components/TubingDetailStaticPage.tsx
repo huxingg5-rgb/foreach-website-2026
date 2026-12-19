@@ -14,7 +14,7 @@ import { buildProductSocialMetadata } from "@/lib/seo/product-social-metadata";
 import { getTubingMaterialCopy } from "@/data/products/tubing/content";
 import { localizeProductDetailData } from "@/data/products/detail/product-detail.intl";
 import { germanProductSpecLabel, germanProductSpecValue } from "@/data/products/detail/product-detail-ui.de";
-import { getTubingAlternates } from "@/data/products/tubing/metadata";
+import { getTubingAlternates, tubingOgLocales } from "@/data/products/tubing/metadata";
 import { tubingText } from "@/data/products/tubing/detail-locales";
 import { getTubingGalleryData } from "@/data/products/tubing/gallery";
 import { getTpuSelectionGuideData } from "@/data/products/tubing/tpu-selection-guide";
@@ -237,16 +237,18 @@ export function getTubingMetadata(slug: string, locale = "zh"): Metadata {
         robots:{index:false,follow:true},openGraph:{...social.openGraph,locale:locale === "hi" ? "hi_IN" : locale === "de" ? "de_DE" : "it_IT"}};
     }
     const alternates = getTubingAlternates(slug, locale);
+    const social = buildProductSocialMetadata({
+      data: { ...detail, imageAlt: copy.imageAlt },
+      title: copy.seoTitle,
+      description: copy.seoDescription,
+      canonicalUrl: alternates.canonical,
+    });
     return {
+      ...social,
       title: { absolute: copy.seoTitle },
       description: copy.seoDescription,
       alternates,
-      ...buildProductSocialMetadata({
-        data: { ...detail, imageAlt: copy.imageAlt },
-        title: copy.seoTitle,
-        description: copy.seoDescription,
-        canonicalUrl: alternates.canonical,
-      }),
+      openGraph: { ...social.openGraph, locale: tubingOgLocales[locale] },
     };
   }
 

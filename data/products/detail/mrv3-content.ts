@@ -1,4 +1,5 @@
-import { isMrv3Locale, translateMrv3, type Mrv3MessageKey } from "./mrv3-locales";
+import { valveBreadcrumbLabels } from "../selection/valve-routes";
+import { isMrv3Locale, translateMrv3, type Mrv3Locale, type Mrv3MessageKey } from "./mrv3-locales";
 import { germanEnglishFallbackSuffix, getGermanDraftLink, getHindiDraftLink } from "@/lib/i18n/draft-languages";
 import { getMrv3ConfigurationImage, getMrv3SeriesGallery } from "./mrv3-images";
 import type { ProductSelectionProduct } from "../selection/product-selection.types";
@@ -11,6 +12,10 @@ export const mrv3Configurations = [
 ] as const;
 
 export const mrv3BasePath = "/products/valves/rotary-valves/";
+export function getMrv3SeriesLabel(locale: Mrv3Locale) {
+  return locale === "zh" ? "MRV3 陶瓷旋转阀" : translateMrv3(locale, "breadcrumbSeries");
+}
+
 export function getMrv3Content(slug: string, locale: string) {
   if (!isMrv3Locale(locale)) return null;
   const c = mrv3Configurations.find(item => item.slug === slug);
@@ -107,9 +112,9 @@ export function getMrv3Content(slug: string, locale: string) {
     } : {}),
     productTypeId: "rotary-valves", productTypeSlug: "rotary-valves", productTypeName: t("旋转阀", "rotaryValves"),
     model: title, title, name: title, h1Title: title, pageTitle: title, productName: title, cardHeading,
-    modelName: shortModel, displayModel: shortModel, modelDisplay: shortModel, productCode: shortModel, breadcrumbLabel: shortModel,
-    breadcrumbCategoryLabel: t("阀", "valves"),
-    breadcrumbSeriesLabel: t("MRV3 陶瓷旋转阀", "breadcrumbSeries"),
+    modelName: shortModel, displayModel: shortModel, modelDisplay: shortModel, productCode: shortModel, breadcrumbLabel: c ? shortModel : getMrv3SeriesLabel(locale),
+    breadcrumbCategoryLabel: valveBreadcrumbLabels[locale].category,
+    breadcrumbSeriesLabel: getMrv3SeriesLabel(locale),
     breadcrumbCategoryHref: `${prefix}/products/valves/`,
     breadcrumbSeriesHref: seriesPath.href,
     seoTitle: c ? `${shortModel} ${descriptor} | FOREACH` : `${seriesTitle} | MRV3 | FOREACH`, seoDescription: c

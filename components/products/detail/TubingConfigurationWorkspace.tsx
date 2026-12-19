@@ -3,8 +3,9 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import ProductVariantConfigurator from "@/components/products/configurator/ProductVariantConfigurator";
 import ConfiguratorButton from "@/components/products/configurator/ConfiguratorButton";
-import { formatConfiguratorValue } from "@/components/products/configurator/product-variant-configurator.engine";
-import { localizeProductConfiguratorConfig, localizeProductConfiguratorValue } from "@/components/products/configurator/product-variant-configurator.i18n";
+import { ProductCadRequestButton } from "./ProductDetailActions";
+import { tubingRequestRows } from "@/data/products/detail/tubing-request-configurations";
+import { localizeProductConfiguratorConfig } from "@/components/products/configurator/product-variant-configurator.i18n";
 import type { ProductConfiguratorConfig, ProductConfiguratorLocale, ProductConfiguratorVariant } from "@/components/products/configurator/product-variant-configurator.types";
 import { removeTubingConfiguration, upsertTubingConfiguration, type TubingConfigurations } from "@/data/products/configurator/tubing-configurations";
 import { formatTubingConfigurationCopy, getSavedConfigurationText, getTubingConfigurationCopy } from "@/data/products/tubing/configuration-ui.intl";
@@ -25,9 +26,10 @@ type Props = {
   onClose: () => void;
   isAdded: (variant: ProductConfiguratorVariant) => boolean;
   onAdd: (variant: ProductConfiguratorVariant) => void;
+  onRequestCad?: (id: string) => void;
 };
 
-export default function TubingConfigurationWorkspace({ config: sourceConfig, material, locale, uiLocale = locale, collection, onChange, open, onOpen, onClose, isAdded, onAdd }: Props) {
+export default function TubingConfigurationWorkspace({ config: sourceConfig, material, locale, uiLocale = locale, collection, onChange, open, onOpen, onClose, isAdded, onAdd, onRequestCad }: Props) {
   const copy = getTubingConfigurationCopy(uiLocale);
   const selectionHelp = material === "PVC" ? copy.pvcEmpty : copy.empty;
   const text = (template: string, values: Record<string, string | number> = {}) => formatTubingConfigurationCopy(template, values);
@@ -62,10 +64,7 @@ export default function TubingConfigurationWorkspace({ config: sourceConfig, mat
     return () => document.removeEventListener("pointerdown", closeOutside);
   }, [expandedId]);
 
-  const rows = variant ? [
-    ...config.dimensions.map(dimension => [dimension.label, localizeProductConfiguratorValue(formatConfiguratorValue(variant.attributes[dimension.key], dimension.unit, dimension.precision), uiLocale)]),
-    ...(config.resultSummaryRows ?? []).map(row => [row.label, localizeProductConfiguratorValue(formatConfiguratorValue(variant.result?.[row.key], row.unit, row.precision), uiLocale)]),
-  ] : [];
+  const rows = variant ? tubingRequestRows(config, variant, uiLocale) : [];
 
   function collapse() { setPinnedId(null); setPreviewId(null); setDeleteId(null); }
 
@@ -100,6 +99,7 @@ export default function TubingConfigurationWorkspace({ config: sourceConfig, mat
         </div>
         <div className={shared.configurationActions}>
           <ConfiguratorButton onClick={() => { setEditingId(expanded.id); onOpen(); }}>{copy.edit}</ConfiguratorButton>
+          {onRequestCad && <ProductCadRequestButton compact locale={uiLocale} onClick={() => onRequestCad(expanded.id)} />}
           <ConfiguratorButton onClick={() => onAdd(variant)}>{isAdded(variant) ? copy.viewList : copy.addToList}</ConfiguratorButton>
           <ConfiguratorButton onClick={() => setDeleteId(expanded.id)}>{copy.remove}</ConfiguratorButton>
         </div>

@@ -77,7 +77,17 @@ async function main() {
     }
     console.log(`${locale}: content, parameters, cards, links${process.argv.includes("--http") ? ", HTTP and metadata" : ""} passed`);
   }
-  assert.equal(getMrv3Content("mrv3-d10", "de"), null);
+  // Draft languages have their own copy and galleries but are excluded from public hreflang.
+  for (const locale of ["de", "it", "hi"]) {
+    for (const { slug } of mrv3Configurations) {
+      const copy = getMrv3Content(slug, locale);
+      assert(copy, `${locale}/${slug} missing`);
+      assert.equal(copy.__locale, locale);
+      assert.equal(copy.additionalImages?.length, 7);
+      assert.equal(copy.additionalImageAlts?.length, copy.additionalImages?.length);
+    }
+  }
+  assert.equal(getMrv3Content("mrv3-d10", "ja"), null);
   assert.equal(getMrv3Content("mrv3-invalid", "en"), null);
   console.log(`PASS: ${pages} MRV3 locale/model combinations.`);
 }

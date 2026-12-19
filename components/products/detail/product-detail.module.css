@@ -1460,6 +1460,13 @@
   text-underline-offset: 3px;
 }
 
+.seriesOptionsNote {
+  margin: 12px 0 0;
+  color: #52637a;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .modelDrawingGroup {
   display: contents;
 }
@@ -2837,6 +2844,12 @@
 .modelViewerError { max-width: 32rem; padding: 20px; text-align: center; }
 .operationArea, .detailSection { scroll-margin-top: 110px; }
 
+@media (max-width: 680px) {
+  .productInfo:has(> .operationArea[data-configuration-layout]) > .productDesc {
+    order: 1;
+  }
+}
+
 
 /* Give Chinese product detail headings more room between lines. */
 :global(html[lang^="zh"]) .container .productModelTitle {
@@ -2854,6 +2867,13 @@
   .page .container .productTop {
     grid-template-columns: minmax(0, 35%) minmax(0, 1fr) !important;
     gap: clamp(28px, 3.3vw, 64px) !important;
+  }
+  /* When the instrument description is taller, keep the thumbnail strip level with the actions. */
+  .productTop:has([data-instrument-inquiry-workspace]) > .gallery:has(> .thumbRow) {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    align-self: stretch;
+    align-items: center;
   }
   .page .container .productInfo { min-width: 0; max-width: none; }
   .page .container .operationArea .button {
@@ -2960,6 +2980,17 @@
     overflow-wrap: anywhere;
     line-height: 1.4;
   }
+
+  .customerCategoryNav[data-probe-category-nav] {
+    display: flex;
+    justify-content: safe center;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  .customerCategoryNav[data-probe-category-nav] .customerCategoryButton {
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 1024px) {
@@ -2968,9 +2999,15 @@
   }
 }
 
-.seriesOptionsNote {
-  margin: 12px 0 0;
-  color: #52637a;
-  font-size: 14px;
-  line-height: 1.5;
+@media (max-width: 768px) {
+  .container .seriesOverviewGallery [data-product-main-stage="true"] {
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .container .seriesOverviewGallery [data-product-main-image="true"] {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+  }
 }

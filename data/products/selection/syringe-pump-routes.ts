@@ -1,8 +1,14 @@
+import { hmdProducts } from "./hmd-products";
+import { getHmdCopy } from "./hmd-page-copy";
+
+export const hldProducts = [
+  { model: "hld3", legacy: "hld3-30mm-rotary-valve-syringe-pump", stroke: 30, valveWays: [3, 9] },
+  { model: "hld6", legacy: "hld6-60mm-rotary-valve-syringe-pump", stroke: 60, valveWays: [3, 5, 9] },
+] as const;
+
 export const syringeModelRoutes = [
-  { model: "hmd3", series: "solenoid-valve-syringe-pumps", legacy: "hmd3-30mm-solenoid-syringe-pump" },
-  { model: "hmd6", series: "solenoid-valve-syringe-pumps", legacy: "hmd6-60mm-solenoid-syringe-pump" },
-  { model: "hld3", series: "rotary-valve-syringe-pumps", legacy: "hld3-30mm-rotary-valve-syringe-pump" },
-  { model: "hld6", series: "rotary-valve-syringe-pumps", legacy: "hld6-60mm-rotary-valve-syringe-pump" },
+  ...hmdProducts.map(({ model, legacy }) => ({ model, legacy, series: "solenoid-valve-syringe-pumps" })),
+  ...hldProducts.map(({ model, legacy }) => ({ model, legacy, series: "rotary-valve-syringe-pumps" })),
 ];
 export function getSyringeModelPath(locale: string, legacy: string) {
  const route = syringeModelRoutes.find(r => r.legacy === legacy);
@@ -25,5 +31,5 @@ export function getSyringeModelBreadcrumbs(slug: string, locale: string) {
  const labels: Record<string, string[]> = { zh: ["首页", "产品中心", "注射泵", "HMD 电磁阀系列", "HLD 旋转阀系列"], en: ["Home", "Products", "Syringe Pumps", "HMD Solenoid Valve Series", "HLD Rotary Valve Series"], es: ["Inicio", "Productos", "Bombas de jeringa", "Serie HMD con electroválvulas", "Serie HLD con válvulas rotativas"], fr: ["Accueil", "Produits", "Pompes à seringue", "Série HMD avec électrovannes", "Série HLD avec vannes rotatives"], ko: ["홈", "제품", "시린지 펌프", "HMD 솔레노이드 밸브 시리즈", "HLD 로터리 밸브 시리즈"], ru: ["Главная", "Продукция", "Шприцевые насосы", "Серия HMD с электромагнитными клапанами", "Серия HLD с поворотными клапанами"] };
  const l = labels[lang] || labels.en, prefix = lang === "zh" ? "" : "/" + lang;
  const base = prefix + "/products/pumps/syringe-pumps/";
- return [{label:l[0],href:prefix+"/"},{label:l[1],href:prefix+"/products/"},{label:l[2],href:base},{label:l[r.model.startsWith("hmd")?3:4],href:base+r.series+"/"},{label:r.model.toUpperCase()}];
+ return [{label:l[0],href:prefix+"/"},{label:l[1],href:prefix+"/products/"},{label:l[2],href:base},{label:l[r.model.startsWith("hmd")?3:4],href:base+r.series+"/"},{label:getHmdCopy(slug, lang)?.label ?? r.model.toUpperCase()}];
 }

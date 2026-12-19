@@ -2,6 +2,7 @@ import { getCanonicalUrl } from "@/lib/seo/site-url";
 import { syringePumpCardsLocales } from "../selection/syringe-pump-cards.locales";
 import { italianSyringeSelectionCopy } from "../selection/syringe-pump-selection.it";
 import { getSyringeModelPath } from "../selection/syringe-pump-routes";
+import { getSyringePageCopy } from "../selection/syringe-pump-page-copy";
 import { getSyringeSeriesCopy } from "../selection/syringe-pump-series";
 import { applySyringePumpDetailCopy } from "./syringe-pump-detail-copy";
 import { localizeProductDetailData } from "./product-detail.intl";
@@ -91,7 +92,7 @@ export function getItalianSyringeModelMetadata(slug: string, model: string) {
   const heading = getItalianSyringeModelHeading(slug);
   const path = getSyringeModelPath("it", slug);
   if (!heading || !path) return {};
-  const title = model.toUpperCase() + " | " + heading + " | FOREACH";
+  const title = (getSyringePageCopy(slug, "it")?.heading ?? (model.toUpperCase() + " | " + heading)) + " | FOREACH";
   const url = getCanonicalUrl(path);
   return {
     title: { absolute: title }, description: heading, alternates: { canonical: url },

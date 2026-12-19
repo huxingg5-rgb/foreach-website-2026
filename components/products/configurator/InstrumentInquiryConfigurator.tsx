@@ -30,6 +30,7 @@ export default function InstrumentInquiryConfigurator({ slug, locale, initial, l
   const t = (key: Parameters<typeof text>[0]) => text(key, locale);
   const name = instrumentInquiryProductName(configuration.family, locale);
   const syringePump = isSyringePumpInquiryFamily(configuration.family);
+  const fields = getInstrumentInquiryFields(configuration.family, locale, configuration.choice);
   const configureText = t(syringePump ? "syringeConfigure" : "configure");
   useEffect(() => { closeCallback.current = onClose; }, [onClose]);
   useEffect(() => {
@@ -84,9 +85,9 @@ export default function InstrumentInquiryConfigurator({ slug, locale, initial, l
         <div className={fitting.configBody}>
           <DrawingRequirements locale={locale} value={drawings} onChange={setDrawings} />
           <fieldset className={shared.optionGroup} aria-label={configureText}><div className={fitting.options}><div className={form.endFields}>
-            {getInstrumentInquiryFields(configuration.family, locale, configuration.choice).map(field => <div className={form.field} key={field.key}>
+            {fields.map(field => <div className={form.field} key={field.key}>
               <label htmlFor={`${prefix}-${field.key}`}>{field.label}</label>
-              <select id={`${prefix}-${field.key}`} value={configuration.choice[field.key]} onChange={event => updateChoice(field.key, event.target.value)}>
+              <select id={`${prefix}-${field.key}`} disabled={field.options.length === 1} value={configuration.choice[field.key]} onChange={event => updateChoice(field.key, event.target.value)}>
                 {field.options.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
             </div>)}

@@ -1,3 +1,4 @@
+import { getHmdProduct } from "../selection/hmd-products";
 import { instrumentInquiryText as text } from "./instrument-inquiry.intl";
 import { getSelectionWorkspaceCopy } from "../detail/selection-workspace-copy";
 import { syringeModelRoutes } from "../selection/syringe-pump-routes";
@@ -42,7 +43,7 @@ export function getInstrumentInquiryFamily(slug: string): InstrumentInquiryFamil
   if (["smtp2-500", "smtp2-510", "smtp2-520", "smtp2-1000ul"].includes(slug)) return "SMTP2";
   if (["smtp4-100ul", "smtp4-250ul", "smtp4-500ul"].includes(slug)) return "SMTP4";
   const syringe = syringeModelRoutes.find(route => route.legacy === slug || route.model === slug);
-  const family = syringe?.model.toUpperCase();
+  const family = getHmdProduct(slug)?.family ?? syringe?.model.toUpperCase();
   if (isSyringePumpInquiryFamily(family)) return family;
 }
 export function instrumentInquiryProductName(family: InstrumentInquiryFamily, locale = "zh") {
@@ -72,6 +73,10 @@ export function getInstrumentInquiryDefaults(slug: string): InstrumentInquiryCon
   const family = getInstrumentInquiryFamily(slug);
   if (!family) throw new Error("Unsupported instrument product");
   const choice = Object.fromEntries(getInstrumentInquiryFields(family).map(field => [field.key, "unsure"]));
+  if (family === "HMD6") {
+    const channels = getHmdProduct(slug)?.channels;
+    if (channels?.length === 1) choice.channels = channels[0];
+  }
   if (family === "SMTP2") choice.adapter = slug === "smtp2-510" ? "1" : slug === "smtp2-520" ? "2" : "0";
   if (family === "SMTP4") { choice.capacity = slug.match(/-(\d+)ul$/)?.[1] || "100"; choice.adapter = "0"; }
   return { version: 1, family, choice, requirements: "" };

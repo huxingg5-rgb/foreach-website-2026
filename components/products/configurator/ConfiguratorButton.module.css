@@ -15,8 +15,36 @@
 }
 
 /* Shared blue/white treatment for the flanged selector and drawing dialog. */
-.blueWhite button[data-configurator-button] { --brand-cyan: #fff; }
+.blueWhite button[data-configurator-button]:where(:not([data-request-action])) { --brand-cyan: #fff; }
 .blueWhite button[data-configurator-button]:hover:not(:disabled),
 .blueWhite button[data-configurator-button]:focus-visible:not(:disabled) { background: #173368; border-color: #173368; color: #fff; }
 .blueWhite button[data-configurator-button="primary"]:not(:disabled) { background: #173368; border-color: #173368; color: #fff; }
 .blueWhite button[data-configurator-button="primary"]:not(:disabled):hover { background: #23477d; color: #fff; }
+
+/* Product actions and the two request dialogs share the same button treatment. */
+.button[data-configurator-button][data-request-action] {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.button[data-request-action="close"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+}
+
+.button[data-configurator-button][data-request-action]:not(:disabled) {
+  border-color: var(--brand-blue);
+  background: var(--brand-blue);
+  color: #fff;
+}
+
+.button[data-configurator-button][data-request-action]:is(:hover, :focus-visible):not(:disabled) {
+  border-color: var(--brand-cyan);
+  background: var(--brand-cyan);
+  color: var(--brand-blue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button[data-configurator-button][data-request-action] { transition: none; }
+}

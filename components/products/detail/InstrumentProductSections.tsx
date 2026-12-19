@@ -206,7 +206,7 @@ export function InstrumentProductDeliveryContent({ guide }: { guide: InstrumentP
 }
 
 /** Compose on the server and retain existing RPL translations verbatim. */
-export function getInstrumentProductSections(slug: string, locale = "zh") {
+export function getInstrumentProductSections(slug: string, locale = "zh", channels?: readonly string[]) {
   if (locale !== "zh" && locale !== "zh-CN") {
     const localizedGuide = getLocalizedRplGuide(slug, locale) || getLocalizedInstrumentGuide(slug, locale);
     if (!localizedGuide) return {};
@@ -215,7 +215,7 @@ export function getInstrumentProductSections(slug: string, locale = "zh") {
       customerCategoryUi: getRplGuideUi(locale),
       customerCategoryContent: {
         selection: instrumentDetailProfiles[localizedGuide.family]
-          ? <InstrumentSelectionGuideContent guide={localizedGuide} locale={locale} />
+          ? <InstrumentSelectionGuideContent guide={localizedGuide} locale={locale} channels={channels} />
           : <InstrumentProductSelectionContent guide={localizedGuide} locale={locale} />,
         delivery: localizedGuide.family === "rpl" || localizedGuide.family === "drpl"
           ? <RplProductDeliveryContent guide={localizedGuide} locale={locale} />
@@ -231,7 +231,7 @@ export function getInstrumentProductSections(slug: string, locale = "zh") {
       selection: guide.family === "smtp2" || guide.family === "smtp4"
         ? <PipettingSelectionContent guide={getChinesePipettingSelectionGuide(guide)} />
         : instrumentDetailProfiles[guide.family]
-          ? <InstrumentSelectionGuideContent guide={guide} />
+          ? <InstrumentSelectionGuideContent guide={guide} channels={channels} />
           : <InstrumentProductSelectionContent guide={guide} />,
       delivery: <InstrumentProductDeliveryContent guide={guide} />,
     },

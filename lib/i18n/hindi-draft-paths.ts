@@ -1079,6 +1079,8 @@ export const hindiLocalizedDraftPaths = new Set<string>([
   "/products/pumps/syringe-pumps/solenoid-valve-syringe-pumps/",
   "/products/pumps/syringe-pumps/solenoid-valve-syringe-pumps/hmd3/",
   "/products/pumps/syringe-pumps/solenoid-valve-syringe-pumps/hmd6/",
+  "/products/pumps/syringe-pumps/solenoid-valve-syringe-pumps/hmd6-single-channel/",
+  "/products/pumps/syringe-pumps/solenoid-valve-syringe-pumps/hmd6-8-channel/",
   "/products/pumps/valveless-metering-pump/",
   "/products/pumps/valveless-metering-pump/drpl-0109/",
   "/products/pumps/valveless-metering-pump/drpl-0119/",

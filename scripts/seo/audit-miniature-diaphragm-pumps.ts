@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { getPumpBreadcrumbs } from "../../components/products/pump-breadcrumbs";
 
 import {
   DIAPHRAGM_PUMP_PUBLIC_LOCALES,
@@ -424,16 +425,14 @@ for (const locale of DIAPHRAGM_PUMP_PUBLIC_LOCALES) {
     const breadcrumbItems = Array.isArray(breadcrumb?.itemListElement)
       ? (breadcrumb.itemListElement as Record<string, unknown>[])
       : [];
-    const expectedBreadcrumbLabels = [
-      copy.home,
-      copy.products,
-      copy.parent,
-      reference.model,
-    ];
+    const expected = getPumpBreadcrumbs(route)?.items ?? [];
+    const expectedBreadcrumbLabels = expected.map(item => item.label);
     if (
-      breadcrumbItems.length !== 4 ||
-      breadcrumbItems.some(
-        (item, index) => item.name !== expectedBreadcrumbLabels[index],
+      expected.length !== 6 || expected.at(-1)?.label !== reference.model ||
+      breadcrumbItems.length !== expected.length ||
+      breadcrumbItems.some((item, index) =>
+        item.position !== index + 1 || item.name !== expected[index].label ||
+        item.item !== siteOrigin + (expected[index].href ?? route),
       )
     ) {
       fail(`BreadcrumbList 层级或标签错误：${route}`);

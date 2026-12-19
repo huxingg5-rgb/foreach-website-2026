@@ -21,7 +21,7 @@
 
 import Link from "@/components/i18n/DraftLink";
 import { normalizeProductBreadcrumbLabel } from "@/lib/seo/product-breadcrumb-label";
-import SingleLineBreadcrumb from "./SingleLineBreadcrumb";
+import SingleLineBreadcrumb, { type SingleLineOptions } from "./SingleLineBreadcrumb";
 
 import styles from "./SiteBreadcrumb.module.css";
 
@@ -41,7 +41,7 @@ type SiteBreadcrumbProps = {
   ariaLabel?: string;
   variant?: SiteBreadcrumbVariant;
   className?: string;
-  singleLine?: { overflowLabel: string; keepNearest?: boolean };
+  singleLine?: SingleLineOptions;
 };
 
 function isResourcesRootHref(href?: string) {
@@ -87,7 +87,7 @@ export default function SiteBreadcrumb({
       aria-label={navigationLabel}
     >
       {singleLine ? (
-        <SingleLineBreadcrumb items={entries} overflowLabel={singleLine.overflowLabel} keepNearest={singleLine.keepNearest} />
+        <SingleLineBreadcrumb items={entries} {...singleLine} />
       ) : (
         <div className={styles.inner}>
           {entries.map((item, index) => (

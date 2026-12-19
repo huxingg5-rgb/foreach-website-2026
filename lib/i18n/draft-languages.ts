@@ -81,6 +81,8 @@ export const germanPipettingPumpDraftPaths: readonly string[] = [
 export const germanSyringePumpDraftPaths: readonly string[] = [
   "/products/pumps/syringe-pumps/solenoid-valve-syringe-pumps/hmd3/",
   "/products/pumps/syringe-pumps/solenoid-valve-syringe-pumps/hmd6/",
+  "/products/pumps/syringe-pumps/solenoid-valve-syringe-pumps/hmd6-single-channel/",
+  "/products/pumps/syringe-pumps/solenoid-valve-syringe-pumps/hmd6-8-channel/",
   "/products/pumps/syringe-pumps/rotary-valve-syringe-pumps/hld3/",
   "/products/pumps/syringe-pumps/rotary-valve-syringe-pumps/hld6/",
 ];

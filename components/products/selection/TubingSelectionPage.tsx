@@ -3,27 +3,16 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import ProductSelectionClient from "./ProductSelectionClient";
 import ProductPageSkeleton from "@/components/common/ProductPageSkeleton";
-import { getTubingMaterialCopy } from "@/data/products/tubing/content";
-import { getTubingSelectionPath, isTubingMaterial } from "@/data/products/selection/tubing-selection-routes";
+import { getTubingSeriesMetadata } from "@/data/products/tubing/metadata";
+import { isTubingMaterial } from "@/data/products/selection/tubing-selection-routes";
 import "@/app/products/products.css";
 
 export function getTubingSelectionMetadata(material: string, locale: string): Metadata {
-  const copy = getTubingMaterialCopy(material, locale);
-  if (!isTubingMaterial(material) || !copy) notFound();
-  const path = getTubingSelectionPath(locale, material);
-  const title = `${copy.h1} | FOREACH`;
-  const description = copy.intro[0];
-  return {
-    title: { absolute: title },
-    description,
-    alternates: { canonical: path },
-    robots: { index: true, follow: true },
-    openGraph: { title, description, url: path, type: "website" },
-    twitter: { title, description },
-  };
+  if (!isTubingMaterial(material)) notFound();
+  return getTubingSeriesMetadata(locale, material) ?? notFound();
 }
 
-export default function TubingSelectionPage({ material, locale }: { material: string; locale: "zh" | "en" }) {
+export default function TubingSelectionPage({ material, locale }: { material: string; locale: "zh" | "en" | "es" | "fr" | "ko" | "ru" }) {
   if (!isTubingMaterial(material)) notFound();
   return (
     <Suspense fallback={<ProductPageSkeleton variant="selection" />}>

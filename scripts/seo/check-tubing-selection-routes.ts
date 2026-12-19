@@ -3,18 +3,35 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { onRequest } from "../../functions/_middleware";
 import { getLegacyTubingSelectionTarget, getTubingSelectionPath, getTubingDetailPath, getTubingLanguagePath, tubingMaterials } from "../../data/products/selection/tubing-selection-routes";
-import { getTubingMaterialCopy } from "../../data/products/tubing/content";
+import { getTubingIntro } from "../../data/products/tubing/content";
 import { getEnabledLocaleCodes } from "../../data/languages";
 
-function readProductModel(html: string, path: string): Record<string, unknown> {
-  const models = Array.from(html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))
+function readEntities(html: string, type: string) {
+  return Array.from(html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g))
     .flatMap(match => {
       const data = JSON.parse(match[1]);
       return data["@graph"] || [data];
     })
-    .filter(node => node["@type"] === "ProductModel");
+    .filter(node => node["@type"] === type);
+}
+
+function readProductModel(html: string, path: string): Record<string, unknown> {
+  const models = readEntities(html, "ProductModel");
   assert.equal(models.length, 1, `${path}: one product model entity`);
   return models[0];
+}
+
+function checkBreadcrumbs(html: string, path: string, expected: string[]) {
+  const lists = readEntities(html, "BreadcrumbList");
+  assert.equal(lists.length, 1, path);
+  const items = lists[0].itemListElement;
+  assert.equal(items.length, expected.length, path);
+  expected.forEach((href, i) => {
+    const item = items[i];
+    assert.equal(item.position, i + 1, path);
+    assert(item.name?.trim(), path);
+    assert.equal(item.item?.["@id"] ?? item.item, "https://www.foreachtek.com" + href, path);
+  });
 }
 
 async function main() {
@@ -31,7 +48,7 @@ async function main() {
   let detailPages = 0;
   let pumpPages = 0;
   const sitemap = baseUrl ? undefined : readFileSync(join("out", "sitemap.xml"), "utf8");
-  const languageLocales = ["zh", ...getEnabledLocaleCodes()];
+  const languageLocales = ["zh", ...getEnabledLocaleCodes(), "de", "it", "hi"];
   assert.equal(getTubingSelectionPath("zh-CN"), "/products/tubing/");
   for (const material of tubingMaterials) {
     // The header passes zh-CN; switching to Chinese must keep the material and page role.
@@ -40,19 +57,18 @@ async function main() {
     for (const source of languageLocales) {
       for (const target of languageLocales) {
         assert.equal(getTubingLanguagePath(getTubingDetailPath(source, material), target), getTubingDetailPath(target, material));
-        if (["zh", "zh-CN", "en"].includes(source)) {
-          assert.equal(getTubingLanguagePath(getTubingSelectionPath(source, material), target),
-            ["zh", "zh-CN", "en"].includes(target) ? getTubingSelectionPath(target, material) : `${getTubingSelectionPath(target)}?productType=${material}`);
-        }
+        assert.equal(getTubingLanguagePath(getTubingSelectionPath(source, material), target), getTubingSelectionPath(target, material));
       }
     }
   }
-  for (const locale of ["zh", "en"] as const) {
-    const base = locale === "zh" ? "/products/tubing/" : "/en/products/tubing/";
-    assert(routes.include.includes(base));
-    assert(routes.include.includes(base.slice(0, -1)));
+  for (const locale of ["zh", "en", "es", "fr", "ko", "ru"] as const) {
+    const home = locale === "zh" ? "/" : "/" + locale + "/";
+    const base = home + "products/tubing/";
+    const legacySegment = locale === "zh" || locale === "en";
+    assert(routes.include.includes(legacySegment ? base.slice(0, -1) + "*" : base));
+    checkBreadcrumbs(await readPage(base), base, [home, home + "products/", base]);
     for (const material of tubingMaterials) {
-      const expected = `${base}${material}/`;
+      const expected = base + (legacySegment ? "" : "selection/") + material + "/";
       assert.equal(getTubingSelectionPath(locale, material), expected);
       for (const host of ["foreachtek.com", "www.foreachtek.com"]) {
         for (const suffix of ["", "/"]) {
@@ -64,16 +80,19 @@ async function main() {
           redirects++;
         }
       }
-      const legacyPath = `${base}selection/${material}/`;
-      assert.equal(getLegacyTubingSelectionTarget(new URL(`${legacyPath}?utm_source=test#filters`, "https://www.foreachtek.com")), `${expected}?utm_source=test#filters`);
-      if (baseUrl) {
-        const redirect = await fetch(new URL(legacyPath, baseUrl), { redirect: "manual" });
-        assert([301, 308].includes(redirect.status), legacyPath);
-        assert.equal(new URL(redirect.headers.get("Location")!, baseUrl).pathname, expected);
+      if (legacySegment) {
+        const legacyPath = `${base}selection/${material}/`;
+        assert.equal(getLegacyTubingSelectionTarget(new URL(`${legacyPath}?utm_source=test#filters`, "https://www.foreachtek.com")), `${expected}?utm_source=test#filters`);
+        if (baseUrl) {
+          const redirect = await fetch(new URL(legacyPath, baseUrl), { redirect: "manual" });
+          assert([301, 308].includes(redirect.status), legacyPath);
+          assert.equal(new URL(redirect.headers.get("Location")!, baseUrl).pathname, expected);
+        }
       }
       const html = await readPage(expected);
-      const copy = getTubingMaterialCopy(material, locale)!;
-      assert(html.includes(`<h1`) && html.includes(copy.h1), `${expected}: material heading`);
+      const heading = getTubingIntro(locale, material)?.title;
+      assert(heading && html.includes("<h1") && html.replaceAll("&quot;", '"').includes(heading), expected + ": material heading");
+      checkBreadcrumbs(html, expected, [home, home + "products/", base, expected]);
       assert(html.includes(`rel="canonical" href="https://www.foreachtek.com${expected}"`), `${expected}: canonical`);
       assert(/name="robots" content="index, follow"/.test(html), `${expected}: indexable`);
       assert(!/name="(?:robots|googlebot)" content="[^"]*noindex/.test(html), `${expected}: no indexing exclusion`);
@@ -86,8 +105,10 @@ async function main() {
       const list = graph.find((item: { "@type": string }) => item["@type"] === "ItemList");
       assert.equal(list.numberOfItems, 1, `${expected}: one matching card`);
       assert.equal(list.itemListElement[0].url, `https://www.foreachtek.com${getTubingDetailPath(locale, material)}`);
-      const crumbs = graph.find((item: { "@type": string }) => item["@type"] === "BreadcrumbList");
-      assert.equal(crumbs.itemListElement.length, 4);
+      for (const other of ["zh", "en", "es", "fr", "ko", "ru"]) {
+        const href = getTubingSelectionPath(other, material);
+        assert(html.includes('href="https://www.foreachtek.com' + href + '"'), expected + ": alternate " + other);
+      }
       pages++;
     }
   }
@@ -98,6 +119,8 @@ async function main() {
       assert(!/name="robots" content="[^"]*noindex/.test(detail), "Detail must remain indexable");
       assert(detail.includes('data-tubing-detail-page="true"'), detailPath);
       assert(detail.includes(`rel="canonical" href="https://www.foreachtek.com${detailPath}"`), detailPath);
+      const home = locale === "zh" ? "/" : "/" + locale + "/";
+      checkBreadcrumbs(detail, detailPath, [home, home + "products/", getTubingSelectionPath(locale), getTubingSelectionPath(locale, material), detailPath]);
       const product = readProductModel(detail, detailPath);
       assert.equal(product.model, undefined, `${detailPath}: material selector must not expose a UI prompt or material name as a model`);
       assert.equal(product.url, `https://www.foreachtek.com${detailPath}`);
@@ -115,7 +138,7 @@ async function main() {
   for (const path of [
     "/en/products/tubing/", "/en/products/tubing/?productType=invalid",
     "/en/products/tubing/ptfe-tubing/?productType=pvc-tubing",
-    "/en/products/pumps/?productType=ptfe-tubing", "/fr/products/tubing/?productType=ptfe-tubing",
+    "/en/products/pumps/?productType=ptfe-tubing", "/fr/products/tubing/ptfe-tubing/?productType=ptfe-tubing",
   ]) {
     assert.equal(getLegacyTubingSelectionTarget(new URL(path, "https://www.foreachtek.com")), undefined);
   }

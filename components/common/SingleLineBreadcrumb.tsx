@@ -9,11 +9,14 @@ function Separator() {
   return <span className={styles.separator} aria-hidden="true">/</span>;
 }
 
-export default function SingleLineBreadcrumb({ items, overflowLabel, keepNearest = false }: {
-  items: readonly BreadcrumbEntry[];
+export type SingleLineOptions = {
   overflowLabel: string;
-  keepNearest?: boolean;
-}) {
+  /** With "ifFits", the nearest parent can also move into the menu on narrow screens. */
+  keepNearest?: boolean | "ifFits";
+};
+
+export default function SingleLineBreadcrumb({ items, overflowLabel, keepNearest = false }:
+  SingleLineOptions & { items: readonly BreadcrumbEntry[] }) {
   const row = useRef<HTMLDivElement>(null);
   const measurement = useRef<HTMLDivElement>(null);
   const ancestors = items.slice(0, -1);
@@ -46,7 +49,7 @@ export default function SingleLineBreadcrumb({ items, overflowLabel, keepNearest
         used += width;
         count += 1;
       }
-      setVisibleCount(keepNearest && widths.length > 0 ? Math.max(1, count) : count);
+      setVisibleCount(keepNearest === true && widths.length > 0 ? Math.max(1, count) : count);
     };
 
     const observer = new ResizeObserver(measure);
@@ -89,7 +92,7 @@ export default function SingleLineBreadcrumb({ items, overflowLabel, keepNearest
         );
       })}
       {!keepNearest && overflow}
-      <span className={`${styles.item} ${styles.currentItem}`} title={current.label}>
+      <span className={`${styles.item} ${styles.currentItem}${keepNearest === "ifFits" && count === 0 ? ` ${styles.compactTitle}` : ""}`} title={current.label}>
         {current.content}
       </span>
       <div className={styles.measureClip} aria-hidden="true">

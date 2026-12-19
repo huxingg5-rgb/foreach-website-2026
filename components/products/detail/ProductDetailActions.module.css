@@ -1,7 +1,7 @@
 .actions {
   display: grid;
   width: 100%;
-  max-width: 440px;
+  max-width: 757px;
   min-width: 0;
   flex: 0 0 auto;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -9,6 +9,16 @@
   gap: 14px;
   margin-top: auto;
 }
+
+/* Extra list and customization controls share the row below the request buttons. */
+.actions:has(> .quickQuote:nth-child(3)) {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.actions:has(> .quickQuote:nth-child(3)) > * { grid-column: span 2; }
+.actions:has(> .quickQuote:nth-child(3)) > .quickQuote ~ * { grid-column: span 3; }
+.actions:has(> .quickQuote:nth-child(3)) > .quickQuote + :last-child { grid-column: 1 / -1; }
+.actions > :only-child { grid-column: 1 / -1; }
 
 .actionButton[data-product-detail-action] {
   display: flex;
@@ -33,29 +43,7 @@
   display: grid;
   width: 100%;
   min-width: 0;
-}
-
-/* Give the probe actions the full width of the detail column. */
-:global([data-probe-detail-page="true"]) .actions {
-  display: flex;
-  flex-wrap: nowrap;
-  max-width: none;
-}
-
-:global([data-probe-detail-page="true"]) .actions > :is(.actionButton[data-product-detail-action], .downloadControl) {
-  flex: 0 1 auto;
-  width: max-content;
-  min-width: 0;
-  max-width: 100%;
-}
-
-:global([data-probe-detail-page="true"]) .downloadControl {
   grid-template-columns: minmax(0, 1fr);
-}
-
-:global([data-probe-detail-page="true"]) .actions .actionButton[data-product-detail-action] {
-  white-space: normal;
-  overflow-wrap: anywhere;
 }
 
 /* Anchor to the resource button, independently of the site's navigation menus. */
@@ -106,36 +94,59 @@
   .actions { margin-top: 18px; }
 }
 
-@media (601px <= width <= 1360px) {
-  :global([data-probe-detail-page="true"]) .actions { column-gap: 10px; }
-
-  :global([data-probe-detail-page="true"]) .actions .actionButton[data-product-detail-action] {
-    padding-inline: 7px;
-    font-size: 15px;
-  }
-}
-
 @media (max-width: 600px) {
-  .actions {
-    gap: 10px;
-  }
+  .actions { gap: 10px; }
 
-  .actions > :only-child { grid-column: 1 / -1; }
-
-  :global([data-probe-detail-page="true"]) .actions .actionButton[data-product-detail-action] {
-    padding-inline: 9px;
-  }
-
-  :global([data-probe-detail-page="true"]) .actions:has(> :nth-child(3):last-child) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, max-content));
-  }
-
-  :global([data-probe-detail-page="true"]) .actions:has(> :nth-child(3):last-child) > :last-child {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
+  .actions:has(> .quickQuote:nth-child(3)) > * { grid-column: span 3; }
+  .actions:has(> .quickQuote:nth-child(3)) > .quickQuote { grid-column: 1 / -1; }
 
   .actionButton[data-product-detail-action],
   .downloadMenu { font-size: 14px; }
+}
+
+/* Custom probes use three actions, plus downloads where available. */
+[data-probe-actions] .actions {
+  container: probe-actions / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(6px, 1.4vw, 14px);
+}
+
+[data-probe-actions] .actions > * {
+  flex: 1 1 0;
+  height: auto;
+  padding-inline: 0;
+}
+
+[data-probe-actions] .downloadMenu {
+  width: max-content;
+  max-width: min(100cqi, 300px);
+}
+
+@container probe-actions (max-width: 600px) {
+  .actions .actionButton[data-product-detail-action] {
+    padding: 8px 4px;
+    font-size: 14px;
+    text-wrap: balance;
+  }
+
+  .actions:has(> .downloadControl) > * {
+    flex-basis: auto;
+    width: auto;
+  }
+}
+
+@container probe-actions (max-width: 385px) {
+  .actions:has(> .downloadControl) .actionButton[data-product-detail-action] {
+    padding-inline: 2px;
+    font-size: 13px;
+  }
+}
+
+@container probe-actions (max-width: 284px) {
+  .actions:has(> .downloadControl) > * { flex-basis: 45%; }
+}
+
+@container probe-actions (max-width: 235px) {
+  .actions > * { flex-basis: 45%; }
 }

@@ -1,13 +1,9 @@
+import { getProbeSelectionPath, getProbeTypes } from "./probe-routes";
 import { productOverviewHeadings } from "./product-overview-headings";
 import type { FittingIntroZh } from "./fitting-headings.zh";
 
 // English selection copy uses the existing type IDs and product detail URLs.
-export const probeTypesEn = [
-  { id: "sampling-probes", label: "Sampling Probes" },
-  { id: "piercing-probes", label: "Piercing Probes" },
-  { id: "wash-probes", label: "Wash Probes" },
-  { id: "stirring-paddles", label: "Mixing Paddles" },
-] as const;
+export const probeTypesEn = getProbeTypes("en");
 
 export const controlTypesEn = [
   {
@@ -25,10 +21,7 @@ export const controlTypesEn = [
 ] as const;
 
 export function getProbeSelectionPathEn(productTypeId?: string) {
-  const type = probeTypesEn.find((item) => item.id === productTypeId);
-  return type
-    ? `/en/products/probes/selection/${type.id}/`
-    : "/en/products/probes/";
+  return getProbeSelectionPath("en", productTypeId);
 }
 
 export function getControlSelectionPathEn(productTypeId?: string) {
@@ -286,6 +279,6 @@ export const probeControlDetailCopyEn: Partial<
     h1: "PDM5 Pressure Sensor",
     seoTitle: "PDM5 Pressure Sensor with I2C Communication | FOREACH",
     description:
-      "FOREACH PDM5 pressure sensor with I2C communication, a PEEK flow path and 1/4-28 UNF ports for fluid-path pressure feedback and monitoring.",
+      "FOREACH PDM5 pressure sensor for fluid-path monitoring, with four absolute pressure ranges up to 1200 kPa, I2C communication and a PEEK flow path.",
   },
 };

@@ -5,6 +5,8 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react"
 import ConfiguratorButton from "@/components/products/configurator/ConfiguratorButton";
 import buttonStyles from "@/components/products/configurator/ConfiguratorButton.module.css";
 import { getSelectionWorkspaceCopy } from "@/data/products/detail/selection-workspace-copy";
+import { ProductCadRequestButton } from "./ProductDetailActions";
+import type { ProductDetailResourceCopyLocale } from "@/data/products/detail/product-detail-resources";
 import type { CadRequestConfiguration } from "@/data/products/detail/cad-request";
 import styles from "@/components/products/tubing-assemblies/FlangedTubingWorkspace.module.css";
 import layout from "./EaPumpInquirySummary.module.css";
@@ -19,11 +21,11 @@ const getTouchInput = () => window.matchMedia(touchInputQuery).matches;
 const getServerTouchInput = () => false;
 
 type Props = {
-  locale: string; title: string; configurations: CadRequestConfiguration[];
+  locale: ProductDetailResourceCopyLocale; title: string; configurations: CadRequestConfiguration[];
   onSelect: (id: string) => void; onNew?: () => void; newLabel?: string;
   onEdit?: (id: string) => void; onDelete?: (id: string) => void;
   onAdd: (id: string) => void; isAdded: (id: string) => boolean;
-  onDrawing?: (id: string) => void; drawingLabel?: string;
+  onDrawing?: (id: string) => void; drawingLabel?: string; onRequestCad?: (id: string) => void;
   fixed?: boolean; helperText?: string;
   activeConfigurationId?: string | null;
   defaultSelection?: { label: string; configuration: CadRequestConfiguration; added: boolean; onToggle: () => void; cancelLabel: string; touchHelperText?: string };
@@ -31,7 +33,7 @@ type Props = {
 
 /** Shared outer presentation; each product retains its own selection and cart rules. */
 export default function DetailSelectionWorkspace({ locale, title, configurations, onSelect, onNew, newLabel,
-  onEdit, onDelete, onAdd, isAdded, onDrawing, drawingLabel, fixed = false, helperText, activeConfigurationId, defaultSelection }: Props) {
+  onEdit, onDelete, onAdd, isAdded, onDrawing, drawingLabel, onRequestCad, fixed = false, helperText, activeConfigurationId, defaultSelection }: Props) {
   const copy = getSelectionWorkspaceCopy(locale), panelId = useId();
   const root = useRef<HTMLElement>(null);
   const defaultPointer = useRef<string | null>(null);
@@ -110,6 +112,7 @@ export default function DetailSelectionWorkspace({ locale, title, configurations
         <div className={styles.configurationActions}>
           {!isDefaultExpanded && onEdit ? <ConfiguratorButton onClick={() => { setPinnedId(null); setPreviewId(null); onEdit(expanded.id); }}>{copy.edit}</ConfiguratorButton> : null}
           {!isDefaultExpanded && onDrawing ? <ConfiguratorButton onClick={() => onDrawing(expanded.id)}>{drawingLabel}</ConfiguratorButton> : null}
+          {onRequestCad && <ProductCadRequestButton compact locale={locale} onClick={() => onRequestCad(expanded.id)} />}
           <ConfiguratorButton onClick={() => isDefaultExpanded ? defaultSelection?.onToggle() : onAdd(expanded.id)}>{isDefaultExpanded
             ? defaultSelection?.added ? defaultSelection.cancelLabel : copy.addToList
             : isAdded(expanded.id) ? copy.viewList : copy.addToList}</ConfiguratorButton>

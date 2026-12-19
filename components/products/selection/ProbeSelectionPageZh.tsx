@@ -1,3 +1,4 @@
+import { getProbeAlternates } from "@/lib/seo/probe-detail-alternates";
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import ProductPageSkeleton from "@/components/common/ProductPageSkeleton";
@@ -11,10 +12,7 @@ export function getProbeSelectionMetadataZh(productTypeId?: string): Metadata {
   return {
     title: { absolute: `${intro?.title || probeOverviewHeadingZh} | 恒永达` },
     description: (intro?.paragraphs || probeOverviewParagraphsZh)[0],
-    alternates: {
-      canonical,
-      languages: { "zh-CN": canonical, "en-US": `/en${canonical}`, "x-default": canonical },
-    },
+    alternates: getProbeAlternates(canonical),
   };
 }
 

@@ -1,3 +1,4 @@
+import { getProbeSelectionPath, getProbeTypes } from "./probe-routes";
 import { productOverviewHeadings } from "./product-overview-headings";
 import { productIntroductionsZh } from "./product-introductions.zh";
 import type { ProductSelectionProduct } from "./product-selection.types";
@@ -6,17 +7,10 @@ import type { FittingIntroZh } from "./fitting-headings.zh";
 export const probeOverviewHeadingZh = productOverviewHeadings.needles.zh;
 export const probeOverviewParagraphsZh = productIntroductionsZh["needles"];
 
-export const probeTypesZh = [
-  { id: "sampling-probes", label: "采样针" },
-  { id: "piercing-probes", label: "穿刺针" },
-  { id: "wash-probes", label: "清洗针" },
-  { id: "stirring-paddles", label: "搅拌桨" },
-] as const;
+export const probeTypesZh = getProbeTypes("zh");
 
 export function getProbeSelectionPathZh(productTypeId?: string) {
-  const type = probeTypesZh.find((item) => item.id === productTypeId);
-  // Existing /probes/{slug}/ URLs remain product detail pages.
-  return type ? `/products/probes/selection/${type.id}/` : "/products/probes/";
+  return getProbeSelectionPath("zh", productTypeId);
 }
 
 export function getProbeProductTypeIdZh(product: ProductSelectionProduct) {

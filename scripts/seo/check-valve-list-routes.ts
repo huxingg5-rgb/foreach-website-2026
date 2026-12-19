@@ -4,7 +4,9 @@ import {getValveSelectionPath, getHpValveDetailPath, valveLocales, valveSeriesRo
 const expectedModels: Record<string,string[]> = {
   "rotary-valves": ["mrv3-d10", "mrv3-d16", "mrv3-d24"],
   "high-pressure-valves": ["hp"],
-  "solenoid-valves": ["2-way", "3-way"],
+  "solenoid-valves": ["3-way", "2-way-nc", "2-way-no"].flatMap(
+    type => ["base", "barbed", "threaded"].map(connection => type + "-" + connection),
+  ),
 };
 async function readPage(path:string) {
   const response = await fetch(`http://127.0.0.1:3000${path}`);

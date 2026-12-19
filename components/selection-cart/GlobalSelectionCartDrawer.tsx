@@ -212,6 +212,47 @@ export default function GlobalSelectionCartDrawer({ fittingPathPattern }: { fitt
 
   /* 用于记录清单变化，避免页面初次加载时触发动效 */
   const previousCartSignatureRef = useRef("");
+  const floatingActionsRef = useRef<HTMLDivElement>(null);
+
+  // Keep the drawing inquiry button clear of the floating tools, even after
+  // hydration replaces the server-rendered controls on localized probe pages.
+  useEffect(() => {
+    const tools = floatingActionsRef.current;
+    if (!tools || !/\/products\/probes\/[^/]+\/?$/.test(pathname)) return;
+
+    let row: HTMLElement | null = null;
+    const avoidActions = () => {
+      if (!row?.isConnected) {
+        if (row) observer.unobserve(row);
+        row = document.querySelector<HTMLElement>("[data-probe-actions] [data-product-action-grid]");
+        if (row) observer.observe(row);
+      }
+      tools.toggleAttribute("data-probe-at-top", Boolean(row) && window.scrollY <= 0);
+      if (!row) {
+        tools.style.translate = "";
+        return;
+      }
+      const bounds = row.getBoundingClientRect();
+      // Measure from the fixed bottom inset, independently of any previous offset.
+      const bottom = window.innerHeight - parseFloat(getComputedStyle(tools).bottom);
+      const overlap = bounds.right > tools.getBoundingClientRect().left &&
+        bounds.top < bottom + 8 && bounds.bottom > bottom - tools.offsetHeight - 8;
+      tools.style.translate = overlap ? `0 ${Math.floor(bounds.top - bottom - 8)}px` : "";
+    };
+    const observer = new ResizeObserver(avoidActions);
+    observer.observe(tools);
+    observer.observe(document.body);
+    window.addEventListener("scroll", avoidActions, { passive: true });
+    window.addEventListener("resize", avoidActions);
+    avoidActions();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", avoidActions);
+      window.removeEventListener("resize", avoidActions);
+      tools.removeAttribute("data-probe-at-top");
+      tools.style.translate = "";
+    };
+  }, [pathname]);
 
   useEffect(() => {
     setIsMounted(true);
@@ -641,6 +682,7 @@ export default function GlobalSelectionCartDrawer({ fittingPathPattern }: { fitt
       <div
         lang={isGermanPage ? "de-DE" : isItalianPage ? "it-IT" : undefined}
         data-touch-feedback="neutral"
+        ref={floatingActionsRef}
         data-selection-cart-actions
         className={`${styles.floatingActions} ${
           isOpen ? styles.hidden : ""

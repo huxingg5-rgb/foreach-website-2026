@@ -1,7 +1,8 @@
 "use client";
 
 import { drawingRequirementsLine } from "@/data/products/detail/drawing-requirements";
-import { getProductDetailResourceCopy, type ProductDetailResourceLocale } from "@/data/products/detail/product-detail-resources";
+import type { ProductDetailResourceCopyLocale } from "@/data/products/detail/product-detail-resources";
+import { ProductCadRequestButton } from "./ProductDetailActions";
 import { pistonView } from "./piston-view";
 import { pistonText } from "@/data/products/detail/piston-pump-ui.intl";
 import { useEffect, useId, useRef, useState } from "react";
@@ -17,7 +18,7 @@ import layout from "./EaPumpInquirySummary.module.css";
 import { getSelectionWorkspacePresentation } from "@/data/products/detail/selection-workspace-copy";
 
 type Props = {
-  locale?: string;
+  locale?: ProductDetailResourceCopyLocale;
   series: "EA" | "SM" | "TM";
   configuration: EaPumpInquiryConfiguration | null;
   quantity: number;
@@ -114,7 +115,7 @@ export default function EaPumpInquirySummary({
         <div className={styles.configurationActions}>
           <ConfiguratorButton onClick={onEdit}>进入配置</ConfiguratorButton>
           {showDrawing ? <ConfiguratorButton aria-pressed={drawingSelected} onClick={onDrawing}>{drawingSelected ? "已添加图纸" : "添加图纸"}</ConfiguratorButton> : null}
-          {onRequestCad && expanded ? <ConfiguratorButton aria-haspopup="dialog" onClick={() => onRequestCad(expanded.id)}>{getProductDetailResourceCopy((locale === "zh-CN" ? "zh" : locale) as ProductDetailResourceLocale).requestCad}</ConfiguratorButton> : null}
+          {onRequestCad && expanded ? <ProductCadRequestButton compact locale={locale} onClick={() => onRequestCad(expanded.id)} /> : null}
           <ConfiguratorButton onClick={onAdd}>{addedToList ? "查看清单" : "加入清单"}</ConfiguratorButton>
           {expanded && onDelete ? <ConfiguratorButton onClick={() => setConfirmDelete(true)}>删除配置</ConfiguratorButton> : null}
         </div>

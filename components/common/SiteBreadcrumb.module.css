@@ -91,6 +91,20 @@
   color: #173368;
 }
 
+/* Shrink long translated series names before the current model. */
+[data-product-breadcrumb-shell="pump"] .singleLine > .currentItem,
+[data-product-breadcrumb-shell="valve"] .singleLine > .currentItem {
+  flex-shrink: 0;
+  max-width: calc(100% - 8rem);
+}
+
+@media (max-width: 390px) {
+  /* All parents are in the menu. Leave room for long translated valve series names. */
+  .singleLine > .compactTitle {
+    font-size: clamp(12px, 3.6vw, 14px);
+  }
+}
+
 .pendingMeasurement {
   overflow: hidden;
 }

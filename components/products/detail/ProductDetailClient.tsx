@@ -11,7 +11,7 @@ import { fittingText } from "@/data/products/detail/fitting-ui.intl";
 import BottomCtaButton from "@/components/common/BottomCtaButton";
 import QuickConnectPreviewNote from "./QuickConnectPreviewNote";
 import FittingDeliveryZh from "./FittingDeliveryZh";
-import { applyProbeDetailCopy, germanProbeDetailBody, hindiProbeDetailBody, italianProbeDetailBody, getLocalizedProbeGuide, probeText } from "@/data/products/detail/probe-guide.intl";
+import { applyProbeDetailCopy, germanProbeDetailBody, hindiProbeDetailBody, italianProbeDetailBody, getLocalizedProbeGuide, probeText, probeActionLabels } from "@/data/products/detail/probe-guide.intl";
 import { getControlModuleDetailHeading } from "@/data/products/selection/control-module-card-copy";
 import { probeControlDetailCopyEn } from "@/data/products/selection/probe-control-selection.en";
 import { getProbeControlBreadcrumbsEn } from "@/lib/seo/probe-control-breadcrumbs";
@@ -20,7 +20,8 @@ import { getSolenoidContent } from "@/data/products/detail/solenoid-content";
 import { getMrv3Content } from "@/data/products/detail/mrv3-content";
 import { getSyringeModelBreadcrumbs } from "@/data/products/selection/syringe-pump-routes";
 
-import { applySyringePumpDetailCopy } from "@/data/products/detail/syringe-pump-detail-copy";
+import { applyHmdPage, applySyringePumpDetailCopy } from "@/data/products/detail/syringe-pump-detail-copy";
+import { getSyringePumpPhotoAlt } from "@/data/products/detail/syringe-pump-images";
 import { getSmtp4MainPhotoAlt } from "@/data/products/detail/smtp4-model-content";
 import { applyPipettingPumpIntroduction, isSmtp4GalleryPhoto } from "@/data/products/detail/pipetting-pump-introductions.locales";
 import { getSmtp2PageCopy } from "@/data/products/detail/smtp2-variant-content";
@@ -29,6 +30,8 @@ import { applyPipettingPumpFaq } from "@/data/products/detail/pipetting-pump-faq
 import { getPipettingModelBreadcrumbs } from "@/data/products/selection/pipetting-pump-breadcrumbs";
 import { normalizeProductBreadcrumbLabel } from "@/lib/seo/product-breadcrumb-label";
 import { getChineseProductPageBreadcrumbs } from "@/lib/seo/chinese-product-breadcrumbs";
+import { isProbeSlug, probeLabels } from "@/data/products/selection/probe-routes";
+import { getCatalogBreadcrumbs } from "@/components/products/catalog-breadcrumbs";
 import { getFittingDetailBreadcrumbs } from "@/lib/seo/fitting-breadcrumbs";
 import { getByTypeFittingDetailBreadcrumbs } from "@/lib/seo/by-type-fitting-detail-breadcrumbs";
 import { getSiteIdentity, SITE_ORGANIZATION_ID, SITE_WEBSITE_ID } from "@/lib/seo/site-identity";
@@ -47,7 +50,6 @@ import {
   quickConnectSupplementaryImage,
   getQuickConnectSupplementaryImageAlt,
 } from "@/data/products/detail/quick-connect-gallery";
-import { getTubingDetailBreadcrumbs } from "@/data/products/selection/tubing-selection-routes";
 
 import { syringePumpCardsLocales } from "@/data/products/selection/syringe-pump-cards.locales";
 import { getValveDetailHeading } from "@/data/products/selection/valve-card-copy";
@@ -107,8 +109,8 @@ import { useTubingConfigurations } from "@/data/products/configurator/tubing-con
 
 import SitePageShell from "@/components/layout/SitePageShell";
 import PdfDrawingPreview from "@/components/common/PdfDrawingPreview";
-import CadRequestModal from "./CadRequestModal";
-import PistonCadRequestModal from "./PistonCadRequestModal";
+import { getPistonRequestConfigurations } from "@/data/products/detail/piston-request-configurations";
+import { assemblyRequestSelection, tubingRequestSelection } from "@/data/products/detail/tubing-request-configurations";
 import TubingAssemblyCustomRequestModal from "@/components/products/tubing-assemblies/TubingAssemblyCustomRequestModal";
 import { flangedChoiceCartId, flangedTubingSummary, type FlangedTubingChoice } from "@/data/products/configurator/flanged-tubing";
 import { getAssemblyEntryPreset } from "@/data/products/configurator/tubing-assembly-entry";
@@ -118,12 +120,12 @@ import TubingAssemblySizeTable from "@/components/products/tubing-assemblies/Tub
 import tubingAssemblySpecStyles from "@/components/products/tubing-assemblies/tubing-assembly-specifications.module.css";
 import ProductApplicationsPanel from "./ProductApplicationsPanel";
 import ProductDatasheetPanel from "./ProductDatasheetPanel";
-import ProductResourceDownloads from "./ProductResourceDownloads";
-import { ProductDetailActions, ProductDetailActionButton } from "./ProductDetailActions";
+import { ProductDetailActionButton } from "./ProductDetailActions";
+import ProductRequestActions from "./ProductRequestActions";
 import ProductConfigurationWorkspace from "./ProductConfigurationWorkspace";
 import DetailSelectionWorkspace from "./DetailSelectionWorkspace";
 import { defaultInquiryDrawingTypes, findDefaultInquiryCartItem, getDefaultInquiryCopy, isDefaultInquiryChoice, isSameInquiryDetailHref } from "@/data/products/detail/default-inquiry";
-import { getCadRequestCopy, variantCadConfiguration, type CadRequestConfiguration } from "@/data/products/detail/cad-request";
+import { getCadRequestCopy, variantCadConfiguration, type CadRequestConfiguration, type ProductRequestSelection } from "@/data/products/detail/cad-request";
 import { useFittingConfigurations, saveFittingConfiguration, removeFittingConfiguration, isStandaloneFittingChoice, type FittingConfigurationChoice } from "@/data/products/configurator/fitting-configurations";
 import { useDetailConfigurations, saveDetailConfiguration, removeDetailConfiguration } from "@/data/products/configurator/detail-configurations";
 import { getSelectionWorkspaceCopy, getSelectionWorkspacePresentation } from "@/data/products/detail/selection-workspace-copy";
@@ -144,7 +146,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import type { CSSProperties, MouseEvent, ReactNode } from "react";
-import { applyPdm5LocaleCopy } from "@/data/products/detail/pdm5-locales";
+import { applyPdm5LocaleCopy, getPdm5ViewLabel } from "@/data/products/detail/pdm5-locales";
 import { getAbdGalleryData } from "@/data/products/detail/abd-gallery";
 import { localizeProductDetailData } from "@/data/products/detail/product-detail.intl";
 import { applyFittingProductCopy, getFittingModelTopic } from "@/data/products/detail/fitting-product-copy.intl";
@@ -202,6 +204,7 @@ import {
 } from "@/components/products/configurator";
 
 import type { ProductConfiguratorVariant } from "@/components/products/configurator";
+import { localizeProductConfiguratorConfig } from "@/components/products/configurator/product-variant-configurator.i18n";
 import { getSolenoidConfigurator } from "@/data/products/configurator/solenoid-valves";
 import { getValvelessPumpConfigurator } from "@/data/products/configurator/valveless-pumps";
 import { getDiaphragmPumpConfigurator } from "@/data/products/configurator/diaphragm-pumps";
@@ -1428,8 +1431,9 @@ function buildProductPageStructuredData(data: any, pathname: string, germanCopy?
         .filter(Boolean),
     ),
   );
+  // Configurable syringe pumps use modelDisplay for the contact prompt.
   const rawProductModel = String(
-    data.valvelessDetailContent === true ? data.productCode : data.modelDisplay || data.displayModel || data.modelCode || data.model || "",
+    data.syringePage?.model ?? (data.valvelessDetailContent === true ? data.productCode : data.modelDisplay || data.displayModel || data.modelCode || data.model || ""),
   ).trim();
   const isDiaphragmPump =
     isDiaphragmPumpPublicPath(pathname) &&
@@ -1442,15 +1446,22 @@ function buildProductPageStructuredData(data: any, pathname: string, germanCopy?
     : null;
   // A tubing material selector has no single model; displayModel is a UI prompt.
   const isTubingMaterialSelection = isTubingDetailData(data) && data.detailMode === "material_selection";
-  const productModel = isTubingMaterialSelection
+  // Custom probes display an inquiry prompt in place of a catalog model number.
+  const customProbe = isProbeDetailData(data) && data.isCustomOnly === true;
+  const productModel = isTubingMaterialSelection || customProbe
     ? ""
     : isDiaphragmPump
       ? getDiaphragmPumpSchemaModel(pathname, rawProductModel)
       : rawProductModel;
   const locale = getProductPageLocale(pathname);
-  const productName = data.degassingDetailContent ? data.h1Title : draftCopy ? defaultProductName + " – " + draftCopy.title : (isProbeDetailData(data) ? germanCopy?.title : undefined) || probeControlCopy?.h1 || (isDiaphragmPump
-    ? getDiaphragmPumpSchemaName(data, pathname, locale, productModel)
-    : defaultProductName);
+  const controlTitle = data.category === "control" ? (germanCopy ?? draftCopy)?.title : undefined;
+  const productName = data.syringePage?.heading ?? controlTitle ?? (
+    data.degassingDetailContent ? data.h1Title
+    : (customProbe || data.tubingAuthoredContent) && draftCopy ? draftCopy.title
+    : draftCopy ? defaultProductName + " – " + draftCopy.title
+    : (isProbeDetailData(data) ? germanCopy?.title : undefined) || probeControlCopy?.h1 ||
+      (isDiaphragmPump ? getDiaphragmPumpSchemaName(data, pathname, locale, productModel) : defaultProductName)
+  );
   const productSku = String(
     isDiaphragmPump
       ? data.sku || data.internalSku || ""
@@ -1530,7 +1541,9 @@ function buildProductPageStructuredData(data: any, pathname: string, germanCopy?
           item: canonicalUrl,
         },
       ];
-  const configuredBreadcrumbItems: ProductDetailPageData["breadcrumbs"] | null = breadcrumbOverride || getFittingDetailBreadcrumbs(pathname, locale, String(data.model || data.foreachModel || data.slug || "")) || data.breadcrumbs || getTubingDetailBreadcrumbs(pathname, locale) || getProbeControlBreadcrumbsEn(pathname) || getChineseProductPageBreadcrumbs(pathname, locale, legacyBreadcrumbItems.at(-1)?.name);
+  const configuredBreadcrumbItems: ProductDetailPageData["breadcrumbs"] | null = breadcrumbOverride || getFittingDetailBreadcrumbs(pathname, locale, String(data.model || data.foreachModel || data.slug || "")) || data.breadcrumbs || getProbeControlBreadcrumbsEn(pathname) || getChineseProductPageBreadcrumbs(pathname, locale, legacyBreadcrumbItems.at(-1)?.name);
+  // Catalog overrides already contain public, localized labels and links, including draft languages.
+  const localizedCatalogTrail = breadcrumbOverride && /\/products\/(pumps|valves|probes|tubing|control)\//.test(pathname);
   const breadcrumbItems = configuredBreadcrumbItems
     ? configuredBreadcrumbItems.map((item) => ({ name: item.label, item: item.href ? toAbsoluteProductUrl(item.href) : canonicalUrl }))
     : legacyBreadcrumbItems;
@@ -1576,8 +1589,10 @@ function buildProductPageStructuredData(data: any, pathname: string, germanCopy?
       itemListElement: breadcrumbItems.map((item, index) => ({
         "@type": "ListItem",
         position: index + 1,
-        name: germanCopy ? germanProductBreadcrumbLabel(item.name) : draftCopy ? draftText(item.name) : normalizeProductBreadcrumbLabel(item.name, item.item),
-        item: germanCopy ? item.item.replace(/^(https:\/\/www\.foreachtek\.com)\/en(?=\/|$)/, "$1/de") : draftCopy && item.item.startsWith("https://www.foreachtek.com/") ? toAbsoluteProductUrl(draftLink(item.item.slice("https://www.foreachtek.com".length)).href) : item.item,
+        ...(localizedCatalogTrail ? item : {
+          name: germanCopy ? germanProductBreadcrumbLabel(item.name) : draftCopy ? draftText(item.name) : normalizeProductBreadcrumbLabel(item.name, item.item),
+          item: germanCopy ? item.item.replace(/^(https:\/\/www\.foreachtek\.com)\/en(?=\/|$)/, "$1/de") : draftCopy && item.item.startsWith("https://www.foreachtek.com/") ? toAbsoluteProductUrl(draftLink(item.item.slice("https://www.foreachtek.com".length)).href) : item.item,
+        }),
       })),
     },
     webPage,
@@ -1689,6 +1704,7 @@ const TpuTubingSelectionContent = dynamic(() => import("./TpuTubingSelectionCont
 const ProbeProductContent = dynamic(() => import("./ProbeDetailContent").then(module => module.ProbeProductContent));
 const ProbeSelectionContent = dynamic(() => import("./ProbeDetailContent").then(module => module.ProbeSelectionContent));
 const ProbeDeliveryContent = dynamic(() => import("./ProbeDetailContent").then(module => module.ProbeDeliveryContent));
+const ProbeAfterSalesForm = dynamic(() => import("./ProbeAfterSalesForm"), { ssr: false });
 const ProbeCustomInquiryModal = dynamic(() => import("./ProbeCustomInquiryModal"), { ssr: false });
 const EaPumpInquiryConfigurator = dynamic(() => import("@/components/products/configurator/EaPumpInquiryConfigurator"), { ssr: false });
 const ProductDetailVideos = dynamic(() => import("./ProductDetailVideos"));
@@ -1788,7 +1804,7 @@ export default function ProductDetailClient({
     : targetLocale
       ? `/${targetLocale}`
       : "";
-  const data = useMemo(
+  const localizedProductData = useMemo(
     () => {
       if (isGermanValveless || isGermanSyringe || isGermanPipetting || isGermanAssembly || isItalianAssembly || isHindiAssembly || isGermanTubing || isItalianTubing || isHindiTubing || isItalianSyringe || isItalianPipetting || isItalianValveless || isItalianAuthoredValve || isHindiMrv3 || isHindiSolenoid || isHindiHp || isHindiInstrumentPump || isHindiValveless) return sourceData;
       if (isHardTubePlug(sourceData)) return applyHardTubePlugCopy(sourceData, fittingUiLocale === "it" || fittingUiLocale === "hi" ? fittingUiLocale : configuratorLocale);
@@ -1825,6 +1841,9 @@ export default function ProductDetailClient({
         }
       }
       localizedData = { ...localizedData, ...getAbdGalleryData(sourceData.slug, controlLocale) };
+
+      // The route already localized the heading. Preserve the exact model code too.
+      if (sourceData.syringePage) localizedData.syringePage = sourceData.syringePage;
 
       if (String(sourceData.category) === "tubing") {
         localizedData = { ...localizedData, ...getTubingGalleryData(sourceData.slug, configuratorLocale) };
@@ -1875,6 +1894,9 @@ export default function ProductDetailClient({
     },
     [configuratorLocale, fittingUiLocale, isEnglish, isGermanAssembly, isGermanControl, isGermanDiaphragm, isGermanAuthoredValve, isGermanProduct, isGermanPipetting, isGermanSyringe, isGermanTubing, isGermanValveless, isHindiTubing, isHindiDiaphragm, isHindiMrv3, isHindiSolenoid, isHindiHp, isHindiInstrumentPump, isHindiValveless, isHindiControl, isItalianAuthoredValve, isItalianControl, isItalianDiaphragm, isItalianPipetting, isItalianSyringe, isItalianTubing, isItalianValveless, pathname, probePresentationLocale, solenoidPresentationLocale, sourceData, targetLocale]
   );
+  const data = useMemo(() => sourceData.hmdPageSlug
+    ? applyHmdPage(localizedProductData, sourceData.hmdPageSlug, resourceCopyLocale)
+    : localizedProductData, [localizedProductData, sourceData.hmdPageSlug, resourceCopyLocale]);
   const fittingSpecs = data.slug === "dpgl800-bs" && (resourceCopyLocale === "zh" || resourceCopyLocale === "en")
     ? data.specs.filter(row => !["产品类型", "介质温度", "Product Type", "Fluid Temperature"].includes(row.label))
     : data.specs;
@@ -1912,6 +1934,8 @@ export default function ProductDetailClient({
     ? getLocalizedProbeGuide(sourceData.slug, probePresentationLocale)
     : null, [sourceData, probePresentationLocale]);
   const isProbeCustomerCategoryPage = Boolean(probeGuide);
+  const isSamplingOrPiercingProbe = isProbeCustomerCategoryPage &&
+    (sourceData.slug === "sampling-probes" || sourceData.slug === "piercing-probes");
   const isDiaphragmPumpCustomerCategoryPage = customerCategoryMode === "diaphragm-pump";
   const isInstrumentCustomerCategoryPage = customerCategoryMode === "instrument-product" ||
     (customerCategoryMode === "instrument-product-zh" && configuratorLocale === "zh");
@@ -1928,9 +1952,7 @@ export default function ProductDetailClient({
   const productDetailTabCount =
     (data.productTypeId === "quick-connect-fittings" && !getQuickConnectFittingCadAssets(data.slug) ? 2 : 3) +
     (hasApplicationDetails ? 1 : 0) + (hasDatasheetTab ? 1 : 0);
-  const isCadRequestAvailable = Boolean(
-    resourceLocale && !isTubingDetailData(sourceData) && sourceData.cadRequestAvailable !== false,
-  );
+  const isCadRequestAvailable = !isProbeDetailData(sourceData) && sourceData.cadRequestAvailable !== false;
   const pumpFileDisplayLocale = isLocalizedDetail ? "en" : "zh";
   const isPumpDetail = isPumpDetailData(data);
   const useProductResourceLayout = isPumpDetail || isValveDetailData(data) ||
@@ -2045,9 +2067,11 @@ export default function ProductDetailClient({
   const productHeading = germanContent && !hasGermanCatalogueHeading && (isGermanControl || isGermanTubing || !showsModelAsHeading) ? germanContent.title : originalHeading;
   // ===== FOREACH TARGET PRODUCT DISPLAY TITLE END =====
   const byTypeBreadcrumbs = useMemo(() => getByTypeFittingDetailBreadcrumbs(publicPathname), [publicPathname]);
+  const catalogNavigation = useMemo(() => getCatalogBreadcrumbs(publicPathname), [publicPathname]);
+  const catalogBreadcrumbs = catalogNavigation?.items;
   const structuredData = useMemo(
-    () => fittingSelection ? null : buildProductPageStructuredData(data, pathname || "/", germanContent, draftDetail, localizedDetail?.locale, byTypeBreadcrumbs ?? undefined),
-    [data, pathname, fittingSelection, germanContent, draftDetail, localizedDetail?.locale, byTypeBreadcrumbs]
+    () => fittingSelection ? null : buildProductPageStructuredData(data, pathname || "/", germanContent, draftDetail, localizedDetail?.locale, byTypeBreadcrumbs ?? catalogBreadcrumbs),
+    [data, pathname, fittingSelection, germanContent, draftDetail, localizedDetail?.locale, byTypeBreadcrumbs, catalogBreadcrumbs]
   );
   const copy = isGermanProduct ? germanProductDetailCopy : targetLocale
     ? HARD_TUBE_DETAIL_COPY[targetLocale]
@@ -2140,6 +2164,8 @@ export default function ProductDetailClient({
         drawingPreview: "预览图纸",
         drawingDescription: (model: string) => `查看 ${model} 的技术图纸。`,
       };
+  const probeActions = isProbeCustomerCategoryPage ? probeActionLabels[probePresentationLocale] : undefined;
+  const listActionCopy = probeActions ?? copy;
   const legacyProductBreadcrumbItems = ((data.mrv3AuthoredContent || data.solenoidAuthoredContent || data.hpAuthoredContent) ? [
     { label: copy.home, href: `${localePrefix}/` },
     { label: copy.products, href: `${localePrefix}/products/` },
@@ -2305,20 +2331,19 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
         active={active} variant={solenoidVariant} onVariant={setSolenoidVariant} externalResourceTabs /> }
     : cadAssets
       ? { kind: "cad", props: { modelId: cadAssets.viewerId, title: cadAssets.model || data.displayModel || data.slug,
-          drawingUrl: drawingPreviewUrl || undefined, headMaterial: pistonCadAssets?.headMaterial,
-          locale: instrumentCategoryCopy ? fittingUiLocale : pistonPresentationLocale } }
+          drawingUrl: drawingPreviewUrl || undefined, headMaterial: pistonCadAssets?.headMaterial, locale: pistonPresentationLocale } }
       : model3dUrl ? { kind: "file", slug: data.slug, model: data.displayModel || data.model, url: model3dUrl } : null;
-  const [isCadRequestOpen, setIsCadRequestOpen] = useState(false);
   const [cadConfigurationId, setCadConfigurationId] = useState<string | null>(null);
-  const [cadRequestedModel, setCadRequestedModel] = useState("");
   const [isAssemblyCustomRequestOpen, setIsAssemblyCustomRequestOpen] = useState(false);
   const [isProbeCustomInquiryOpen, setIsProbeCustomInquiryOpen] = useState(false);
   // All published Chinese assembly entries share the workspace and PDF flow, with page-specific defaults.
   const isAssemblyConfigurator = isTubingAssembly && Boolean(getAssemblyEntryPreset(sourceData.slug || ""));
+  const assemblyEntrySlug = isAssemblyConfigurator ? sourceData.slug : undefined;
   const [flangedTubingChoice, setFlangedTubingChoice] = useState<FlangedTubingChoice | null>(null);
   const [isFlangedTubingOpen, setIsFlangedTubingOpen] = useState(false);
   const pistonInquiryProduct = getEaInquiryProduct(sourceData.slug);
-  const instrumentInquiryFamily = getInstrumentInquiryFamily(sourceData.slug || "");
+  const instrumentSlug = sourceData.hmdPageSlug || sourceData.slug || "";
+  const instrumentInquiryFamily = getInstrumentInquiryFamily(instrumentSlug);
   const [abdPreviewTubeOd, setAbdPreviewTubeOd] = useState("16");
   const isEaInquiryEnabled = Boolean(pistonInquiryProduct) && isPlungerPumpDetailData(data);
   const [eaConfigurations, setEaConfigurations] = useState(emptyEaPumpConfigurations);
@@ -2678,7 +2703,11 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
             fittingProduct: fittingCadAssets?.fittingProduct || data.slug,
             fittingAccessory: fittingCadAssets ? hardTubeAccessoryChoice ?? undefined : undefined, locale: hindiDetail ? "hi" : configuratorLocale } }
         : model3dUrl ? { kind: "file", slug: data.slug, model: data.model, url: model3dUrl } : null;
-  const baseModel = String(data.foreachModel || data.model || "");
+  // Valve detail titles and model identifiers are stored in separate fields.
+  const valveRequestModel = data.hpAuthoredContent
+    ? data.specs.find(row => /^HP-/i.test(row.value))?.value
+    : data.mrv3AuthoredContent || data.solenoidAuthoredContent ? data.modelName : undefined;
+  const baseModel = String(valveRequestModel || data.foreachModel || data.model || "");
   const detailCartSourceType = isTubingConfiguratorEnabled ? "tubing-selection" : "pump-selection";
   // Only a concrete product can be the default. Series and custom products still require selection.
   const isDefaultInquiryEnabled = !hardTubeSeries && !isStandaloneSeries && !isLuerSeries && (isFittingCombinationWorkspace || isFixedConfigurationWorkspace);
@@ -2705,10 +2734,18 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     const types = isDefaultInquiryEnabled ? defaultInquiryDrawingTypes(isCadRequestAvailable, saved) : normalizeDrawingTypes(saved?.drawingTypes);
     return request && !types.length ? ["2d"] : types;
   }
+  function requestSpecRow({ label, value }: { label: string; value: string }): [string, string] {
+    if (!showSharedFittingDelivery) return [label, value];
+    if (isGermanProduct) return [
+      germanProductDetailText(germanProductSpecLabel(label, data.productTypeId === "hard-tube-fittings", value)),
+      germanProductDetailText(germanProductSpecValue(label, value)),
+    ];
+    return draftPresentationLocale ? [draftDetailText(label), draftDetailText(value)] : [label, value];
+  }
   const baseConfiguration: CadRequestConfiguration = { id: "current", model: baseModel, drawingTypes: modelDrawings, rows: [
-    ...(String(data.productCode || "").trim() ? [[workspaceCopy.productCode, String(data.productCode)] as [string, string]] : []),
+    ...(String(data.productCode || "").trim() && data.productCode !== baseModel ? [[workspaceCopy.productCode, String(data.productCode)] as [string, string]] : []),
     ...fittingSpecs.filter(row => row.value !== baseModel && row.value !== String(data.productCode || "")).slice(0, 6)
-      .map(row => [row.label, row.value] as [string, string]),
+      .map(requestSpecRow),
   ] };
   function standaloneOptionSpecs(option: StandaloneFittingOption) {
     const isFemaleThreadUnion = data.productTypeId === "female-thread-adapters";
@@ -2733,8 +2770,8 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
       const rows: CadRequestConfiguration["rows"] = option ? [
         [workspaceCopy.productCode, option.productCode],
         ...standaloneOptionSpecs(option).filter(row => row.value !== option.model && row.value !== option.productCode)
-          .map(row => [row.label, row.value] as [string, string]),
-        [getCadRequestCopy(configuratorLocale).quantity, "1"],
+          .map(requestSpecRow),
+        [getCadRequestCopy(resourceCopyLocale).quantity, "1"],
       ] : [];
       return { id, model: value.choice, rows, drawingTypes: normalizeDrawingTypes(drawingTypes) };
     }
@@ -2834,15 +2871,55 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     ...(defaultFittingChoice ? presentFittingConfiguration("default", defaultFittingChoice, defaultInquiryDrawings) : baseConfiguration),
     id: "default", drawingTypes: defaultInquiryDrawings,
     rows: [...(defaultFittingChoice ? presentFittingConfiguration("default", defaultFittingChoice).rows.slice(0, -1) : baseConfiguration.rows),
-      [getCadRequestCopy(configuratorLocale).quantity, String(defaultInquiryCartItem?.quantity || 1)]],
+      [getCadRequestCopy(resourceCopyLocale).quantity, String(defaultInquiryCartItem?.quantity || 1)]],
   };
-  const cadConfigurations = detailModelConfigurator ? detailConfigurations.variantIds.flatMap(id => {
+  const cadConfigurations: CadRequestConfiguration[] = detailModelConfigurator ? detailConfigurations.variantIds.flatMap(id => {
     const variant = detailModelConfigurator.variants.find(item => item.id === id);
     return variant ? [{ ...variantCadConfiguration(detailModelConfigurator, variant, detailModelPresentationLocale), drawingTypes: normalizeDrawingTypes(detailConfigurations.drawingTypes?.[id]) }] : [];
   }) : isDefaultInquiryEnabled ? [{ ...defaultInquiryConfiguration, label: defaultInquiryCopy.defaultLabel },
     ...workspaceConfigurations.map((item, index) => ({ ...item, label: workspaceCopy.configuration(index + 1) }))]
     : isLuerSeries ? workspaceConfigurations.map((item, index) => ({ ...item, label: workspaceCopy.configuration(index + 1) }))
     : additionalConfigurations;
+
+  const pistonRequest = useMemo(() => isEaInquiryEnabled
+    ? getPistonRequestConfigurations(sourceData.slug, eaConfigurations.configurations, resourceCopyLocale) : null,
+  [isEaInquiryEnabled, sourceData.slug, eaConfigurations.configurations, resourceCopyLocale]);
+  const requestTubing = useMemo(() => tubingConfigurator
+    ? localizeProductConfiguratorConfig(tubingConfigurator, tubingPresentationLocale) : null,
+  [tubingConfigurator, tubingPresentationLocale]);
+  const requestTitle = String(productHeading || displayProductTitle || baseModel || sourceData.slug).trim();
+  const localizedFittingType = showSharedFittingDelivery && (germanContent ?? draftDetail)?.title;
+  const probeRequestType = isProbeCustomerCategoryPage && isProbeSlug(sourceData.slug)
+    ? probeLabels[probePresentationLocale].types[sourceData.slug] : undefined;
+  const requestType = pistonRequest ? pistonText(`${pistonRequest.series} 柱塞泵`, resourceCopyLocale)
+    : String(probeRequestType || reviewedProbe?.cardTitle || requestTubing?.productName || localizedFittingType || data.productTypeName
+        || detailModelConfigurator?.productName || data.productTypeLabel || requestTitle).trim();
+  const seriesName = String(data.seriesCode || data.seriesName || data.series || data.seriesId || "").trim();
+  const requestSeries = pistonRequest?.series || (seriesName && seriesName === data.productTypeName ? requestType : seriesName);
+  const requestReference: CadRequestConfiguration = isTubingAssembly || isTubingConfiguratorEnabled || isProbeCustomerCategoryPage
+    ? { id: "reference", model: requestTubing?.productName || (isProbeCustomerCategoryPage ? requestType : requestTitle), rows: [] }
+    : selectedDetailVariant && detailModelConfigurator
+      ? { ...variantCadConfiguration(detailModelConfigurator, selectedDetailVariant, detailModelPresentationLocale),
+          drawingTypes: detailConfigurations.drawingTypes?.[selectedDetailVariant.id] }
+      : { ...baseConfiguration, model: baseModel.trim() || requestTitle };
+
+  function productRequestSelection(): ProductRequestSelection {
+    if (pistonRequest) return { ...pistonRequest, activeId: eaConfigurations.activeId };
+    if (requestTubing) return tubingRequestSelection(requestTubing, tubingConfigurations, requestReference, tubingPresentationLocale);
+    const activeFitting = fittingConfigurations.configurations.find(item => item.id === fittingConfigurations.activeId);
+    const activeId = detailModelConfigurator ? detailConfigurations.activeId
+      : isDefaultInquiryEnabled && (!activeFitting || isDefaultInquiryChoice(activeFitting.choice)) ? "default" : fittingConfigurations.activeId;
+    // A cart's initial one-piece placeholder isn't a customer-specified quote quantity.
+    const quantityLabel = getCadRequestCopy(resourceCopyLocale).quantity;
+    const configurations = cadConfigurations.map(item => {
+      if (detailModelConfigurator || (item.id === "default" && defaultInquiryCartItem)) return item;
+      return { ...item, rows: item.rows.filter(([label]) => label !== quantityLabel) };
+    });
+    if (isDefaultInquiryEnabled && configurations.length === 1 && !defaultInquiryCartItem) {
+      return { reference: configurations[0], configurations: [], activeId: null };
+    }
+    return { reference: requestReference, configurations, activeId };
+  }
 
   function applyFittingConfiguration(value: FittingConfigurationChoice) {
     if (value.kind === "hard-tube") setHardTubeAccessoryChoice(value.choice);
@@ -2962,16 +3039,14 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     : [];
   const galleryViewLabels = [copy.frontView, copy.sideView, copy.portDetail].map(label => draftDetail ? draftDetailText(label) : label);
   const getProductImageAlt = (index: number) => {
-    if (realImages[index] === galleryCover && fittingSelection?.galleryCoverAlt) {
-      return fittingSelection.galleryCoverAlt;
-    }
+    const syringePumpAlt = getSyringePumpPhotoAlt(realImages[index], resourceCopyLocale);
+    if (syringePumpAlt) return syringePumpAlt;
     if (index === 0) {
       const smtp4Alt = getSmtp4MainPhotoAlt(String(data.slug || ""), realImages[index], resourceCopyLocale);
       if (smtp4Alt) return smtp4Alt;
     }
-    if (isSmtp4GalleryPhoto(String(data.slug || ""), realImages[index])) {
-      const photoIndex = data.additionalImages.indexOf(realImages[index]);
-      if (photoIndex >= 0 && additionalImageAlts[photoIndex]) return additionalImageAlts[photoIndex];
+    if (realImages[index] === galleryCover && fittingSelection?.galleryCoverAlt) {
+      return fittingSelection.galleryCoverAlt;
     }
     if (isLuerDetail) {
       const image = realImages[index];
@@ -2990,6 +3065,16 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
       );
       if (localizedAlt && (configuratorLocale === "zh" || !/[\u3400-\u9fff]/.test(localizedAlt))) return localizedAlt;
       return getSharedFittingPhotoAlt(data.additionalImages, image, configuratorLocale) || galleryViewLabels[index] || copy.gallery;
+    }
+    if (String(data.category) === "control" && index > 0) {
+      const view = getPdm5ViewLabel(realImages[index], resourceCopyLocale);
+      if (view) return productImageAlt + " – " + view;
+      const alt = additionalImageAlts[data.additionalImages.indexOf(realImages[index])];
+      if (alt) return alt;
+    }
+    if (isSmtp4GalleryPhoto(String(data.slug || ""), realImages[index])) {
+      const photoIndex = data.additionalImages.indexOf(realImages[index]);
+      if (photoIndex >= 0 && additionalImageAlts[photoIndex]) return additionalImageAlts[photoIndex];
     }
     if (germanContent) {
       const familyPhotoAlt = getThreadToBarbedFittingImageAlt(realImages[index], "de");
@@ -3034,7 +3119,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     return `${productImageAlt} - ${viewLabel}`;
   };
 
-  const showThumbnailRow = isLuerDetail || data.productTypeId === "barbed-fittings" || Boolean(standaloneDetail?.specifications) || !galleryCover || realImages.length > 1;
+  const showThumbnailRow = data.hmdPageSlug ? realImages.length > 1 : isLuerDetail || data.productTypeId === "barbed-fittings" || Boolean(standaloneDetail?.specifications) || !galleryCover || realImages.length > 1;
   const zoomStyle: ZoomStyle = {
     "--zoom-x": `${zoomPosition.x}%`,
     "--zoom-y": `${zoomPosition.y}%`,
@@ -3183,7 +3268,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
               productCode
           ).trim();
 
-    const productName = isPlungerPumpDetailData(data)
+    const productName = probeRequestType || (isPlungerPumpDetailData(data)
       ? isEnglish
         ? "Piston Pump"
         : "柱塞泵"
@@ -3203,7 +3288,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                 : isEnglish
                   ? "Product"
                   : "产品")
-        ).trim();
+        ).trim());
 
     const resolvedProductName =
       isDetailModelConfiguratorEnabled
@@ -3641,7 +3726,19 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
   }
 
   function saveCadDrawingTypes(id: string, types: CadDrawingType[]) {
-    if (isDefaultInquiryEnabled && id === defaultInquiryConfiguration.id) {
+    if (isEaInquiryEnabled) {
+      if (!eaConfigurations.configurations.some(item => item.id === id)) return;
+      const collection = { ...eaConfigurations, configurations: eaConfigurations.configurations.map(item => item.id === id ? { ...item, drawingTypes: types } : item) };
+      setEaConfigurations(saveEaPumpConfigurations(collection, sourceData.slug || ""));
+      const active = collection.configurations.find(item => item.id === collection.activeId);
+      if (active) {
+        saveEaPumpInquiryDraft(sourceData.slug || "", active.configuration, active.quantity, active.drawingTypes);
+        setEaInquiryDraft({ ...active, slug: sourceData.slug || "" });
+      }
+    } else if (isTubingConfiguratorEnabled || isProbeCustomerCategoryPage) {
+      // Drawing choices for these requests are scoped to the open dialog.
+      return;
+    } else if (isDefaultInquiryEnabled && id === defaultInquiryConfiguration.id) {
       if (defaultFittingChoice) updateFittingConfigurations(current => saveFittingConfiguration(current, defaultFittingChoice, null, types));
       else saveModelDrawings(types);
       if (defaultInquiryCartItem) setDrawingTypes(defaultInquiryCartItem.id, types);
@@ -3656,19 +3753,9 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
     } else saveModelDrawings(types);
   }
 
-  function handleRequestCad(configurationId?: string) {
-    if ((hardTubeSeries || isStandaloneSeries || isLuerSeries) && cadConfigurations.length === 0) {
-      openAdditionalConfiguration();
-      return;
-    }
-    const activeFitting = fittingConfigurations.configurations.find(item => item.id === fittingConfigurations.activeId);
-    setCadConfigurationId(configurationId ?? (isEaInquiryEnabled ? eaConfigurations.activeId : isDetailModelConfiguratorEnabled ? detailConfigurations.activeId
-      : isDefaultInquiryEnabled && (!activeFitting || isDefaultInquiryChoice(activeFitting.choice)) ? "default" : fittingConfigurations.activeId));
-    const selectedPistonModel = eaInquiryConfiguration ? getEaPumpInquiryTarget(eaInquiryConfiguration.choice)?.model : undefined;
-    const seriesModel = hardTubeSeries || standaloneConfiguration || isLuerSeries ? cadConfigurations.find(item => item.id === (configurationId ?? fittingConfigurations.activeId))?.model : undefined;
-    setCadRequestedModel(seriesModel || selectedDetailVariant?.model || selectedPistonModel || String(sourceData.foreachModel || sourceData.model || ""));
-    setIsCadRequestOpen(true);
-
+  function handleRequestCad(configurationId: string | null) {
+    setCadConfigurationId(configurationId);
+    if (configurationId === null) return;
     trackBeginInquiry({
       formId: "product_cad_request_form",
       formType: "cad_request",
@@ -3850,7 +3937,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
   }
 
   return (
-    fittingView(<div data-product-breadcrumb-shell="true" lang={isAssemblyChineseReview ? "zh-CN" : undefined}>
+    fittingView(<div data-product-breadcrumb-shell={catalogNavigation?.kind ?? "true"} lang={isAssemblyChineseReview ? "zh-CN" : undefined}>
       {isEaInquiryEnabled && isEaInquiryOpen ? <EaPumpInquiryConfigurator
         locale={pistonPresentationLocale}
         productSlug={sourceData.slug || ""}
@@ -3895,59 +3982,6 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
           onClose={() => setIsProbeCustomInquiryOpen(false)}
         />
       ) : null}
-
-      {resourceLocale && isCadRequestOpen ? (
-        isEaInquiryEnabled ? <PistonCadRequestModal
-          locale={resourceLocale}
-          copyLocale={resourceCopyLocale}
-          productSlug={sourceData.slug}
-          savedConfigurations={eaConfigurations.configurations}
-          initialConfigurationId={cadConfigurationId}
-          onDrawingTypesChange={(id, types) => {
-            const collection = { ...eaConfigurations, configurations: eaConfigurations.configurations.map(item => item.id === id ? { ...item, drawingTypes: types } : item) };
-            setEaConfigurations(saveEaPumpConfigurations(collection, sourceData.slug || ""));
-            const active = collection.configurations.find(item => item.id === collection.activeId);
-            if (active) { saveEaPumpInquiryDraft(sourceData.slug || "", active.configuration, active.quantity, active.drawingTypes); setEaInquiryDraft({ ...active, slug: sourceData.slug || "" }); }
-          }}
-          onClose={() => setIsCadRequestOpen(false)}
-        /> :
-        <CadRequestModal
-          locale={resourceCopyLocale}
-          productName={String(
-            "",
-          ).trim()}
-          productSeries={String(
-            sourceData.seriesName ||
-              sourceData.series ||
-              sourceData.seriesCode ||
-              sourceData.seriesId ||
-              "",
-          ).trim()}
-          configurations={cadConfigurations}
-          onDrawingTypesChange={saveCadDrawingTypes}
-          initialConfigurationId={cadConfigurationId}
-          referenceConfiguration={selectedDetailVariant && detailModelConfigurator
-            ? { ...variantCadConfiguration(detailModelConfigurator, selectedDetailVariant, detailModelPresentationLocale), drawingTypes: detailConfigurations.drawingTypes?.[selectedDetailVariant.id] || [] } : baseConfiguration}
-          productModel={cadRequestedModel || String(
-            sourceData.modelDisplay ||
-              sourceData.displayModel ||
-              sourceData.foreachModel ||
-              sourceData.model ||
-              "",
-          ).trim()}
-          onClose={() => setIsCadRequestOpen(false)}
-        />
-      ) : null}
-
-
-
-
-
-
-
-
-
-
 
       {detailModelConfigurator ? (
         <ProductVariantConfigurator
@@ -4087,8 +4121,8 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
 
 <SitePageShell
       breadcrumbAriaLabel={draftDetail ? draftDetailText(copy.breadcrumb) : copy.breadcrumb}
-      breadcrumbItems={byTypeBreadcrumbs ?? productBreadcrumbItems}
-      compactBreadcrumb={byTypeBreadcrumbs ? { overflowLabel: isEnglish ? "Show earlier breadcrumb links" : "展开上级面包屑" } : undefined}
+      breadcrumbItems={byTypeBreadcrumbs ?? catalogBreadcrumbs ?? productBreadcrumbItems}
+      compactBreadcrumb={byTypeBreadcrumbs ? { overflowLabel: isEnglish ? "Show earlier breadcrumb links" : "展开上级面包屑" } : catalogNavigation?.compact}
     >
       <main
         className={`${styles.page}${isAssemblyCustomerCategoryPage ? ` ${assemblyHeadingStyles.page}` : ""}`}
@@ -4367,7 +4401,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
 
           <div className={styles.productInfo}>
             <div className={styles.titleGroup}>
-              <h1 className={styles.productModelTitle} lang={localizedFittingIntro ? (hasCompleteFittingCatalogue(localizedFittingIntro.locale) ? localizedFittingIntro.locale : "en") : undefined}>
+              <h1 className={styles.productModelTitle} data-syringe-heading={data.syringePage ? "" : undefined} lang={localizedFittingIntro ? (hasCompleteFittingCatalogue(localizedFittingIntro.locale) ? localizedFittingIntro.locale : "en") : undefined}>
                 {smtp4Copy?.heading ?? headingOverride ?? smtp2Copy?.heading ?? fittingSelection?.heading ?? productHeading}
               </h1>
             </div>
@@ -4433,7 +4467,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
               </div>
             ) : Array.isArray(data.syringeIntroductionParagraphs) ? (
               <div className={`${styles.productDesc} ${styles.productDescParagraphs}`} data-syringe-description="true">
-                {data.syringeIntroductionParagraphs.map((paragraph: string, index: number) => <p key={index}>{paragraph}</p>)}
+                <p>{data.syringeIntroductionParagraphs.join(resourceCopyLocale === "zh" ? "" : " ")}</p>
               </div>
             ) : useAuthoredPistonCopy ? (
               <div className={`${styles.productDesc} ${styles.productDescParagraphs}`} data-ea-description="true">
@@ -4448,7 +4482,10 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
               </p>
             )}
 
-            <div id="product-detail-actions" data-configuration-layout={hasConfigurationActions || undefined} className={styles.operationArea}>
+            <div id="product-detail-actions" className={styles.operationArea}
+              data-probe-actions={isProbeCustomerCategoryPage || undefined}
+              data-configuration-layout={hasConfigurationActions || undefined}
+              data-instrument-inquiry-workspace={instrumentInquiryFamily ?? undefined}>
               {!instrumentInquiryFamily && !isEaInquiryEnabled && !isDetailModelConfiguratorEnabled && !isTubingConfiguratorEnabled && !isAssemblyCustomerCategoryPage && !isAdditionalConfigurationWorkspace && (hasResourceDownloads || isCadRequestAvailable || isProbeCustomerCategoryPage) ? <div className={`${styles.selectionWorkspaceHeading} ${selectionWorkspaceStyles.workspaceHeading}`}>
                 <div><h3>{workspacePresentation.title}</h3><p>{workspacePresentation.description}</p></div>
               </div> : null}
@@ -4654,13 +4691,14 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                 newLabel={isRingSeries ? ringCopy.action : !standaloneConfiguration && scopedFittingSelector && configuratorLocale === "zh" ? "选择接头规格" : isInquiryResourceWorkspace ? customProductCopy.contact : isFixedConfigurationWorkspace ? workspaceCopy.chooseModel : workspaceCopy.add}
                 onEdit={isFittingCombinationWorkspace || standaloneFittingType ? id => openAdditionalConfiguration(id) : undefined}
                 onDelete={isFittingCombinationWorkspace ? deleteFittingConfiguration : undefined}
+                onRequestCad={isCadRequestAvailable ? handleRequestCad : undefined}
                 isAdded={isAdditionalConfigurationAdded} onAdd={id => addAdditionalConfiguration(id)}
                 onDrawing={!hardTubeSeries && !standaloneConfiguration && data.showDrawingRequest ? id => addAdditionalConfiguration(id, true) : undefined} drawingLabel={copy.drawing}
               /> : null}
               {detailModelConfigurator ? <ProductConfigurationWorkspace
                 key={`${detailModelConfigurator.id}:${detailConfigurationRevision}`}
                 locale={detailModelPresentationLocale} config={detailModelConfigurator}
-                canRequestCad={isCadRequestAvailable}
+                onRequestCad={isCadRequestAvailable ? handleRequestCad : undefined}
                 drawingTypes={detailConfigurations.drawingTypes}
                 savedIds={detailConfigurations.variantIds} activeId={detailConfigurations.activeId}
                 onSelect={id => { updateDetailConfigurations(current => ({ ...current, activeId: id })); setEditingDetailVariantId(null); setNewDetailConfiguration(false); }}
@@ -4684,6 +4722,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                 material={String(sourceData.slug).replace(/-tubing$/, "").toUpperCase()} locale={isHindiTubing ? "en" : configuratorLocale}
                 uiLocale={tubingPresentationLocale}
                 collection={tubingConfigurations} onChange={updateTubingConfigurations}
+                onRequestCad={isCadRequestAvailable ? handleRequestCad : undefined}
                 open={isTubingEditorOpen} onOpen={() => setIsTubingEditorOpen(true)} onClose={() => setIsTubingEditorOpen(false)}
                 isAdded={variant => Boolean(getItem("tubing-selection", variant.productCode))}
                 onAdd={variant => {
@@ -4708,15 +4747,25 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                 onNew={() => openEaInquiryEditor(true)} onDelete={deleteEaConfiguration}
               /> : null}
               {instrumentInquiryFamily ? <InstrumentInquiryWorkspace
-                key={`${sourceData.slug}:${resourceCopyLocale}`} slug={sourceData.slug || ""} family={instrumentInquiryFamily} locale={resourceCopyLocale}
+                key={`${instrumentSlug}:${resourceCopyLocale}`} slug={instrumentSlug} family={instrumentInquiryFamily} locale={resourceCopyLocale}
                 detailHref={(isGermanControl ? germanDetailHref : pathname) || data.detailHref || ""} imagePath={String(data.mainImage || "")}
                 onConfigurationSelect={instrumentInquiryFamily === "ABD" ? configuration => setAbdPreviewTubeOd(configuration.choice.tubeOd) : undefined}
-                resourceDownloads={hasResourceDownloads ? <ProductResourceDownloads datasheet={actionDatasheet} locale={fittingUiLocale} includeChinese /> : undefined} /> : null}
-              {isAssemblyConfigurator ? <FlangedTubingWorkspace locale={assemblyPresentationLocale} compact={isAssemblyCustomerCategoryPage} entrySlug={sourceData.slug} open={isFlangedTubingOpen} requestDrawing={flangedNeedDrawing}
-                onClose={() => setIsFlangedTubingOpen(false)} onChoiceChange={setFlangedTubingChoice} onAdd={addFlangedTubingChoice} /> : null}
-              {((hasResourceDownloads && !instrumentInquiryFamily) || (hasStandaloneProductActions && (!showEaInquiryWorkspace || (isCadRequestAvailable && resourceCopy)))) ? <ProductDetailActions>
+                datasheet={actionDatasheet} productId={analyticsProductId} /> : null}
+              {assemblyEntrySlug ? <FlangedTubingWorkspace key={assemblyEntrySlug} locale={assemblyPresentationLocale} compact={isAssemblyCustomerCategoryPage} entrySlug={assemblyEntrySlug} open={isFlangedTubingOpen} requestDrawing={flangedNeedDrawing}
+                onClose={() => setIsFlangedTubingOpen(false)} onChoiceChange={setFlangedTubingChoice} onAdd={addFlangedTubingChoice}
+                renderActions={store => <ProductRequestActions locale={resourceCopyLocale} productId={analyticsProductId}
+                  productType={requestType} productSeries={requestSeries} quantityUnit="piece" datasheet={actionDatasheet}
+                  selection={assemblyRequestSelection(store, assemblyEntrySlug, requestReference, resourceCopyLocale)} />} /> : null}
+              {!instrumentInquiryFamily && !assemblyEntrySlug ? <ProductRequestActions
+                key={`requests:${sourceData.slug}:${resourceCopyLocale}`} locale={resourceCopyLocale} productId={pistonInquiryProduct?.productId || analyticsProductId}
+                productName={pistonRequest?.series || requestTitle} productType={requestType} productSeries={requestSeries}
+                selection={productRequestSelection()} datasheet={actionDatasheet}
+                buttonLabels={probeActions}
+                quantityUnit={isTubingConfiguratorEnabled ? "unspecified" : isPumpDetail ? "device" : "piece"}
+                cad={isCadRequestAvailable ? { id: cadConfigurationId, onChange: handleRequestCad, onDrawingTypesChange: saveCadDrawingTypes } : undefined}
+              >
                 {hasStandaloneProductActions && data.showDrawingRequest && !showEaInquiryWorkspace && !isDetailModelConfiguratorEnabled && !isProbeCustomerCategoryPage && !isAdditionalConfigurationWorkspace ? (
-                  <ProductDetailActionButton
+                  <ProductDetailActionButton data-request-action="drawing"
                     disabled={isDetailVariantRequired}
                     aria-pressed={isDetailDrawingSelected}
                     onClick={handleAddDrawing}
@@ -4725,34 +4774,24 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                   </ProductDetailActionButton>
                 ) : null}
 
-                {hasStandaloneProductActions && isCadRequestAvailable && resourceCopy && !isProbeCustomerCategoryPage ? (
-                  <ProductDetailActionButton
-                    aria-haspopup="dialog"
-                    onClick={() => handleRequestCad()}
-                  >
-                    {resourceCopy.requestCad}
-                  </ProductDetailActionButton>
-                ) : null}
-
-                {hasResourceDownloads && !instrumentInquiryFamily ? (
-                  <ProductResourceDownloads datasheet={actionDatasheet} locale={fittingUiLocale} includeChinese={Boolean(instrumentInquiryFamily)} />
-                ) : null}
-
                 {hasStandaloneProductActions && !showEaInquiryWorkspace && !isDetailModelConfiguratorEnabled && !isAdditionalConfigurationWorkspace ? <ProductDetailActionButton
+                  data-request-action="list"
                   disabled={isDetailVariantRequired || ((isHardTubeConfiguratorEnabled || isLuerPairingEnabled) && isDetailProductSelected)}
                   aria-pressed={isDetailProductSelected}
                   onClick={handleAddList}
                 >
-                  {isDetailProductSelected ? copy.addedToList : isLuerPairingEnabled && luerSelectedParts && luerSelectedParts.length > 1 ? "加入组合清单" : copy.addToList}
+                  {isDetailProductSelected ? listActionCopy.addedToList : isLuerPairingEnabled && luerSelectedParts && luerSelectedParts.length > 1 ? "加入组合清单" : listActionCopy.addToList}
                 </ProductDetailActionButton> : null}
                 {hasStandaloneProductActions && isProbeCustomerCategoryPage ? <ProductDetailActionButton
                   aria-haspopup="dialog"
+                  data-request-action="custom"
+                  title={probeText("来图定制", probePresentationLocale)}
                   aria-expanded={isProbeCustomInquiryOpen}
                   onClick={handleProbeCustomInquiry}
                 >
-                  {probeText("来图定制", probePresentationLocale)}
+                  {probeActions?.custom ?? probeText("来图定制", probePresentationLocale)}
                 </ProductDetailActionButton> : null}
-              </ProductDetailActions> : null}
+              </ProductRequestActions> : null}
             </div>
           </div>
         </section>
@@ -4764,6 +4803,7 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
           {hasCustomerCategoryNavigation ? (
             <nav
               className={styles.customerCategoryNav}
+              data-probe-category-nav={isSamplingOrPiercingProbe || undefined}
               lang={fittingUiLocale}
               aria-label={isGermanProduct ? "Produktinformationen" : isTubingCustomerCategoryPage ? tubingText("产品内容分类", tubingPresentationLocale) : isProbeCustomerCategoryPage ? probeText("产品内容分类", probePresentationLocale) : isDiaphragmPumpCustomerCategoryPage ? diaphragmGuideCopy.navigation : isPistonPumpCustomerCategoryPage ? pistonText("产品内容分类", pistonPresentationLocale) : isAssemblyCustomerCategoryPage ? assemblyText("产品内容分类", assemblyPresentationLocale) : customerCategoryUi?.navigation || "产品内容分类"}
             >
@@ -5326,7 +5366,11 @@ const [solenoidVariant, setSolenoidVariant] = useState(0);
                   : isPistonPumpCustomerCategoryPage || isInstrumentCustomerCategoryPage ? null : customerCategoryContent?.selection)
                 : null}
               {activeCustomerCategory === "delivery"
-                ? (probeGuide ? <ProbeDeliveryContent guide={probeGuide} locale={probePresentationLocale} /> : customerCategoryContent?.delivery ?? (showSharedFittingDelivery ? <FittingDeliveryZh locale={configuratorLocale} productModel={String(data.model || data.foreachModel || "")} germanDraft={isGermanProduct} contentLocale={draftPresentationLocale} /> : null))
+                ? (probeGuide ? (
+                    <ProbeDeliveryContent guide={probeGuide} locale={probePresentationLocale}>
+                      <ProbeAfterSalesForm key={`${probePresentationLocale}:${probeGuide.slug}`} locale={probePresentationLocale} productName={probeGuide.name} />
+                    </ProbeDeliveryContent>
+                  ) : customerCategoryContent?.delivery ?? (showSharedFittingDelivery ? <FittingDeliveryZh locale={configuratorLocale} productModel={String(data.model || data.foreachModel || "")} germanDraft={isGermanProduct} contentLocale={draftPresentationLocale} /> : null))
                 : null}
             </div>
           ) : null}

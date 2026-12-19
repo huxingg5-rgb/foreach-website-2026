@@ -18,12 +18,17 @@ const models: Record<string, string> = {
   "smtp4-500ul": "SMTP4-500 μL",
 };
 
+export function getPipettingModelLabel(slug: string) {
+  return models[slug];
+}
+
 export function getPipettingCategoryLabel(locale: string) {
   return labels[locale === "zh-CN" ? "zh" : locale]?.[2] || labels.en[2];
 }
 
 export function getPipettingModelBreadcrumbs(slug: string, locale: string) {
-  if (!models[slug]) return undefined;
+  const modelLabel = getPipettingModelLabel(slug);
+  if (!modelLabel) return undefined;
   const lang = locale === "zh-CN" ? "zh" : locale;
   const copy = labels[lang];
   if (!copy) return undefined;
@@ -33,6 +38,6 @@ export function getPipettingModelBreadcrumbs(slug: string, locale: string) {
     { label: copy[1], href: `${prefix}/products/` },
     { label: copy[2], href: getPipettingPath(lang) },
     { label: slug.startsWith("smtp2-") ? "SMTP2" : "SMTP4", href: getPipettingPath(lang, slug.startsWith("smtp2-") ? "smtp2" : "smtp4") },
-    { label: models[slug] },
+    { label: modelLabel },
   ];
 }

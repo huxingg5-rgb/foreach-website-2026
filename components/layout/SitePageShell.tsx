@@ -12,6 +12,7 @@
 
 import type { ReactNode } from "react";
 
+import type { SingleLineOptions } from "@/components/common/SingleLineBreadcrumb";
 import SiteBreadcrumb, {
   type SiteBreadcrumbItem,
 } from "@/components/common/SiteBreadcrumb";
@@ -22,7 +23,7 @@ type SitePageShellProps = {
   children: ReactNode;
   breadcrumbItems: SiteBreadcrumbItem[];
   breadcrumbAriaLabel?: string;
-  compactBreadcrumb?: { overflowLabel: string };
+  compactBreadcrumb?: SingleLineOptions;
   className?: string;
 };
 
@@ -44,7 +45,7 @@ export default function SitePageShell({
         ariaLabel={breadcrumbAriaLabel}
         variant="bar"
         className={compactBreadcrumb ? `${styles.shellBreadcrumb} ${styles.compactBreadcrumb}` : styles.shellBreadcrumb}
-        singleLine={compactBreadcrumb && { ...compactBreadcrumb, keepNearest: true }}
+        singleLine={compactBreadcrumb && { keepNearest: true, ...compactBreadcrumb }}
       />
 
       <div className={styles.content}>{children}</div>

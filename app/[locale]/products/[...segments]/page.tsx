@@ -15,17 +15,24 @@ import { degassingModuleZh } from "@/data/products/detail/degassing-module.zh";
 import { isDegassingModuleLocale } from "@/data/products/detail/degassing-module-locales";
 import { DEGASSING_TYPE_DETAIL_PATH, FITTING_SELECTION_PATH, getFittingCatalogueTypeFromPath, getFittingTypeSelectionHref } from "@/data/products/selection/fitting-selection-paths";
 import { getFittingDetailMetadata } from "@/lib/seo/fitting-detail-metadata";
+import { getProbeAlternates } from "@/lib/seo/probe-detail-alternates";
+import { getProbeSelectionPath, isProbeSlug, probeSlugs } from "@/data/products/selection/probe-routes";
+import { getLocalizedProbeIntro, getProbeOverviewParagraphs } from "@/data/products/selection/probe-selection.intl";
+import { productOverviewHeadings } from "@/data/products/selection/product-overview-headings";
+import { getControlSelectionMetadata } from "@/lib/seo/control-selection-metadata";
+import { getControlOverviewParagraphs, getControlSelectionPath, getLocalizedControlIntro } from "@/data/products/selection/control-catalog";
 import { getProbeControlDetailMetadata } from "@/lib/seo/probe-control-detail-metadata";
 import { getFittingMainImageAlt } from "@/data/products/detail/fitting-image-description";
 import { migrateControlModuleSegments, getControlModuleDetailSlugFromSegments, getControlModuleLanguageAlternates } from "@/data/products/selection/control-module-routes";
 import ValveSelectionPage, {getValveSelectionMetadata} from '@/components/products/selection/ValveSelectionPage';
 import HpValveDetailPage, {getHpValveMetadata} from '@/components/products/detail/HpValveDetailPage';
-import {getValveSeriesRoute} from '@/data/products/selection/valve-routes';
+import {getValveLanguageAlternates, getValveSeriesRoute} from '@/data/products/selection/valve-routes';
 import { getPipettingSeriesSlug, getPipettingSeriesKey, migratePipettingSegments, isPipettingModelRoute, pipettingModelSlugs } from "@/data/products/selection/pipetting-pump-routes";
 import { getHindiSyringeModelMetadata } from "@/data/products/detail/instrument-pumps.hi";
 import { getHindiPipettingSelectionCopy, hindiSyringeCategoryDescription, hindiSyringeSelectionCopy } from "@/data/products/selection/instrument-pump-selection.hi";
 import { getPipettingModelMetadata } from "@/services/products/getPipettingModelMetadata";
 import { syringeModelRoutes } from "@/data/products/selection/syringe-pump-routes";
+import { getSyringePageCopy } from "@/data/products/selection/syringe-pump-page-copy";
 import { getItalianSyringeModelMetadata } from "@/data/products/detail/syringe-pump-detail.it";
 import { italianSyringeCategoryDescription, italianSyringeSelectionCopy } from "@/data/products/selection/syringe-pump-selection.it";
 import { getSyringeModelMetadata } from "@/services/products/getSyringeModelMetadata";
@@ -83,13 +90,8 @@ import { buildProductSocialMetadata } from "@/lib/seo/product-social-metadata";
 import { getCanonicalUrl } from "@/lib/seo/site-url";
 import { englishProductDetailRoutes } from "@/data/products/product-detail-routes.generated";
 import {
-  probeTypesEn,
   controlTypesEn,
-  getProbeSelectionPathEn,
-  getControlSelectionPathEn,
-  probeOverviewHeadingEn,
   probeOverviewParagraphsEn,
-  controlOverviewHeadingEn,
   controlOverviewParagraphsEn,
   probeIntrosEn,
   controlIntrosEn,
@@ -146,7 +148,6 @@ import { getValvelessForeignContent, getValvelessLocaleCopy } from "@/data/produ
 import { getValvelessPumpLanguageAlternates, VALVELESS_PUMP_CATEGORY_SLUG_INTL, VALVELESS_PUMP_LEGACY_CATEGORY_SLUG, VALVELESS_PUMP_MODEL_SLUGS } from "@/data/products/selection/valveless-pump-routes";
 import { hindiProbeDetailSlugs, italianProbeDetailSlugs } from "@/data/products/detail/probe-guide.intl";
 import ProbeDetailPage from "@/app/products/probes/[slug]/page";
-import { getTubingMaterialCopy, getTubingSeriesCopy } from "@/data/products/tubing/content";
 import { tubingMaterials, isTubingMaterial } from "@/data/products/selection/tubing-selection-routes";
 import TubingSelectionPage, { getTubingSelectionMetadata } from "@/components/products/selection/TubingSelectionPage";
 import TubingDetailStaticPage, { getTubingMetadata } from "@/app/products/tubing/_components/TubingDetailStaticPage";
@@ -264,10 +265,9 @@ function getLocalizedFittingCatalogueRoute(locale: string, path: string) {
   if (catalogueLocale && (path === FITTING_SELECTION_PATH || typeId)) return { locale: catalogueLocale, typeId };
 }
 
-const englishProbeControlSelectionRoutes = [
+const controlSelectionRoutes = [
   ["control"],
   ...controlTypesEn.map(type => ["control", type.id]),
-  ...probeTypesEn.map(type => ["probes", "selection", type.id]),
 ];
 
 function getProductRoutesForLocale(locale: LocaleCode | string) {
@@ -278,8 +278,13 @@ function getProductRoutesForLocale(locale: LocaleCode | string) {
       segments[0] === "pumps" && segments[1] === "pipetting-pumps" && segments.at(-1) === model
     )).map(model => ["pumps", "pipetting-pumps", model]),
     ...syringeSeriesSlugs.map(slug => ["pumps", "syringe-pumps", slug]),
+    ...syringeModelRoutes.filter(({ legacy, model }) => !allEnglishProductDetailRoutes.some(segments =>
+      segments[0] === "pumps" && segments[1] === "syringe-pumps" && (segments.at(-1) === legacy || segments.at(-1) === model)
+    )).map(({ series, model }) => ["pumps", "syringe-pumps", series, model]),
     ...valvelessPumpSeries.map(({ slug }) => ["pumps", VALVELESS_PUMP_CATEGORY_SLUG_INTL, slug]),
-    ...(locale === "en" ? [...englishProbeControlSelectionRoutes, ...englishFittingCatalogueSegments] : []),
+    ...probeSlugs.map(slug => ["probes", "selection", slug]),
+    ...controlSelectionRoutes,
+    ...(locale === "en" ? englishFittingCatalogueSegments : []),
   ])
     .map(segments => segments[0] === "pumps" && segments[1] === VALVELESS_PUMP_LEGACY_CATEGORY_SLUG
       ? ["pumps", VALVELESS_PUMP_CATEGORY_SLUG_INTL, ...segments.slice(2)] : segments)
@@ -483,26 +488,26 @@ function getGermanProductSelectionContent(path: string, segments: string[]) {
   return getGermanProductCategoryContent(category === "probes" ? "needles" : category, category === "probes" ? probeTypeId : slug);
 }
 
-function getEnglishProbeControlSelection(segments: string[]) {
+function getProbeControlSelection(segments: string[], locale: Exclude<LocaleCode, "zh-CN"> = "en") {
   const [category, type, probeType] = segments;
   if (category === "control") {
     if (segments.length === 1) {
       return {
         categoryId: "control",
         productTypeId: undefined,
-        title: controlOverviewHeadingEn,
-        paragraphs: controlOverviewParagraphsEn,
-        canonicalPath: getControlSelectionPathEn(),
+        title: productOverviewHeadings.control[locale],
+        paragraphs: getControlOverviewParagraphs(locale) ?? controlOverviewParagraphsEn,
+        canonicalPath: getControlSelectionPath(locale),
       };
     }
     if (segments.length === 2 && controlTypesEn.some(item => item.id === type)) {
-      const intro = controlIntrosEn[type];
+      const intro = getLocalizedControlIntro(locale, type) ?? controlIntrosEn[type];
       return {
         categoryId: "control",
         productTypeId: type,
         title: intro.title,
         paragraphs: intro.paragraphs,
-        canonicalPath: getControlSelectionPathEn(type),
+        canonicalPath: getControlSelectionPath(locale, type),
       };
     }
   }
@@ -511,19 +516,19 @@ function getEnglishProbeControlSelection(segments: string[]) {
       return {
         categoryId: "needles",
         productTypeId: undefined,
-        title: probeOverviewHeadingEn,
-        paragraphs: probeOverviewParagraphsEn,
-        canonicalPath: getProbeSelectionPathEn(),
+        title: productOverviewHeadings.needles[locale],
+        paragraphs: getProbeOverviewParagraphs(locale) ?? probeOverviewParagraphsEn,
+        canonicalPath: getProbeSelectionPath(locale),
       };
     }
-    if (segments.length === 3 && type === "selection" && probeTypesEn.some(item => item.id === probeType)) {
-      const intro = probeIntrosEn[probeType];
+    if (segments.length === 3 && type === "selection" && isProbeSlug(probeType)) {
+      const intro = getLocalizedProbeIntro(locale, probeType) ?? probeIntrosEn[probeType];
       return {
         categoryId: "needles",
         productTypeId: probeType,
         title: intro.title,
         paragraphs: intro.paragraphs,
-        canonicalPath: getProbeSelectionPathEn(probeType),
+        canonicalPath: getProbeSelectionPath(locale, probeType),
       };
     }
   }
@@ -675,7 +680,7 @@ const italianPumpSelectionSegments = [
 function getItalianProductSelectionIntro(segments: string[]) {
   const key = segments.at(-1);
   if (!key) return;
-  const selection = getEnglishProbeControlSelection(segments);
+  const selection = getProbeControlSelection(segments);
   if (selection) return selection.productTypeId
     ? getItalianProbeControlTypeIntro(selection.productTypeId)
     : selection.categoryId === "needles" ? italianProbeControlOverview.needles : italianProbeControlOverview.control;
@@ -750,7 +755,7 @@ async function getPageMetadata({
     const path = "/hi/products/" + segments.join("/") + "/";
     if (!isLocalizedHindiDraftPath(path)) return {};
     if (segments.length === 2) return getProbeControlDetailMetadata("hi", segments) ?? {};
-    const selection = getEnglishProbeControlSelection(segments);
+    const selection = getProbeControlSelection(segments);
     const copy = selection?.productTypeId ? getHindiProbeTypeIntro(selection.productTypeId) : selection ? hindiProbeOverview : undefined;
     if (!copy) return {};
     const title = copy.title + " | FOREACH";
@@ -762,13 +767,14 @@ async function getPageMetadata({
   if (locale === "hi" && segments[0] === "control") {
     const path = "/hi/products/" + segments.join("/") + "/";
     if (!isLocalizedHindiDraftPath(path)) return {};
-    const selection = getEnglishProbeControlSelection(segments);
+    const selection = getProbeControlSelection(segments);
     const copy = selection ? hindiProductSelectionIntros[selection.productTypeId ?? "control"] : undefined;
     const slug = getControlModuleDetailSlugFromSegments(segments);
     const detailCopy = getDraftControlDetail(slug, "hi");
     const title = (detailCopy?.title ?? copy?.title ?? "द्रव पथ के लिए सेंसर") + " | FOREACH";
     const description = detailCopy?.description ?? copy?.paragraphs[0] ?? "";
     const url = getCanonicalUrl(path);
+    if (selection) return getControlSelectionMetadata("hi", selection.productTypeId, title, description);
     const source = detailCopy && slug ? getControlModuleDetailBySlug(slug) : undefined;
     const social = source ? buildProductSocialMetadata({ data: { ...getControlModuleProductDetailData(source), imageAlt: detailCopy?.imageAlt },
       title, description, canonicalUrl: url }) : undefined;
@@ -811,7 +817,7 @@ async function getPageMetadata({
     if (!isLocalizedHindiDraftPath(path)) return {};
     if (isPipettingModelRoute(segments)) return getPipettingModelMetadata("hi", segments[3]);
     const syringe = segments[1] === "syringe-pumps" && syringeModelRoutes.find(route => route.series === segments[2] && route.model === segments[3]);
-    if (syringe) return getHindiSyringeModelMetadata(syringe.legacy, syringe.model);
+    if (syringe) return syringe.model.startsWith("hmd") ? getSyringeModelMetadata("hi", syringe.legacy) : getHindiSyringeModelMetadata(syringe.legacy, syringe.model);
   }
   if (locale === "hi" && isHindiPumpSelection(segments)) {
     const path = "/hi/products/" + segments.join("/") + "/";
@@ -840,12 +846,7 @@ async function getPageMetadata({
   if (locale === "hi" && isTubingSelectionRoute(segments)) {
     const path = "/hi/products/" + segments.join("/") + "/";
     if (!isLocalizedHindiDraftPath(path)) return {};
-    const copy = segments[1] ? getTubingMaterialCopy(segments[1], "hi") : getTubingSeriesCopy("hi");
-    if (!copy) return {};
-    const url = getCanonicalUrl(path);
-    const title = copy.seoTitle;
-    const description = copy.seoDescription;
-    return { title: { absolute: title }, description, alternates: { canonical: url }, robots: { index: false, follow: true }, openGraph: { title, description, url, type: "website", locale: "hi_IN" } };
+    return getTubingSeriesMetadata("hi", segments[1]) ?? {};
   }
   if (locale === "hi" && isHindiFittingSelection(segments)) {
     const path = "/hi/products/" + segments.join("/") + "/";
@@ -878,12 +879,7 @@ async function getPageMetadata({
       return getValveSelectionMetadata(segments[1], "it");
     }
     if (isTubingSelectionRoute(segments)) {
-      const copy = segments[1] ? getTubingMaterialCopy(segments[1], "it") : getTubingSeriesCopy("it");
-      if (!copy) return {};
-      const { seoTitle: title, seoDescription: description } = copy;
-      const url = getCanonicalUrl("/it" + path);
-      return { title: { absolute: title }, description, alternates: { canonical: url }, robots: { index: false, follow: true },
-        openGraph: { title, description, url, type: "website", locale: "it_IT" } };
+      return getTubingSeriesMetadata("it", segments[1]) ?? {};
     }
     if (segments[0] === "pumps" && segments[1] === VALVELESS_PUMP_CATEGORY_SLUG_INTL) {
       const series = segments.length === 3 ? getValvelessPumpSeriesMetadata("it", segments[2]) : undefined;
@@ -914,7 +910,7 @@ async function getPageMetadata({
     }
     const syringe = segments.length === 4 && segments[0] === "pumps" && segments[1] === "syringe-pumps"
       ? syringeModelRoutes.find(route => route.series === segments[2] && route.model === segments[3]) : undefined;
-    if (syringe) return getItalianSyringeModelMetadata(syringe.legacy, syringe.model);
+    if (syringe) return syringe.model.startsWith("hmd") ? getSyringeModelMetadata("it", syringe.legacy) : getItalianSyringeModelMetadata(syringe.legacy, syringe.model);
     if (isPipettingModelRoute(segments)) return getPipettingModelMetadata("it", segments[3]);
     if (isDiaphragmPumpFinalSegments(segments) && italianDiaphragmDetailSlugs.includes(segments[2])) {
       return getDiaphragmPumpMetadata({ params: Promise.resolve({ slug: segments[2] }), locale: "en", italianDraft: true });
@@ -941,6 +937,7 @@ async function getPageMetadata({
     const title = (model ? segments[2].toUpperCase() + " – " + model.title : overview!.title) + " | FOREACH";
     const description = segments.length === 2 && segments[1] === "syringe-pumps" ? italianSyringeCategoryDescription
       : model?.description ?? overview!.paragraphs[0].replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+    if (segments[0] === "control") return getControlSelectionMetadata("it", segments[1], title, description);
     const url = getCanonicalUrl("/it" + path);
     return { title: { absolute: title }, description, alternates: { canonical: url }, robots: { index: false, follow: true }, openGraph: { title, description, url, type: "website", locale: "it_IT" } };
   }
@@ -957,9 +954,10 @@ async function getPageMetadata({
     if (languageDraftsEnabled && germanPipettingPumpDraftPaths.includes(path)) return getPipettingModelMetadata("de", segments[3]);
     if (languageDraftsEnabled && germanSyringePumpDraftPaths.includes(path)) {
       const model = syringeModelRoutes.find(item => item.series === segments[2] && item.model === segments[3]);
+      if (model?.model.startsWith("hmd")) return getSyringeModelMetadata("de", model.legacy);
       const description = model && getGermanSyringeModelHeading(model.legacy);
       if (!model || !description) return {};
-      const title = model.model.toUpperCase() + " | " + description + " | FOREACH";
+      const title = (getSyringePageCopy(model.legacy, "de")?.heading ?? description) + " | FOREACH";
       const url = getCanonicalUrl("/de" + path);
       return {
         title: { absolute: title }, description, alternates: { canonical: url }, robots: { index: false, follow: true },
@@ -981,22 +979,30 @@ async function getPageMetadata({
       const metadata = getGermanProductDetailMetadata(path, segments[2].toUpperCase());
       if (metadata) return metadata;
     }
-    const control = languageDraftsEnabled ? getGermanControlDetail(getControlModuleDetailSlugFromSegments(segments)) : undefined;
-    if (control) {
+    const controlSlug = getControlModuleDetailSlugFromSegments(segments);
+    const control = languageDraftsEnabled ? getGermanControlDetail(controlSlug) : undefined;
+    if (control && controlSlug) {
       const title = control.title + " | FOREACH";
       const url = getCanonicalUrl("/de" + path);
+      const source = getControlModuleDetailBySlug(controlSlug);
+      const social = source ? buildProductSocialMetadata({
+        data: { ...getControlModuleProductDetailData(source), imageAlt: control.imageAlt },
+        title, description: control.description, canonicalUrl: url,
+      }) : undefined;
       return {
+        ...social,
         title: { absolute: title },
         description: control.description,
         alternates: { canonical: url },
         robots: { index: false, follow: true },
-        openGraph: { title, description: control.description, url, type: "website", locale: "de_DE" },
+        openGraph: { ...social?.openGraph, title, description: control.description, url, type: "website", locale: "de_DE" },
       };
     }
     if (languageDraftsEnabled && segments[0] === "valves" && segments.length === 2 && getValveSeriesRoute(segments[1])) {
       return getValveSelectionMetadata(segments[1], "de");
     }
     const content = getGermanProductSelectionContent(path, segments);
+    if (content && isTubingSelectionRoute(segments)) return getTubingSeriesMetadata("de", segments[1], content) ?? {};
     if (content && segments[0] === "pumps" && segments[1] === "pipetting-pumps") {
       return getPipettingMetadata("de", getPipettingSeriesKey(segments[2]) ?? "category");
     }
@@ -1033,6 +1039,7 @@ async function getPageMetadata({
       const title = content.title + " | FOREACH";
       const description = content.paragraphs[0].replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
       const url = getCanonicalUrl("/de" + path);
+      if (segments[0] === "control") return getControlSelectionMetadata("de", segments[1], title, description);
       return {
         title: { absolute: title },
         description,
@@ -1073,28 +1080,28 @@ async function getPageMetadata({
   const localizedDetailMetadata = getProbeControlDetailMetadata(locale, segments);
   if (localizedDetailMetadata) return localizedDetailMetadata;
 
-  const probeControlSelection = locale === "en" ? getEnglishProbeControlSelection(segments) : undefined;
+  const probeControlSelection = getProbeControlSelection(segments, locale);
   if (probeControlSelection) {
     const { title, paragraphs, canonicalPath } = probeControlSelection;
     const seoTitle = title + " | FOREACH";
     const description = paragraphs[0];
-    const chinesePath = canonicalPath.replace(/^\/en\//, "/");
+    if (probeControlSelection.categoryId === "control") {
+      return getControlSelectionMetadata(locale, probeControlSelection.productTypeId, seoTitle, description);
+    }
+    const chinesePath = canonicalPath.replace(/^\/(?:en|es|fr|ko|ru)\//, "/");
     return {
       title: { absolute: seoTitle },
       description,
-      alternates: {
-        canonical: canonicalPath,
-        languages: { "zh-CN": chinesePath, "en-US": canonicalPath, "x-default": chinesePath },
-      },
+      alternates: getProbeAlternates(chinesePath, canonicalPath),
       robots: { index: true, follow: true },
-      openGraph: { type: "website", locale: "en_US", url: canonicalPath, siteName: "Foreach Technology", title: seoTitle, description },
+      openGraph: { type: "website", locale: { en: "en_US", es: "es_ES", fr: "fr_FR", ko: "ko_KR", ru: "ru_RU" }[locale], url: canonicalPath, siteName: "Foreach Technology", title: seoTitle, description },
       twitter: { card: "summary", title: seoTitle, description },
     };
   }
 
-  if (segments[0] === "tubing" && locale === "en") {
+  if (segments[0] === "tubing") {
     if (segments.length === 1) return getTubingSeriesMetadata(locale)!;
-    if (segments.length === 2) return getTubingSelectionMetadata(segments[1], locale);
+    if (locale === "en" && segments.length === 2) return getTubingSelectionMetadata(segments[1], locale);
   }
 
   const tubingSeoCopy = segments[0] === "tubing" && segments.length === 2
@@ -1190,7 +1197,9 @@ async function getPageMetadata({
     keywords: pdm5Copy ? ["PDM5", pdm5Copy.name, "I2C", "PEEK", "FOREACH"] : isValvelessRoute ? [valvelessContent?.model || valvelessCategory?.categoryName || title, getValvelessLocaleCopy(locale)?.categoryName || title, "FOREACH"] : keywords,
     alternates: tubingSeoCopy ? getTubingAlternates(segments[1], locale) : {
       canonical: canonicalPath,
-      languages: controlDetailSlug
+      languages: segments.length === 1 && segments[0] === "valves"
+        ? getValveLanguageAlternates()
+        : controlDetailSlug
         ? getControlModuleLanguageAlternates(controlDetailSlug)
         : isValvelessRoute ? getValvelessPumpLanguageAlternates(segments[2]) : {
         ...((isEnglishSyringeCategory || syringeLocaleCopy) ? { "zh-CN": "/products/pumps/syringe-pumps/", "x-default": "/products/pumps/syringe-pumps/" } : {}),
@@ -1297,7 +1306,7 @@ export default async function ProductLocaleRoutePage({
     return <HpValveDetailPage locale="hi" />;
   }
   if (requestedLocale === "hi" && segments[0] === "control" && isLocalizedHindiDraftPath("/hi" + path)) {
-    const selection = getEnglishProbeControlSelection(segments);
+    const selection = getProbeControlSelection(segments);
     if (selection) return renderSelectionPage({ locale: "en", contentLocale: "hi", categoryId: "control", productTypeId: selection.productTypeId });
     const copy = getDraftControlDetail(controlDetailSlug, "hi");
     const source = controlDetailSlug ? getControlModuleDetailBySlug(controlDetailSlug) : undefined;
@@ -1312,7 +1321,7 @@ export default async function ProductLocaleRoutePage({
     if (segments.length === 2 && hindiProbeDetailSlugs.includes(segments[1])) {
       return ProbeDetailPage({ params: Promise.resolve({ slug: segments[1] }), renderLocale: "en", hindiDraft: true });
     }
-    const selection = getEnglishProbeControlSelection(segments);
+    const selection = getProbeControlSelection(segments);
     if (!selection) notFound();
     return renderSelectionPage({ locale: "en", contentLocale: "hi", categoryId: "needles", productTypeId: selection.productTypeId });
   }
@@ -1376,7 +1385,7 @@ export default async function ProductLocaleRoutePage({
     notFound();
   }
 
-  const probeControlSelection = locale === "en" ? getEnglishProbeControlSelection(segments) : undefined;
+  const probeControlSelection = getProbeControlSelection(segments, locale);
   if (probeControlSelection) {
     const selection = renderSelectionPage({
       locale,
@@ -1385,7 +1394,7 @@ export default async function ProductLocaleRoutePage({
       categoryId: probeControlSelection.categoryId,
       productTypeId: probeControlSelection.productTypeId,
     });
-    return probeControlSelection.productTypeId === "sampling-probes"
+    return locale === "en" && probeControlSelection.productTypeId === "sampling-probes"
       ? <>{selection}<RelatedResources sourceType="product" sourceId="sampling-probes" relationKeys={["category:sampling-probes"]} locale="en" uiLocale={isGermanDraft ? "de" : useItalianDraft ? "it" : undefined} /></>
       : selection;
   }

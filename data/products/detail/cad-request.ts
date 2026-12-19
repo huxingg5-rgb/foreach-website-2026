@@ -7,6 +7,17 @@ export type CadRequestConfiguration = {
   id: string; model: string; rows: [string, string][];
   productType?: string; productSeries?: string; drawingTypes?: CadDrawingType[]; label?: string;
 };
+/** The same selection is used by the drawing request and the quick quote. */
+export type ProductRequestSelection = {
+  reference: CadRequestConfiguration;
+  configurations: CadRequestConfiguration[];
+  activeId: string | null;
+};
+
+export function resolveRequestConfiguration({ configurations, reference, activeId }: ProductRequestSelection) {
+  return configurations.find(item => item.id === activeId) ?? configurations[0] ?? reference;
+}
+
 export function variantCadConfiguration(config: ProductConfiguratorConfig, variant: ProductConfiguratorVariant, locale: string): CadRequestConfiguration {
   const copy = getSelectionWorkspaceCopy(locale);
   return { id: variant.id, model: variant.model, rows: [

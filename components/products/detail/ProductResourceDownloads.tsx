@@ -7,7 +7,7 @@ import { getProductResourceDownloads } from "@/data/products/detail/product-reso
 import { ProductDetailActionButton } from "./ProductDetailActions";
 import styles from "./ProductDetailActions.module.css";
 
-export default function ProductResourceDownloads({ datasheet, locale = "en", includeChinese = false }: { datasheet: ProductDatasheet | null; locale?: string; includeChinese?: boolean }) {
+export default function ProductResourceDownloads({ datasheet, locale = "en", includeChinese = false, buttonLabel }: { datasheet: ProductDatasheet | null; locale?: string; includeChinese?: boolean; buttonLabel?: string }) {
   const copy = getSelectionWorkspaceCopy(locale.toLowerCase().split("-")[0]);
   const items = getProductResourceDownloads(datasheet, locale, { includeChinese });
   const [open, setOpen] = useState(false);
@@ -63,11 +63,13 @@ export default function ProductResourceDownloads({ datasheet, locale = "en", inc
     >
       <ProductDetailActionButton
         ref={triggerRef}
+        data-request-action="download"
+        title={buttonLabel ? copy.downloads : undefined}
         aria-expanded={open}
         aria-controls={menuId}
         onClick={(event) => setOpen(value => event.detail > 0 && mouseInside.current ? true : !value)}
       >
-        {copy.downloads}
+        {buttonLabel ?? copy.downloads}
       </ProductDetailActionButton>
       {/* Keep download links in the initial HTML; interaction only changes visibility. */}
       <div

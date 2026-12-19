@@ -7,7 +7,7 @@ import { getMrv3Content } from '@/data/products/detail/mrv3-content';
 import { getSolenoidContent } from '@/data/products/detail/solenoid-content';
 import { getHindiValveSelectionIntro } from '@/data/products/selection/valve-selection.hi';
 import { getHpValveIntro } from '@/data/products/selection/hp-valve-intro';
-import { getValveSeriesRoute, getValveSelectionPath, normalizeValveLocale, valveLocales } from '@/data/products/selection/valve-routes';
+import { getValveSeriesRoute, getValveSelectionPath, normalizeValveLocale, getValveLanguageAlternates } from '@/data/products/selection/valve-routes';
 import { getCanonicalUrl } from "@/lib/seo/site-url";
 import { buildProductSocialMetadata } from '@/lib/seo/product-social-metadata';
 import { languageDraftsEnabled } from '@/lib/i18n/draft-languages';
@@ -60,10 +60,7 @@ export function getValveSelectionMetadata(slug: string, locale: string): Metadat
   return {
     title, description, robots:{index:true, follow:true},
     ...buildProductSocialMetadata({data:copy || {image:hp.image.src, imageAlt:hp.image.alt}, title, description, canonicalUrl:canonical}),
-    alternates:{canonical, languages:{
-      ...Object.fromEntries(valveLocales.map(lang => [lang === 'zh' ? 'zh-CN' : lang, getValveSelectionPath(lang,slug)])),
-      'x-default': getValveSelectionPath('zh',slug),
-    }},
+    alternates: { canonical, languages: getValveLanguageAlternates(slug) },
   };
 }
 export default function ValveSelectionPage({slug,locale}:{slug:string;locale:string}) {

@@ -15,6 +15,7 @@ type Props = {
   title: ReactNode;
   description: ReactNode;
   closeLabel: string;
+  requestDialog?: boolean;
   onClose?: () => void;
   inline?: boolean;
   className?: string;
@@ -33,6 +34,7 @@ export default function ConfiguratorDialogFrame({
   title,
   description,
   closeLabel,
+  requestDialog = false,
   onClose,
   inline = false,
   className,
@@ -55,7 +57,8 @@ export default function ConfiguratorDialogFrame({
           <h2 id={titleId}>{title}</h2>
           <p id={descriptionId}>{description}</p>
         </div>
-        {!inline && <ConfiguratorButton ref={closeRef} variant="close" aria-label={closeLabel} onClick={onClose} />}
+        {!inline && <ConfiguratorButton ref={closeRef} variant="close" data-request-action={requestDialog ? "close" : undefined}
+          aria-label={closeLabel} onClick={onClose} />}
       </header>
       {children}
       <footer className={`${shared.footer} ${styles.footer}`}>

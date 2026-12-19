@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import ContactInquiryForm from "@/components/contact/ContactInquiryForm";
+import ConfiguratorButton from "@/components/products/configurator/ConfiguratorButton";
 import type { ContactPageData } from "@/data/contact-cooperation";
 import type { LocaleCode } from "@/lib/i18n";
 import { inquiryModalCopy } from "@/data/contact-cooperation/inquiry-modal.copy";
+import type { QuickQuote } from "@/data/contact-cooperation/quick-quote";
 import styles from "./ContactInquiryModal.module.css";
 
 type ContactInquiryModalProps = {
@@ -16,18 +18,21 @@ type ContactInquiryModalProps = {
   data: ContactPageData;
   locale: LocaleCode | "de" | "it" | "hi";
   initialValues?: { requestType?: string; productType?: string };
+  quickQuote?: QuickQuote;
   analyticsSourceSection?: string;
 };
 
 export default function ContactInquiryModal({
   isOpen, onClose, onDraftStart, onComplete, data, locale, initialValues,
-  analyticsSourceSection,
+  analyticsSourceSection, quickQuote,
 }: ContactInquiryModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const descriptionId = useId();
   const { title, description, closeLabel } = inquiryModalCopy[locale];
+  const [quoteSent, setQuoteSent] = useState(false);
+  const dismiss = quoteSent && onComplete ? onComplete : onClose;
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -63,13 +68,14 @@ export default function ContactInquiryModal({
     <dialog
       ref={dialogRef}
       className={styles.dialog}
+      data-quick-quote={quickQuote ? "true" : undefined}
       aria-labelledby={titleId}
       aria-describedby={descriptionId}
-      onCancel={(event) => { event.preventDefault(); onClose(); }}
+      onCancel={(event) => { event.preventDefault(); dismiss(); }}
       onKeyDown={(event) => {
         if (event.key !== "Tab") return;
         const controls = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(
-          'button, input:not([type="hidden"]), select, textarea, a[href], [tabindex]',
+          'button, input:not([type="hidden"]), select, textarea, summary, a[href], [tabindex]',
         )).filter((element) => !element.matches(":disabled") && element.tabIndex >= 0 && element.getClientRects().length > 0);
         const first = controls[0];
         const last = controls[controls.length - 1];
@@ -85,33 +91,40 @@ export default function ContactInquiryModal({
         if (event.target !== event.currentTarget) return;
         const rect = event.currentTarget.getBoundingClientRect();
         if (event.clientX < rect.left || event.clientX > rect.right ||
-            event.clientY < rect.top || event.clientY > rect.bottom) onClose();
+            event.clientY < rect.top || event.clientY > rect.bottom) dismiss();
       }}
     >
       <header className={styles.header}>
         <div>
-          <h2 id={titleId}>{title}</h2>
-          <p id={descriptionId}>{description}</p>
+          <h2 id={titleId}>{quickQuote?.title ?? title}</h2>
+          <p id={descriptionId}>{quickQuote?.description ?? description}</p>
         </div>
-        <button ref={closeRef} type="button" aria-label={closeLabel} onClick={onClose}>
-          <svg
-            viewBox="0 0 20 20"
-            width="18"
-            height="18"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            focusable="false"
-            aria-hidden="true"
-          >
-            <path d="M5 5L15 15M15 5L5 15" />
-          </svg>
-        </button>
+        {quickQuote ? (
+          <ConfiguratorButton ref={closeRef} variant="close" data-request-action="close" aria-label={closeLabel} onClick={dismiss} />
+        ) : (
+          <button ref={closeRef} className={styles.contactClose} type="button" aria-label={closeLabel} onClick={dismiss}>
+            <svg
+              viewBox="0 0 20 20"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              focusable="false"
+              aria-hidden="true"
+            >
+              <path d="M5 5L15 15M15 5L5 15" />
+            </svg>
+          </button>
+        )}
       </header>
       <div className={styles.body}>
         <ContactInquiryForm
           data={data}
+          quickQuote={quickQuote}
+          onSubmitted={quickQuote ? () => setQuoteSent(true) : undefined}
+          idPrefix={quickQuote ? titleId : undefined}
           initialValues={initialValues}
           variant="modal"
           onSuccessClose={onComplete ?? onClose}

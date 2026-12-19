@@ -16,7 +16,11 @@
 
 import { ChangeEvent, FormEvent, useEffect, useRef, useState } from "react";
 import type { ContactPageData } from "@/data/contact-cooperation";
+import { getInquiryRateLimitMessage } from "@/data/contact-cooperation/inquiry-feedback";
 import { getInquiryTransportLocale } from "@/data/contact-cooperation/inquiry-transport";
+import { buildQuickQuoteMessage, getQuickQuoteCopy, hasQuoteQuantity, type QuickQuote } from "@/data/contact-cooperation/quick-quote";
+import { getCadRequestCopy } from "@/data/products/detail/cad-request";
+import RequestConfigurationSummary from "@/components/products/detail/RequestConfigurationSummary";
 import {
   buildContactPdfHtml,
   formatFileSize,
@@ -25,9 +29,11 @@ import {
 import {
   trackBeginInquiry,
   trackFormStart,
+  trackInquiryFieldFilled,
   trackInquirySubmitError,
   trackLeadGenerated,
   type InquiryErrorType,
+  type InquiryFieldName,
 } from "@/lib/analytics/track-event";
 
 /* =========================================================
@@ -38,8 +44,10 @@ type ContactInquiryFormProps = {
   data: ContactPageData; // 当前语言页面数据
   presetRequestType?: string; // 外部卡片点击后传进来的需求类型
   initialValues?: Partial<Pick<ContactFormState, "requestType" | "productType" | "targetModel" | "projectStage">>;
+  quickQuote?: QuickQuote;
   idPrefix?: string;
   variant?: "page" | "modal";
+  onSubmitted?: () => void;
   onSuccessClose?: () => void;
   onDraftStart?: () => void;
   analyticsFormId?: string;
@@ -47,6 +55,17 @@ type ContactInquiryFormProps = {
   onAnalyticsStart?: () => void;
 };
 
+const inquiryFieldNames = new Map<string, InquiryFieldName>([
+  ["name", "name"],
+  ["company", "company"],
+  ["email", "email"],
+  ["phone", "phone"],
+  ["requestType", "request_type"],
+  ["productType", "product_type"],
+  ["projectStage", "project_stage"],
+  ["targetModel", "target_model"],
+  ["message", "message"],
+]);
 
 type InquiryApiResponse = {
   success: boolean;
@@ -119,7 +138,6 @@ type InquiryRuntimeLocale =
   | "ru";
 
 type InquiryRuntimeText = {
-  rateLimited: string;
   networkError: string;
   configurationError: string;
   genericError: string;
@@ -132,7 +150,6 @@ const INQUIRY_RUNTIME_TEXT: Record<
 > = {
   "zh-CN": {
     requiredFieldsMissing: "请填写姓名、公司名称和邮箱。",
-    rateLimited: "提交过于频繁，请稍后再试。",
     networkError:
       "网络连接失败，请检查网络后重试。",
     configurationError:
@@ -143,7 +160,6 @@ const INQUIRY_RUNTIME_TEXT: Record<
 
   en: {
     requiredFieldsMissing: "Enter your name, company name, and email address.",
-    rateLimited: "Too many submissions. Please try again later.",
     networkError:
       "The network request failed. Please check your connection and try again.",
     configurationError:
@@ -154,7 +170,6 @@ const INQUIRY_RUNTIME_TEXT: Record<
 
   de: {
     requiredFieldsMissing: "Geben Sie Ihren Namen, den Firmennamen und Ihre E-Mail-Adresse ein.",
-    rateLimited: "Zu viele Anfragen in kurzer Zeit. Versuchen Sie es später erneut.",
     networkError: "Die Anfrage konnte nicht gesendet werden. Prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
     configurationError: "Der E-Mail-Dienst ist noch nicht eingerichtet. Wenden Sie sich an den Website-Administrator.",
     genericError: "Der Vorgang ist fehlgeschlagen. Versuchen Sie es später erneut oder kontaktieren Sie uns per E-Mail.",
@@ -162,7 +177,6 @@ const INQUIRY_RUNTIME_TEXT: Record<
 
   hi: {
     requiredFieldsMissing: "अपना नाम, कंपनी का नाम और ईमेल पता दर्ज करें।",
-    rateLimited: "बहुत कम समय में कई अनुरोध भेजे गए। कुछ समय बाद फिर कोशिश करें।",
     networkError: "अनुरोध नहीं भेजा जा सका। नेटवर्क कनेक्शन जाँचें और फिर कोशिश करें।",
     configurationError: "ईमेल सेवा अभी सेट नहीं है। वेबसाइट के व्यवस्थापक से संपर्क करें।",
     genericError: "कार्रवाई पूरी नहीं हुई। बाद में फिर कोशिश करें या ईमेल से संपर्क करें।",
@@ -170,7 +184,6 @@ const INQUIRY_RUNTIME_TEXT: Record<
 
   it: {
     requiredFieldsMissing: "Inserisci il tuo nome, il nome dell’azienda e l’indirizzo e-mail.",
-    rateLimited: "Hai inviato troppe richieste. Riprova più tardi.",
     networkError: "La richiesta non è stata inviata. Controlla la connessione e riprova.",
     configurationError: "Il servizio e-mail non è ancora configurato. Contatta l’amministratore del sito.",
     genericError: "L’operazione non è riuscita. Riprova più tardi o contattaci via e-mail.",
@@ -178,7 +191,6 @@ const INQUIRY_RUNTIME_TEXT: Record<
 
   es: {
     requiredFieldsMissing: "Indique su nombre, empresa y dirección de correo electrónico.",
-    rateLimited: "Demasiados envíos. Vuelva a intentarlo más tarde.",
     networkError:
       "La solicitud de red ha fallado. Compruebe su conexión e inténtelo de nuevo.",
     configurationError:
@@ -189,7 +201,6 @@ const INQUIRY_RUNTIME_TEXT: Record<
 
   fr: {
     requiredFieldsMissing: "Indiquez votre nom, votre entreprise et votre adresse e-mail.",
-    rateLimited: "Trop d’envois. Veuillez réessayer plus tard.",
     networkError:
       "La requête réseau a échoué. Vérifiez votre connexion et réessayez.",
     configurationError:
@@ -200,7 +211,6 @@ const INQUIRY_RUNTIME_TEXT: Record<
 
   ko: {
     requiredFieldsMissing: "이름, 회사명, 이메일 주소를 입력해 주세요.",
-    rateLimited: "제출 횟수가 너무 많습니다. 잠시 후 다시 시도해 주세요.",
     networkError:
       "네트워크 요청에 실패했습니다. 연결 상태를 확인해 주세요.",
     configurationError:
@@ -211,7 +221,6 @@ const INQUIRY_RUNTIME_TEXT: Record<
 
   ru: {
     requiredFieldsMissing: "Укажите имя, название компании и адрес электронной почты.",
-    rateLimited: "Слишком много запросов. Повторите попытку позже.",
     networkError:
       "Ошибка сетевого запроса. Проверьте подключение и повторите попытку.",
     configurationError:
@@ -294,7 +303,7 @@ function getInquiryApiErrorMessage(
       return data.form.alerts.invalidEmail;
 
     case "too_many_requests":
-      return runtimeText.rateLimited;
+      return getInquiryRateLimitMessage(getInquiryRuntimeLocale());
 
     case "storage_not_configured":
     case "email_service_not_configured":
@@ -447,21 +456,44 @@ export default function ContactInquiryForm({
   data,
   presetRequestType,
   initialValues,
+  quickQuote,
   idPrefix = "contact",
   variant = "page",
+  onSubmitted,
   onSuccessClose,
   onDraftStart,
   analyticsFormId = "contact_inquiry_form",
   analyticsSourceSection = "contact_form_section",
   onAnalyticsStart,
 }: ContactInquiryFormProps) {
+  const [quoteQuantities, setQuoteQuantities] = useState<string[]>([]);
+  const [customQuantity, setCustomQuantity] = useState<string | null>(null);
   const [formData, setFormData] = useState<ContactFormState>(() =>
     ({
       ...createInitialFormData(), ...initialValues,
       ...(presetRequestType ? { requestType: presetRequestType } : {}),
+      ...(quickQuote ? {
+        requestType: data.form.requestTypes[0],
+        productType: quickQuote.productType,
+        targetModel: quickQuote.model,
+        message: quickQuote.message,
+      } : {}),
     }),
   );
   const [previousRequestType, setPreviousRequestType] = useState(presetRequestType);
+
+  // Update the generated sentence without changing model numbers in the customer's own notes.
+  if (quickQuote && (formData.targetModel !== quickQuote.model || formData.productType !== quickQuote.productType)) {
+    const locale = quickQuote.locale === "zh" ? "zh-CN" : quickQuote.locale;
+    const previous = getQuickQuoteCopy(locale, formData.targetModel, quickQuote.productType).message;
+    setFormData(prev => ({
+      ...prev, targetModel: quickQuote.model, productType: quickQuote.productType,
+      message: prev.message.replace(previous, () => quickQuote.message),
+    }));
+  }
+  const quoteMessage = quickQuote ? buildQuickQuoteMessage(quickQuote, formData.message, quoteQuantities, customQuantity) : undefined;
+  // Multipart form data normalizes newlines to CRLF before the server's length check.
+  const quoteTooLong = quoteMessage !== undefined && quoteMessage.replace(/\r\n|\r|\n/g, "\r\n").length > 4000;
 
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
 
@@ -473,6 +505,7 @@ export default function ContactInquiryForm({
 
   const [referenceId, setReferenceId] = useState("");
   const formStartedRef = useRef(false);
+  const filledFieldsRef = useRef(new Set<InquiryFieldName>());
   const inquiryEnteredRef = useRef(false);
   const nativeValidationReportedRef = useRef(false);
   const successRef = useRef<HTMLDivElement>(null);
@@ -513,6 +546,20 @@ export default function ContactInquiryForm({
       formType: "general_inquiry",
       sourceSection: analyticsSourceSection,
       locale: getAnalyticsLocale(),
+    });
+  }
+
+  function trackFilledField(field: InquiryFieldName) {
+    const filledFields = filledFieldsRef.current;
+    if (filledFields.has(field)) return;
+
+    filledFields.add(field);
+    trackInquiryFieldFilled({
+      formId: analyticsFormId,
+      formType: "general_inquiry",
+      sourceSection: analyticsSourceSection,
+      locale: getAnalyticsLocale(),
+      field,
     });
   }
 
@@ -563,6 +610,8 @@ export default function ContactInquiryForm({
   ) {
     trackFirstFormInteraction();
     const { name, value } = event.target;
+    const field = inquiryFieldNames.get(name);
+    if (field && value.trim()) trackFilledField(field);
 
     setFormData((prev) => ({
       ...prev,
@@ -599,6 +648,7 @@ export default function ContactInquiryForm({
     });
 
     if (validFiles.length > 0) {
+      trackFilledField("attachments");
       setSelectedFiles((prev) => [...prev, ...validFiles]);
     }
 
@@ -692,7 +742,7 @@ export default function ContactInquiryForm({
      提交真实询盘
 
      执行顺序：
-     1. 检查邮箱验证状态
+     1. 使用表单原生校验检查必填项和邮箱格式
      2. 把询盘内容和附件提交至官网 API
      3. 后端向公司和客户发送邮件
      4. 邮件发送成功后生成并打印需求单
@@ -707,7 +757,7 @@ export default function ContactInquiryForm({
   ) {
     event.preventDefault();
 
-    if (isSubmitting) {
+    if (isSubmitting || quoteTooLong) {
       return;
     }
 
@@ -756,8 +806,13 @@ export default function ContactInquiryForm({
             formData.targetModel,
           projectStage:
             submissionValues?.projectStage[formData.projectStage] ?? formData.projectStage,
-          message: formData.message,
-          locale: getInquiryTransportLocale(currentLang),
+          message: quoteMessage ?? formData.message,
+          locale: getInquiryTransportLocale(quickQuote ? (quickQuote.locale === "zh" ? "zh-CN" : quickQuote.locale) : currentLang),
+          ...(quickQuote ? {
+            productModel: quickQuote.model,
+            productSeries: quickQuote.configuration.productSeries ?? "",
+            currentUrl: window.location.origin + window.location.pathname,
+          } : {}),
         };
 
       Object.entries(
@@ -805,6 +860,7 @@ export default function ContactInquiryForm({
       }
 
       setShowSuccessModal(true);
+      onSubmitted?.();
       trackLeadGenerated({
         formId: analyticsFormId,
         formType: "general_inquiry",
@@ -812,6 +868,7 @@ export default function ContactInquiryForm({
         locale: currentLang,
       });
       formStartedRef.current = false;
+      filledFieldsRef.current.clear();
       inquiryEnteredRef.current = false;
     } catch (error) {
       const message =
@@ -877,6 +934,13 @@ export default function ContactInquiryForm({
         }}
         onInvalidCapture={handleNativeValidationFailure}
       >
+        {quickQuote && (
+          <RequestConfigurationSummary
+            locale={quickQuote.locale} configuration={quickQuote.configuration} configurations={quickQuote.configurations}
+            pickerLabel={quickQuote.picker} fallbackLabel={quickQuote.fallback} disabled={isSubmitting}
+            onSelect={quickQuote.onSelect}
+          />
+        )}
         <div className="contact-form-grid">
           {/* 姓名 */}
           <div className="contact-field">
@@ -887,7 +951,9 @@ export default function ContactInquiryForm({
             <input
               id={`${idPrefix}-name`}
               name="name"
+              autoComplete="name"
               type="text"
+              disabled={isSubmitting}
               value={formData.name}
               placeholder={data.form.fields.name.placeholder}
               onChange={handleFieldChange}
@@ -904,7 +970,9 @@ export default function ContactInquiryForm({
             <input
               id={`${idPrefix}-company`}
               name="company"
+              autoComplete="organization"
               type="text"
+              disabled={isSubmitting}
               value={formData.company}
               placeholder={data.form.fields.company.placeholder}
               onChange={handleFieldChange}
@@ -938,6 +1006,7 @@ export default function ContactInquiryForm({
             <input
               id={`${idPrefix}-phone`}
               name="phone"
+              autoComplete="tel"
               type="text"
               value={formData.phone}
               placeholder={data.form.fields.phone.placeholder}
@@ -946,6 +1015,57 @@ export default function ContactInquiryForm({
             />
           </div>
 
+          {quickQuote && !hasQuoteQuantity(quickQuote) && (
+            <fieldset className="quote-quantities" disabled={isSubmitting}>
+              <legend>{getCadRequestCopy(quickQuote.locale).quantity} <span>({quickQuote.quantityHint})</span></legend>
+              <div>
+                {quickQuote.quantities.map(quantity => (
+                  <label key={quantity}>
+                    <input
+                      type="checkbox"
+                      name="quoteQuantity"
+                      value={quantity}
+                      checked={quoteQuantities.includes(quantity)}
+                      onChange={event => {
+                        const { checked } = event.currentTarget;
+                        setQuoteQuantities(previous => checked
+                          ? [...previous, quantity]
+                          : previous.filter(value => value !== quantity));
+                      }}
+                    />
+                    {quantity}
+                  </label>
+                ))}
+                <div className="quote-other-quantity">
+                  <label>
+                    <input
+                      type="checkbox"
+                      name="quoteQuantity"
+                      value="other"
+                      checked={customQuantity !== null}
+                      onChange={event => setCustomQuantity(event.currentTarget.checked ? "" : null)}
+                    />
+                    {quickQuote.otherQuantity}
+                  </label>
+                  {customQuantity !== null && (
+                    <input
+                      type="text"
+                      name="customQuantity"
+                      inputMode="numeric"
+                      pattern="0*[1-9][0-9]*"
+                      required
+                      aria-label={`${getCadRequestCopy(quickQuote.locale).quantity} (${quickQuote.otherQuantity})`}
+                      placeholder={quickQuote.quantityPlaceholder}
+                      title={quickQuote.quantityError}
+                      value={customQuantity}
+                      onChange={event => setCustomQuantity(event.currentTarget.value)}
+                    />
+                  )}
+                </div>
+              </div>
+            </fieldset>
+          )}
+          {!quickQuote && <>
           {/* 需求类型 */}
           <div className="contact-field">
             <label htmlFor={`${idPrefix}-request-type`}>
@@ -1031,16 +1151,18 @@ export default function ContactInquiryForm({
             />
           </div>
 
+          </>}
           {/* 需求描述 */}
           <div className="contact-field contact-field-full">
             <label htmlFor={`${idPrefix}-message`}>
-              {data.form.fields.message.label} {data.form.labels.optional}
+              {quickQuote?.messageLabel ?? data.form.fields.message.label} {data.form.labels.optional}
             </label>
             <textarea
               id={`${idPrefix}-message`}
               name="message"
               value={formData.message}
-              placeholder={data.form.fields.message.placeholder}
+              placeholder={quickQuote ? undefined : data.form.fields.message.placeholder}
+              maxLength={quickQuote ? 4000 : undefined}
               onChange={handleFieldChange}
               disabled={isSubmitting}
             />
@@ -1048,6 +1170,7 @@ export default function ContactInquiryForm({
         </div>
 
         {/* 提交区 */}
+        {quickQuote && quoteTooLong && <p role="alert">{getCadRequestCopy(quickQuote.locale).tooLong}</p>}
         <div className="contact-submit-row">
           <p>{data.form.fileTip}</p>
 
@@ -1067,11 +1190,9 @@ export default function ContactInquiryForm({
               <button
                 className={`contact-submit-button${variant === "page" ? " brand-navy-button-motion" : ""}`}
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || quoteTooLong}
               >
-                {isSubmitting
-                  ? data.form.submitButton + "..."
-                  : data.form.submitButton}
+                {quickQuote?.submit ?? data.form.submitButton}{isSubmitting ? "..." : ""}
               </button>
             </div>
 

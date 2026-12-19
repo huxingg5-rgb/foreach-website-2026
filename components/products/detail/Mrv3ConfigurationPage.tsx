@@ -51,7 +51,7 @@ export default function Mrv3ConfigurationPage({ slug, locale }: { slug: string; 
   if (!copy || !base) notFound();
   const data = {
     ...base, ...copy, mainImage: copy.mainImage || base.image, imageAlt: copy.imageAlt || copy.title,
-    additionalImages: [], thumbnails: [], images: [],
+    additionalImages: copy.additionalImages, thumbnails: [], images: [],
     showDrawingRequest: true, show3DRequest: false, showDatasheetRequest: false,
     drawing2dUrl: "", model3dUrl: "", datasheetUrl: "",
   } as unknown as ProductDetailPageData;

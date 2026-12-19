@@ -139,7 +139,11 @@
     ],
     "imagePath": "/images/products/pumps/syringe-pumps/foreach-hmd3-solenoid-valve-syringe-pump.webp",
     "additionalImages": [
-      "/images/products/pumps/syringe-pumps/foreach-hmd3-solenoid-valve-syringe-pump-01.webp"
+      "/images/products/pumps/syringe-pumps/foreach-hmd3-solenoid-valve-syringe-pump-front-side.webp",
+      "/images/products/pumps/syringe-pumps/foreach-hmd3-solenoid-valve-syringe-pump-angled-top.webp",
+      "/images/products/pumps/syringe-pumps/foreach-hmd3-solenoid-valve-syringe-pump-rear-connectors.webp",
+      "/images/products/pumps/syringe-pumps/foreach-hmd3-solenoid-valve-syringe-pump-head-detail.webp",
+      "/images/products/pumps/syringe-pumps/foreach-hmd3-solenoid-valve-syringe-pump-syringe-detail.webp"
     ],
     "images": [],
     "thumbnails": [],
@@ -482,9 +486,14 @@
         "content": "建议根据注射器规格、加液量程、通道数量、阀门结构、安装空间和通讯方式提交需求，由工程师协助确认配置。"
       }
     ],
-    "imagePath": "/images/products/pumps/syringe-pumps/foreach-hmd6-solenoid-valve-syringe-pump.webp",
+    "imagePath": "/images/products/pumps/syringe-pumps/foreach-hmd6-4-channel-syringe-pump-front-side.webp",
     "additionalImages": [
-      "/images/products/pumps/syringe-pumps/foreach-hmd6-solenoid-valve-syringe-pump-01.webp"
+      "/images/products/pumps/syringe-pumps/foreach-hmd6-4-channel-syringe-pump-front-side.webp",
+      "/images/products/pumps/syringe-pumps/foreach-hmd6-4-channel-syringe-pump-front.webp",
+      "/images/products/pumps/syringe-pumps/foreach-hmd6-4-channel-syringe-pump-rear-rcs.webp",
+      "/images/products/pumps/syringe-pumps/foreach-hmd6-solenoid-valve-syringe-pump-head-detail.webp",
+      "/images/products/pumps/syringe-pumps/foreach-hmd6-4-and-1-channel-syringe-pumps.webp",
+      "/images/products/pumps/syringe-pumps/foreach-hmd6-8-and-3-channel-syringe-pumps.webp"
     ],
     "images": [],
     "thumbnails": [],
@@ -837,7 +846,10 @@
     ],
     "imagePath": "/images/products/pumps/syringe-pumps/foreach-hld3-rotary-valve-syringe-pump.webp",
     "additionalImages": [
-      "/images/products/pumps/syringe-pumps/foreach-hld3-rotary-valve-syringe-pump-01.webp"
+      "/images/products/pumps/syringe-pumps/foreach-hld3-rotary-valve-syringe-pump-front-side.webp",
+      "/images/products/pumps/syringe-pumps/foreach-hld6-hld3-rotary-valve-syringe-pumps-front.webp",
+      "/images/products/pumps/syringe-pumps/foreach-hld6-hld3-rotary-valve-syringe-pumps-rear-side.webp",
+      "/images/products/pumps/syringe-pumps/foreach-hld6-hld3-rotary-valve-syringe-pumps-rear-connectors.webp"
     ],
     "images": [],
     "thumbnails": [],
@@ -1194,7 +1206,10 @@
     ],
     "imagePath": "/images/products/pumps/syringe-pumps/foreach-hld6-rotary-valve-syringe-pump.webp",
     "additionalImages": [
-      "/images/products/pumps/syringe-pumps/foreach-hld6-rotary-valve-syringe-pump-01.webp"
+      "/images/products/pumps/syringe-pumps/foreach-hld6-rotary-valve-syringe-pump-front-side.webp",
+      "/images/products/pumps/syringe-pumps/foreach-hld6-hld3-rotary-valve-syringe-pumps-front.webp",
+      "/images/products/pumps/syringe-pumps/foreach-hld6-hld3-rotary-valve-syringe-pumps-rear-side.webp",
+      "/images/products/pumps/syringe-pumps/foreach-hld6-hld3-rotary-valve-syringe-pumps-rear-connectors.webp"
     ],
     "images": [],
     "thumbnails": [],

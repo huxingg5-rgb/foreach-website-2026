@@ -1,11 +1,11 @@
 import Link from "next/link";
-import dynamic from "next/dynamic";
+import type { ReactNode } from "react";
 import { probeDeliverySource, type ProbeGuide, type ProbeGuideRow } from "@/data/products/detail/probe-guide.zh";
 import { probeHref, probeLang, probeText } from "@/data/products/detail/probe-guide.intl";
 import { siteFooterData } from "@/data/site-footer";
+import { fittingText } from "@/data/products/detail/fitting-ui.intl";
+import { germanProductDetailText } from "@/data/products/detail/product-detail-ui.de";
 import styles from "./ProbeDetailContent.module.css";
-
-const ProbeAfterSalesForm = dynamic(() => import("./ProbeAfterSalesForm"));
 
 function CheckTable({ rows, locale }: { rows: ProbeGuideRow[]; locale: string }) {
   const headings = [probeText("确认项", locale), probeText("需要核对的内容", locale)];
@@ -17,8 +17,9 @@ function CheckTable({ rows, locale }: { rows: ProbeGuideRow[]; locale: string })
 
 export function ProbeProductContent({ guide, specs, locale = "zh" }: { guide: ProbeGuide; specs: { label: string; value: string }[]; locale?: string }) {
   const t = (text: string) => probeText(text, locale);
-  return <section lang={probeLang(locale)} className={styles.content} data-probe-content="product" aria-label={`${guide.name}: ${t("产品资料")}`}>
-    <h2>{t("产品资料")}</h2>
+  const sectionTitle = locale === "it" || locale === "hi" ? t("Drawings and documentation") : locale === "de" ? germanProductDetailText("图纸与资料") : fittingText("图纸与资料", locale);
+  return <section lang={probeLang(locale)} className={styles.content} data-probe-content="product" aria-label={`${guide.name}: ${sectionTitle}`}>
+    <h2>{sectionTitle}</h2>
     <p className={styles.lead}>{guide.task}</p>
     <p>{guide.structureNote}</p>
     <h3>{t("定制确认项")}</h3>
@@ -74,7 +75,7 @@ function DeliveryPhoto({ file, alt, caption, locale }: { file: string; alt: stri
   </figure>;
 }
 
-export function ProbeDeliveryContent({ guide, locale = "zh" }: { guide: ProbeGuide; locale?: string }) {
+export function ProbeDeliveryContent({ guide, locale = "zh", children }: { guide: ProbeGuide; locale?: string; children: ReactNode }) {
   const t = (text: string) => probeText(text, locale);
   const region = probeLang(locale) === "zh-CN" ? "china" : "global";
   return <section lang={probeLang(locale)} className={styles.content} data-probe-content="delivery" data-probe-delivery-source={`${probeDeliverySource.documentId}:${probeDeliverySource.revision}`} aria-label={`${guide.name}: ${t("交付与售后")}`}>
@@ -126,6 +127,6 @@ export function ProbeDeliveryContent({ guide, locale = "zh" }: { guide: ProbeGui
       <p>{t("服务时间：周一至周五 08:30–18:00（北京时间）。")}</p>
       <p>{t("可通过电话、邮件或下方表单联系售后，也可由您的业务负责人协助对接。")}</p>
     </section>
-    <ProbeAfterSalesForm key={`${locale}:${guide.slug}`} locale={locale} productName={guide.name} />
+    {children}
   </section>;
 }

@@ -1,6 +1,7 @@
 import { getCanonicalUrl } from "@/lib/seo/site-url";
 import { hindiSyringeSelectionCriteria } from "../selection/instrument-pump-selection.hi";
 import { getSyringeModelPath } from "../selection/syringe-pump-routes";
+import { getSyringePageCopy } from "../selection/syringe-pump-page-copy";
 import { getSyringeSeriesCopy } from "../selection/syringe-pump-series";
 import { syringePumpCardsLocales } from "../selection/syringe-pump-cards.locales";
 import { applySyringePumpDetailCopy } from "./syringe-pump-detail-copy";
@@ -109,7 +110,7 @@ export function getHindiSyringeModelMetadata(slug: string, model: string) {
   const path = getSyringeModelPath("hi", slug);
   if (!english || !path) return {};
   const heading = hindiSyringeDetailText(english);
-  const title = model.toUpperCase() + " | " + heading + " | FOREACH";
+  const title = (getSyringePageCopy(slug, "hi")?.heading ?? (model.toUpperCase() + " | " + heading)) + " | FOREACH";
   const url = getCanonicalUrl(path);
   return {
     title: { absolute: title }, description: heading, alternates: { canonical: url },

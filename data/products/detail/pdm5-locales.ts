@@ -1,4 +1,23 @@
-type Pdm5Locale = "hi" | "it" | "de" | "es" | "fr" | "ko" | "ru";
+import { productDetailIntrosEn } from "../selection/product-introductions.en";
+
+type Pdm5Locale = "en" | "hi" | "it" | "de" | "es" | "fr" | "ko" | "ru";
+const pdm5Views = {
+  zh: { front: "正面与电气接口", lying: "平放时的流道接口", top: "俯视图，可见两个螺纹接口" },
+  en: { front: "Front and electrical connector", lying: "Fluid ports with sensor lying flat", top: "Top view of both threaded ports" },
+  es: { front: "Vista frontal y conector eléctrico", lying: "Puertos de fluido con el sensor en horizontal", top: "Vista superior de los dos puertos roscados" },
+  fr: { front: "Vue de face et connecteur électrique", lying: "Raccordements fluidiques du capteur à plat", top: "Vue de dessus des deux orifices filetés" },
+  ko: { front: "정면과 전기 커넥터", lying: "센서를 눕혀 본 유체 포트", top: "나사산이 있는 포트 두 개가 보이는 윗면" },
+  ru: { front: "Вид спереди и электрический разъём", lying: "Жидкостные порты датчика в горизонтальном положении", top: "Вид сверху на два резьбовых порта" },
+  de: { front: "Vorderansicht mit elektrischem Anschluss", lying: "Fluidanschlüsse des liegenden Sensors", top: "Draufsicht auf beide Gewindeanschlüsse" },
+  it: { front: "Vista frontale e connettore elettrico", lying: "Porte del fluido con il sensore in orizzontale", top: "Vista dall’alto delle due porte filettate" },
+  hi: { front: "सामने का दृश्य और विद्युत कनेक्टर", lying: "क्षैतिज स्थिति में सेंसर के द्रव पोर्ट", top: "ऊपर से दिखाई देने वाले दो थ्रेड वाले पोर्ट" },
+};
+
+export function getPdm5ViewLabel(image: string, locale: Pdm5Locale | "zh") {
+  const view = image.match(/\/foreach-pdm5-pressure-sensor-(front|lying|top)\.webp$/)?.[1];
+  if (view === "front" || view === "lying" || view === "top") return pdm5Views[locale][view];
+}
+
 type Pdm5Copy = {
   name: string;
   description: string;
@@ -19,6 +38,21 @@ const sourceLabels = [
 ] as const;
 
 const pdm5Copy: Record<Pdm5Locale, Pdm5Copy> = {
+  en: {
+    name: "PDM5 Pressure Sensor",
+    description: "FOREACH PDM5 pressure sensor for fluid-path monitoring, with four absolute pressure ranges up to 1200 kPa, I2C communication and a PEEK flow path.",
+    intro: [...(productDetailIntrosEn["pdm5-pressure-sensor"]?.paragraphs ?? [])],
+    labels: ["Product Type", "Absolute Pressure Ranges", "Output Signal", "Communication Interface", "Default I2C Address", "Recommended Voltage", "Operating Voltage", "Operating Current", "Pressure Resolution", "Absolute Accuracy / TEB", "Absolute Total Error", "Sampling Settings", "Effective Sampling Rate", "Wetted Housing Material", "Fluid Port", "Internal Volume", "Recommended Fluid Fitting Torque", "Overall Dimensions", "Weight", "Operating Temperature", "Pressure Cycling Life"],
+    values: { "压力检测模块": "Pressure Sensing Module" },
+    applications: ["Instrument fluid-path pressure monitoring", "Blockage detection", "Downstream pressure feedback", "Fluid-path protection"],
+    faqs: [
+      { question: "What is the PDM5 pressure sensor used for?", answer: "It monitors pressure in instrument fluid paths, provides downstream pressure feedback, and helps the equipment controller detect blockages and abnormal conditions." },
+      { question: "What are the PDM5 pressure ranges?", answer: "The four selectable absolute pressure ranges are 10–200, 10–400, 10–700 and 10–1200 kPa. Each range has a corresponding absolute total error specification." },
+      { question: "Which communication interface does PDM5 use?", answer: "PDM5 uses I2C. Its default 7-bit I2C address is 0x6D." },
+      { question: "What fluid port does PDM5 have?", answer: "The fluid port has a 1/4-28 UNF-2B female thread, 7.5 mm deep. Match the fitting and seal to the fluid path." },
+      { question: "Is PDM5 suitable for a low-dead-volume fluid path?", answer: "The datasheet specifies an internal volume of ≤55 µL. Check the total volume and carryover of the complete fluid path." },
+    ],
+  },
   hi: {
     name: "PDM5 दाब सेंसर",
     description: "द्रव पथ के निरपेक्ष दाब की निगरानी के लिए FOREACH PDM5 सेंसर। 1200 kPa तक के चार विकल्प, I2C संचार, PEEK का द्रव पथ और 1/4-28 UNF पोर्ट।",
@@ -177,6 +211,14 @@ const pdm5DatasheetSpecValues: Readonly<Record<string, string>> = {
   "工作温度": "0–70 °C",
 };
 
+const englishPdm5SpecValues: Readonly<Record<string, string>> = {
+  ...pdm5DatasheetSpecValues,
+  "压力范围": "10–200, 10–400, 10–700 and 10–1200 kPa",
+  "绝对总误差": "<2 / <4 / <7 / <10 kPa (for the corresponding ranges)",
+  "默认采样率": "Confirm the supplied firmware and settings",
+  "螺纹接口": "1/4-28 UNF-2B female thread, 7.5 mm deep",
+};
+
 const italianPdm5SpecValues: Readonly<Record<string, string>> = {
   ...pdm5DatasheetSpecValues,
   "压力范围": "10–200, 10–400, 10–700 e 10–1200 kPa",
@@ -203,6 +245,7 @@ const germanPdm5SpecValues: Readonly<Record<string, string>> = {
 
 const pdm5SpecValuesByLocale: Record<string, Readonly<Record<string, string>>> = {
   de: germanPdm5SpecValues,
+  en: englishPdm5SpecValues,
   hi: hindiPdm5SpecValues,
   it: italianPdm5SpecValues,
 };

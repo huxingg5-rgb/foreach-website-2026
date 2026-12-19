@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { getTubingDetailPath } from "../selection/tubing-selection-routes";
-import { getTubingSeriesCopy, tubingSeriesImage } from "./content";
+import { getTubingDetailPath, getTubingSelectionPath } from "../selection/tubing-selection-routes";
+import { getTubingSelectionTitle, getTubingIntro, getTubingLabels, getTubingMaterialCopy, getTubingSeriesCopy, tubingSeriesImage } from "./content";
 import { getTubingMaterialHeading } from "./headings";
 import { SITE_ORIGIN } from "@/lib/seo/site-url";
 import { buildProductSocialMetadata } from "@/lib/seo/product-social-metadata";
 
-export function getTubingAlternates(slug = "", locale = "zh") {
-  const path = `/products/tubing/${slug ? `${slug}/` : ""}`;
-  const localize = (language: string) => slug ? `${SITE_ORIGIN}${getTubingDetailPath(language, slug)}` : `${SITE_ORIGIN}${language === "zh" ? "" : `/${language}`}${path}`;
+export function getTubingAlternates(slug = "", locale = "zh", role: "selection" | "detail" = "detail") {
+  const localize = (language: string) => SITE_ORIGIN + (slug && role === "detail"
+    ? getTubingDetailPath(language, slug) : getTubingSelectionPath(language, slug));
   return {
     canonical: localize(locale),
     languages: Object.fromEntries([
@@ -60,19 +60,37 @@ export function getTubingMaterialSeoCopy(slug: string, locale: string) {
   };
 }
 
-export function getTubingSeriesMetadata(locale = "zh"): Metadata | undefined {
-  const copy = getTubingSeriesCopy(locale);
-  if (!copy) return undefined;
-  const alternates = getTubingAlternates("", locale);
+export const tubingOgLocales: Record<string, string> = {
+  zh: "zh_CN", en: "en_US", es: "es_ES", fr: "fr_FR", ko: "ko_KR",
+  ru: "ru_RU", de: "de_DE", it: "it_IT", hi: "hi_IN",
+};
+
+export function getTubingSeriesMetadata(
+  locale = "zh", material?: string, overview?: { title: string; paragraphs: readonly string[] },
+): Metadata | undefined {
+  const draft = ["de", "it", "hi"].includes(locale);
+  const copy = material ? getTubingMaterialCopy(material, locale) : getTubingSeriesCopy(locale);
+  const intro = getTubingIntro(locale, material);
+  const labels = getTubingLabels(locale, material);
+  const selectionTitle = material && getTubingSelectionTitle(locale, labels.material);
+  const title = selectionTitle
+    ? selectionTitle + " | FOREACH"
+    : copy?.seoTitle ?? (overview && overview.title + " | FOREACH");
+  const description = copy?.seoDescription || intro?.paragraphs[0] || overview?.paragraphs[0];
+  if (!title || !description) return undefined;
+  const alternates = getTubingAlternates(material, locale, "selection");
+  const social = buildProductSocialMetadata({
+    data: { image: intro?.image.src ?? tubingSeriesImage, imageAlt: intro?.image.alt ?? overview?.title },
+    title,
+    description,
+    canonicalUrl: alternates.canonical,
+  });
   return {
-    title: { absolute: copy.seoTitle },
-    description: copy.seoDescription,
-    alternates,
-    ...buildProductSocialMetadata({
-      data: { image: tubingSeriesImage, imageAlt: copy.h1 },
-      title: copy.seoTitle,
-      description: copy.seoDescription,
-      canonicalUrl: alternates.canonical,
-    }),
+    ...social,
+    title: { absolute: title },
+    description,
+    alternates: draft ? { canonical: alternates.canonical } : alternates,
+    robots: { index: !draft, follow: true },
+    openGraph: { ...social.openGraph, locale: tubingOgLocales[locale] },
   };
 }

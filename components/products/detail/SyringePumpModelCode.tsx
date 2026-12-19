@@ -74,13 +74,13 @@ type Segment = {
 const formatCodes = (options: readonly (readonly [string, string])[]) =>
   options.map(([code, meaning]) => `${code} = ${meaning}`).join(" · ");
 
-export default function SyringePumpModelCode({ family, locale }: { family: SyringePumpInquiryFamily; locale: string }) {
+export default function SyringePumpModelCode({ family, locale, channels }: { family: SyringePumpInquiryFamily; locale: string; channels?: readonly string[] }) {
   const labels = copy[locale as keyof typeof copy] ?? copy.zh;
   const t = (key: Parameters<typeof instrumentInquiryText>[0]) => instrumentInquiryText(key, locale);
   const rotary = family === "HLD3" || family === "HLD6";
   const choice: InstrumentInquiryChoice = rotary
     ? { valve: family === "HLD3" ? "D3A" : "D6A" }
-    : { channels: family === "HMD3" ? "1" : "2", seat: "PK", diaphragm: "F", valve: "S", thread: "U28", drive: "with-drive" };
+    : { channels: channels?.[0] ?? (family === "HMD3" ? "1" : "2"), seat: "PK", diaphragm: "F", valve: "S", thread: "U28", drive: "with-drive" };
   const example = resolveSyringePumpInquiry(family, choice);
   const options = syringePumpCodeOptions;
   const stroke = family.endsWith("6") ? "60 mm" : "30 mm";
@@ -90,7 +90,7 @@ export default function SyringePumpModelCode({ family, locale }: { family: Syrin
       { code: "SRV1", label: labels.valveSeries, meaning: `SRV1 · ${t("port")} 1/4-28 UNF-2B`, separated: true },
       { code: choice.valve, label: t("syringeValve"), meaning: formatCodes(options.rotaryValves.map(([code, key]) => [code, t(key)])), separated: true },
     ] : [
-      { code: choice.channels, label: t("syringeChannels"), meaning: family === "HMD3" ? "1" : options.hmd6Channels.join(", "), separated: true },
+      { code: choice.channels, label: t("syringeChannels"), meaning: family === "HMD3" ? "1" : (channels ?? options.hmd6Channels).join(", "), separated: true },
       { code: choice.seat, label: t("valveSeat"), meaning: formatCodes(options.seats) },
       { code: choice.diaphragm, label: t("valveDiaphragm"), meaning: formatCodes(options.diaphragms) },
       { code: choice.valve, label: t("syringeValve"), meaning: formatCodes(options.solenoidValves.map(([code, key]) => [code, t(key)])) },

@@ -1,6 +1,6 @@
 import { isVideoGuideLocaleAvailable, getVideoGuideDetailLocales } from "@/data/resources/installation-guide/video-guide-route-availability";
 import { localizeValvelessPumpCategoryPath } from "@/data/products/selection/valveless-pump-routes";
-import { getTubingLanguagePath } from "@/data/products/selection/tubing-selection-routes";
+import { getLegacyTubingSelectionTarget, getTubingLanguagePath, resolveTubingPage } from "@/data/products/selection/tubing-selection-routes";
 import { FITTINGS_PATH, FITTING_SELECTION_PATH, getFittingCatalogueTypeFromPath, getFittingTypeSelectionHref, isFittingTypeSelectionId, normalizeFittingSelectionPath } from "@/data/products/selection/fitting-selection-paths";
 import { hasCompleteFittingCatalogue, isFittingCategoryDetailPath, isLocalizedFittingCataloguePath } from "@/lib/i18n/fitting-category-detail-paths";
 import { getTechnicalArticleLanguagePath } from "@/data/resources/technical-articles/technical-article-availability";
@@ -104,16 +104,6 @@ function getLocalePathPrefix(localeCode: LocaleCode) {
    当前 /en，切中文 → /
 ================================ */
 function buildLocalizedPathname(pathname: string, localeCode: LocaleCode) {
-  if (localeCode !== "zh-CN" && localeCode !== "en") {
-    const source = normalizePathname(pathname).replace(/\/$/, "");
-    const probe = source.match(/^\/en\/products\/probes\/selection\/(sampling-probes|piercing-probes|wash-probes|stirring-paddles)$/)?.[1];
-    if (probe) return `/${localeCode}/products/probes/${probe}/`;
-    // These locales have the control selector and model pages, but not the
-    // English control category routes. Use their existing localized entries.
-    if (source === "/en/products/control") return `/${localeCode}/products/?category=control`;
-    if (source === "/en/products/control/pressure-sensors") return `/${localeCode}/products/control/pdm5-pressure-sensor/`;
-    if (source === "/en/products/control/air-bubble-detectors") return `/${localeCode}/products/control/air-bubble-detectors/abd/`;
-  }
   if (/^\/(?:en|es|fr|ko|ru)\/applications\/ivd(?:\/|$)/.test(pathname)) {
     return localeCode === "zh-CN" ? "/applications/ivd/" : pathname.replace(/^\/(?:en|es|fr|ko|ru)/, `/${localeCode}`);
   }
@@ -165,6 +155,16 @@ export function getLanguageHref(
   fittingPathPattern?: string,
 ): string {
   pathname = normalizeFittingSelectionPath(getEnglishDraftSourcePath(pathname));
+  if (pathname.includes("/products/tubing/") && suffix.includes("productType=")) {
+    const source = new URL(pathname + suffix, "https://www.foreachtek.com");
+    const legacy = getLegacyTubingSelectionTarget(source);
+    if (legacy) pathname = new URL(legacy, source).pathname;
+    if (resolveTubingPage(pathname)) {
+      source.searchParams.delete("productType");
+      if (source.searchParams.get("category") === "tubing") source.searchParams.delete("category");
+      suffix = source.search + source.hash;
+    }
+  }
   if (stripLocalePrefixFromPath(pathname).replace(/\/?$/, "/") === FITTING_SELECTION_PATH) {
     const source = new URL(pathname + suffix, "https://www.foreachtek.com");
     const typeId = source.searchParams.get("productType");

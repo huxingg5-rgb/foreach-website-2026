@@ -19,6 +19,11 @@
   --line: #e5ebf2;
   --bg-soft: #f6f9fc;
   --white: #ffffff;
+  --product-card-title-size: 22px;
+  --product-card-title-weight: 500;
+  --product-card-title-line-height: 1.25;
+  --product-card-summary-size: 14px;
+  --product-card-summary-line-height: 1.45;
 
   min-height: 100vh;
   padding: 24px 0 64px;
@@ -2205,9 +2210,9 @@
 .products-selection-page .product-title {
   margin: 0 0 10px !important;
   color: var(--brand-blue, #173368) !important;
-  font-size: 22px !important;
-  line-height: 1.25 !important;
-  font-weight: 500 !important;
+  font-size: var(--product-card-title-size) !important;
+  line-height: var(--product-card-title-line-height) !important;
+  font-weight: var(--product-card-title-weight) !important;
   text-align: left !important;
   white-space: nowrap !important;
 }
@@ -2984,12 +2989,18 @@
    4. 不影响桌面端
 ========================================================= */
 @media (max-width: 900px) {
+  .products-selection-page {
+    --product-card-title-size: 16px;
+    --product-card-title-line-height: 1.22;
+    --product-card-summary-line-height: 1.75;
+  }
+
   .products-selection-page .product-card .product-title,
   .products-selection-page .product-card h3,
   .products-selection-page .product-card-title,
   .products-selection-page .product-name {
-    font-size: 16px !important;
-    line-height: 1.22 !important;
+    font-size: var(--product-card-title-size) !important;
+    line-height: var(--product-card-title-line-height) !important;
     min-height: auto !important;
     margin-bottom: 8px !important;
   }
@@ -3148,7 +3159,7 @@
 /* 最终统一间距：标题下边距 10px + 摘要上边距 -4px，实际视觉间距约为 6px。 */
 .product-card-summary {
   color: #172033;
-  font-size: 14px;
+  font-size: var(--product-card-summary-size, 14px);
   line-height: 1.6;
   margin-top: -4px;
 }
@@ -4653,6 +4664,15 @@
   object-position: center !important;
 }
 
+/* Correct the camera tilt on the HMD6-8 cover without overriding hover zoom. */
+img[src$="/foreach-hmd6-8-channel-syringe-pump-front.webp"] {
+  rotate: 1.08deg;
+}
+
+[data-product-main-stage="true"]:not(:hover) > img[src$="/foreach-hmd6-8-channel-syringe-pump-front.webp"] {
+  transform-origin: center;
+}
+
 /* Give every Luer fitting card balanced whitespace around the complete image. */
 .products-selection-page .product-card[data-product-type-id="luer-fittings"] .product-image img {
   width: 80% !important;
@@ -4700,7 +4720,7 @@
   .products-selection-page .product-card .product-body > .product-card-summary {
     min-height: 0;
     margin: 0;
-    line-height: 1.45;
+    line-height: var(--product-card-summary-line-height);
   }
 
   .products-selection-page .product-card .product-card-specs {
@@ -4805,7 +4825,7 @@
 /* Compact card summaries and the filter sidebar on laptop-sized viewports. */
 @media (900px < width <= 1500px) {
   .products-selection-page .product-card .product-body > .product-card-summary {
-    font-size: 14px;
+    font-size: var(--product-card-summary-size);
   }
 
   .products-selection-page .filter-panel .filter-group > :is(.filter-group-title, .filter-group-trigger) {
@@ -4853,4 +4873,20 @@
     padding: 4px;
     gap: 8px;
   }
+}
+
+/* Show the model or series above the syringe pump card H3. */
+.products-selection-page .product-card[data-product-type-id="syringe-pump"] .product-body {
+  container-type: inline-size;
+}
+
+.products-selection-page .product-card .product-body > .product-title[data-syringe-spec] {
+  font-size: clamp(13px, min(1.28vw, 8.5cqi), 20px) !important;
+  text-wrap: balance;
+}
+
+.products-selection-page .product-title[data-syringe-spec] + .product-card-description-heading {
+  white-space: normal;
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
 }
