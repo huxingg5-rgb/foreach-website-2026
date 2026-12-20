@@ -6,11 +6,11 @@ const lead = "Can your vacuum pump reach the target pressure within one machine 
 
 export const pumpDownEnCopy = {
   metadata: {
-    title: "Vacuum Pump-Down Time Calculator with a 5 L Chamber Example",
-    seoTitle: "Vacuum Pump-Down Time Calculator and Formula | FOREACH",
+    title: "Miniature Vacuum Pump Evacuation Time Calculator and Formula",
+    seoTitle: "Miniature Vacuum Pump Sizing and Pump-Down Time Calculator | FOREACH",
     seoDescription: "Calculate how long it takes to evacuate a vacuum chamber or find the pumping speed your cycle requires. Compare your estimate with a 5 L DPGL800 test curve.",
     coverImage: pumpDownCopy.metadata.coverImage,
-    coverAlt: "A 5 L vacuum chamber and a calculated pressure curve from 100 to 20 kPa absolute in 4.02 minutes",
+    coverAlt: "FOREACH DPGL800-BS diaphragm pump and 5 L vacuum chamber beside a laptop showing a pump-down time calculation",
   },
   deck: "Estimate how long a vacuum chamber takes to reach its target pressure, size a pump for a given cycle time and compare the result with a 5 L test.",
   leadBlocks: [

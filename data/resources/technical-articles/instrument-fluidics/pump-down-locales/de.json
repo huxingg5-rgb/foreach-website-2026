@@ -1,9 +1,9 @@
 {
-  "title": "Evakuierungszeit berechnen mit Online-Rechner und 5-Liter-Beispiel",
-  "seo": "Evakuierungszeit und Saugvermögen berechnen",
+  "title": "Evakuierungszeit mit einer Miniatur-Vakuumpumpe berechnen – Formel und Online-Rechner",
+  "seo": "Evakuierungszeit-Rechner für Miniatur-Vakuumpumpen",
   "description": "Berechnen Sie die Evakuierungszeit oder das erforderliche Saugvermögen. Vergleichen Sie das Ergebnis mit der Messkurve der DPGL800 an einer 5-Liter-Kammer.",
   "deck": "Wie schnell erreicht die Kammer den Zieldruck? Ermitteln Sie das nötige Saugvermögen für Ihre Taktzeit und vergleichen Sie es mit dem Versuch an einer 5-Liter-Kammer.",
-  "cover": "5-Liter-Kammer mit berechnetem Druckabfall von 100 auf 20 kPa absolut in 4,02 Minuten",
+  "cover": "FOREACH DPGL800-BS Membranpumpe und 5-Liter-Vakuumkammer neben einem Laptop mit einer Berechnung der Auspumpzeit",
   "lead": "Erreicht Ihre Vakuumpumpe den Zieldruck innerhalb der Taktzeit?",
   "intro": "Aus Gasvolumen, Druckbereich und effektivem Saugvermögen berechnet der Rechner die Evakuierungszeit. Steht die verfügbare Zeit fest, lässt sich umgekehrt das erforderliche Saugvermögen bestimmen. Ein Versuch mit der Miniatur-Membranvakuumpumpe FOREACH DPGL800 an einer 5-Liter-Kammer zeigt, warum die letzte Phase besonders lange dauern kann und worauf Sie bei der Pumpenauswahl achten sollten.",
   "formulaTitle": "Wie berechnet man die Evakuierungszeit einer Vakuumkammer?",

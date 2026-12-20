@@ -1,9 +1,9 @@
 {
-  "title": "Calculadora del tiempo de evacuación de una cámara de vacío con un ejemplo de 5 L",
-  "seo": "Calculadora del tiempo de evacuación de vacío",
+  "title": "Tiempo de evacuación con una bomba de vacío en miniatura – fórmula y calculadora",
+  "seo": "Calculadora de tiempo de evacuación para minibombas de vacío",
   "description": "Calcule cuánto tarda en evacuar una cámara o qué velocidad de bombeo exige su ciclo. Compare el resultado con la curva de la DPGL800 en una cámara de 5 L.",
   "deck": "Estime el tiempo para alcanzar la presión objetivo y la velocidad de bombeo necesaria. Compare el cálculo con un ensayo en una cámara de 5 L.",
-  "cover": "Cámara de 5 L y curva teórica de 100 a 20 kPa absolutos en 4,02 minutos",
+  "cover": "Bomba de diafragma FOREACH DPGL800-BS y cámara de vacío de 5 L junto a un portátil que muestra el cálculo del tiempo de evacuación",
   "lead": "¿Puede su bomba de vacío alcanzar la presión objetivo dentro del ciclo de la máquina?",
   "intro": "Introduzca el volumen de gas, las presiones inicial y final y la velocidad de bombeo efectiva para estimar el tiempo de evacuación. Si ya conoce el tiempo disponible, la calculadora le indica qué velocidad necesita. Un ensayo de la bomba de vacío de membrana en miniatura FOREACH DPGL800 en una cámara de 5 L muestra por qué el tramo final puede ser el más largo y qué conviene comprobar antes de elegir una bomba.",
   "formulaTitle": "¿Cómo se calcula el tiempo de evacuación de una cámara de vacío?",

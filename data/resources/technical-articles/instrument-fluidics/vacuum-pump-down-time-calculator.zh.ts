@@ -10,11 +10,11 @@ export const pumpDownAnchors = [
 
 export const pumpDownCopy = {
   metadata: {
-    title: "真空泵抽空时间怎么计算？在线计算器与 5 L 真空腔实例",
-    seoTitle: "真空泵抽空时间计算器｜计算抽空时间与所需抽速｜恒永达",
+    title: "微型真空泵抽空时间怎么计算？附计算公式与在线计算器",
+    seoTitle: "微型真空泵抽空时间计算器｜计算公式与抽速选型｜恒永达",
     seoDescription: "真空泵需要多久才能抽到目标压力？使用在线计算器估算抽空时间，按设备节拍反算所需有效抽速，并结合恒永达 DPGL800 的 5 L 真空腔实测曲线，排查抽空过慢的原因，核对真空泵选型。",
-    coverImage: "/images/resources/technical-articles/vacuum-pump-down-time-calculator/vacuum-chamber-zh.svg",
-    coverAlt: "5 L 真空腔抽空时间算例，绝压从 100 kPa 降到 20 kPa 的理论曲线",
+    coverImage: "/images/resources/technical-articles/vacuum-pump-down-time-calculator/dpgl800-bs-vacuum-pump-down-time-calculator.webp",
+    coverAlt: "实验台上的恒永达 DPGL800-BS 隔膜泵和 5 L 真空腔，电脑显示抽空时间计算示例",
   },
   deck: "5 L 真空腔从 100 kPa 抽到 20 kPa 需要多久？在线计算抽空时间，按设备节拍反算所需抽速，再用 DPGL800 的 5 L 实测曲线核对选型条件。",
   leadBlocks: [

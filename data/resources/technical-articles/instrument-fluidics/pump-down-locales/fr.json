@@ -1,9 +1,9 @@
 {
-  "title": "Calcul du temps de mise sous vide avec un exemple de chambre de 5 L",
-  "seo": "Calculateur de temps de mise sous vide",
+  "title": "Temps de mise sous vide avec une pompe à vide miniature – formule et calculateur",
+  "seo": "Pompe à vide miniature | Calcul du temps de mise sous vide",
   "description": "Estimez le temps de mise sous vide ou la vitesse de pompage nécessaire pour respecter votre cycle. Comparez avec un essai de la DPGL800 sur une chambre de 5 L.",
   "deck": "Calculez le temps nécessaire pour atteindre la pression visée ou la vitesse de pompage requise. Comparez votre estimation aux mesures sur une chambre de 5 L.",
-  "cover": "Chambre de 5 L et courbe théorique de 100 à 20 kPa absolus en 4,02 minutes",
+  "cover": "Pompe à membrane FOREACH DPGL800-BS et chambre à vide de 5 L à côté d’un ordinateur affichant le calcul du temps de mise sous vide",
   "lead": "Votre pompe à vide peut-elle atteindre la pression visée dans le temps imparti ?",
   "intro": "Le calculateur estime le temps de mise sous vide à partir du volume de gaz, des pressions et de la vitesse de pompage effective. Si le temps disponible est imposé, il détermine la vitesse nécessaire. Un essai de la pompe à vide miniature à membrane FOREACH DPGL800 sur une chambre de 5 L montre pourquoi la fin du cycle peut être la plus longue et quels points vérifier avant de choisir la pompe.",
   "formulaTitle": "Comment calculer le temps de mise sous vide d’une chambre ?",

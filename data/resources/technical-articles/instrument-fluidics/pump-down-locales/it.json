@@ -1,9 +1,9 @@
 {
-  "title": "Calcolo del tempo di evacuazione con un esempio per una camera da 5 L",
-  "seo": "Calcolatore del tempo di evacuazione",
+  "title": "Tempo di evacuazione con una micropompa per vuoto – formula e calcolatore",
+  "seo": "Micropompe per vuoto | Calcolo del tempo di evacuazione",
   "description": "Calcola il tempo per evacuare una camera o la velocità di pompaggio necessaria per il tuo ciclo. Confronta il risultato con la prova della DPGL800 su 5 L.",
   "deck": "Stima il tempo per raggiungere la pressione desiderata e la velocità di pompaggio richiesta. Confronta il calcolo con una prova su una camera da 5 L.",
-  "cover": "Camera da 5 L e curva teorica da 100 a 20 kPa assoluti in 4,02 minuti",
+  "cover": "Pompa a membrana FOREACH DPGL800-BS e camera da vuoto da 5 L accanto a un computer che mostra il calcolo del tempo di evacuazione",
   "lead": "La pompa per vuoto raggiunge la pressione desiderata entro il tempo di ciclo?",
   "intro": "Inserisci il volume di gas, le pressioni e la velocità di pompaggio effettiva per stimare il tempo di evacuazione. Se conosci già il tempo disponibile, puoi ricavare la velocità necessaria. Una prova della micropompa per vuoto a membrana FOREACH DPGL800 su una camera da 5 L mostra perché la fase finale può richiedere più tempo e quali dati verificare prima di scegliere la pompa.",
   "formulaTitle": "Come si calcola il tempo di evacuazione di una camera da vuoto?",
