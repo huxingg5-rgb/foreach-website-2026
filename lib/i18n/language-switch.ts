@@ -155,6 +155,10 @@ export function getLanguageHref(
   fittingPathPattern?: string,
 ): string {
   pathname = normalizeFittingSelectionPath(getEnglishDraftSourcePath(pathname));
+  const guidePath = stripLocalePrefixFromPath(pathname).replace(/\/?$/, "/");
+  if (/^\/resources\/technical-articles\/miniature-diaphragm-pumps-topics\/(?:(?:selection-and-applications|installation-and-commissioning)\/)?$/.test(guidePath)) {
+    return locale === "zh-CN" ? "/resources/technical-articles/" : "/" + locale + guidePath + suffix;
+  }
   if (pathname.includes("/products/tubing/") && suffix.includes("productType=")) {
     const source = new URL(pathname + suffix, "https://www.foreachtek.com");
     const legacy = getLegacyTubingSelectionTarget(source);

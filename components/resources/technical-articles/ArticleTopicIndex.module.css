@@ -1,0 +1,315 @@
+.topic {
+  margin: 12px 0 0;
+  color: #173368;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #dae5ef;
+  border-radius: 0;
+}
+
+/* Size containment on the guide article itself would disable its row subgrid. */
+.family, .guideCover, .shortcutArea { container-type: inline-size; }
+
+.topic a {
+  color: var(--brand-blue);
+  text-decoration: none;
+}
+
+.cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 29%;
+  align-items: center;
+  gap: 22px;
+  padding: 12px clamp(24px, 4cqw, 42px);
+  background: linear-gradient(110deg, #f5f8fb, #eaf4fc);
+}
+
+.copy { padding-block: 17px; }
+
+.cover :is(h2, h3) {
+  margin: 0;
+  font-size: clamp(24px, 2.6cqw, 28px);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+  text-wrap: wrap;
+  hyphens: none;
+}
+
+.cover p {
+  margin: 9px 0 21px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #425e7d;
+  text-wrap: pretty;
+}
+
+.action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 136px;
+  padding-inline: 16px;
+  min-height: 41px;
+  border-radius: 0;
+  background: var(--brand-blue);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  transition:
+    color .25s var(--ease-out),
+    background-color .25s var(--ease-out),
+    transform .25s var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cover:hover .action {
+    background-color: var(--brand-cyan);
+    color: var(--brand-blue);
+  }
+
+  .action:active { transform: scale(.98); }
+
+  .resources a:hover {
+    background-color: var(--brand-blue);
+    color: var(--brand-cyan);
+  }
+}
+
+.cover:is(:focus-visible, :active) .action {
+  background-color: var(--brand-cyan);
+  color: var(--brand-blue);
+}
+
+.resources a:is(:focus-visible, :active) {
+  background-color: var(--brand-blue);
+  color: var(--brand-cyan);
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  max-width: 310px;
+  height: auto;
+  justify-self: end;
+  mix-blend-mode: multiply;
+}
+
+.cover.guideCover {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: stretch;
+  min-height: clamp(210px, 17.8vw, 296px);
+  padding: clamp(20px, 2.2vw, 32px);
+  background: var(--brand-blue);
+  color: #fff;
+}
+
+.guideCover[data-guide="selection"] {
+  --guide-image: url("/images/resources/technical-articles/dpl30-liquid-diaphragm-pump/dpl30-article-cover.webp");
+  --guide-position: 29% center;
+}
+
+.guideCover[data-guide="installation"] {
+  --guide-image: url("/images/resources/technical-articles/topics/dpl60-hose-connection.webp");
+  --guide-position: 81% 40%;
+}
+
+.guideCover::before,
+.guideCover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.guideCover::before {
+  background: var(--guide-image) var(--guide-position) / cover no-repeat;
+}
+
+.guideCover::after {
+  opacity: .76;
+  background: linear-gradient(to right,
+    color-mix(in srgb, var(--brand-blue) 90%, transparent),
+    color-mix(in srgb, var(--brand-blue) 79%, transparent) 34%,
+    color-mix(in srgb, var(--brand-blue) 64%, transparent) 55%,
+    color-mix(in srgb, var(--brand-blue) 18%, transparent) 80%, transparent);
+}
+
+.guideCover .copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+  width: 66%;
+}
+
+.guideCover :is(h2, p) { text-shadow: 0 1px 4px rgb(7 29 70 / 48%); }
+
+.guideCover .action {
+  margin-top: auto;
+  color: var(--brand-blue);
+  background: #fff;
+}
+.topic .guideCover:focus-visible { outline-color: var(--brand-cyan); }
+.cover.guideCover h2 {
+  color: inherit;
+  font-size: clamp(18px, 4.55cqw, 23px);
+  font-weight: 500;
+  text-wrap: balance;
+}
+.cover.guideCover p {
+  color: #fff;
+  margin: 12px 0 24px;
+  max-width: 94%;
+  text-wrap: balance;
+}
+.cover.guideCover:lang(zh) p {
+  max-width: 100%;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+@container (min-width: 390px) {
+  .guideCover::before {
+    mask-image: linear-gradient(to right, transparent 25%, #000 45%);
+  }
+
+  .guideCover[data-guide="selection"]::before {
+    /* Keep the rightmost pump fitting near the edge. */
+    --guide-position: calc(75% + 25cqw) center;
+  }
+}
+
+@container (min-width: 561px) {
+  .guideCover:lang(zh) .copy { padding-block: clamp(0px, 9cqw - 28px, 36px); }
+  .cover.guideCover:lang(zh) h2 { font-size: clamp(18px, 3.2cqw, 23px); }
+  .cover.guideCover:not(:lang(zh)) h2 { font-size: min(3.6cqw, 23px); }
+}
+
+@container (max-width: 560px) {
+  .guideCover::after {
+    background: linear-gradient(163deg,
+      color-mix(in srgb, var(--brand-blue) 90%, transparent),
+      color-mix(in srgb, var(--brand-blue) 76%, transparent) 45%,
+      color-mix(in srgb, var(--brand-blue) 34%, transparent) 65%, transparent 92%);
+  }
+  .guideCover .copy { width: 100%; }
+  .topic .guideCover .action { max-width: 48%; }
+  .cover.guideCover p { max-width: 100%; margin-bottom: min(20cqw, 100px); }
+}
+
+.resources {
+  display: grid;
+  height: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid #e3ecf4;
+}
+
+.resources a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 64px;
+  font-size: 15px;
+}
+
+.topic:not(:lang(zh)) { overflow-wrap: anywhere; hyphens: auto; }
+.topic:not(:lang(zh)) .resources a { padding: 10px; text-align: center; text-wrap: balance; }
+.topic:not(:lang(zh)) .action { text-align: center; max-width: 100%; padding: 6px 16px; text-wrap: balance; }
+
+.resources a + a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 20px;
+  background: #dbe6ef;
+}
+
+.resources svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.categoryLink {
+  display: inline-block;
+  padding: 14px 0;
+  color: var(--brand-blue);
+  line-height: 1.65;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .categoryLink:hover {
+    color: var(--brand-cyan);
+  }
+}
+
+.categoryLink:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.topic a:focus-visible,
+.categoryLink:focus-visible {
+  outline: 2px solid #173368;
+  outline-offset: 2px;
+}
+
+.topic a:focus-visible { outline-offset: -3px; }
+
+@container (max-width: 760px) {
+  .cover { grid-template-columns: minmax(0, 1fr) 31%; gap: 10px; padding: 12px 24px; }
+  .copy { padding-block: 12px; }
+  .cover :is(h2, h3) { font-size: 22px; }
+  .cover p { margin: 6px 0 16px; font-size: 14px; }
+  .resources a { font-size: 14px; gap: 7px; min-height: 54px; }
+}
+
+@container (max-width: 560px) {
+  .cover { grid-template-columns: minmax(0, 1fr) 34%; padding: 20px 16px; gap: 6px; }
+  .copy { display: contents; }
+  .cover :is(h2, h3) { grid-column: 1 / -1; font-size: 20px; }
+  .cover > img { grid-column: 2; grid-row: 2 / 4; }
+  .cover p { line-height: 1.6; margin: 2px 0 8px; }
+  .action { justify-self: start; min-width: 108px; min-height: 38px; font-size: 14px; }
+  .resources svg { width: 18px; height: 18px; }
+}
+
+@container (max-width: 500px) {
+  .resources { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .resources a:nth-child(odd)::before { display: none; }
+  .resources a:nth-child(n+3) { border-top: 1px solid #e7eef4; }
+  .topic:not(:lang(zh)) .resources a { flex-direction: column; gap: 4px; }
+}
+
+/* Leave both labels readable alongside the fixed 52px mobile cart buttons. */
+@media (max-width: 550px) {
+  @container (max-width: 500px) {
+    .resources {
+      --tool-space: 52px;
+      grid-template-columns: calc(50% - var(--tool-space) / 2) minmax(0, 1fr);
+    }
+    .topic .resources a:nth-child(even) { padding-inline-end: var(--tool-space); }
+  }
+}
+
+@container (max-width: 353px) {
+  .cover { grid-template-columns: minmax(0, 1fr) 31%; padding-inline: 12px; }
+  .cover :is(h2, h3) { font-size: clamp(17px, 5.6cqw, 19px); }
+}
+
+@container (max-width: 280px) {
+  .resources a { flex-direction: column; gap: 3px; text-align: center; }
+}

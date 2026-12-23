@@ -1,0 +1,100 @@
+.surface {
+  background: #fff;
+  padding-top: var(--site-header-height, 90px);
+}
+
+.directory {
+  width: min(1600px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 26px 0 clamp(80px, 7vw, 112px);
+  color: var(--brand-blue);
+}
+
+.directory h1 {
+  margin: 22px 0 16px;
+  font-size: clamp(25px, 2.2vw, 34px);
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: wrap;
+}
+
+.introduction {
+  margin: 0 0 36px;
+  color: #000;
+  font-size: 17px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.introduction p { margin: 0; }
+.introduction p + p { margin-top: 6px; }
+
+.preview {
+  overflow: clip;
+  scroll-margin-top: calc(var(--site-header-height, 90px) + 16px);
+}
+
+.disclosure {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 8px 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--brand-blue);
+  font: inherit;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.disclosure:hover,
+.disclosure:focus-visible { color: var(--brand-cyan); }
+
+.disclosure:focus-visible {
+  outline: 2px solid var(--brand-cyan);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disclosure { transition: none; }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 2vw, 32px);
+}
+
+.grid > article {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  margin: 0;
+}
+
+/* Keep both shortcut bars aligned when translated labels need another line. */
+@supports (grid-template-rows: subgrid) {
+  .grid > article {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+
+@media (min-width: 1025px) {
+  .directory { padding-bottom: 424px; }
+}
+
+@media (max-width: 900px) {
+  .directory { width: calc(100% - 32px); }
+}
+
+@media (max-width: 767px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .directory { padding: 16px 0 60px; }
+  .directory h1 { margin: 16px 0 12px; }
+  .introduction { margin-bottom: 24px; font-size: 16px; }
+}

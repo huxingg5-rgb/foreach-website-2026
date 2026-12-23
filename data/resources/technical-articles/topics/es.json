@@ -1,0 +1,465 @@
+{
+  "index": {
+    "title": "Microbombas de diafragma FOREACH – Funcionamiento, selección y aplicaciones",
+    "description": "Compare las FOREACH DPL30, DPL60, DPL30H y DPGL800-BS según el fluido, el caudal y la presión diferencial. Consulte el ciclo de aspiración e impulsión, los ejemplos de suministro, vacío y drenaje y la lista de pruebas del prototipo.",
+    "short": "Microbombas de diafragma",
+    "group": "Guías de producto",
+    "related": "Guías relacionadas",
+    "summary": "Elija la bomba para suministro, lavado o drenaje según el fluido, el caudal y la presión diferencial.",
+    "enter": "Ver la guía",
+    "quick": "Accesos rápidos de la guía de microbombas de diafragma",
+    "actions": [
+      "Comparar modelos",
+      "Montaje y conexiones",
+      "Cableado y control",
+      "Fichas técnicas"
+    ],
+    "contents": [
+      "Fundamentos",
+      "Tipos de bombas",
+      "Guía de selección",
+      "Aplicaciones por sector",
+      "Integración y uso",
+      "Diagnóstico de averías",
+      "Productos y asistencia de FOREACH"
+    ]
+  },
+  "ui": {
+    "home": "Inicio",
+    "resources": "Recursos",
+    "articles": "Artículos técnicos",
+    "back": "Volver",
+    "toc": "En esta página",
+    "intro": "Las microbombas de diafragma FOREACH se utilizan para el suministro y la circulación de líquidos, el lavado y la aspiración de residuos líquidos. Para trasvasar líquidos, seleccione una bomba de la serie DPL según el caudal y la presión diferencial de trabajo. Hay dos caudales a descarga libre, 300 mL/min y 600 mL/min, y motores de corriente continua con o sin escobillas para 12 V o 24 V. Si entran líquido y aire alternativamente en la cámara, considere la DPGL800-BS, una bomba de diafragma de doble cabezal para mezclas de gas y líquido que también funciona como bomba de vacío. Estas bombas suelen recibir el nombre de la función que realizan. En una impresora de inyección de tinta se habla de bombas de alimentación, retorno o evacuación de tinta residual. En un bebedero para mascotas se denominan bombas de suministro de agua o de drenaje.",
+    "hero": "Fotografía de la gama de microbombas de diafragma FOREACH",
+    "pump": "Microbombas de diafragma",
+    "types": [
+      "Microbomba de diafragma para líquidos",
+      "Bomba de diafragma para líquidos con alta contrapresión",
+      "Bomba de diafragma para mezclas de gas y líquido"
+    ],
+    "dual": "Doble cabezal",
+    "free": "Caudal a descarga libre",
+    "rated": "Presión nominal",
+    "vacuum": "Vacío máximo",
+    "gas": "gas, por cabezal",
+    "datasheet": "Descargar ficha técnica",
+    "english": "inglés",
+    "chinese": "chino",
+    "reading": "Lecturas recomendadas",
+    "groups": "Artículos técnicos por tipo de bomba",
+    "table": "Tabla 2. Aplicaciones y características de las microbombas de diafragma FOREACH",
+    "head": [
+      "Serie o modelo",
+      "Caudal a descarga libre",
+      "Presión",
+      "Criterios de preselección"
+    ],
+    "uses": [
+      "Lavado habitual, reposición y trasvase. Compruebe el autocebado con el nivel mínimo de líquido.",
+      "Enjuague o renovación de grandes volúmenes. Compruebe el tiempo de suministro a la presión diferencial real.",
+      "Suministro a través de cartuchos filtrantes o tubos estrechos. Compruebe el caudal bajo carga.",
+      "Generación de vacío o aspiración de residuos líquidos con aire. Mida el tiempo de evacuación, el tiempo que tarda en reanudarse la aspiración de líquido y el volumen residual."
+    ],
+    "cycle": "Figura 1. Animación del ciclo de aspiración e impulsión de la microbomba de diafragma DPL30-BB para líquidos",
+    "cycleNote": "La cámara de bombeo se muestra en sección y el circuito, en vista superior y lateral derecha. Las flechas blancas indican el sentido del flujo. La velocidad de la animación es ilustrativa.",
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "figures": [
+      "Figura 2. Caudal de la bomba para líquidos DPL30 en función de la depresión en la entrada (izquierda) y la contrapresión en la salida (derecha)",
+      "Figura 3. Tiempo de evacuación de una cámara vacía de 5 L con la DPGL800. El eje horizontal indica la presión manométrica y el vertical, el tiempo acumulado",
+      "Figura 4. Circuito de fluidos completo de un equipo de diagnóstico in vitro"
+    ],
+    "ivd": "Conexiones de los depósitos de solución de lavado, preactivación, activación y residuos con las bombas, las válvulas y las agujas de lavado",
+    "zoom": "Ampliar",
+    "formula": "El caudal de trabajo Q es igual a 60 veces el volumen V suministrado por ciclo dividido por el tiempo efectivo de suministro t",
+    "branch": "Ejemplo de volumen suministrado por ciclo en cuatro canales, con un objetivo de 2 mL por canal",
+    "goal": "Objetivo de 2 mL",
+    "line": "Canal {n}"
+  },
+  "body": {
+    "ch1": "Estructura y funcionamiento de una microbomba de diafragma",
+    "s1_1": "¿Qué es una microbomba de diafragma?",
+    "s1_1_1": "Una microbomba de diafragma es una bomba volumétrica de pequeño tamaño. El accionamiento desplaza un diafragma flexible en un movimiento de vaivén que modifica periódicamente el volumen de la cámara para aspirar e impulsar el fluido.",
+    "s1_2": "Componentes principales",
+    "s1_2_1": "En la bomba de una sola cámara de la figura 1, el diafragma separa la cámara de bombeo del accionamiento. Un pasador excéntrico y una biela convierten el giro del eje del motor en un movimiento alternativo del diafragma. El volumen de la cámara aumenta y disminuye en cada vuelta. Dos válvulas de retención, una en la entrada del cabezal y otra en la salida, determinan el sentido del flujo.",
+    "s1_3": "Aspiración e impulsión",
+    "s1_3_1": "<strong>Durante la aspiración</strong>, el diafragma se aleja del cabezal. El volumen de la cámara aumenta y la presión desciende. La válvula de entrada se abre, la de salida se cierra y el fluido entra en la cámara.",
+    "s1_3_2": "<strong>Durante la impulsión</strong>, el diafragma se acerca al cabezal. El volumen de la cámara disminuye y la presión aumenta. La válvula de entrada se cierra, la de salida se abre y el fluido sale de la cámara.",
+    "s1_4": "Características y límites de uso",
+    "s1_4_1": "Una bomba de una sola cámara solo entrega fluido durante la fase de impulsión, por lo que el caudal de salida es pulsante. Si varía la resistencia del circuito, el volumen suministrado en un mismo intervalo puede cambiar incluso a velocidad constante. Si la aplicación exige un volumen determinado por ciclo, compruebe la repetibilidad en el circuito real.",
+    "s1_5": "Comparación con las bombas peristálticas y de pistón",
+    "s1_5_1": "Criterio",
+    "s1_5_2": "Microbomba de diafragma",
+    "s1_5_3": "Bomba peristáltica",
+    "s1_5_4": "Bomba de pistón",
+    "s1_5_5": "Principio de funcionamiento",
+    "s1_5_6": "Movimiento alternativo del diafragma",
+    "s1_5_7": "Compresión de un tubo flexible mediante rodillos",
+    "s1_5_8": "Movimiento alternativo del pistón",
+    "s1_5_9": "Aplicaciones habituales",
+    "s1_5_10": "Suministro, circulación, aspiración y drenaje",
+    "s1_5_11": "Trasvase con el fluido aislado en el tubo",
+    "s1_5_12": "Dosificación de líquidos",
+    "s1_5_13": "Criterios de selección",
+    "s1_5_14": "Caudal, presión diferencial y capacidad de autocebado",
+    "s1_5_15": "Material y vida útil del tubo",
+    "s1_5_16": "Volumen por carrera, exactitud y repetibilidad",
+    "ch2": "Bombas de diafragma para líquidos, gases y mezclas de gas y líquido",
+    "s2_1": "Clasificación según el fluido",
+    "s2_1_1": "Identifique el fluido que entra en la cámara durante el funcionamiento normal. Una bomba autocebante para líquidos puede expulsar el aire del tubo al arrancar. Si aspira aire y líquido de forma alterna y frecuente durante el servicio, evalúe una bomba para mezclas de gas y líquido.",
+    "s2_1_2": "Tabla 1. Selección de microbombas de diafragma según el fluido",
+    "s2_1_3": "Tipo de bomba",
+    "s2_1_4": "Fluido en la cámara",
+    "s2_1_5": "Criterios de selección",
+    "s2_1_6": "Microbomba de diafragma para líquidos",
+    "s2_1_7": "Soluciones de lavado, reactivos u otros líquidos",
+    "s2_1_8": "Caudal a la presión diferencial real, capacidad de autocebado y materiales en contacto con el líquido.",
+    "s2_1_9": "Microbomba de diafragma para gases",
+    "s2_1_10": "Aire u otro gas compatible",
+    "s2_1_11": "Caudal de aspiración a la presión deseada, volumen del recipiente y tiempo de evacuación.",
+    "s2_1_12": "Microbomba de diafragma para mezclas de gas y líquido",
+    "s2_1_13": "Entrada alterna de líquido y aire o líquido con burbujas",
+    "s2_1_14": "Capacidad de reanudar la aspiración de líquido tras la entrada de aire y completar el vaciado en el tiempo previsto.",
+    "s2_2": "Clasificación según la presión de trabajo",
+    "s2_2_1": "La presión diferencial necesaria para trasvasar un líquido entre recipientes abiertos puede ser muy distinta de la que exige hacerlo pasar por tubos estrechos o cartuchos filtrantes. Si el circuito ofrece mucha resistencia, compare la presión diferencial que proporcionan <a>una bomba para alta contrapresión y una bomba estándar</a> al caudal deseado. La lectura máxima de un ensayo de resistencia a la presión no sustituye a la presión nominal de trabajo de la ficha técnica.",
+    "s2_3": "Clasificación según el motor",
+    "s2_3_1": "La presencia o ausencia de escobillas indica el tipo de conmutación del motor. Las versiones de dos o cinco hilos se distinguen por el número de conductores. Las dos bombas FOREACH DPL30 de la tabla se alimentan a 24 V CC y llevan dos hilos.",
+    "s2_3_2": "Criterio",
+    "s2_3_3": "Motor de CC con escobillas",
+    "s2_3_4": "Motor de CC sin escobillas",
+    "s2_3_5": "Ejemplo de modelo",
+    "s2_3_6": "DPL30-24DB-EP/PS",
+    "s2_3_7": "DPL30-24BB-EP/PS",
+    "s2_3_8": "Construcción del motor",
+    "s2_3_9": "Las escobillas hacen contacto con el colector para realizar la conmutación mecánica.",
+    "s2_3_10": "El circuito de control determina la secuencia de alimentación de los devanados para realizar la conmutación electrónica.",
+    "s2_3_11": "Vida útil especificada",
+    "s2_3_12": "3 000 h de servicio continuo a tensión nominal",
+    "s2_3_13": "10 000 h de servicio continuo a tensión nominal",
+    "s2_3_14": "Factores que afectan a la vida útil",
+    "s2_3_15": "Desgaste de las escobillas y del colector, carga y aumento de temperatura.",
+    "s2_3_16": "Desgaste de los rodamientos, carga y disipación de calor del circuito de control.",
+    "s2_3_17": "Arranques y paradas frecuentes",
+    "s2_3_18": "Compruebe la corriente de arranque, el aumento de temperatura y el desgaste de las escobillas.",
+    "s2_3_19": "Controle el calentamiento del circuito de accionamiento y compruebe el rearranque bajo carga tras una parada breve.",
+    "s2_3_20": "Regulación de velocidad",
+    "s2_3_21": "La velocidad se puede regular variando la tensión del inducido. Verifique antes el intervalo de tensión permitido para la bomba.",
+    "s2_3_22": "El circuito de accionamiento regula la velocidad. Para el control externo por PWM, elija una versión que disponga de la entrada de señal correspondiente.",
+    "s2_3_23": "<strong>Frecuencia de arranque.</strong> Anote las horas de funcionamiento diarias y el número de arranques por hora. Si la bomba de lavado arranca cada pocos segundos, ensaye su vida útil con la contrapresión y la secuencia de arranque y parada reales. Las horas de servicio continuo por sí solas no permiten calcular los años de uso.",
+    "s2_3_24": "<strong>Cableado y realimentación.</strong> Las dos bombas de la tabla arrancan y se detienen al conectar y desconectar la alimentación. Ninguna dispone de hilos independientes para la consigna o la realimentación de velocidad. En la DPL30H-24BS sin escobillas de cinco hilos, además de los dos de alimentación, el hilo PWM recibe la consigna de velocidad, el DIR controla el sentido de giro del motor y el FG transmite la señal de velocidad. Compruebe la asignación de los hilos y los niveles de señal en el esquema del modelo elegido.",
+    "s2_4": "Clasificación según los cabezales y las cámaras",
+    "s2_4_1": "El número de cabezales describe la configuración de la bomba y el de cámaras, su estructura interna. Antes de estimar el caudal de una bomba de doble cabezal en el equipo, identifique el circuito de cada cabezal y compruebe si los datos se especifican por cabezal o para la bomba completa.",
+    "ch3": "¿Cómo elegir una microbomba de diafragma según el caudal, la presión diferencial y el fluido?",
+    "s3_1": "Definir el fluido y la función de la bomba",
+    "s3_1_1": "Identifique el fluido que entra en la cámara durante el servicio normal. Si conoce el caudal y la presión diferencial de trabajo, consulte directamente la <a>comparativa de modelos del apartado 3.8</a>.",
+    "s3_1_2": "<strong>Trasvase de líquidos.</strong> Determine cuánto líquido debe llegar al punto de uso en cada ciclo y de cuánto tiempo dispone. Calcule después el caudal y la presión diferencial de trabajo. Si un filtro o un tubo estrecho genera una contrapresión elevada, siga aplicando los criterios de selección para líquidos.",
+    "s3_1_3": "<strong>Generación de vacío.</strong> Si la bomba se conecta a la línea de gas de un recipiente hermético, anote el volumen inicial de gas, la presión objetivo y el tiempo de evacuación admisible. Compruebe la capacidad de aspiración según el apartado 3.4.",
+    "s3_1_4": "<strong>Aspiración de residuos líquidos con aire.</strong> Si el líquido residual y el aire atraviesan la cámara alternativamente, tenga en cuenta el tiempo de recuperación de la aspiración de líquido, el tiempo de vaciado y el volumen residual admisible.",
+    "s3_2": "Cálculo del caudal de trabajo",
+    "s3_2_1": "En el suministro intermitente, la bomba solo entrega líquido durante una parte del ciclo. La ecuación (1) da el caudal medio necesario durante esa fase.",
+    "s3_2_2": "<i>Q</i> es el caudal medio necesario durante el suministro (mL/min), <i>V</i> el volumen suministrado por ciclo (mL) y <i>t</i> el tiempo efectivo de suministro (s).",
+    "s3_2_3": "Supongamos que en cada ciclo de 10 s hay que suministrar 3 mL en 3 s. Con la ecuación (1) se obtiene <i>Q</i> = 60 mL/min. La media del ciclo completo es de solo 18 mL/min. Al seleccionar la bomba, compruebe que pueda suministrar 60 mL/min.",
+    "s3_3": "Comprobación de la presión diferencial de trabajo",
+    "s3_3_1": "Calcule la presión diferencial que necesita el circuito a 60 mL/min. Compruebe después que la bomba pueda proporcionar el caudal requerido en esas condiciones. Al consultar la <a>curva de caudal y presión</a>, compruebe si el eje horizontal representa la depresión de entrada, la contrapresión de salida o la diferencia de presión entre salida y entrada.",
+    "s3_3_2": "Supongamos que circula agua a temperatura ambiente por un tubo circular de 1 m y que los demás componentes suman una pérdida de carga de 10 kPa. En régimen laminar estacionario, al reducir el diámetro interior de 2 mm a 1 mm, la presión diferencial necesaria pasa de 12,5 kPa a 50,7 kPa.",
+    "s3_3_3": "La DPL30 ofrece 300 mL/min a descarga libre. La curva indica unos 160 mL/min con 100 kPa de contrapresión a la salida. Si también hay depresión a la entrada, registre las dos presiones por separado y repita la prueba en las condiciones reales de aspiración. <a>Cómo determinar el punto de funcionamiento con las curvas de la bomba y del circuito</a>.",
+    "s3_4": "Autocebado y nivel de vacío",
+    "s3_4_1": "<strong>Autocebado de una bomba para líquidos.</strong> Reproduzca la distancia vertical entre el nivel mínimo de líquido y la entrada de la bomba. Mantenga la longitud y el diámetro interior reales del tubo de aspiración. Mida el <a>tiempo hasta la primera salida de líquido al arrancar en seco y al volver a arrancar con la bomba cebada</a>. La altura de autocebado y el nivel de vacío se determinan en condiciones de ensayo distintas.",
+    "s3_4_2": "<strong>Evacuación de un recipiente.</strong> Indique si la presión objetivo es manométrica o absoluta. Consulte la curva de caudal de gas para comprobar la capacidad de aspiración cerca de esa presión. Estime el <a>tiempo necesario para pasar de la presión inicial a la presión objetivo</a> y mídalo después con el recipiente real. Evalúe también el efecto de las fugas y de la entrada continua de aire.",
+    "s3_4_3": "La <a>curva de evacuación de una cámara de 5 L con la DPGL800-BS</a> muestra que la presión manométrica tarda unos 3,3 minutos en bajar de 0 a −80 kPa y otros 5,7 minutos en llegar a −90 kPa. Tenga en cuenta este último tramo al seleccionar la bomba. La curva original no indica cómo se conectaron los dos cabezales. Repita la medición con la conexión y el volumen de gas del equipo.",
+    "s3_4_4": "<strong>Alternancia de gas y líquido.</strong> Saque la boca de aspiración del líquido y vuelva a sumergirla al ritmo de trabajo del equipo. Cronometre desde que la boca vuelve a tocar el líquido hasta que se restablece el flujo continuo. Al final del ciclo, mida el volumen residual.",
+    "s3_5": "Compatibilidad de los materiales con el fluido",
+    "s3_5_1": "Anote la composición, la concentración, la temperatura y el tiempo de contacto del líquido de trabajo, la solución de lavado y la mezcla de residuos. Compruebe la compatibilidad de los <a>materiales del cabezal, el diafragma, las láminas de válvula y las juntas</a>. Tras la preselección, ensaye los arranques y paradas bajo carga. Compare el caudal, la estanqueidad y el autocebado antes y después.",
+    "s3_6": "Motor, alimentación y control",
+    "s3_6_1": "Las DPL30, DPL60 y DPL30H admiten configuraciones de 12 V o 24 V CC con motor con o sin escobillas. La DPGL800-BS utiliza un motor de 24 V CC sin escobillas. Si necesita regular la velocidad, compruebe el <a>cableado y las interfaces de control del motor sin escobillas</a> según la referencia completa. Pruebe el arranque y el suministro a la velocidad mínima prevista.",
+    "s3_7": "Vida útil y condiciones de servicio",
+    "s3_7_1": "Anote la duración de cada marcha y parada, los ciclos diarios y la presión bajo carga. Si la <a>vida útil especificada procede de un ensayo de funcionamiento continuo</a> y el equipo arranca con frecuencia, ensaye también la duración con el ciclo real. Vuelva a medir periódicamente el tiempo de arranque y el caudal de trabajo.",
+    "s3_7_2": "Siguiendo el ejemplo del apartado 3.2, supongamos que la bomba arranca cada 10 s y funciona durante 3 s. En 1 hora de servicio del equipo, la bomba acumula 18 minutos de marcha y 360 arranques. Incluya ambos datos en el plan de ensayos.",
+    "s3_8": "Comparativa de microbombas de diafragma FOREACH",
+    "s3_8_1": "La tabla 2 facilita la preselección. Las tres primeras filas indican el caudal de líquido a descarga libre y la presión nominal. La última muestra el caudal libre de gas por cabezal y el vacío máximo de la bomba para mezclas de gas y líquido. Seleccione el modelo para consultar sus características.",
+    "s3_8_2": "El caudal a descarga libre y los valores de presión corresponden a condiciones distintas. Los 6 L/min de la DPGL800-BS no indican el caudal de evacuación de residuos líquidos ni permiten calcular el tiempo necesario para alcanzar el vacío deseado. Para bombear líquido de forma continua sin entrada de gas, elija una bomba para líquidos.",
+    "s3_9": "Ejemplos de selección",
+    "s3_9_1": "<strong>Suministro para lavado convencional.</strong> Entregar 3 mL en 3 s exige un caudal medio de 60 mL/min. Con las hipótesis del apartado 3.3, un tubo de 1 m de longitud y 1 mm de diámetro interior eleva la presión diferencial necesaria a unos 50,7 kPa. Para evaluar la DPL30, compruebe las condiciones de entrada y la contrapresión de salida y verifique el caudal disponible. Ajuste el arranque y la parada al ciclo real. Mida el volumen de cada entrega y compárelo con los límites admisibles.",
+    "s3_9_2": "<strong>Suministro con alta contrapresión.</strong> Supongamos que el caudal objetivo sigue siendo de 60 mL/min, pero el equipo necesita una presión diferencial de 150 kPa. Este valor supera la presión nominal de las DPL30 y DPL60. Evalúe primero la <a>DPL30H para líquidos con alta contrapresión</a>. Compruebe el caudal real a 150 kPa y la presión admisible del circuito.",
+    "s3_9_3": "<strong>Recogida por vacío y drenaje con entrada de aire.</strong> En una misma cubeta de residuos, si la bomba extrae el aire de la parte superior de un frasco hermético, mida el tiempo de generación de vacío. Si aspira directamente el líquido residual con entradas intermitentes de aire, mida el tiempo de recuperación y el volumen residual. Puede evaluar la <a>DPGL800-BS para mezclas de gas y líquido</a> en ambos montajes, con criterios de aceptación distintos.",
+    "s3_9_4": "Una vez preseleccionados los modelos, utilice la <a>lista de comprobación para la selección y los ensayos</a> para revisar las condiciones reales y planificar las pruebas del prototipo.",
+    "ch4": "Aplicaciones en instrumentos analíticos e impresoras de inyección de tinta",
+    "ch4_1": "Dentro de un mismo equipo, el suministro de líquido, la generación de vacío y el drenaje pueden estar a cargo de bombas distintas. Los parámetros que se deben comprobar dependen de cada circuito.",
+    "s4_1": "Lavado y eliminación de residuos en equipos de diagnóstico in vitro",
+    "s4_1_1": "Para lavar las cubetas de reacción de un analizador bioquímico, sume el caudal de todas las agujas de lavado que funcionan simultáneamente. Compare después el caudal de la DPL30 y la DPL60 a la presión diferencial real. En las pruebas de aceptación, <a>recoja el líquido de cada canal por separado</a>. Aunque el volumen total sea correcto, una aguja podría recibir menos líquido del necesario.",
+    "s4_1_2": "Para vaciar una misma cubeta de residuos, puede optar por la <a>aspiración directa del líquido o la aspiración indirecta por vacío</a>.",
+    "s4_1_3": "En la <strong>aspiración directa</strong>, los residuos líquidos pasan por el cabezal. Si la boca de aspiración queda periódicamente al aire, evalúe la DPGL800-BS con entrada de aire. Registre el tiempo de recuperación tras volver a sumergir la boca y el volumen que queda en el fondo de la cubeta.",
+    "s4_1_4": "Cuando la bomba <strong>extrae aire de un frasco hermético</strong>, la diferencia de presión hace que los residuos líquidos pasen al frasco colector. Mida el tiempo necesario para generar vacío y prevea cómo evitar que entre líquido en la línea de gas cuando el frasco esté lleno.",
+    "s4_2": "Toma de muestras y suministro en analizadores de agua",
+    "s4_2_1": "Los tubos de muestreo suelen ser largos y la resistencia del filtro puede aumentar con el uso. Para comparar el suministro antes y después de cambiar el cartucho, mantenga la longitud real del tubo y la altura de muestreo. Mida el volumen que llega al punto de uso en el tiempo indicado. Registre a la vez las presiones de entrada y salida para determinar si la resistencia se concentra en la <a>aspiración o la impulsión</a>.",
+    "s4_2_2": "Si la depresión de entrada aumenta con el tiempo de uso del cartucho, revise primero el filtro de aspiración y el tubo de muestreo. Si la mayor pérdida de carga se produce en el filtro de salida, compruebe el caudal objetivo con la pérdida de carga justo antes del cambio y valore si necesita la DPL30H. En ambos casos, conserve los datos del cartucho nuevo como referencia.",
+    "s4_3": "Suministro multicanal en equipos de laboratorio automatizados",
+    "s4_3_1": "Supongamos que cada uno de los cuatro canales necesita 2 mL en 3 segundos. Si todos se abren a la vez, se necesitan 160 mL/min en total. Si se abren en secuencia, cada canal requiere 40 mL/min y la operación dura como mínimo 12 segundos, más el tiempo de conmutación de las válvulas. Compruebe la duración admisible en la estación y compare los puntos de funcionamiento de las DPL30 y DPL60 al caudal correspondiente.",
+    "s4_4": "Alimentación y retorno de tinta en sistemas de inyección",
+    "s4_4_1": "En un circuito de recirculación, las <a>bombas de alimentación y retorno de tinta</a> abastecen el cabezal de impresión y recuperan la tinta no expulsada, respectivamente. Compruebe el caudal de circulación con la temperatura y la viscosidad reales de la tinta y la resistencia del filtro. Mida después las fluctuaciones de presión en el cabezal. Consulte su manual para confirmar el intervalo admisible.",
+    "s4_4_2": "Si la bomba de tinta residual de la estación de mantenimiento aspira aire, ensaye esa fase por separado del suministro continuo. Compruebe la compatibilidad de la tinta y la solución de limpieza con los materiales en contacto. Verifique que la aspiración se reanuda tras la entrada de aire durante el ciclo real de mantenimiento.",
+    "ch5": "Montaje, conexión de tubos y control del motor",
+    "s5_1": "Montaje y fijación",
+    "s5_1_1": "Localice los orificios de montaje y compruebe la orientación del cabezal en el plano de dimensiones. Reserve espacio para los racores, las curvas del tubo y el mazo de cables. Fije primero la bomba y conecte después los tubos según el recorrido previsto. Compare la posición de la bomba antes y después. Compruebe que los tubos no tiren del cabezal y que la bomba y los racores no rocen la carcasa.",
+    "s5_2": "Conexión de los tubos de entrada y salida",
+    "s5_2_1": "Siga el sentido del flujo desde el depósito hasta el punto de uso, pasando por el tubo de aspiración, la bomba y la válvula distribuidora. Anote el <a>diámetro interior</a> y la longitud de cada tramo. Compruebe si entra aire por la aspiración, si hay tubos pinzados o si los tubos ejercen fuerza lateral sobre los racores.",
+    "s5_2_2": "Las espigas de las DPL30 y DPL60 admiten tubos flexibles de 3,2 mm de diámetro interior. Sujete el cuerpo de la bomba y deslice el tubo sobre la espiga en sentido axial, dejando holgura en las curvas. La <a>DPL30H utiliza racores de compresión</a> para tubos rígidos de 6 mm de diámetro exterior y 4 mm de diámetro interior. Compruebe el estado del extremo del tubo y la profundidad de inserción antes de montarlo. La demostración siguiente solo se aplica a las conexiones de espiga para tubo flexible.",
+    "s5_3": "Cableado eléctrico y regulación de velocidad",
+    "s5_3_1": "Tomemos como ejemplo la DPL60 sin escobillas. En la versión de dos hilos, compruebe la tensión de alimentación y la polaridad. En la de cinco hilos, compruebe también la entrada de consigna PWM, la realimentación de velocidad FG y la señal de sentido de giro. Confirme el orden de los hilos y los niveles de señal en el esquema correspondiente.",
+    "s5_3_2": "La señal FG indica la velocidad del motor. Aunque el motor gire, el aire acumulado en la entrada puede impedir que llegue líquido al punto de uso. Durante la puesta en marcha, registre a la vez las órdenes de arranque y parada, el instante de la primera salida de líquido y el volumen por ciclo.",
+    "s5_4": "Pulsaciones de caudal y ruido",
+    "s5_4_1": "A igual velocidad y carga, observe las <a>fluctuaciones del caudal y de la presión a la salida</a>, las vibraciones de la bomba y el ruido en los puntos de contacto de los tubos con la carcasa. Tras ajustar la fijación o el recorrido de los tubos, vuelva a medir el volumen suministrado al punto de uso.",
+    "s5_5": "Diseño de circuitos multicanal",
+    "s5_5_1": "Si cuatro agujas de lavado deben recibir 2 mL cada una en 3 segundos y se abren a la vez, el caudal total necesario es de 160 mL/min. Recoja el líquido de cada canal en un recipiente distinto, cuatro en total. En este ejemplo, el volumen total es de 8 mL, pero el canal 1 solo recibe la mitad del volumen previsto.",
+    "s5_6": "Comprobación del rendimiento tras la integración",
+    "s5_6_1": "El exceso de 1 mL en el canal 4 oculta el déficit del canal 1. Mantenga constantes la velocidad de la bomba y el tiempo de apertura de las válvulas. Compare las longitudes y curvas de los tubos y el estado de las agujas. Si falta líquido en todos los canales, revise el tramo común y <a>mida el caudal en función de la presión diferencial</a>.",
+    "ch6": "Diagnóstico de averías habituales en microbombas de diafragma",
+    "s6_1": "Síntomas y comprobaciones",
+    "s6_1_1": "Identifique la fase en la que aparece el problema y siga las comprobaciones de la tabla. Modifique una sola condición cada vez y anote los resultados antes y después del ajuste.",
+    "s6_1_2": "<strong>No sale líquido al arrancar.</strong> Compruebe el sentido de las conexiones y la estanqueidad del tubo de aspiración. Compare el arranque en seco con el rearranque tras humedecer la bomba.",
+    "s6_1_3": "<strong>El caudal inicial es normal y luego disminuye.</strong> Compruebe la <a>ventilación del depósito</a> y contraste las presiones de entrada y salida con el estado del cartucho filtrante.",
+    "s6_1_4": "<strong>Solo un canal recibe poco líquido.</strong> Inspeccione primero el tubo y la aguja de ese canal. Si el problema afecta a todos, vuelva al tramo común y compruebe el punto de funcionamiento.",
+    "s6_1_5": "Tabla 3. Averías habituales de las microbombas de diafragma y métodos de comprobación",
+    "s6_1_6": "Síntoma",
+    "s6_1_7": "Qué revisar",
+    "s6_1_8": "Cómo comprobarlo",
+    "s6_1_9": "<a>La bomba no se ceba al primer arranque</a>",
+    "s6_1_10": "Sentido de las conexiones, nivel mínimo, estanqueidad del racor de entrada y bolsas de aire.",
+    "s6_1_11": "A igual altura de aspiración, compare el tiempo hasta la primera salida de líquido con la bomba seca y después de humedecerla.",
+    "s6_1_12": "Caudal insuficiente tras el montaje",
+    "s6_1_13": "Filtro, válvulas, diámetro de los tubos y resistencia en el punto de uso.",
+    "s6_1_14": "Registre las presiones de entrada y salida y el volumen suministrado para distinguir un déficit total de un <a>reparto desigual entre canales</a>.",
+    "s6_1_15": "Vaciado incompleto tras aspirar aire",
+    "s6_1_16": "Posición de la boca de aspiración, duración de la entrada de aire y fluidos admitidos por la bomba.",
+    "s6_1_17": "Mida el tiempo desde que la boca vuelve a tocar el líquido hasta que se reanuda el suministro y el volumen residual al final del ciclo.",
+    "s6_1_18": "Fugas",
+    "s6_1_19": "Localización de fugas en las uniones entre racores y tubos, las juntas o el cabezal.",
+    "s6_1_20": "Antes de inspeccionar, detenga y despresurice el equipo según las instrucciones de mantenimiento. Tras la reparación, repita la prueba de estanqueidad indicada.",
+    "s6_1_21": "<a>Aumento del ruido o las vibraciones</a>",
+    "s6_1_22": "Puntos de fijación, contacto de los tubos con la carcasa y entrada de aire en la aspiración.",
+    "s6_1_23": "Compare los resultados antes y después de ajustar la fijación, a la misma velocidad y carga.",
+    "s6_1_24": "Pérdida de rendimiento tras un uso prolongado",
+    "s6_1_25": "Horas de marcha acumuladas, número de ciclos, cambios del fluido e historial de mantenimiento.",
+    "s6_1_26": "Vuelva a medir el caudal y el tiempo de arranque en las condiciones iniciales. Compare la evolución con los datos de los ensayos de vida útil.",
+    "s6_2": "Mantenimiento y nuevas pruebas",
+    "s6_2_1": "Conserve los datos de las pruebas de aceptación iniciales, incluidos los tubos, el nivel de líquido, la velocidad y el fluido de ensayo. Tras cada intervención, repita las pruebas en las mismas condiciones. Compare el tiempo del primer arranque, el caudal de trabajo y la estanqueidad para distinguir los cambios del circuito de las variaciones del rendimiento de la bomba.",
+    "ch7": "Fichas técnicas de FOREACH y pruebas del prototipo",
+    "s7_1": "Comprobación de los modelos y la documentación",
+    "s7_1_1": "Tras preseleccionar la serie en la <a>tabla 2</a>, compruebe el motor, la alimentación, los materiales en contacto con el fluido y las conexiones según la referencia completa. Para el diseño mecánico, revise el plano de dimensiones. Para el eléctrico, consulte el esquema de cableado. En las bombas de doble cabezal, identifique el circuito de cada uno.",
+    "s7_2": "Validación del prototipo y consulta de selección",
+    "s7_2_1": "Indique al equipo de ingeniería de FOREACH la función del equipo, el fluido, el volumen o la presión objetivo, el tiempo disponible y los requisitos de control. Si aún no ha medido la presión diferencial, adjunte a su consulta un esquema con el diámetro y la longitud de los tubos y la posición de filtros, válvulas y agujas. Durante las pruebas del prototipo, utilice la siguiente lista para registrar las condiciones y los incumplimientos. Antes de la producción en serie, siga el <a>proceso de integración OEM</a> para confirmar la configuración final y los criterios de aceptación del equipo completo.",
+    "s7_2_2": "<strong>Ejemplo de consulta.</strong> Lavamos con agua pura a temperatura ambiente. La bomba arranca cada 10 segundos y debe suministrar 3 mL en 3 segundos. El nivel mínimo está 0,3 m por debajo de la entrada de la bomba. El tubo de salida tiene un diámetro interior de 1,5 mm, mide 1 m y termina en una aguja de lavado. El equipo proporciona 24 V CC. Necesitamos ayuda para comprobar el tiempo de cebado inicial y el caudal bajo carga."
+  },
+  "video": {
+    "titles": [
+      "Vídeos · Ensayos de presión y selección del motor",
+      "Vídeos · Selección y ensayos de caudal",
+      "Vídeos · Montaje y conexión de tubos",
+      "Vídeos · Cableado y control"
+    ],
+    "items": [
+      "Presión máxima registrada en el ensayo de la serie 30H",
+      "Presión máxima registrada en el ensayo de la serie 60",
+      "¿En qué se diferencian las bombas con y sin escobillas además de la vida útil?",
+      "Cómo elegir entre las bombas de diafragma DPL30 y DPL30H para líquidos",
+      "Ensayo de caudal de la DPL60 sin escobillas",
+      "Montaje de una bomba de diafragma y precauciones",
+      "Cómo evitar que se rompa la espiga de conexión del tubo",
+      "¿Por qué elegir una bomba de diafragma sin escobillas de dos hilos?",
+      "Función de cada hilo en una bomba sin escobillas de cinco hilos"
+    ],
+    "labels": [
+      "Ver el ensayo de presión de la serie 30H",
+      "Ver el ensayo de presión de la serie 60",
+      "Comparar motores con y sin escobillas",
+      "Cómo elegir entre 100 kPa y 600 kPa",
+      "DPL60 – Curva de caudal y pruebas en el equipo",
+      "Ver el tutorial de montaje en chino",
+      "Cómo adaptar el diámetro interior del tubo a la espiga",
+      "Cuándo elegir dos o cinco hilos",
+      "Esquema de conexión de PWM, DIR y FG"
+    ],
+    "close": "Cerrar el vídeo",
+    "play": "Reproducir vídeo",
+    "watch": "Ver en YouTube"
+  },
+  "check": {
+    "title": "Lista de comprobación de las condiciones de uso y las pruebas del prototipo",
+    "intro": "Seleccione la aplicación y marque los puntos comprobados. El progreso se conserva al cambiar de aplicación y se borra al recargar la página. El prototipo se evalúa según los criterios de aceptación del equipo.",
+    "choose": "Seleccionar aplicación",
+    "progress": "Comprobados {done} / {total}",
+    "headers": [
+      "Aspecto",
+      "Antes de seleccionar",
+      "Pruebas y registros del prototipo"
+    ],
+    "send": "Añadir estas condiciones a mi consulta",
+    "hint": "Complete los parámetros en «Su consulta» y revíselos antes del envío.",
+    "notes": "Indique la referencia completa, el número del prototipo, la conexión de los cabezales y la fecha de la prueba. Anote por separado los valores exigidos, el intervalo medido y los ciclos no conformes para facilitar la repetición de los ensayos.",
+    "example": "Ejemplo de registro con datos ficticios",
+    "record": "Cada aguja de lavado debe suministrar al menos 3,0 mL en 3 segundos. Se miden 2,8, 3,1 y 3,1 mL. Aunque la media es de 3,0 mL, la primera entrega queda por debajo del mínimo. Revise por separado el llenado inicial y la secuencia de apertura de la válvula.",
+    "error": "No se puede rellenar el formulario en este momento. Inténtelo de nuevo más tarde.",
+    "limit": "El campo «Su consulta» admite hasta {max} caracteres. El texto se ha conservado. Acórtelo antes de añadir las condiciones.",
+    "checked": "Puntos comprobados",
+    "conditions": [
+      {
+        "label": "Suministro para lavado",
+        "headline": "¿Recibe cada canal el volumen necesario dentro del plazo previsto?",
+        "template": "Líquido de lavado ____\nCanales abiertos simultáneamente ____\nVolumen por canal y ciclo ____ mL\nTiempo efectivo de suministro ____ s\nDesviación admisible ____ mL",
+        "rows": [
+          [
+            "Líquido de lavado",
+            "Anote la composición, la concentración, la temperatura y el tiempo de contacto de los líquidos de trabajo y lavado.",
+            "Compruebe los materiales del cabezal, el diafragma, las láminas de válvula y las juntas. Registre los cambios tras la inmersión y el funcionamiento."
+          ],
+          [
+            "Volumen por ciclo",
+            "Indique el volumen por canal, la desviación admisible, los canales abiertos a la vez y el tiempo efectivo de suministro.",
+            "Recoja el líquido de cada canal al ritmo real. Registre por separado el volumen del primer ciclo y el de los siguientes."
+          ],
+          [
+            "Carga del circuito",
+            "Anote el diámetro y la longitud de los tubos, las características de las válvulas y agujas y los puntos de medida de presión.",
+            "Mida simultáneamente las presiones de entrada y salida y el volumen en el punto de uso. Compruebe el punto de funcionamiento."
+          ],
+          [
+            "Autocebado",
+            "Indique el nivel mínimo, la altura de la entrada y si la bomba arranca seca o cebada.",
+            "Registre el tiempo hasta que se establece el flujo continuo al arrancar y el tiempo de respuesta al volver a arrancar tras una parada."
+          ],
+          [
+            "Ciclos repetidos",
+            "Anote la alimentación, la señal de velocidad, la duración de cada marcha y el intervalo de parada.",
+            "Sin alterar los ajustes, registre el mínimo, el máximo y la desviación de cada canal. Compruebe los criterios de aceptación en cada ciclo."
+          ]
+        ]
+      },
+      {
+        "label": "Alta contrapresión",
+        "headline": "¿Se mantiene el volumen requerido al variar la resistencia del filtro y la carga en el punto de uso?",
+        "template": "Fluido y temperatura ____\nCaudal objetivo ____ mL/min\nPresión diferencial de trabajo ____ kPa\nDiámetro interior y longitud del tubo ____\nFiltro y carga en el punto de uso ____",
+        "rows": [
+          [
+            "Condiciones de trabajo",
+            "Defina el volumen necesario en el punto de uso, el tiempo de suministro, la temperatura y la viscosidad del líquido.",
+            "Consulte la curva de caudal y presión diferencial de la configuración elegida al caudal objetivo. Anote los puntos de funcionamiento que se van a comparar."
+          ],
+          [
+            "Intervalo de presión",
+            "Indique la presión admisible y la presión diferencial objetivo de cada filtro, válvula, tubo y racor.",
+            "Compruebe las condiciones de uso de los componentes. Identifique el que admite menos presión y marque los puntos de medida."
+          ],
+          [
+            "Condiciones de entrada",
+            "Indique el nivel mínimo, la longitud y el diámetro interior del tubo de entrada y el filtro de aspiración.",
+            "Mida la presión de entrada y el tiempo hasta la primera salida de líquido para detectar restricciones en la aspiración."
+          ],
+          [
+            "Resistencia del filtro",
+            "Defina la pérdida de carga prevista con el cartucho nuevo y justo antes de sustituirlo. Indique el caudal necesario en cada caso.",
+            "Compare las dos resistencias dentro de los límites permitidos. Registre las presiones de entrada y salida, el caudal y el volumen por ciclo."
+          ],
+          [
+            "Ciclo de marcha y parada",
+            "Anote la secuencia de las válvulas, el tiempo bajo carga por ciclo, la alimentación y el ajuste de velocidad.",
+            "Al ritmo real del equipo, siga la presión durante el arranque, el régimen estable y las conmutaciones. Vuelva a medir el volumen entregado."
+          ]
+        ]
+      },
+      {
+        "label": "Generación de vacío",
+        "headline": "¿Se alcanza el vacío requerido en el tiempo previsto con el recipiente real?",
+        "template": "Volumen efectivo de gas ____ L\nPresión manométrica o absoluta ____\nPresión inicial ____ kPa\nPresión objetivo ____ kPa\nTiempo de evacuación admisible ____ s",
+        "rows": [
+          [
+            "Circuito de gas",
+            "Identifique la toma de aspiración, el recipiente de vacío, el filtro de gas y las protecciones contra la entrada de líquido en la cámara.",
+            "Compruebe la estanqueidad de las conexiones y la eficacia de las protecciones con el recipiente lleno."
+          ],
+          [
+            "Volumen efectivo",
+            "Registre el volumen total del recipiente, el nivel inicial de líquido y el volumen de gas de las líneas conectadas.",
+            "Realice pruebas con los volúmenes de gas máximo y mínimo previstos. Conserve el registro del nivel inicial."
+          ],
+          [
+            "Referencia de presión",
+            "Defina las presiones inicial y objetivo, la desviación admisible, el punto de medida y el instante de inicio del cronometraje.",
+            "Indique si la presión es manométrica o absoluta. Registre su evolución en el punto de medida especificado para el equipo."
+          ],
+          [
+            "Tiempo de evacuación",
+            "Compruebe la alimentación, la velocidad, los cabezales utilizados y la curva de caudal de gas en el intervalo de presión deseado.",
+            "Con el montaje real, mida el tiempo hasta alcanzar la presión objetivo. Anote los ciclos en los que no se alcanza."
+          ],
+          [
+            "Recuperación del vacío",
+            "Indique la presión requerida con entrada continua de aire, durante la conmutación de las válvulas y al inicio del siguiente ciclo.",
+            "Registre la variación de presión durante el mantenimiento del vacío y el tiempo de recuperación tras la entrada de aire."
+          ]
+        ]
+      },
+      {
+        "label": "Residuos líquidos con aire",
+        "headline": "Tras entradas intermitentes de aire, ¿se reanuda la aspiración a tiempo para cumplir el límite de volumen residual?",
+        "template": "Composición de los residuos y entrada de aire ____\nVolumen inicial ____ mL\nVolumen residual admisible ____ mL\nTiempo máximo de vaciado ____ s\nTiempo de recuperación admisible ____ s",
+        "rows": [
+          [
+            "Estado de los residuos",
+            "Anote la composición, la concentración, la temperatura y la posible presencia de espuma y partículas.",
+            "Compruebe las condiciones admitidas por la bomba y los materiales en contacto con el fluido. Anote las diferencias entre el fluido de ensayo y los residuos reales."
+          ],
+          [
+            "Objetivo de vaciado",
+            "Indique el volumen inicial, el volumen residual admisible, el tiempo máximo de vaciado y el número de ciclos.",
+            "Mida en cada ciclo el tiempo de vaciado y el volumen residual con los mismos criterios de inicio y fin."
+          ],
+          [
+            "Aspiración e impulsión",
+            "Marque la altura de aspiración, el diámetro y la longitud de los tubos, la contrapresión de salida y los cambios de nivel.",
+            "Reproduzca los recorridos reales de aspiración e impulsión. Registre las condiciones de entrada, la carga de salida y el resultado del vaciado."
+          ],
+          [
+            "Alternancia de aire y líquido",
+            "Determine con qué frecuencia y durante cuánto tiempo queda la boca de aspiración fuera del líquido y cuándo vuelve a sumergirse.",
+            "Cronometre desde el nuevo contacto con el líquido hasta que se restablezca el flujo continuo."
+          ],
+          [
+            "Ciclos consecutivos",
+            "Anote la alimentación, el tiempo de marcha, las pausas y la duración de las fases de aspiración de aire y de líquido.",
+            "Registre los ciclos en los que el vaciado quede incompleto o no se reanude la aspiración de líquido. Revise el caso más desfavorable."
+          ]
+        ]
+      }
+    ]
+  },
+  "tube": {
+    "title": "¿Sirve la misma bomba si el diámetro interior se reduce de 2 mm a 1 mm?",
+    "intro": "Mantenemos el caudal en 60 mL/min. Supongamos que la bomba aporta una presión diferencial de 30 kPa a ese caudal. Si las agujas, las válvulas y los demás componentes consumen 10 kPa, quedan 20 kPa para el tubo recto. Cambie la longitud para comparar los tres diámetros.",
+    "chart": "Presión diferencial según el diámetro",
+    "length": "Longitud",
+    "id": "Ø int.",
+    "available": "Δp disponible",
+    "required": "Δp necesaria",
+    "legend": [
+      "Resto del circuito",
+      "Pérdida en el tubo recto",
+      "Pérdida en el tubo recto al superar el límite"
+    ],
+    "yes": "Pruebe la bomba actual con el tubo más corto.",
+    "yesText": "Con un tubo de {m} m de longitud y 1,0 mm de diámetro interior, el circuito necesita {dp} kPa, menos de los 30 kPa supuestos. Vuelva a medir el volumen en el punto de uso con el ciclo real.",
+    "no": "Pruebe primero un tubo de 1,5 mm de diámetro interior.",
+    "noText": "Con un tubo de {m} m de longitud y 1,0 mm de diámetro interior, se necesitan {dp} kPa, por encima de los 30 kPa disponibles. Al pasar a 1,5 mm, bastan {alt} kPa. Si debe mantener el diámetro de 1,0 mm, pruebe a reducir la longitud a 0,4 m. Si tampoco puede cambiarla, compare la presión diferencial que ofrecen otras bombas a 60 mL/min.",
+    "note": "Cálculo para flujo laminar estacionario en un tubo circular de diámetro constante, con una viscosidad dinámica del agua de 1,0 mPa·s. La presión diferencial de la bomba es hipotética y los datos del gráfico son valores calculados.",
+    "why": "¿Por qué la pérdida de carga del tubo recto se multiplica por 16 al reducir el diámetro interior a la mitad?",
+    "law": "Si se desprecia el efecto de entrada, la ley de Poiseuille permite estimar la pérdida de carga en un tubo circular con flujo laminar estacionario plenamente desarrollado.",
+    "math": "La pérdida de carga del tubo recto es igual a 128 veces la viscosidad dinámica multiplicada por la longitud del tubo y el caudal volumétrico, dividido todo ello por el producto de pi y el diámetro interior elevado a la cuarta potencia.",
+    "explain": [
+      "Δp es la pérdida de carga del tubo recto (Pa), μ la viscosidad dinámica (Pa·s), L la longitud del tubo (m), q el caudal volumétrico (m³/s) y d el diámetro interior (m).",
+      "Tomemos μ = 0,001 Pa·s y L = 1 m. Un caudal de 60 mL/min equivale a q = 1,0 × 10⁻⁶ m³/s. Con diámetros interiores de 2,0, 1,5 y 1,0 mm, las pérdidas de carga del tubo recto son de unos 2,55, 8,05 y 40,74 kPa, respectivamente. Al sumar los 10 kPa de los demás componentes se obtiene la presión diferencial necesaria en el circuito.",
+      "A caudal, viscosidad y longitud constantes, si el diámetro interior pasa de 2 mm a 1 mm, la pérdida de carga se multiplica por (2 ÷ 1)⁴ = 16. Este factor solo se aplica al tramo recto sustituido.",
+      "Con un diámetro interior de 1 mm, unos 0,49 m de tubo agotan el margen de 20 kPa. En el equipo también influyen las pulsaciones de caudal, las pérdidas locales y los arranques y paradas. Registre simultáneamente la presión diferencial entre la salida y la entrada de la bomba y el volumen entregado durante los 3 segundos de suministro de cada ciclo de 10 segundos."
+    ],
+    "source": "Fuente de la fórmula"
+  }
+}

@@ -1,3 +1,4 @@
+import { getTopicCopy } from "@/data/resources/technical-articles/topics/topic-copy";
 import { withPublishedTranslationMetadata } from "@/lib/seo/published-translation-metadata";
 /* =========================================================
    page.tsx
@@ -14,7 +15,7 @@ import { withPublishedTranslationMetadata } from "@/lib/seo/published-translatio
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import TechnicalArticlesClient from "@/components/resources/technical-articles/TechnicalArticlesClient";
+import TechnicalArticlesClient from "@/components/resources/technical-articles/TechnicalArticlesIntlClient";
 import { getTechnicalArticlesPageData } from "@/services/resources/technical-articles/getTechnicalArticlesPageData";
 import { getGermanTechnicalArticlesPageData, germanTechnicalArticlesMetadata } from "@/services/resources/technical-articles/getGermanTechnicalArticlesPageData";
 import { getItalianTechnicalArticlesPageData, italianTechnicalArticlesMetadata } from "@/services/resources/technical-articles/getItalianTechnicalArticlesPageData";
@@ -22,6 +23,7 @@ import { getHindiTechnicalArticlesPageData, hindiTechnicalArticlesMetadata } fro
 import { languageDraftsEnabled } from "@/lib/i18n/draft-languages";
 
 import "@/app/resources/technical-articles/technical-articles.css";
+import "./product-guides.css";
 
 import type { TechnicalArticleLocale } from "@/data/resources/technical-articles/technical-articles.types";
 
@@ -80,13 +82,13 @@ export default async function TechnicalArticlesIntlPage({
 }: TechnicalArticlesIntlPageProps) {
   const { locale } = await params;
   if (locale === "de" && languageDraftsEnabled) {
-    return <TechnicalArticlesClient pageData={getGermanTechnicalArticlesPageData()} />;
+    return <TechnicalArticlesClient topic={getTopicCopy(locale).index} pageData={getGermanTechnicalArticlesPageData()} />;
   }
   if (locale === "it" && languageDraftsEnabled) {
-    return <TechnicalArticlesClient pageData={getItalianTechnicalArticlesPageData()} />;
+    return <TechnicalArticlesClient topic={getTopicCopy(locale).index} pageData={getItalianTechnicalArticlesPageData()} />;
   }
   if (locale === "hi" && languageDraftsEnabled) {
-    return <TechnicalArticlesClient pageData={getHindiTechnicalArticlesPageData()} />;
+    return <TechnicalArticlesClient topic={getTopicCopy(locale).index} pageData={getHindiTechnicalArticlesPageData()} />;
   }
   if (locale === "de" || locale === "it" || locale === "hi") notFound();
 
@@ -96,7 +98,7 @@ export default async function TechnicalArticlesIntlPage({
 
   const pageData = getTechnicalArticlesPageData(locale);
 
-  return <TechnicalArticlesClient pageData={pageData} />;
+  return <TechnicalArticlesClient topic={getTopicCopy(locale).index} pageData={pageData} />;
 }
 
 export const generateMetadata = withPublishedTranslationMetadata("/resources/technical-articles/", getPageMetadata);

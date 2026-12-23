@@ -1,0 +1,465 @@
+{
+  "index": {
+    "title": "Micropompe a membrana FOREACH – Funzionamento, scelta e applicazioni",
+    "description": "Confronta DPL30, DPL60, DPL30H e DPGL800-BS di FOREACH in base a fluido, portata e pressione differenziale. Scopri il ciclo di aspirazione e mandata, gli esempi di alimentazione, vuoto e scarico e le verifiche sul prototipo.",
+    "short": "Micropompe a membrana",
+    "group": "Guide ai prodotti",
+    "related": "Guide correlate",
+    "summary": "Scegli la pompa per l’alimentazione, il lavaggio o lo scarico in base al fluido, alla portata e alla pressione differenziale.",
+    "enter": "Consulta la guida",
+    "quick": "Accesso rapido alle risorse sulle micropompe a membrana",
+    "actions": [
+      "Confronto modelli",
+      "Montaggio e raccordi",
+      "Cablaggio e controllo",
+      "Schede tecniche"
+    ],
+    "contents": [
+      "Principi di base",
+      "Tipi di pompe",
+      "Guida alla scelta",
+      "Settori di applicazione",
+      "Integrazione e utilizzo",
+      "Diagnosi dei guasti",
+      "Prodotti e assistenza FOREACH"
+    ]
+  },
+  "ui": {
+    "home": "Home",
+    "resources": "Risorse",
+    "articles": "Articoli tecnici",
+    "back": "Indietro",
+    "toc": "In questa pagina",
+    "intro": "Le micropompe a membrana FOREACH si impiegano per l’alimentazione e il ricircolo dei liquidi, il lavaggio e l’aspirazione dei reflui. Per trasferire liquidi, scegli una pompa della serie DPL in base alla portata e alla pressione differenziale di esercizio. La serie offre due portate a scarico libero, 300 mL/min e 600 mL/min, con motore in corrente continua a spazzole o brushless e alimentazione a 12 V o 24 V. Se nella camera entrano alternativamente liquido e aria, valuta la DPGL800-BS, una pompa a membrana a doppia testata per miscele di gas e liquidi utilizzabile anche come pompa per vuoto. Spesso il nome della pompa ne indica la funzione. Nelle stampanti a getto d’inchiostro si parla di pompe di alimentazione, di ritorno o di scarico dell’inchiostro di scarto. Nelle fontanelle per animali si usano pompe di alimentazione o di scarico dell’acqua.",
+    "hero": "Foto della gamma di micropompe a membrana FOREACH",
+    "pump": "Micropompe a membrana",
+    "types": [
+      "Micropompa a membrana per liquidi",
+      "Pompa a membrana per liquidi con elevata contropressione",
+      "Pompa a membrana per miscele di gas e liquidi"
+    ],
+    "dual": "Doppia testata",
+    "free": "Portata a scarico libero",
+    "rated": "Pressione nominale",
+    "vacuum": "Depressione massima",
+    "gas": "gas, per testata",
+    "datasheet": "Scarica la scheda",
+    "english": "inglese",
+    "chinese": "cinese",
+    "reading": "Approfondimenti",
+    "groups": "Articoli tecnici per tipo di pompa",
+    "table": "Tabella 2 – Impieghi e caratteristiche delle micropompe a membrana FOREACH",
+    "head": [
+      "Serie o modello",
+      "Portata a scarico libero",
+      "Pressione",
+      "Criteri di scelta"
+    ],
+    "uses": [
+      "Lavaggio ordinario, rabbocco e travaso. Verifica l’autoadescamento al livello minimo del liquido.",
+      "Risciacquo o ricambio di volumi maggiori. Verifica il tempo di erogazione alla pressione differenziale effettiva.",
+      "Alimentazione attraverso cartucce filtranti o tubi di piccolo diametro. Verifica la portata sotto carico.",
+      "Creazione del vuoto o aspirazione di reflui contenenti aria. Verifica il tempo di evacuazione, il tempo di ripresa dell’aspirazione del liquido e il volume residuo."
+    ],
+    "cycle": "Figura 1 – Animazione del ciclo di aspirazione e mandata della micropompa a membrana DPL30-BB per liquidi",
+    "cycleNote": "La sezione mostra la camera di pompaggio. Le viste dall’alto e da destra mostrano il percorso dei tubi. Le frecce bianche indicano il verso del flusso. La velocità dell’animazione è indicativa.",
+    "play": "Riproduci",
+    "pause": "Pausa",
+    "figures": [
+      "Figura 2 – Portata della pompa per liquidi DPL30 in funzione della depressione in aspirazione (a sinistra) e della contropressione in mandata (a destra)",
+      "Figura 3 – Tempo di evacuazione di una camera vuota da 5 L con la DPGL800. In ascissa la pressione relativa, in ordinata il tempo cumulativo",
+      "Figura 4 – Circuito fluidico completo di uno strumento per diagnostica in vitro"
+    ],
+    "ivd": "Collegamenti dei serbatoi delle soluzioni di lavaggio, preattivazione e attivazione e del contenitore dei reflui con le pompe, le valvole e gli aghi di lavaggio",
+    "zoom": "Ingrandisci",
+    "formula": "La portata di esercizio Q è pari a 60 volte il volume V erogato per ciclo diviso per il tempo effettivo di erogazione t",
+    "branch": "Esempio di volumi erogati per ciclo su quattro canali, con un obiettivo di 2 mL per canale",
+    "goal": "Obiettivo 2 mL",
+    "line": "Canale {n}"
+  },
+  "body": {
+    "ch1": "Struttura e funzionamento di una micropompa a membrana",
+    "s1_1": "Che cos’è una micropompa a membrana?",
+    "s1_1_1": "Una micropompa a membrana è una pompa volumetrica di piccole dimensioni. L’azionamento imprime un moto alternato a una membrana flessibile, facendo variare ciclicamente il volume della camera per aspirare ed espellere il fluido.",
+    "s1_2": "Componenti principali",
+    "s1_2_1": "Nella pompa a camera singola della figura 1, la membrana separa la camera di pompaggio dal meccanismo di azionamento. Un perno eccentrico e una biella trasformano la rotazione dell’albero motore nel moto alternato della membrana. Il volume della camera aumenta e diminuisce a ogni giro. Due valvole di ritegno, una all’ingresso e una all’uscita della testata, determinano il verso del flusso.",
+    "s1_3": "Aspirazione e mandata",
+    "s1_3_1": "<strong>In aspirazione</strong>, la membrana si allontana dalla testata. Il volume della camera aumenta e la pressione scende. La valvola di ingresso si apre, quella di uscita si chiude e il fluido entra nella camera.",
+    "s1_3_2": "<strong>In mandata</strong>, la membrana si avvicina alla testata. Il volume della camera diminuisce e la pressione sale. La valvola di ingresso si chiude, quella di uscita si apre e il fluido viene espulso.",
+    "s1_4": "Caratteristiche e limiti di impiego",
+    "s1_4_1": "Una pompa a camera singola eroga fluido solo durante la fase di mandata, perciò la portata in uscita è pulsante. Se varia la resistenza del circuito, il volume erogato nello stesso intervallo di tempo può cambiare anche a velocità costante. Quando è richiesto un volume preciso per ciclo, verifica la ripetibilità nel circuito reale.",
+    "s1_5": "Confronto con le pompe peristaltiche e a pistone",
+    "s1_5_1": "Criterio",
+    "s1_5_2": "Micropompa a membrana",
+    "s1_5_3": "Pompa peristaltica",
+    "s1_5_4": "Pompa a pistone",
+    "s1_5_5": "Principio di funzionamento",
+    "s1_5_6": "Moto alternato della membrana",
+    "s1_5_7": "Compressione di un tubo flessibile mediante rulli",
+    "s1_5_8": "Moto alternato del pistone",
+    "s1_5_9": "Impieghi principali",
+    "s1_5_10": "Alimentazione, ricircolo, aspirazione e scarico",
+    "s1_5_11": "Trasferimento con il fluido confinato nel tubo",
+    "s1_5_12": "Dosaggio di liquidi",
+    "s1_5_13": "Criteri di scelta",
+    "s1_5_14": "Portata, pressione differenziale e capacità di autoadescamento",
+    "s1_5_15": "Materiale e durata del tubo",
+    "s1_5_16": "Volume per corsa, accuratezza e ripetibilità",
+    "ch2": "Pompe a membrana per liquidi, gas e miscele di gas e liquidi",
+    "s2_1": "Classificazione in base al fluido",
+    "s2_1_1": "Individua il fluido che entra nella camera durante il normale funzionamento. Una pompa autoadescante per liquidi può espellere l’aria dal tubo all’avvio. Se durante il servizio la pompa aspira spesso aria e liquido in alternanza, valuta un modello per miscele di gas e liquidi.",
+    "s2_1_2": "Tabella 1 – Scelta della micropompa a membrana in base al fluido",
+    "s2_1_3": "Tipo di pompa",
+    "s2_1_4": "Fluido nella camera",
+    "s2_1_5": "Criteri di scelta",
+    "s2_1_6": "Micropompa a membrana per liquidi",
+    "s2_1_7": "Soluzioni di lavaggio, reagenti e altri liquidi",
+    "s2_1_8": "Portata alla pressione differenziale effettiva, capacità di autoadescamento e materiali a contatto con il liquido.",
+    "s2_1_9": "Micropompa a membrana per gas",
+    "s2_1_10": "Aria o altro gas compatibile",
+    "s2_1_11": "Portata di aspirazione alla pressione richiesta, volume del recipiente e tempo di evacuazione.",
+    "s2_1_12": "Micropompa a membrana per miscele di gas e liquidi",
+    "s2_1_13": "Ingresso alternato di liquido e aria o presenza di bolle nel liquido",
+    "s2_1_14": "Capacità di riprendere l’aspirazione del liquido dopo l’ingresso di aria e di completare lo svuotamento entro il tempo previsto.",
+    "s2_2": "Classificazione in base alla pressione di esercizio",
+    "s2_2_1": "La pressione differenziale necessaria per travasare un liquido fra due recipienti aperti può essere molto diversa da quella richiesta per farlo passare attraverso un tubo sottile o una cartuccia filtrante. Se il circuito oppone una resistenza elevata, confronta la pressione differenziale che <a>una pompa per alte contropressioni e una pompa standard</a> possono fornire alla portata richiesta. Il valore massimo rilevato durante una prova di resistenza alla pressione non sostituisce la pressione nominale di esercizio indicata nella scheda tecnica.",
+    "s2_3": "Classificazione in base al motore",
+    "s2_3_1": "La presenza o l’assenza di spazzole indica il tipo di commutazione del motore. Le versioni a due o cinque fili si distinguono per il numero di conduttori. Entrambe le pompe FOREACH DPL30 della tabella hanno un’alimentazione a 24 V CC e un collegamento a due fili.",
+    "s2_3_2": "Criterio",
+    "s2_3_3": "Motore CC a spazzole",
+    "s2_3_4": "Motore CC brushless",
+    "s2_3_5": "Esempio di modello",
+    "s2_3_6": "DPL30-24DB-EP/PS",
+    "s2_3_7": "DPL30-24BB-EP/PS",
+    "s2_3_8": "Struttura del motore",
+    "s2_3_9": "Il contatto tra le spazzole e il collettore realizza la commutazione meccanica.",
+    "s2_3_10": "Il circuito di azionamento controlla la sequenza di alimentazione degli avvolgimenti per realizzare la commutazione elettronica.",
+    "s2_3_11": "Durata specificata",
+    "s2_3_12": "3 000 h di funzionamento continuo alla tensione nominale",
+    "s2_3_13": "10 000 h di funzionamento continuo alla tensione nominale",
+    "s2_3_14": "Fattori che incidono sulla durata",
+    "s2_3_15": "Usura delle spazzole e del collettore, carico e aumento di temperatura.",
+    "s2_3_16": "Usura dei cuscinetti, carico e dissipazione del calore nel circuito di azionamento.",
+    "s2_3_17": "Avvii e arresti frequenti",
+    "s2_3_18": "Verifica la corrente di avviamento, l’aumento di temperatura e l’usura delle spazzole.",
+    "s2_3_19": "Controlla il riscaldamento del circuito di azionamento e verifica il riavvio sotto carico dopo brevi soste.",
+    "s2_3_20": "Regolazione della velocità",
+    "s2_3_21": "La velocità si può regolare variando la tensione di armatura. Verifica prima l’intervallo di tensione ammesso per il modello scelto.",
+    "s2_3_22": "La velocità è regolata dal circuito di azionamento. Per il comando PWM esterno, scegli una versione dotata del relativo ingresso di segnale.",
+    "s2_3_23": "<strong>Frequenza di avviamento.</strong> Registra le ore di funzionamento giornaliere e il numero di avvii all’ora. Se una pompa di lavaggio si avvia ogni pochi secondi, esegui una prova di durata con la contropressione e la sequenza di avvio e arresto reali. Le sole ore di funzionamento continuo non consentono di stimare gli anni di servizio.",
+    "s2_3_24": "<strong>Cablaggio e segnale di velocità.</strong> Le due pompe in tabella si avviano e si arrestano inserendo e disinserendo l’alimentazione. Nessuna delle due dispone di fili dedicati al comando o alla retroazione di velocità. Nella versione brushless a cinque fili della DPL30H-24BS, ai due fili di alimentazione si aggiungono il filo PWM per il comando di velocità, il filo DIR per il senso di rotazione del motore e il filo FG per il segnale di velocità in uscita. Verifica la disposizione dei fili e i livelli dei segnali sullo schema di cablaggio del modello scelto.",
+    "s2_4": "Classificazione in base alle testate e alle camere",
+    "s2_4_1": "Il numero di testate descrive la configurazione della pompa, quello delle camere la struttura interna. Per una pompa a doppia testata, individua il circuito collegato a ciascuna testata e verifica se i dati si riferiscono a una sola testata o alla pompa completa prima di stimare la portata nello strumento.",
+    "ch3": "Come scegliere una micropompa a membrana in base a portata, pressione differenziale e fluido?",
+    "s3_1": "Definire il fluido e la funzione della pompa",
+    "s3_1_1": "Individua il fluido che entra nella camera in condizioni normali. Se conosci già la portata e la pressione differenziale di esercizio, consulta direttamente il <a>confronto dei modelli nella sezione 3.8</a>.",
+    "s3_1_2": "<strong>Trasferimento di liquidi.</strong> Stabilisci il volume necessario al punto di utilizzo per ogni ciclo e il tempo disponibile per erogarlo. Calcola quindi la portata e la pressione differenziale di esercizio. Anche se un filtro o un tubo sottile genera una contropressione elevata, si applicano i criteri di scelta delle pompe per liquidi.",
+    "s3_1_3": "<strong>Creazione del vuoto.</strong> Se la pompa è collegata alla linea del gas di un recipiente a tenuta, annota il volume iniziale di gas, la pressione da raggiungere e il tempo di evacuazione ammesso. Verifica la capacità di aspirazione come indicato nella sezione 3.4.",
+    "s3_1_4": "<strong>Aspirazione di reflui contenenti aria.</strong> Se i reflui e l’aria attraversano la camera in alternanza, valuta il tempo di ripresa dell’aspirazione del liquido, il tempo di svuotamento e il volume residuo ammesso.",
+    "s3_2": "Calcolo della portata di esercizio",
+    "s3_2_1": "Nell’alimentazione intermittente la pompa eroga liquido solo per una parte del ciclo. La portata media necessaria in questa fase si calcola con l’equazione (1).",
+    "s3_2_2": "<i>Q</i> è la portata media richiesta durante l’erogazione (mL/min), <i>V</i> il volume per ciclo (mL) e <i>t</i> il tempo effettivo di erogazione (s).",
+    "s3_2_3": "Supponiamo che in ogni ciclo di 10 s si debbano erogare 3 mL in 3 s. Applicando l’equazione (1) si ottiene <i>Q</i> = 60 mL/min. La media sull’intero ciclo è di soli 18 mL/min. Per scegliere la pompa, verifica che possa fornire 60 mL/min.",
+    "s3_3": "Verifica della pressione differenziale di esercizio",
+    "s3_3_1": "Calcola la pressione differenziale richiesta dal circuito a 60 mL/min e verifica che la pompa in esame eroghi la portata necessaria nelle stesse condizioni. Quando leggi la <a>curva portata-pressione</a>, controlla se l’asse orizzontale riporta la depressione in aspirazione, la contropressione in mandata o la differenza di pressione tra mandata e aspirazione.",
+    "s3_3_2": "Supponiamo che in un tubo a sezione circolare lungo 1 m scorra acqua a temperatura ambiente e che gli altri componenti causino una perdita di carico complessiva di 10 kPa. In regime laminare stazionario, riducendo il diametro interno da 2 mm a 1 mm, la pressione differenziale richiesta passa da 12,5 kPa a 50,7 kPa.",
+    "s3_3_3": "La portata a scarico libero della DPL30 è di 300 mL/min. La curva indica circa 160 mL/min con una contropressione in mandata di 100 kPa. Se anche l’ingresso è in depressione, registra separatamente le pressioni di aspirazione e mandata e ripeti la prova nelle condizioni di aspirazione effettive. <a>Come ricavare il punto di funzionamento dalle curve della pompa e del circuito</a>.",
+    "s3_4": "Valutazione dell’autoadescamento e del grado di vuoto",
+    "s3_4_1": "<strong>Autoadescamento delle pompe per liquidi.</strong> Riproduci il dislivello tra la superficie del liquido al livello minimo e l’ingresso della pompa. Mantieni la lunghezza e il diametro interno reali del tubo di aspirazione. Misura il <a>tempo che precede la prima uscita di liquido all’avvio a secco e al riavvio con pompa già adescata</a>. L’altezza di autoadescamento e il grado di vuoto si misurano in condizioni diverse.",
+    "s3_4_2": "<strong>Evacuazione di un recipiente.</strong> Specifica se la pressione richiesta è relativa o assoluta. Sulla curva di portata del gas verifica la capacità di aspirazione in prossimità di tale pressione. Stima il <a>tempo per passare dalla pressione iniziale a quella richiesta</a>, poi misuralo sul recipiente reale. Verifica anche l’effetto di eventuali perdite o ingressi continui di aria.",
+    "s3_4_3": "Dalla <a>curva di evacuazione di una camera da 5 L con la DPGL800-BS</a> si ricava che la pressione relativa impiega circa 3,3 minuti per scendere da 0 a −80 kPa e altri 5,7 minuti per arrivare a −90 kPa. Considera anche quest’ultima fase nella scelta della pompa. Il grafico originale non specifica il collegamento delle due testate. Ripeti la misura con il collegamento e il volume di gas effettivi dello strumento.",
+    "s3_4_4": "<strong>Alternanza di gas e liquido.</strong> Fai emergere e immergi di nuovo la bocca di aspirazione seguendo il ciclo dello strumento. Misura il tempo che intercorre dal nuovo contatto con il liquido alla ripresa dell’erogazione continua, quindi il volume residuo a fine ciclo.",
+    "s3_5": "Compatibilità dei materiali a contatto con il fluido",
+    "s3_5_1": "Per il liquido di processo, la soluzione di lavaggio e la miscela di reflui, annota composizione, concentrazione, temperatura e tempo di contatto. Verifica la compatibilità dei <a>materiali di testata, membrana, lamelle delle valvole e guarnizioni</a>. Dopo la prima selezione, esegui prove di avvio e arresto sotto carico. Confronta portata, tenuta e autoadescamento prima e dopo le prove.",
+    "s3_6": "Motore, alimentazione e comando",
+    "s3_6_1": "Le DPL30, DPL60 e DPL30H sono disponibili a 12 V o 24 V CC con motore a spazzole o brushless. La DPGL800-BS monta un motore brushless a 24 V CC. Se serve la regolazione della velocità, verifica il <a>cablaggio e le interfacce di comando del motore brushless</a> in base al codice completo del modello. Prova l’avviamento e l’erogazione alla velocità minima prevista.",
+    "s3_7": "Durata utile e condizioni di esercizio",
+    "s3_7_1": "Annota la durata di ogni fase di marcia e di arresto, il numero di cicli giornalieri e la pressione sotto carico. Se la <a>durata indicata nella scheda tecnica deriva da prove in servizio continuo</a> e gli avvii sono frequenti, esegui una prova di durata anche con il ciclo reale. Ricontrolla periodicamente il tempo di avviamento e la portata di esercizio.",
+    "s3_7_2": "Nell’esempio della sezione 3.2, supponiamo che la pompa si avvii ogni 10 s e resti in funzione per 3 s. In 1 ora di attività dello strumento, la pompa accumula 18 minuti di funzionamento e 360 avvii. Includi entrambi i dati nel piano di prova.",
+    "s3_8": "Confronto tra i modelli di micropompe a membrana FOREACH",
+    "s3_8_1": "La tabella 2 serve per la selezione preliminare. Le prime tre righe indicano la portata di liquido a scarico libero e la pressione nominale. L’ultima riporta la portata di gas a scarico libero per singola testata e la depressione massima della pompa per miscele di gas e liquidi. Seleziona il modello per consultarne i dati tecnici.",
+    "s3_8_2": "La portata a scarico libero e i valori di pressione si riferiscono a condizioni diverse. I 6 L/min della DPGL800-BS non rappresentano la portata di scarico dei reflui e non consentono di calcolare il tempo per raggiungere la depressione voluta. Per il trasferimento continuo di solo liquido, scegli una pompa per liquidi.",
+    "s3_9": "Esempi di scelta della pompa",
+    "s3_9_1": "<strong>Lavaggio ordinario.</strong> Per erogare 3 mL in 3 s serve una portata media di 60 mL/min. Nelle ipotesi della sezione 3.3, con un tubo lungo 1 m e di diametro interno pari a 1 mm, il circuito richiede circa 50,7 kPa di pressione differenziale. Per valutare la DPL30, verifica le condizioni di aspirazione, la contropressione in mandata e la portata disponibile. Regola gli istanti di avvio e arresto in base al ciclo reale e controlla che il volume di ogni erogazione rientri nei limiti ammessi.",
+    "s3_9_2": "<strong>Alimentazione con contropressione elevata.</strong> Supponiamo che la portata richiesta resti di 60 mL/min, ma che la pressione differenziale necessaria salga a 150 kPa. Il valore supera la pressione nominale delle DPL30 e DPL60. Valuta per prima la <a>DPL30H per liquidi con elevata contropressione</a>. Verifica la portata effettiva a 150 kPa e la tenuta alla pressione del circuito.",
+    "s3_9_3": "<strong>Raccolta sotto vuoto e scarico di reflui contenenti aria.</strong> Per una stessa vaschetta di raccolta, se la pompa aspira l’aria dalla parte superiore di un flacone a tenuta, misura il tempo per creare il vuoto. Se aspira direttamente i reflui con ingressi intermittenti di aria, misura il tempo di ripresa dell’aspirazione del liquido e il volume residuo. In entrambi i casi puoi valutare la <a>DPGL800-BS per miscele di gas e liquidi</a>, ma cambiano i criteri di collaudo.",
+    "s3_9_4": "Una volta individuati i modelli, usa la <a>lista di controllo per la scelta e il collaudo</a> per verificare le condizioni operative e pianificare le prove sul prototipo.",
+    "ch4": "Applicazioni negli strumenti di analisi e nella stampa a getto d’inchiostro",
+    "ch4_1": "Nello stesso strumento, pompe diverse possono occuparsi dell’alimentazione del liquido, della creazione del vuoto e dello scarico. I parametri da controllare dipendono dalla funzione del circuito.",
+    "s4_1": "Lavaggio e scarico dei reflui nella diagnostica in vitro",
+    "s4_1_1": "Per lavare le cuvette di reazione di un analizzatore biochimico, somma le portate degli aghi di lavaggio aperti contemporaneamente. Confronta poi la portata della DPL30 e della DPL60 alla pressione differenziale reale. Durante il collaudo, <a>raccogli separatamente il liquido di ogni canale</a>. Un volume totale corretto può nascondere un’erogazione insufficiente da un singolo ago.",
+    "s4_1_2": "Per svuotare la stessa vaschetta di raccolta si può ricorrere all’<a>aspirazione diretta del liquido o all’aspirazione indiretta sotto vuoto</a>.",
+    "s4_1_3": "Con l’<strong>aspirazione diretta</strong>, i reflui attraversano la testata. Se la bocca di aspirazione emerge periodicamente, prova la DPGL800-BS in presenza di aria. Registra il tempo di ripresa dopo la nuova immersione e il volume residuo sul fondo della vaschetta.",
+    "s4_1_4": "Quando la pompa <strong>aspira aria da un flacone a tenuta</strong>, la differenza di pressione fa entrare i reflui nel flacone di raccolta. Verifica il tempo necessario per creare la depressione e prevedi come impedire al liquido di entrare nella linea del gas quando il flacone è pieno.",
+    "s4_2": "Campionamento e alimentazione negli analizzatori d’acqua",
+    "s4_2_1": "Le linee di campionamento sono spesso lunghe e la resistenza del filtro può aumentare con l’uso. Per confrontare l’erogazione prima e dopo la sostituzione della cartuccia, mantieni la lunghezza effettiva del tubo e l’altezza di prelievo. Misura il volume che arriva al punto di utilizzo nel tempo previsto. Registra contemporaneamente le pressioni in ingresso e in uscita per capire se la resistenza prevalente si trova <a>in aspirazione o in mandata</a>.",
+    "s4_2_2": "Se la depressione in ingresso aumenta con l’uso della cartuccia, controlla prima il filtro di aspirazione e il tubo di campionamento. Se la perdita di carico principale è dovuta al filtro in mandata, verifica la portata richiesta con la perdita di carico rilevata poco prima della sostituzione. Valuta quindi se occorre la DPL30H. In entrambi i casi conserva come riferimento i dati ottenuti con la cartuccia nuova.",
+    "s4_3": "Alimentazione multicanale nei sistemi di automazione di laboratorio",
+    "s4_3_1": "Supponiamo che ciascuno dei quattro canali debba ricevere 2 mL in 3 secondi. Con apertura simultanea occorrono 160 mL/min in totale. Con apertura in sequenza servono 40 mL/min per canale e almeno 12 secondi complessivi, più il tempo di commutazione delle valvole. Verifica la durata massima ammessa dalla stazione di lavoro e confronta i punti di funzionamento della DPL30 e della DPL60 alla portata corrispondente.",
+    "s4_4": "Alimentazione e ritorno dell’inchiostro nelle stampanti a getto d’inchiostro",
+    "s4_4_1": "In un circuito di ricircolo, la <a>pompa di alimentazione e la pompa di ritorno</a> svolgono funzioni distinte. La prima rifornisce la testina di stampa, la seconda recupera l’inchiostro non espulso. Verifica la portata di ricircolo tenendo conto della temperatura e della viscosità effettive dell’inchiostro e della resistenza del filtro. Misura poi le oscillazioni di pressione alla testina. Consulta il relativo manuale per conoscere i limiti ammessi.",
+    "s4_4_2": "Se la pompa dell’inchiostro di scarto della stazione di manutenzione aspira anche aria, prova questa fase separatamente dall’alimentazione continua. Verifica la compatibilità dell’inchiostro e del liquido di lavaggio con i materiali a contatto. Durante il ciclo di manutenzione reale, controlla che l’aspirazione riprenda dopo l’ingresso di aria.",
+    "ch5": "Montaggio, collegamento dei tubi e controllo del motore",
+    "s5_1": "Montaggio e fissaggio",
+    "s5_1_1": "Verifica sul disegno d’ingombro la posizione dei fori di fissaggio e l’orientamento della testata. Lascia spazio per i raccordi, le curve dei tubi e il cablaggio. Fissa prima il corpo della pompa, poi collega i tubi secondo il percorso previsto. Confronta la posizione della pompa prima e dopo il collegamento. Controlla che i tubi non tirino la testata e che la pompa e i raccordi non tocchino l’involucro.",
+    "s5_2": "Collegamento dei tubi di aspirazione e mandata",
+    "s5_2_1": "Segui il flusso dal serbatoio al punto di utilizzo passando per il tubo di aspirazione, la pompa e la valvola di distribuzione. Annota il <a>diametro interno</a> e la lunghezza di ogni tratto. Controlla che non entri aria in aspirazione, che i tubi flessibili non siano strozzati e che i raccordi non siano sollecitati lateralmente.",
+    "s5_2_2": "Gli attacchi portagomma delle DPL30 e DPL60 accettano tubi flessibili con diametro interno di 3,2 mm. Sostieni il corpo della pompa e infila il tubo lungo l’asse del portagomma, lasciando gioco nelle curve. La <a>DPL30H utilizza raccordi a compressione</a> per tubo rigido con diametro esterno di 6 mm e interno di 4 mm. Prima del montaggio controlla lo stato dell’estremità del tubo e la profondità di inserimento. La dimostrazione seguente vale solo per gli attacchi portagomma.",
+    "s5_3": "Cablaggio elettrico e regolazione della velocità",
+    "s5_3_1": "Consideriamo la DPL60 brushless. Nella versione a due fili verifica la tensione di alimentazione e la polarità. In quella a cinque fili controlla anche l’ingresso PWM per la velocità, il segnale di retroazione FG e il comando del senso di rotazione. Verifica la disposizione dei fili e i livelli dei segnali sullo schema di cablaggio corrispondente.",
+    "s5_3_2": "Il segnale FG indica la velocità del motore. Anche se il motore gira, una sacca d’aria all’ingresso può impedire al liquido di raggiungere il punto di utilizzo. Durante la messa a punto registra insieme i comandi di avvio e arresto, l’istante della prima uscita di liquido e il volume per ciclo.",
+    "s5_4": "Pulsazioni della portata e rumore",
+    "s5_4_1": "A parità di velocità e carico, osserva le <a>oscillazioni di portata e pressione in mandata</a>, le vibrazioni della pompa e il rumore nei punti di contatto tra tubi e involucro. Dopo aver modificato il fissaggio o il percorso dei tubi, misura di nuovo il volume al punto di utilizzo.",
+    "s5_5": "Progettazione di un circuito multicanale",
+    "s5_5_1": "Se quattro aghi di lavaggio devono ricevere contemporaneamente 2 mL ciascuno in 3 secondi, occorre una portata totale di 160 mL/min. Raccogli il liquido di ogni canale in un recipiente separato, per un totale di quattro recipienti. Nell’esempio seguente il totale è di 8 mL, ma il canale 1 riceve solo metà del volume richiesto.",
+    "s5_6": "Verifica delle prestazioni dopo l’integrazione",
+    "s5_6_1": "Il volume in eccesso di 1 mL sul canale 4 maschera la carenza sul canale 1. Mantieni costanti la velocità della pompa e il tempo di apertura delle valvole. Confronta la lunghezza dei tubi, le curve e lo stato degli aghi. Se tutti i canali erogano troppo poco, controlla il tratto comune e <a>misura la portata in funzione della pressione differenziale</a>.",
+    "ch6": "Diagnosi dei guasti più comuni delle micropompe a membrana",
+    "s6_1": "Sintomi e verifiche",
+    "s6_1_1": "Individua la fase in cui compare il problema, poi esegui i controlli indicati nella tabella. Modifica una sola condizione alla volta e annota i risultati prima e dopo ogni intervento.",
+    "s6_1_2": "<strong>All’avvio non esce liquido.</strong> Controlla il verso dei collegamenti e la tenuta del tubo di aspirazione. Confronta l’avvio a secco con il riavvio dopo aver bagnato la camera.",
+    "s6_1_3": "<strong>La portata iniziale è normale, poi diminuisce.</strong> Verifica lo <a>sfiato del serbatoio</a>, quindi confronta le pressioni di ingresso e di uscita con lo stato della cartuccia filtrante.",
+    "s6_1_4": "<strong>Solo un canale eroga troppo poco.</strong> Controlla prima il tubo e l’ago di quel canale. Se il problema riguarda tutti i canali, verifica il punto di funzionamento sul tratto comune.",
+    "s6_1_5": "Tabella 3 – Problemi frequenti delle micropompe a membrana e metodi di verifica",
+    "s6_1_6": "Sintomo",
+    "s6_1_7": "Cosa controllare",
+    "s6_1_8": "Come verificare",
+    "s6_1_9": "<a>Mancato adescamento al primo avvio</a>",
+    "s6_1_10": "Verso dei collegamenti, livello minimo del liquido, tenuta del raccordo di ingresso e sacche d’aria.",
+    "s6_1_11": "A parità di altezza di aspirazione, confronta il tempo necessario alla prima erogazione con la pompa asciutta e dopo averla bagnata.",
+    "s6_1_12": "Portata insufficiente dopo il montaggio",
+    "s6_1_13": "Filtro, valvole, diametro dei tubi e resistenza al punto di utilizzo.",
+    "s6_1_14": "Registra le pressioni di ingresso e uscita e il volume erogato per distinguere una carenza complessiva da una <a>distribuzione disomogenea fra i canali</a>.",
+    "s6_1_15": "Svuotamento incompleto dopo l’ingresso di aria",
+    "s6_1_16": "Posizione della bocca di aspirazione, durata dell’ingresso di aria e fluidi ammessi dalla pompa.",
+    "s6_1_17": "Misura il tempo dal nuovo contatto con il liquido alla ripresa dell’erogazione e il volume residuo a fine ciclo.",
+    "s6_1_18": "Perdite di liquido",
+    "s6_1_19": "Punti di perdita nei collegamenti tra raccordi e tubi, nelle guarnizioni o nella testata.",
+    "s6_1_20": "Prima dell’ispezione arresta l’apparecchio e scarica la pressione secondo le istruzioni di manutenzione. Dopo la riparazione ripeti la prova di tenuta prevista.",
+    "s6_1_21": "<a>Aumento del rumore o delle vibrazioni</a>",
+    "s6_1_22": "Punti di fissaggio, contatto tra tubi e involucro e ingresso di aria in aspirazione.",
+    "s6_1_23": "A parità di velocità e carico, confronta i risultati prima e dopo la modifica del fissaggio.",
+    "s6_1_24": "Calo delle prestazioni dopo un uso prolungato",
+    "s6_1_25": "Ore di funzionamento accumulate, numero di avvii e arresti, variazioni del fluido e registro di manutenzione.",
+    "s6_1_26": "Misura di nuovo la portata e il tempo di avviamento nelle condizioni iniziali. Valuta le variazioni in base ai risultati delle prove di durata.",
+    "s6_2": "Manutenzione e ripetizione delle prove",
+    "s6_2_1": "Conserva i dati del primo collaudo relativi a tubazioni, livello del liquido, velocità e fluido di prova. Dopo ogni intervento ripeti le prove nelle stesse condizioni. Confronta il tempo di primo avviamento, la portata di esercizio e la tenuta per distinguere gli effetti delle modifiche al circuito dalle variazioni delle prestazioni della pompa.",
+    "ch7": "Schede tecniche FOREACH e prove sul prototipo",
+    "s7_1": "Verifica dei modelli e della documentazione tecnica",
+    "s7_1_1": "Dopo aver individuato la serie nella <a>tabella 2</a>, verifica motore, alimentazione, materiali a contatto con il fluido e attacchi in base al codice completo del modello. Per la progettazione meccanica consulta il disegno d’ingombro e per quella elettrica lo schema di cablaggio. Se la pompa ha due testate, indica il circuito di ciascuna.",
+    "s7_2": "Verifica del prototipo e richiesta di assistenza nella scelta",
+    "s7_2_1": "Indica ai tecnici FOREACH la funzione dello strumento, il fluido, il volume o la pressione richiesti, il tempo disponibile e le esigenze di controllo. Se non hai ancora misurato la pressione differenziale, allega alla richiesta uno schema del circuito con diametri, lunghezze e posizione di filtri, valvole e aghi. Durante le prove sul prototipo, annota le condizioni e le eventuali non conformità nella lista seguente. Prima della produzione in serie, verifica la configurazione finale e i criteri di collaudo dello strumento completo seguendo la <a>procedura di integrazione OEM</a>.",
+    "s7_2_2": "<strong>Esempio di richiesta.</strong> Per il lavaggio usiamo acqua pura a temperatura ambiente. La pompa si avvia ogni 10 secondi e deve erogare 3 mL in 3 secondi. Il livello minimo è 0,3 m sotto l’ingresso della pompa. Il tubo di mandata ha un diametro interno di 1,5 mm, è lungo 1 m e termina con un ago di lavaggio. Lo strumento fornisce 24 V CC. Chiediamo assistenza per verificare il tempo di primo adescamento e la portata sotto carico."
+  },
+  "video": {
+    "titles": [
+      "Video · Prove di pressione e scelta del motore",
+      "Video · Scelta della pompa e prove di portata",
+      "Video · Montaggio e collegamento dei tubi",
+      "Video · Cablaggio e controllo"
+    ],
+    "items": [
+      "Pressione massima rilevata nella prova della serie 30H",
+      "Pressione massima rilevata nella prova della serie 60",
+      "Oltre alla durata, cosa cambia tra una pompa a spazzole e una brushless?",
+      "Come scegliere tra le pompe a membrana per liquidi DPL30 e DPL30H",
+      "Prova di portata della DPL60 brushless",
+      "Montaggio di una pompa a membrana e precauzioni",
+      "Come evitare la rottura del portagomma della pompa",
+      "Perché scegliere una pompa a membrana brushless a due fili?",
+      "Funzione dei singoli fili in una pompa brushless a cinque fili"
+    ],
+    "labels": [
+      "Vedi la prova di pressione della serie 30H",
+      "Vedi la prova di pressione della serie 60",
+      "Confronta i motori a spazzole e brushless",
+      "Come scegliere tra 100 kPa e 600 kPa",
+      "DPL60 – Curva di portata e verifiche sullo strumento",
+      "Guarda il tutorial di montaggio in cinese",
+      "Come abbinare il diametro interno del tubo al portagomma",
+      "Quando scegliere due o cinque fili",
+      "Schema dei collegamenti PWM, DIR e FG"
+    ],
+    "close": "Chiudi video",
+    "play": "Riproduci video",
+    "watch": "Guarda su YouTube"
+  },
+  "check": {
+    "title": "Lista di controllo per le condizioni di esercizio e il collaudo del prototipo",
+    "intro": "Seleziona l’applicazione e spunta le voci verificate. Le selezioni restano memorizzate quando passi da un’applicazione all’altra e si azzerano se ricarichi la pagina. L’esito delle prove sul prototipo dipende dai criteri di collaudo dello strumento.",
+    "choose": "Scegli l’applicazione",
+    "progress": "Voci verificate {done} / {total}",
+    "headers": [
+      "Voce da verificare",
+      "Prima della scelta",
+      "Prove e dati del prototipo"
+    ],
+    "send": "Aggiungi le condizioni alla richiesta",
+    "hint": "Completa i parametri nel campo «La tua richiesta» e controllali prima dell’invio.",
+    "notes": "Indica il codice completo del modello, il numero del prototipo, il collegamento delle testate e la data della prova. Riporta separatamente i valori richiesti, l’intervallo misurato e i cicli non conformi per agevolare la ripetizione delle prove.",
+    "example": "Esempio di registrazione con dati ipotetici",
+    "record": "Ogni ago di lavaggio deve erogare almeno 3,0 mL in 3 secondi. Le tre misure sono 2,8, 3,1 e 3,1 mL. La media è di 3,0 mL, ma il primo volume è inferiore al limite. Verifica separatamente il riempimento iniziale e la sequenza di apertura della valvola.",
+    "error": "Al momento non è possibile compilare il modulo. Riprova più tardi.",
+    "limit": "Il campo «La tua richiesta» ammette al massimo {max} caratteri. Il testo originale è stato conservato. Abbrevialo prima di aggiungere le condizioni operative.",
+    "checked": "Voci verificate",
+    "conditions": [
+      {
+        "label": "Alimentazione del liquido di lavaggio",
+        "headline": "Ogni canale riceve il volume richiesto nel tempo previsto?",
+        "template": "Liquido di lavaggio ____\nCanali alimentati contemporaneamente ____\nVolume per canale e per ciclo ____ mL\nTempo effettivo di erogazione ____ s\nScostamento ammesso ____ mL",
+        "rows": [
+          [
+            "Liquido di lavaggio",
+            "Annota composizione, concentrazione, temperatura e tempo di contatto dei liquidi di processo e di lavaggio.",
+            "Verifica i materiali di testata, membrana, lamelle delle valvole e guarnizioni. Registra le variazioni dopo l’immersione e il funzionamento."
+          ],
+          [
+            "Volume per ciclo",
+            "Specifica il volume richiesto per canale, lo scostamento ammesso, i canali aperti contemporaneamente e il tempo effettivo di erogazione.",
+            "Raccogli separatamente il liquido di ogni canale alla cadenza reale. Registra il primo volume erogato e quelli successivi."
+          ],
+          [
+            "Resistenza del circuito",
+            "Indica diametro e lunghezza dei tubi, caratteristiche di valvole e aghi di lavaggio e punti di misura della pressione.",
+            "Misura contemporaneamente le pressioni in aspirazione e mandata e il volume al punto di utilizzo. Verifica il punto di funzionamento."
+          ],
+          [
+            "Autoadescamento",
+            "Indica il livello minimo, l’altezza dell’ingresso e se la pompa è inizialmente asciutta o già adescata.",
+            "Registra il tempo necessario per ottenere un flusso continuo al primo avvio e il tempo di ripresa dell’erogazione dopo un arresto."
+          ],
+          [
+            "Cicli ripetuti",
+            "Annota alimentazione, segnale di regolazione della velocità, durata di ogni fase di marcia e intervallo di arresto.",
+            "A impostazioni invariate, registra minimo, massimo e scostamento per canale e verifica la conformità di ogni ciclo."
+          ]
+        ]
+      },
+      {
+        "label": "Contropressione elevata",
+        "headline": "Il volume erogato resta conforme se variano la resistenza del filtro e il carico al punto di utilizzo?",
+        "template": "Fluido e temperatura ____\nPortata richiesta ____ mL/min\nPressione differenziale di esercizio ____ kPa\nDiametro interno e lunghezza del tubo ____\nFiltro e carico al punto di utilizzo ____",
+        "rows": [
+          [
+            "Condizioni di esercizio",
+            "Definisci il volume necessario al punto di utilizzo, il tempo di erogazione, la temperatura e la viscosità del liquido.",
+            "Per la portata richiesta, consulta la curva portata-pressione differenziale della configurazione scelta. Annota i punti di funzionamento da confrontare."
+          ],
+          [
+            "Intervallo di pressione",
+            "Indica la pressione ammessa e la pressione differenziale richiesta per ogni filtro, valvola, tubo e raccordo.",
+            "Verifica le condizioni di impiego dei componenti. Individua quello con la pressione ammessa più bassa e segna i punti di misura."
+          ],
+          [
+            "Condizioni di aspirazione",
+            "Indica il livello minimo, la lunghezza e il diametro interno del tubo in ingresso e il filtro di aspirazione.",
+            "Misura la pressione in ingresso e il tempo che precede la prima erogazione per individuare eventuali restrizioni in aspirazione."
+          ],
+          [
+            "Resistenza del filtro",
+            "Definisci le perdite di carico previste con la cartuccia nuova e poco prima della sostituzione. Indica le portate richieste nei due casi.",
+            "Confronta i due livelli di resistenza entro i limiti ammessi. Registra le pressioni di ingresso e uscita, la portata e il volume per ciclo."
+          ],
+          [
+            "Avvio e arresto",
+            "Registra la sequenza di commutazione delle valvole, la durata sotto carico per ciclo, l’alimentazione e la regolazione della velocità.",
+            "Durante il ciclo reale registra la pressione all’avvio, a regime e nelle fasi di commutazione. Misura di nuovo il volume erogato."
+          ]
+        ]
+      },
+      {
+        "label": "Creazione del vuoto",
+        "headline": "Si raggiunge la depressione richiesta nel tempo previsto con il recipiente effettivo?",
+        "template": "Volume utile di gas ____ L\nPressione relativa o assoluta ____\nPressione iniziale ____ kPa\nPressione richiesta ____ kPa\nTempo di evacuazione ammesso ____ s",
+        "rows": [
+          [
+            "Circuito del gas",
+            "Indica la presa di aspirazione, il recipiente sotto vuoto, il filtro del gas e le protezioni contro l’ingresso di liquido nella camera.",
+            "Controlla la tenuta dei collegamenti e verifica l’efficacia delle protezioni a recipiente pieno."
+          ],
+          [
+            "Volume utile",
+            "Registra il volume totale del recipiente, il livello iniziale del liquido e il volume di gas nei tubi collegati.",
+            "Esegui le prove con i volumi di gas massimo e minimo previsti. Conserva i dati del livello iniziale."
+          ],
+          [
+            "Riferimento di pressione",
+            "Definisci la pressione iniziale e quella richiesta, lo scostamento ammesso, il punto di misura e l’istante di avvio del cronometro.",
+            "Specifica se la pressione è relativa o assoluta. Registrane l’andamento nel tempo nel punto di misura previsto per lo strumento."
+          ],
+          [
+            "Tempo di evacuazione",
+            "Verifica l’alimentazione, la velocità, le testate utilizzate e la curva di portata del gas nell’intervallo di pressione richiesto.",
+            "Con il collegamento effettivo, misura il tempo necessario per raggiungere la pressione richiesta. Annota i cicli in cui non viene raggiunta."
+          ],
+          [
+            "Ripristino del vuoto",
+            "Indica la pressione richiesta con ingresso continuo di aria, alla commutazione delle valvole e all’avvio del ciclo successivo.",
+            "Registra la variazione di pressione durante il mantenimento del vuoto e il tempo per ripristinare la depressione richiesta dopo un ingresso di aria."
+          ]
+        ]
+      },
+      {
+        "label": "Reflui contenenti aria",
+        "headline": "Dopo ingressi intermittenti di aria, l’aspirazione riprende in tempo per rispettare il limite di volume residuo?",
+        "template": "Composizione dei reflui e ingresso di aria ____\nVolume iniziale ____ mL\nVolume residuo ammesso ____ mL\nTempo massimo di svuotamento ____ s\nTempo di ripresa ammesso ____ s",
+        "rows": [
+          [
+            "Stato dei reflui",
+            "Registra composizione, concentrazione, temperatura ed eventuale presenza di schiuma o particelle.",
+            "Verifica i fluidi ammessi dalla pompa e i materiali a contatto. Indica il fluido di prova e le differenze rispetto ai reflui reali."
+          ],
+          [
+            "Obiettivo di svuotamento",
+            "Indica il volume iniziale, il volume residuo ammesso, il tempo massimo di svuotamento e il numero di cicli.",
+            "Misura il tempo di svuotamento e il volume residuo a ogni ciclo applicando gli stessi criteri di inizio e fine."
+          ],
+          [
+            "Aspirazione e mandata",
+            "Indica altezza della bocca di aspirazione, diametro e lunghezza dei tubi, contropressione in mandata e variazioni di livello.",
+            "Riproduci i percorsi effettivi di aspirazione e mandata. Registra le condizioni di ingresso, il carico in uscita e l’esito dello svuotamento."
+          ],
+          [
+            "Alternanza aria-liquido",
+            "Definisci la frequenza e la durata dell’emersione della bocca di aspirazione e l’istante in cui torna a immergersi.",
+            "Cronometra il tempo dal nuovo contatto con il liquido alla ripresa dell’erogazione continua."
+          ],
+          [
+            "Cicli consecutivi",
+            "Indica alimentazione, durata di marcia, intervalli e tempi di aspirazione dell’aria e del liquido.",
+            "Registra i cicli con svuotamento incompleto o mancata ripresa dell’aspirazione di liquido. Esamina il ciclo più sfavorevole."
+          ]
+        ]
+      }
+    ]
+  },
+  "tube": {
+    "title": "Si può mantenere la stessa pompa riducendo il diametro interno da 2 mm a 1 mm?",
+    "intro": "Manteniamo la portata a 60 mL/min. Supponiamo che a questa portata la pompa fornisca una pressione differenziale di 30 kPa. Se aghi, valvole e altri componenti assorbono 10 kPa, restano 20 kPa per il tubo rettilineo. Varia la lunghezza per confrontare i tre diametri.",
+    "chart": "Pressione differenziale in base al diametro",
+    "length": "Lunghezza",
+    "id": "Ø int.",
+    "available": "Δp disponibile",
+    "required": "Δp richiesta",
+    "legend": [
+      "Resto del circuito",
+      "Perdita nel tubo rettilineo",
+      "Perdita nel tubo rettilineo oltre il limite"
+    ],
+    "yes": "Con il tubo più corto, prova prima la pompa attuale.",
+    "yesText": "Con un tubo lungo {m} m e di diametro interno pari a 1,0 mm servono {dp} kPa, meno dei 30 kPa ipotizzati. Verifica di nuovo il volume al punto di utilizzo con il ciclo reale.",
+    "no": "Prova prima un tubo con diametro interno di 1,5 mm.",
+    "noText": "Con un tubo lungo {m} m e di diametro interno pari a 1,0 mm servono {dp} kPa, più dei 30 kPa disponibili. Passando a 1,5 mm bastano {alt} kPa. Se devi mantenere il diametro di 1,0 mm, prova ad accorciare il tubo a 0,4 m. Se anche la lunghezza è fissa, confronta la pressione differenziale fornita da altre pompe a 60 mL/min.",
+    "note": "Stima in regime laminare stazionario in un tubo circolare di diametro costante, con viscosità dinamica dell’acqua pari a 1,0 mPa·s. La pressione differenziale della pompa è ipotetica e i dati del grafico sono valori calcolati.",
+    "why": "Perché dimezzando il diametro interno la perdita di carico del tubo rettilineo aumenta di 16 volte?",
+    "law": "Trascurando gli effetti d’ingresso, la legge di Poiseuille consente di stimare la perdita di carico in un tubo circolare in regime laminare stazionario completamente sviluppato.",
+    "math": "La perdita di carico nel tubo rettilineo si ottiene moltiplicando 128 per la viscosità dinamica, la lunghezza del tubo e la portata volumetrica e dividendo il risultato per il prodotto di pi greco e del diametro interno elevato alla quarta potenza.",
+    "explain": [
+      "Δp indica la perdita di carico nel tubo rettilineo (Pa), μ la viscosità dinamica (Pa·s), L la lunghezza del tubo (m), q la portata volumetrica (m³/s) e d il diametro interno (m).",
+      "Poniamo μ = 0,001 Pa·s e L = 1 m. La portata di 60 mL/min equivale a q = 1,0 × 10⁻⁶ m³/s. Con diametri interni di 2,0, 1,5 e 1,0 mm, le perdite di carico nel tubo rettilineo sono rispettivamente di circa 2,55, 8,05 e 40,74 kPa. Sommando i 10 kPa degli altri componenti si ottiene la pressione differenziale richiesta dal circuito.",
+      "A parità di portata, viscosità e lunghezza, riducendo il diametro interno da 2 mm a 1 mm il rapporto tra le perdite di carico è (2 ÷ 1)⁴ = 16. Questo fattore vale solo per il tratto rettilineo sostituito.",
+      "Con un diametro interno di 1 mm bastano circa 0,49 m di tubo per esaurire il margine di 20 kPa. Nello strumento incidono anche le pulsazioni della portata, le perdite localizzate e le fasi di avvio e arresto. Registra contemporaneamente la pressione differenziale fra mandata e aspirazione e il volume effettivo erogato nei 3 secondi di alimentazione di ogni ciclo di 10 secondi."
+    ],
+    "source": "Fonte della formula"
+  }
+}

@@ -1,0 +1,465 @@
+{
+  "index": {
+    "title": "FOREACH Miniature Diaphragm Pumps – Operation, Selection and Applications",
+    "description": "Learn how diaphragm pumps work. Compare the FOREACH DPL30, DPL60, DPL30H and DPGL800-BS by medium, flow and differential pressure, with sizing examples and a prototype checklist.",
+    "short": "Miniature Diaphragm Pump Guide",
+    "group": "Product guides",
+    "related": "Related guides",
+    "summary": "Choose a pump for liquid delivery, washing or waste removal based on the medium, flow rate and differential pressure.",
+    "enter": "Read the guide",
+    "quick": "Miniature diaphragm pump quick links",
+    "actions": [
+      "Compare models",
+      "Mounting and tubing",
+      "Wiring and control",
+      "Download datasheets"
+    ],
+    "contents": [
+      "How it works",
+      "Pump types",
+      "Pump selection",
+      "Applications",
+      "Installation and operation",
+      "Troubleshooting",
+      "FOREACH products and support"
+    ]
+  },
+  "ui": {
+    "home": "Home",
+    "resources": "Resources",
+    "articles": "Technical Articles",
+    "back": "Back",
+    "toc": "On this page",
+    "intro": "FOREACH miniature diaphragm pumps deliver and circulate liquids, supply wash solutions and aspirate waste. For liquid transfer, select a DPL series pump by flow rate and operating differential pressure. The series offers free-flow rates of 300 mL/min and 600 mL/min, with brushed or brushless DC motors for 12 V or 24 V supplies. When liquid and air alternate in the pump chamber, consider the DPGL800-BS twin-head gas-liquid diaphragm pump, which also serves as a vacuum pump. Pump names often reflect their function. Inkjet printers use ink supply, ink return and waste ink pumps. Pet water fountains use water supply and drain pumps.",
+    "hero": "FOREACH miniature diaphragm pumps shown side by side",
+    "pump": "Miniature diaphragm pump",
+    "types": [
+      "Miniature liquid diaphragm pump",
+      "High-backpressure liquid diaphragm pump",
+      "Gas-liquid diaphragm pump"
+    ],
+    "dual": "Twin pump heads",
+    "free": "Free flow",
+    "rated": "Rated pressure",
+    "vacuum": "Maximum vacuum",
+    "gas": "gas, per head",
+    "datasheet": "Download datasheet",
+    "english": "English",
+    "chinese": "Chinese",
+    "reading": "Further reading",
+    "groups": "Technical articles by pump type",
+    "table": "Table 2. FOREACH miniature diaphragm pump specifications and applications",
+    "head": [
+      "Series or model",
+      "Free flow",
+      "Pressure rating",
+      "Selection criteria"
+    ],
+    "uses": [
+      "For routine washing, replenishment and transfer, check self-priming at the lowest liquid level.",
+      "For larger rinse volumes or fluid changes, check delivery time at the actual differential pressure.",
+      "For delivery through filters or narrow tubing, check the flow rate under load.",
+      "For vacuum generation or waste aspiration with air intake, check pump-down time, time to resume liquid delivery and residual volume."
+    ],
+    "cycle": "Figure 1. Suction and discharge strokes of the DPL30-BB miniature liquid diaphragm pump",
+    "cycleNote": "The cross section shows the pump chamber. The top and right-side views show the tubing. White arrows indicate the direction of liquid flow. The animation speed is illustrative.",
+    "play": "Play",
+    "pause": "Pause",
+    "figures": [
+      "Figure 2. DPL30 flow curve showing inlet vacuum on the left and outlet backpressure on the right",
+      "Figure 3. DPGL800 pump-down time for a 5 L vessel. The horizontal axis shows gauge pressure and the vertical axis shows elapsed time.",
+      "Figure 4. Complete fluid circuit of an in vitro diagnostic instrument"
+    ],
+    "ivd": "Tubing connecting the wash solution, pre-trigger solution, trigger solution and waste containers to the pumps, valves and wash needles",
+    "zoom": "Click to enlarge",
+    "formula": "Required flow rate Q equals 60 times the volume per cycle V divided by the effective delivery time t",
+    "branch": "Example volumes delivered per cycle through four channels, each with a target of 2 mL",
+    "goal": "Target 2 mL",
+    "line": "Channel {n}"
+  },
+  "body": {
+    "ch1": "How a miniature diaphragm pump works",
+    "s1_1": "What is a miniature diaphragm pump?",
+    "s1_1_1": "A miniature diaphragm pump is a small positive displacement pump. A drive moves a flexible diaphragm back and forth, changing the volume of the pump chamber to draw in and discharge the fluid.",
+    "s1_2": "Main components",
+    "s1_2_1": "In the single-chamber pump in Figure 1, the diaphragm separates the pump chamber from the drive. An eccentric pin and a connecting rod convert the rotation of the motor shaft into the reciprocating motion of the diaphragm. As the diaphragm moves, the chamber expands and contracts. Two check valves in the pump head, one at the inlet and one at the outlet, keep the fluid moving in one direction.",
+    "s1_3": "Suction and discharge strokes",
+    "s1_3_1": "<strong>On the suction stroke</strong>, the diaphragm moves away from the pump head. The chamber expands and the pressure inside drops. The inlet valve opens, the outlet valve closes and fluid enters the chamber.",
+    "s1_3_2": "<strong>On the discharge stroke</strong>, the diaphragm moves toward the pump head. The chamber volume decreases and the pressure rises. The inlet valve closes and the outlet valve opens, allowing fluid to leave the chamber.",
+    "s1_4": "Flow characteristics and operating limits",
+    "s1_4_1": "A single-chamber pump delivers fluid only during the discharge stroke, so the outlet flow pulsates. Changes in flow resistance can affect the volume delivered in a given time, even at constant motor speed. If the volume per cycle matters, check repeatability with the actual tubing and components in place.",
+    "s1_5": "How diaphragm, peristaltic and piston pumps compare",
+    "s1_5_1": "Feature",
+    "s1_5_2": "Miniature diaphragm pump",
+    "s1_5_3": "Peristaltic pump",
+    "s1_5_4": "Piston pump",
+    "s1_5_5": "Operating principle",
+    "s1_5_6": "A diaphragm moves back and forth",
+    "s1_5_7": "Rollers compress flexible tubing",
+    "s1_5_8": "A piston moves back and forth",
+    "s1_5_9": "Typical applications",
+    "s1_5_10": "Liquid delivery, circulation and drainage",
+    "s1_5_11": "Transfer with the fluid confined to the tubing",
+    "s1_5_12": "Dispensing a set volume",
+    "s1_5_13": "Selection criteria",
+    "s1_5_14": "Flow rate, differential pressure and self-priming capability",
+    "s1_5_15": "Tubing material and service life",
+    "s1_5_16": "Displacement, accuracy and repeatability",
+    "ch2": "Diaphragm pumps for liquids, gases and gas-liquid mixtures",
+    "s2_1": "Choosing a pump for the medium",
+    "s2_1_1": "Identify what enters the pump chamber during normal operation. A self-priming liquid pump can clear air from the inlet line at startup. If the pump repeatedly draws in air and liquid in alternating phases during operation, consider a gas-liquid diaphragm pump.",
+    "s2_1_2": "Table 1. Selecting a miniature diaphragm pump by medium",
+    "s2_1_3": "Pump type",
+    "s2_1_4": "Medium in the chamber",
+    "s2_1_5": "Selection criteria",
+    "s2_1_6": "Miniature liquid diaphragm pump",
+    "s2_1_7": "Liquids such as wash solutions and reagents",
+    "s2_1_8": "Check flow at the operating differential pressure, self-priming capability and wetted materials.",
+    "s2_1_9": "Miniature gas diaphragm pump",
+    "s2_1_10": "Air or another compatible gas",
+    "s2_1_11": "Check the pumping speed at the target pressure, the vessel volume and the time needed to evacuate it.",
+    "s2_1_12": "Miniature gas-liquid diaphragm pump",
+    "s2_1_13": "Alternating liquid and air, or liquid containing air bubbles",
+    "s2_1_14": "Check whether the pump resumes liquid delivery after drawing in air and drains the vessel in the time available.",
+    "s2_2": "Operating pressure",
+    "s2_2_1": "The pressure difference needed to transfer liquid between open vessels can be very different from that needed to pump through narrow tubing and filters. For a restrictive circuit, compare the differential pressure that <a>high-backpressure and standard liquid pumps</a> can provide at the target flow rate. Use the rated operating pressure in the datasheet. The peak reading in a pressure test serves a different purpose.",
+    "s2_3": "Drive motor",
+    "s2_3_1": "Brushed and brushless motors use different methods of commutation. Two-wire and five-wire refer to the number of leads. Both FOREACH DPL30 models below have two leads and run on 24 V DC.",
+    "s2_3_2": "Feature",
+    "s2_3_3": "Brushed DC motor",
+    "s2_3_4": "Brushless DC motor",
+    "s2_3_5": "Example model",
+    "s2_3_6": "DPL30-24DB-EP/PS",
+    "s2_3_7": "DPL30-24BB-EP/PS",
+    "s2_3_8": "Commutation",
+    "s2_3_9": "Brushes make contact with the commutator to switch the current mechanically.",
+    "s2_3_10": "The drive circuit switches the current through the windings electronically in a controlled sequence.",
+    "s2_3_11": "Specified service life",
+    "s2_3_12": "3,000 h of continuous operation at rated voltage",
+    "s2_3_13": "10,000 h of continuous operation at rated voltage",
+    "s2_3_14": "Factors affecting service life",
+    "s2_3_15": "Brush and commutator wear, load and temperature rise.",
+    "s2_3_16": "Bearing wear, load and heat dissipation from the drive circuit.",
+    "s2_3_17": "Frequent starts and stops",
+    "s2_3_18": "Check starting current, temperature rise and brush wear.",
+    "s2_3_19": "Check the temperature rise in the drive circuit and verify that the motor can restart under load after a short pause.",
+    "s2_3_20": "Speed control",
+    "s2_3_21": "Varying the armature voltage changes motor speed. Check the permitted voltage range for the pump first.",
+    "s2_3_22": "The drive circuit controls speed. For external PWM control, select a version with a dedicated signal input.",
+    "s2_3_23": "<strong>Start frequency.</strong> Record both the daily run time and the number of starts per hour. If a wash pump starts every few seconds, test its service life at the actual backpressure and start-stop intervals. Continuous-duty hours alone cannot predict years of service in this application.",
+    "s2_3_24": "<strong>Wiring and feedback.</strong> Switch power on and off to start and stop either model in the table. Neither has a separate lead for speed control or speed feedback. The five-wire brushless DPL30H-24BS has two power leads and three signal leads. PWM sets motor speed, DIR sets motor direction and FG provides speed feedback. Check the wiring diagram for the selected model to confirm the pinout and signal levels.",
+    "s2_4": "Pump heads and chambers",
+    "s2_4_1": "The number of heads describes the pump assembly. The number of chambers describes its internal design. For a twin-head pump, trace the circuit connected to each head and check whether the specifications apply to one head or the whole pump before estimating flow in the instrument.",
+    "ch3": "How to select a miniature diaphragm pump by flow rate, differential pressure and medium",
+    "s3_1": "Define the medium and the task",
+    "s3_1_1": "Identify what enters the pump chamber during normal operation. If you already know the operating flow rate and differential pressure, go to <a>the model comparison in Section 3.8</a>.",
+    "s3_1_2": "<strong>Liquid delivery.</strong> Determine the volume required at the point of use and the time available per cycle. Calculate the required flow rate and differential pressure. If filters or narrow tubing create high backpressure, the application still calls for a liquid pump.",
+    "s3_1_3": "<strong>Evacuating a vessel.</strong> If the pump connects to the gas line of a sealed vessel, record the initial gas volume, target pressure and available pump-down time. Check the pumping capacity as described in Section 3.4.",
+    "s3_1_4": "<strong>Aspirating waste liquid mixed with air.</strong> If liquid waste and air alternate in the pump chamber, check how long it takes to resume liquid delivery and to drain the vessel. Specify how much liquid may remain.",
+    "s3_2": "Calculate the required flow rate",
+    "s3_2_1": "In intermittent operation, the pump delivers liquid during only part of the cycle. Use Equation (1) to calculate the average flow rate required during delivery.",
+    "s3_2_2": "<i>Q</i> is the average flow rate required during delivery (mL/min), <i>V</i> is the volume per cycle (mL) and <i>t</i> is the actual delivery time (s).",
+    "s3_2_3": "Suppose a pump must deliver 3 mL in 3 s during each 10 s cycle. Equation (1) gives <i>Q</i> = 60 mL/min. The average over the full cycle is only 18 mL/min. For pump selection, check that the pump can deliver 60 mL/min.",
+    "s3_3": "Check the differential pressure",
+    "s3_3_1": "Calculate the pressure difference the circuit requires at 60 mL/min. Then check that the candidate pump can supply that flow under the same conditions. When reading a <a>flow–pressure curve</a>, check whether the horizontal axis shows inlet vacuum, outlet backpressure or differential pressure across the pump.",
+    "s3_3_2": "Consider a 1 m length of round tubing carrying water at room temperature. Assume the other components account for a total pressure drop of 10 kPa. For steady laminar flow, reducing the inside diameter from 2 mm to 1 mm increases the required differential pressure from about 12.5 kPa to 50.7 kPa.",
+    "s3_3_3": "The DPL30 has a free-flow rating of 300 mL/min. At an outlet backpressure of 100 kPa, the curve shows about 160 mL/min. If the inlet pressure is also below atmospheric pressure, record both inlet and outlet pressures and repeat the test under the actual suction conditions. <a>See how the pump and system curves determine the operating point</a>.",
+    "s3_4": "Self-priming and vacuum requirements",
+    "s3_4_1": "<strong>Priming a liquid pump.</strong> Measure the vertical distance from the lowest liquid level to the pump inlet. Keep the actual inlet line length and inside diameter. Compare <a>the time to first delivery with a dry pump and on restart with a primed pump</a>. Self-priming height and vacuum level are measured under different conditions.",
+    "s3_4_2": "<strong>Evacuating a vessel.</strong> Specify whether the target pressure is gauge or absolute. Check the gas flow curve near the target pressure. Estimate <a>the time needed to reach the target pressure from the initial pressure</a>, then measure it with the actual vessel. Check how leaks and continuous gas inflow affect the result.",
+    "s3_4_3": "The <a>DPGL800-BS pump-down curve for a 5 L vessel</a> shows that gauge pressure falls from 0 to −80 kPa in about 3.3 minutes. Reaching −90 kPa takes another 5.7 minutes. Allow for this last stage when selecting the pump. The graph does not specify how the two heads were connected. Repeat the test using the instrument’s actual connections and gas volume.",
+    "s3_4_4": "<strong>Alternating liquid and air.</strong> Lift the inlet out of the liquid and immerse it again at the intervals used by the instrument. Measure the time from reimmersion until steady liquid delivery resumes. Then measure the liquid remaining at the end of the cycle.",
+    "s3_5": "Wetted materials and chemical compatibility",
+    "s3_5_1": "List the composition, concentration, temperature and contact time for each process fluid, cleaning solution and waste mixture. Check the <a>materials of the pump head, diaphragm, valve flaps and seals</a> individually. After screening the materials, run start-stop tests under load. Compare flow, leak tightness and self-priming performance before and after testing.",
+    "s3_6": "Motor, power supply and control",
+    "s3_6_1": "The DPL30, DPL60 and DPL30H come with brushed or brushless DC motors rated for 12 V or 24 V. The DPGL800-BS uses a 24 V brushless DC motor. For speed control, check the <a>wiring and control inputs for the brushless motor</a> against the full model code. Verify startup and liquid delivery at the lowest speed you intend to use.",
+    "s3_7": "Service life and duty cycle",
+    "s3_7_1": "Record the run time per cycle, time between runs, daily number of starts and pressure under load. If the <a>specified service life is based on continuous operation</a>, test pumps that start and stop frequently on the actual duty cycle. Periodically recheck startup time and operating flow rate.",
+    "s3_7_2": "In the example in Section 3.2, assume the pump starts every 10 s and runs for 3 s. In 1 hour of instrument operation, the pump runs for 18 minutes and starts 360 times. Include both figures in the test plan.",
+    "s3_8": "Compare FOREACH miniature diaphragm pumps",
+    "s3_8_1": "Use Table 2 to shortlist models. The first three rows show the free-flow rate for liquid and the rated pressure. The last row shows the free gas flow per head and the maximum vacuum for the gas-liquid pump. Select a model to view its specifications.",
+    "s3_8_2": "Free flow and pressure ratings apply under different test conditions. The 6 L/min rating for the DPGL800-BS cannot be used to estimate liquid waste removal or calculate pump-down time. Choose a liquid pump for continuous operation with liquid alone.",
+    "s3_9": "Pump selection examples",
+    "s3_9_1": "<strong>Routine washing.</strong> Delivering 3 mL in 3 s requires an average flow of 60 mL/min. Under the assumptions in Section 3.3, a circuit using 1 m of tubing with a 1 mm inside diameter requires about 50.7 kPa. Before selecting the DPL30, check the inlet conditions and outlet backpressure, then verify the flow. Adjust the start and stop timing to match the actual cycle and measure each delivery against the permitted range.",
+    "s3_9_2": "<strong>Liquid delivery against high backpressure.</strong> Suppose the flow requirement stays at 60 mL/min and the required differential pressure rises to 150 kPa. This exceeds the rated pressure of the DPL30 and DPL60. Consider the <a>DPL30H liquid pump for high backpressure</a>. Verify the actual flow at 150 kPa and check the pressure ratings of the tubing and fittings.",
+    "s3_9_3": "<strong>Vacuum collection and aspiration of aerated waste.</strong> Consider two ways to drain the same waste tray. When drawing gas from the top of a sealed collection bottle, measure the pump-down time. When pumping waste directly with intermittent air intake, measure the time to resume liquid delivery and the volume left in the tray. You can evaluate the <a>DPGL800-BS gas-liquid diaphragm pump</a> for either arrangement. Each has its own acceptance criteria.",
+    "s3_9_4": "Once you have a shortlist, use the <a>selection and test checklist</a> for your operating conditions to confirm the requirements and plan prototype tests.",
+    "ch4": "Miniature diaphragm pumps in analytical instruments and inkjet printers",
+    "ch4_1": "An instrument may use separate pumps for liquid delivery, vacuum generation and waste removal. The examples below show what to check in each circuit.",
+    "s4_1": "Washing and waste aspiration in IVD instruments",
+    "s4_1_1": "To size a pump for washing reaction cuvettes in a clinical chemistry analyzer, add up the flow rates of all wash needles that operate at the same time. Compare the DPL30 and DPL60 at the actual differential pressure. During acceptance testing, <a>collect the liquid from each channel separately</a>. The total volume can meet the specification even if one needle delivers too little.",
+    "s4_1_2": "The same waste tray can be drained by <a>direct pumping or indirect vacuum aspiration</a>.",
+    "s4_1_3": "<strong>Direct pumping</strong> routes waste through the pump head. If the suction inlet periodically draws air as the liquid level falls, evaluate the DPGL800-BS under those conditions. Record how long it takes to resume pumping after the inlet is submerged again and how much liquid remains in the tray.",
+    "s4_1_4": "<strong>Evacuating a sealed collection bottle</strong> draws waste into the bottle by creating a pressure difference. Measure the time needed to reach the required vacuum. Plan how to keep liquid out of the gas line when the bottle is full.",
+    "s4_2": "Sampling and liquid delivery in water quality analyzers",
+    "s4_2_1": "Water quality analyzers often have long sampling lines. A filter can add resistance as it collects material. Before and after replacing the filter element, keep the actual line length and suction lift and measure the volume delivered in the specified time. Record inlet and outlet pressures together to locate the main restriction on the <a>suction or discharge side</a>.",
+    "s4_2_2": "If the inlet pressure becomes more negative as the filter ages, check the suction filter and sampling line first. If the discharge filter accounts for most of the pressure drop, check whether the pump can maintain the target flow at the pressure drop measured just before replacement. Then decide whether the DPL30H is needed. In either case, keep the readings from a new filter for comparison.",
+    "s4_3": "Multichannel delivery in laboratory automation",
+    "s4_3_1": "Suppose each of four channels needs 2 mL in 3 seconds. Opening all four at once requires a total flow of 160 mL/min. Opening them one at a time requires 40 mL/min per channel and at least 12 seconds overall, plus valve switching time. Check how much time the workstation allows, then compare the operating points of the DPL30 and DPL60 at the corresponding flow rate.",
+    "s4_4": "Ink supply and return in inkjet printers",
+    "s4_4_1": "In a recirculating ink system, the <a>ink supply and return pumps</a> work together. One feeds ink to the printhead and the other recovers unused ink. Check the circulation rate at the actual ink temperature, viscosity and filter resistance. Measure pressure fluctuations at the printhead and compare them with the limits in the printhead manual.",
+    "s4_4_2": "If the waste ink pump draws in air during a maintenance cycle, test this operation separately from continuous ink supply. Check that the wetted materials are compatible with both the ink and cleaning solution. Then run the actual maintenance cycle to verify that suction resumes after air enters the inlet.",
+    "ch5": "Installing, connecting and controlling a miniature diaphragm pump",
+    "s5_1": "Mounting the pump",
+    "s5_1_1": "Use the dimensional drawing to check the mounting hole locations and pump head orientation. Allow room for fittings, tubing bends and the wiring harness. Secure the pump before routing and connecting the tubing. Check whether the pump shifts as you connect the lines, whether the lines pull on the head and whether the pump or fittings touch the housing.",
+    "s5_2": "Inlet and outlet connections",
+    "s5_2_1": "Follow the flow path from the reservoir through the inlet line, pump and distribution valve to the point of use. Record the <a>inside diameter</a> and length of each section. Check for air leaks on the suction side, kinks in flexible tubing and sideways loads on fittings.",
+    "s5_2_2": "The barbed ports on the DPL30 and DPL60 accept flexible tubing with a 3.2 mm inside diameter. Support the pump body, slide the tubing straight onto the barb and leave enough slack at bends. <a>The DPL30H uses compression fittings</a> for rigid tubing with a 6 mm outside diameter and a 4 mm inside diameter. Check the tube ends and insertion depth before assembly. The tubing demonstration below applies only to barbed ports.",
+    "s5_3": "Wiring and speed control",
+    "s5_3_1": "For a two-wire brushless DPL60, check the supply voltage and polarity first. For a five-wire version, also check the PWM speed input, FG speed feedback and motor direction signal. Use the wiring diagram for that version to confirm the pinout and signal levels.",
+    "s5_3_2": "FG indicates motor speed. Air trapped at the inlet can prevent liquid from reaching the outlet even while the motor is running. During commissioning, record the start and stop commands alongside the time of first delivery and the volume delivered per cycle.",
+    "s5_4": "Flow pulsation and noise",
+    "s5_4_1": "At the same motor speed and load, check <a>fluctuations in outlet flow and pressure</a>, pump vibration and noise where tubing touches the housing. Measure the volume delivered again after changing the mounting or tubing route.",
+    "s5_5": "Designing a multichannel circuit",
+    "s5_5_1": "Suppose each of four wash needles needs 2 mL in 3 seconds. With all four open, the required total flow is 160 mL/min. Collect liquid in four separate containers. In this example the volumes add up to exactly 8 mL, yet channel 1 delivers only half its target.",
+    "s5_6": "Verifying performance after installation",
+    "s5_6_1": "The extra 1 mL from channel 4 masks the shortfall in channel 1. Keep the pump speed and valve opening time constant. Compare the tubing lengths, bends and needle condition in each branch. If every channel falls short, check the common line and <a>measure flow and differential pressure together</a>.",
+    "ch6": "Troubleshooting miniature diaphragm pumps",
+    "s6_1": "Symptoms and checks",
+    "s6_1_1": "Identify when the problem first appears, then work through the table. Change one condition at a time and record the results before and after each change.",
+    "s6_1_2": "<strong>No liquid at startup.</strong> Check the inlet and outlet connections and the suction line seals. Compare a dry start with a restart after wetting the pump.",
+    "s6_1_3": "<strong>Flow starts normally, then drops.</strong> Check <a>reservoir venting</a> first. Then compare the inlet and outlet pressures and inspect the filter element.",
+    "s6_1_4": "<strong>One channel delivers too little.</strong> Check the tubing and needle in that branch first. If all channels deliver too little, check the operating point in the common line.",
+    "s6_1_5": "Table 3. Common miniature diaphragm pump problems and how to check them",
+    "s6_1_6": "Symptom",
+    "s6_1_7": "What to check",
+    "s6_1_8": "How to verify",
+    "s6_1_9": "<a>Pump fails to prime on first use</a>",
+    "s6_1_10": "Inlet and outlet orientation, minimum liquid level, inlet fitting seal and trapped air.",
+    "s6_1_11": "At the same suction lift, compare time to first delivery with a dry pump and after wetting it.",
+    "s6_1_12": "Low flow after installation",
+    "s6_1_13": "Filters, valves, tubing diameter and restrictions at the point of use.",
+    "s6_1_14": "Record inlet and outlet pressures and actual volumes delivered. Determine whether total flow is low or <a>flow is unevenly distributed across channels</a>.",
+    "s6_1_15": "Incomplete drainage after air enters",
+    "s6_1_16": "Suction inlet position, duration of air intake and media the pump can handle.",
+    "s6_1_17": "Time how long it takes to resume pumping after the inlet touches liquid again. Measure the liquid remaining at the end of the cycle.",
+    "s6_1_18": "Leakage",
+    "s6_1_19": "Check for leaks at tubing connections, seals and the pump head.",
+    "s6_1_20": "Shut down and depressurize the system according to the maintenance instructions before inspecting it. Repeat the specified leak test after repair.",
+    "s6_1_21": "<a>Increased noise or vibration</a>",
+    "s6_1_22": "Mounting points, contact between tubing and housing, and air entering the inlet.",
+    "s6_1_23": "Compare results before and after adjusting the mounting, keeping motor speed and load constant.",
+    "s6_1_24": "Performance declines after extended use",
+    "s6_1_25": "Total run time, start-stop count, changes in the medium and maintenance history.",
+    "s6_1_26": "Repeat the flow and startup tests under the original conditions. Compare the results with the service life test records to assess the change.",
+    "s6_2": "Maintenance and retesting",
+    "s6_2_1": "At the initial acceptance test, document the tubing layout, liquid level, pump speed and test fluid. Repeat the test under the same conditions after each service. Compare initial startup time, operating flow rate and leak tightness to distinguish changes in the circuit from changes in pump performance.",
+    "ch7": "FOREACH miniature diaphragm pump datasheets and prototype test checklist",
+    "s7_1": "Check the model and technical documentation",
+    "s7_1_1": "After shortlisting a series in <a>Table 2</a>, use the full model code to check the motor, supply voltage, wetted materials and ports. Use the dimensional drawing for mechanical design and the wiring diagram for electrical design. For a twin-head pump, identify the circuit connected to each head.",
+    "s7_2": "Prototype testing and selection support",
+    "s7_2_1": "Give the FOREACH engineering team the application, medium, target volume or pressure, time available and control requirements. If you have not measured the differential pressure, attach a circuit diagram to your inquiry showing tubing diameters and lengths and the locations of filters, valves and needles. During prototype testing, use the checklist below to record conditions and any missed targets. Before series production, follow the <a>OEM integration process</a> to confirm the final configuration and acceptance criteria for the complete instrument.",
+    "s7_2_2": "<strong>Sample inquiry.</strong> We use purified water at room temperature for washing. The pump starts every 10 seconds and must deliver 3 mL within 3 seconds. The lowest liquid level is 0.3 m below the pump inlet. The 1 m outlet line has a 1.5 mm inside diameter and ends in a wash needle. The instrument supplies 24 V DC. Please help us check the initial priming time and flow rate under load."
+  },
+  "video": {
+    "titles": [
+      "Related videos · Pressure testing and motor selection",
+      "Related videos · Pump selection and flow testing",
+      "Related videos · Mounting and tubing",
+      "Related videos · Wiring and control"
+    ],
+    "items": [
+      "Pressure limit test on a 30H series diaphragm pump",
+      "Pressure limit test on a 60 series diaphragm pump",
+      "Brushed and brushless diaphragm pumps compared beyond service life",
+      "Choosing between the DPL30 and DPL30H miniature liquid diaphragm pumps",
+      "Testing flow on a brushless DPL60 miniature diaphragm pump",
+      "Mounting a diaphragm pump and avoiding common mistakes",
+      "How to prevent a diaphragm pump hose barb from breaking",
+      "Why choose a two-wire brushless diaphragm pump?",
+      "What each control lead does on a five-wire brushless diaphragm pump"
+    ],
+    "labels": [
+      "View the 30H series pressure test",
+      "View the 60 series pressure test",
+      "Compare brushed and brushless motors",
+      "Choosing between 100 kPa and 600 kPa",
+      "DPL60 flow curve and installed performance",
+      "View the installation tutorial in Chinese",
+      "Match tubing inside diameter to the barb",
+      "When to use two or five wires",
+      "PWM, DIR and FG wiring diagram"
+    ],
+    "close": "Close video",
+    "play": "Play video",
+    "watch": "Watch on YouTube"
+  },
+  "check": {
+    "title": "Operating conditions and prototype test checklist",
+    "intro": "Choose an application and check off each item you have reviewed. You can switch between applications without losing progress. Reloading the page clears the checklist. Use the instrument’s acceptance criteria to determine whether the prototype passes.",
+    "choose": "Choose an application",
+    "progress": "{done} of {total} reviewed",
+    "headers": [
+      "Item",
+      "Before selecting a pump",
+      "What to test and record"
+    ],
+    "send": "Add these conditions to my inquiry",
+    "hint": "Fill in the parameters under “Your needs” and review them before submitting.",
+    "notes": "Include the full model code, prototype ID, pump head connections and test date. List the requirements, measured ranges and cycles that missed the target separately so you can repeat the tests.",
+    "example": "Sample test record with hypothetical data",
+    "record": "A wash needle must deliver at least 3.0 mL in 3 seconds each time. Three cycles deliver 2.8, 3.1 and 3.1 mL. The average is 3.0 mL, but the first cycle falls below the minimum. Check initial priming and valve opening timing separately.",
+    "error": "The inquiry form is temporarily unavailable. Please try again later.",
+    "limit": "“Your needs” has a limit of {max} characters. Your text is unchanged. Shorten it before adding these conditions.",
+    "checked": "Items reviewed",
+    "conditions": [
+      {
+        "label": "Washing",
+        "headline": "Does each channel deliver the required volume in the time available?",
+        "template": "Wash solution ____\nChannels operating simultaneously ____\nVolume per channel per cycle ____ mL\nEffective delivery time ____ s\nPermitted deviation ____ mL",
+        "rows": [
+          [
+            "Wash solution",
+            "Record the composition, concentration, temperature and contact time of the process and wash solutions.",
+            "Check the pump head, diaphragm, valve and seal materials. Record any changes after soaking and operation."
+          ],
+          [
+            "Volume per cycle",
+            "Specify the target volume and tolerance per channel, number of channels open together and actual delivery time.",
+            "Collect the liquid from each channel over the actual cycle. Record the first and each subsequent volume separately."
+          ],
+          [
+            "Circuit resistance",
+            "Specify tubing diameter and length, valves and wash needles. Mark the pressure measurement points.",
+            "Measure inlet and outlet pressures and the volume delivered at the same time to verify the operating point."
+          ],
+          [
+            "Priming at startup",
+            "Identify the lowest liquid level, inlet height and whether the pump starts dry or primed.",
+            "Record the time to continuous flow on the first start and the time to delivery on restart."
+          ],
+          [
+            "Repeated operation",
+            "Record supply voltage, speed control signal, run time per cycle and time between runs.",
+            "Keep the settings unchanged. Record minimum, maximum and deviation for each channel. Check each cycle against the acceptance criteria."
+          ]
+        ]
+      },
+      {
+        "label": "High backpressure",
+        "headline": "Does delivery still meet the target as the filter and outlet load change?",
+        "template": "Medium and temperature ____\nTarget flow ____ mL/min\nOperating differential pressure ____ kPa\nTubing ID and length ____\nFilter and outlet load ____",
+        "rows": [
+          [
+            "Operating point",
+            "Specify the required volume at the point of use, delivery time, liquid temperature and viscosity.",
+            "Find the target flow on the flow–pressure curve for the selected configuration and record the operating point for comparison."
+          ],
+          [
+            "Pressure limits",
+            "List the pressure limits for the filter, valves, tubing and fittings and the target differential pressure.",
+            "Check each component’s operating conditions. Identify the lowest pressure rating and mark the pressure measurement points."
+          ],
+          [
+            "Inlet conditions",
+            "Mark the minimum liquid level, inlet line length and inside diameter, and the suction filter.",
+            "Measure inlet pressure and time to first delivery to check for restrictions on the suction side."
+          ],
+          [
+            "Filter resistance",
+            "Specify the pressure drop range for a new element and just before replacement, along with the required flow in each case.",
+            "Test both resistance levels within the permitted limits. Record inlet and outlet pressures, flow and volume per cycle."
+          ],
+          [
+            "Start-stop cycle",
+            "Record valve sequence, time under load per cycle, supply voltage and speed settings.",
+            "Run the instrument’s cycle. Log pressure changes during startup, steady operation and switching. Recheck the volume delivered."
+          ]
+        ]
+      },
+      {
+        "label": "Vacuum generation",
+        "headline": "Does the instrument’s vessel reach the target vacuum in the specified time?",
+        "template": "Effective gas volume ____ L\nPressure reference (gauge or absolute) ____\nInitial pressure ____ kPa\nTarget pressure ____ kPa\nMaximum pump-down time ____ s",
+        "rows": [
+          [
+            "Gas circuit",
+            "Identify the suction port, vacuum vessel, gas filter and measures to keep liquid out of the pump chamber.",
+            "Check each connection for leaks. Verify protection against liquid ingress with the collection vessel full."
+          ],
+          [
+            "Effective volume",
+            "Record the total vessel volume, initial liquid level and gas volume in the connected lines.",
+            "Test at the expected maximum and minimum gas volumes. Record the initial liquid level for each test."
+          ],
+          [
+            "Pressure reference",
+            "Specify the initial and target pressures, tolerance, measurement point and when to start timing.",
+            "Indicate gauge or absolute pressure. Record pressure over time at the specified point in the instrument."
+          ],
+          [
+            "Pump-down time",
+            "Verify the power supply, speed, pump heads in use and gas flow curve near the target pressure.",
+            "Use the actual connections. Measure the time to target pressure and identify any cycles that fail to reach it."
+          ],
+          [
+            "Vacuum recovery",
+            "Specify the required pressures during continuous gas inflow, valve switching and the start of the next cycle.",
+            "Record pressure changes during the hold period and the time to recover the target vacuum after gas enters."
+          ]
+        ]
+      },
+      {
+        "label": "Waste aspiration",
+        "headline": "After intermittent air intake, does liquid flow resume in time to drain the vessel to the permitted residual volume?",
+        "template": "Waste composition and air intake ____\nInitial liquid volume ____ mL\nPermitted residual volume ____ mL\nMaximum drain time ____ s\nMaximum time to resume liquid flow ____ s",
+        "rows": [
+          [
+            "Waste characteristics",
+            "Record composition, concentration, temperature, foaming and any particles the liquid may carry.",
+            "Check the permitted media and wetted materials. Record the test fluid and how it differs from the actual waste."
+          ],
+          [
+            "Drainage targets",
+            "Specify initial and permitted residual volumes, maximum drain time and number of cycles.",
+            "Use the same start and end criteria for every cycle. Measure drain time and residual volume each time."
+          ],
+          [
+            "Inlet and outlet lines",
+            "Mark the suction inlet height, tubing diameter and length, outlet backpressure and changes in liquid level.",
+            "Keep the actual inlet and outlet routes. Record suction conditions, outlet load and drainage results."
+          ],
+          [
+            "Air and liquid intake",
+            "Specify how often the inlet comes out of the liquid, for how long and when it is submerged again.",
+            "Start timing when the inlet touches the liquid again and record the time until continuous flow resumes."
+          ],
+          [
+            "Successive cycles",
+            "Specify the power supply, run time, pauses and the duration of air and liquid intake separately.",
+            "Log any incomplete drainage or failure to resume pumping in each cycle. Review the worst cycle."
+          ]
+        ]
+      }
+    ]
+  },
+  "tube": {
+    "title": "Can you keep the same pump if you reduce the tubing ID from 2 mm to 1 mm?",
+    "intro": "At the same 60 mL/min flow rate, assume the existing pump can provide a differential pressure of 30 kPa. The needle, valve and other components account for 10 kPa, leaving 20 kPa for the straight tube. Change the length to compare three inside diameters.",
+    "chart": "System pressure requirements by tubing diameter",
+    "length": "Tube length",
+    "id": "Inside diameter",
+    "available": "Available Δp",
+    "required": "Required Δp",
+    "legend": [
+      "Rest of circuit",
+      "Tube pressure drop",
+      "Tube pressure drop when total exceeds limit"
+    ],
+    "yes": "Try the existing pump with the shorter tube.",
+    "yesText": "With a length of {m} m and an inside diameter of 1.0 mm, the circuit requires {dp} kPa, below the assumed 30 kPa. Verify the volume delivered at the point of use over the actual cycle.",
+    "no": "Try tubing with a 1.5 mm inside diameter first.",
+    "noText": "With a length of {m} m and an inside diameter of 1.0 mm, the circuit requires {dp} kPa, more than the available 30 kPa. Increasing the diameter to 1.5 mm reduces the requirement to {alt} kPa. If you must keep the 1.0 mm diameter, try shortening the tube to 0.4 m. If the length is also fixed, compare the differential pressures other pumps can provide at 60 mL/min.",
+    "note": "The calculation assumes steady laminar flow through round tubing of uniform diameter and a water viscosity of 1.0 mPa·s. The pump differential pressure is hypothetical. The chart shows calculated values.",
+    "why": "Why does halving the inside diameter increase pressure drop in a straight tube by a factor of 16?",
+    "law": "For fully developed, steady laminar flow through a circular tube, Poiseuille’s law estimates pressure drop when entrance effects are negligible.",
+    "math": "Pressure drop in the straight tube equals 128 times dynamic viscosity times tube length times volumetric flow rate, divided by the product of pi and the inside diameter raised to the fourth power",
+    "explain": [
+      "Δp is the pressure drop along the straight tube (Pa), μ is dynamic viscosity (Pa·s), L is tube length (m), q is volumetric flow rate (m³/s) and d is inside diameter (m).",
+      "Use μ = 0.001 Pa·s and L = 1 m. A flow rate of 60 mL/min gives q = 1.0 × 10⁻⁶ m³/s. For inside diameters of 2.0, 1.5 and 1.0 mm, the respective pressure drops are about 2.55, 8.05 and 40.74 kPa. Add 10 kPa for the other components to get the total for each circuit.",
+      "At constant flow, viscosity and length, reducing the inside diameter from 2 mm to 1 mm gives a pressure drop ratio of (2 ÷ 1)⁴ = 16. This factor applies only to the straight section you replace.",
+      "At an inside diameter of 1 mm, about 0.49 m of tubing uses the entire 20 kPa available. Pulsations, local restrictions and start-stop transients also affect the installed system. Record both the pressure difference across the pump and the volume actually delivered during the 3-second delivery phase of each 10-second cycle."
+    ],
+    "source": "Formula reference"
+  }
+}

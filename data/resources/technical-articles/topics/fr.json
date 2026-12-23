@@ -1,0 +1,465 @@
+{
+  "index": {
+    "title": "Micropompes à membrane FOREACH – Principe, choix et applications",
+    "description": "Comparez les pompes FOREACH DPL30, DPL60, DPL30H et DPGL800-BS selon le fluide, le débit et la pression différentielle. Découvrez le cycle d’aspiration et de refoulement, les exemples de transfert, de mise sous vide et de vidange, ainsi que la liste des essais sur prototype.",
+    "short": "Micropompes à membrane",
+    "group": "Dossiers produits",
+    "related": "Dossiers associés",
+    "summary": "Choisissez une pompe pour l’alimentation, le lavage ou la vidange selon le fluide, le débit et la pression différentielle.",
+    "enter": "Consulter le dossier",
+    "quick": "Accès rapide aux ressources sur les micropompes à membrane",
+    "actions": [
+      "Comparer les modèles",
+      "Montage et raccordement",
+      "Câblage et commande",
+      "Fiches techniques"
+    ],
+    "contents": [
+      "Principes de base",
+      "Types de pompes",
+      "Guide de sélection",
+      "Applications",
+      "Intégration et utilisation",
+      "Diagnostic et dépannage",
+      "Produits et assistance FOREACH"
+    ]
+  },
+  "ui": {
+    "home": "Accueil",
+    "resources": "Ressources",
+    "articles": "Articles techniques",
+    "back": "Retour",
+    "toc": "Sommaire",
+    "intro": "Les micropompes à membrane FOREACH assurent l’alimentation et la circulation des liquides, le lavage et l’aspiration des effluents. Pour transférer un liquide, choisissez une pompe de la série DPL selon le débit et la pression différentielle de service. Deux débits à écoulement libre sont proposés, 300 mL/min et 600 mL/min, avec un moteur à courant continu à balais ou sans balais alimenté en 12 V ou 24 V. Si le liquide et l’air pénètrent en alternance dans la chambre, envisagez la DPGL800-BS, une pompe à membrane à deux têtes pour mélanges gaz-liquide qui s’utilise aussi comme pompe à vide. Ces pompes portent souvent le nom de leur fonction. On parle de pompe d’alimentation en encre, de retour d’encre ou d’évacuation de l’encre usagée dans une imprimante à jet d’encre, et de pompe d’alimentation en eau ou de vidange dans une fontaine pour animaux.",
+    "hero": "Photo de la gamme de micropompes à membrane FOREACH",
+    "pump": "Micropompes à membrane",
+    "types": [
+      "Pompe à membrane miniature pour liquides",
+      "Pompe à membrane pour liquides à forte contre-pression",
+      "Pompe à membrane pour mélanges gaz-liquide"
+    ],
+    "dual": "Deux têtes de pompe",
+    "free": "Débit libre",
+    "rated": "Pression nominale",
+    "vacuum": "Dépression maximale",
+    "gas": "gaz, par tête",
+    "datasheet": "Télécharger la fiche",
+    "english": "anglais",
+    "chinese": "chinois",
+    "reading": "Pour aller plus loin",
+    "groups": "Articles techniques par type de pompe",
+    "table": "Tableau 2 – Caractéristiques et applications des micropompes à membrane FOREACH",
+    "head": [
+      "Série ou modèle",
+      "Débit libre",
+      "Pression",
+      "Critères de présélection"
+    ],
+    "uses": [
+      "Lavage courant, appoint et transfert. Vérifiez l’auto-amorçage au niveau de liquide minimal.",
+      "Rinçage ou renouvellement de volumes plus importants. Vérifiez le temps de remplissage à la pression différentielle réelle.",
+      "Alimentation à travers une cartouche filtrante ou un tube fin. Vérifiez le débit en charge.",
+      "Mise sous vide ou aspiration d’effluents contenant de l’air. Mesurez le temps de pompage, le délai de reprise de l’aspiration du liquide et le volume résiduel."
+    ],
+    "cycle": "Figure 1 – Animation du cycle d’aspiration et de refoulement de la micropompe à membrane DPL30-BB pour liquides",
+    "cycleNote": "La coupe montre la chambre de pompage. Les vues de dessus et de droite montrent le circuit. Les flèches blanches indiquent le sens de circulation du liquide. La vitesse de l’animation est indicative.",
+    "play": "Lire",
+    "pause": "Pause",
+    "figures": [
+      "Figure 2 – Débit de la pompe DPL30 pour liquides en fonction de la dépression à l’entrée (à gauche) et de la contre-pression à la sortie (à droite)",
+      "Figure 3 – Temps de mise sous vide d’une enceinte vide de 5 L avec la DPGL800. Pression relative en abscisse et temps cumulé en ordonnée",
+      "Figure 4 – Circuit fluidique complet d’un appareil de diagnostic in vitro"
+    ],
+    "ivd": "Raccordement des réservoirs de solution de lavage, de préactivation et d’activation et du bidon d’effluents aux pompes, aux vannes et aux aiguilles de lavage",
+    "zoom": "Agrandir",
+    "formula": "Le débit de service Q est égal à 60 fois le volume V délivré par cycle divisé par la durée effective de distribution t",
+    "branch": "Exemple de volumes délivrés par cycle sur quatre voies, avec une consigne de 2 mL par voie",
+    "goal": "Objectif 2 mL",
+    "line": "Voie {n}"
+  },
+  "body": {
+    "ch1": "Conception et fonctionnement d’une micropompe à membrane",
+    "s1_1": "Qu’est-ce qu’une micropompe à membrane ?",
+    "s1_1_1": "Une micropompe à membrane est une pompe volumétrique de petite taille. L’entraînement imprime un mouvement de va-et-vient à une membrane souple. Le volume de la chambre varie à chaque cycle, ce qui permet d’aspirer puis de refouler le fluide.",
+    "s1_2": "Principaux composants",
+    "s1_2_1": "Sur la pompe à chambre unique de la figure 1, la membrane sépare la chambre de pompage du mécanisme d’entraînement. Un maneton excentré et une bielle transforment la rotation de l’arbre moteur en un mouvement de va-et-vient de la membrane. Le volume de la chambre augmente et diminue ainsi à chaque tour. Deux clapets antiretour, l’un à l’entrée de la tête de pompe et l’autre à la sortie, imposent le sens de circulation du fluide.",
+    "s1_3": "Aspiration et refoulement",
+    "s1_3_1": "<strong>À l’aspiration</strong>, la membrane s’éloigne de la tête de pompe. Le volume de la chambre augmente et la pression diminue. Le clapet d’entrée s’ouvre, celui de sortie se ferme et le fluide pénètre dans la chambre.",
+    "s1_3_2": "<strong>Au refoulement</strong>, la membrane se rapproche de la tête de pompe. Le volume de la chambre diminue et la pression augmente. Le clapet d’entrée se ferme, celui de sortie s’ouvre et le fluide est expulsé.",
+    "s1_4": "Caractéristiques et limites d’utilisation",
+    "s1_4_1": "Une pompe à chambre unique ne débite que pendant la phase de refoulement. Le débit de sortie est donc pulsé. Si la résistance du circuit varie, le volume délivré sur une même durée peut changer, même à vitesse constante. Si le volume par cycle est déterminant, vérifiez la répétabilité sur le circuit réel.",
+    "s1_5": "Comparaison avec les pompes péristaltiques et à piston",
+    "s1_5_1": "Critère",
+    "s1_5_2": "Micropompe à membrane",
+    "s1_5_3": "Pompe péristaltique",
+    "s1_5_4": "Pompe à piston",
+    "s1_5_5": "Principe",
+    "s1_5_6": "Mouvement alternatif d’une membrane",
+    "s1_5_7": "Compression d’un tube souple par des galets",
+    "s1_5_8": "Mouvement alternatif d’un piston",
+    "s1_5_9": "Usages courants",
+    "s1_5_10": "Alimentation, circulation, aspiration et vidange",
+    "s1_5_11": "Transfert du fluide confiné dans le tube",
+    "s1_5_12": "Dosage de liquides",
+    "s1_5_13": "Critères de choix",
+    "s1_5_14": "Débit, pression différentielle et capacité d’auto-amorçage",
+    "s1_5_15": "Matériau et durée de vie du tube",
+    "s1_5_16": "Volume par course, justesse et répétabilité",
+    "ch2": "Pompes à membrane pour liquides, gaz ou mélanges gaz-liquide",
+    "s2_1": "Choisir selon le fluide",
+    "s2_1_1": "Identifiez le fluide qui entre dans la chambre en fonctionnement normal. Une pompe auto-amorçante pour liquides peut chasser l’air de la conduite au démarrage. Si elle aspire régulièrement de l’air et du liquide en alternance, envisagez une pompe à membrane pour mélanges gaz-liquide.",
+    "s2_1_2": "Tableau 1 – Choix d’une micropompe à membrane selon le fluide",
+    "s2_1_3": "Type de pompe",
+    "s2_1_4": "Fluide dans la chambre",
+    "s2_1_5": "Critères de sélection",
+    "s2_1_6": "Micropompe à membrane pour liquides",
+    "s2_1_7": "Solution de lavage, réactif ou autre liquide",
+    "s2_1_8": "Débit à la pression différentielle réelle, capacité d’auto-amorçage et matériaux en contact avec le liquide.",
+    "s2_1_9": "Micropompe à membrane pour gaz",
+    "s2_1_10": "Air ou autre gaz compatible",
+    "s2_1_11": "Débit d’aspiration à la pression visée, volume de l’enceinte et temps de pompage.",
+    "s2_1_12": "Micropompe à membrane pour mélanges gaz-liquide",
+    "s2_1_13": "Alternance de liquide et d’air ou présence de bulles dans le liquide",
+    "s2_1_14": "Reprise de l’aspiration du liquide après une entrée d’air et vidange complète dans le délai imparti.",
+    "s2_2": "Choisir selon la pression de service",
+    "s2_2_1": "La pression différentielle nécessaire pour transvaser un liquide entre deux récipients ouverts peut être très différente de celle requise pour le faire passer dans un tube fin ou une cartouche filtrante. Si le circuit est très résistant, comparez la pression différentielle qu’offrent <a>une pompe haute pression et une pompe standard</a> au débit visé. La valeur maximale relevée lors d’un essai de tenue en pression ne remplace pas la pression nominale de service indiquée sur la fiche technique.",
+    "s2_3": "Choisir selon le moteur",
+    "s2_3_1": "La présence ou l’absence de balais indique le mode de commutation du moteur. Les versions à deux ou cinq fils se distinguent par le nombre de conducteurs. Les deux modèles FOREACH DPL30 ci-dessous sont alimentés en 24 V CC et disposent d’un raccordement à deux fils.",
+    "s2_3_2": "Critère",
+    "s2_3_3": "Moteur CC à balais",
+    "s2_3_4": "Moteur CC sans balais",
+    "s2_3_5": "Exemple de modèle",
+    "s2_3_6": "DPL30-24DB-EP/PS",
+    "s2_3_7": "DPL30-24BB-EP/PS",
+    "s2_3_8": "Principe de commutation",
+    "s2_3_9": "Le contact entre les balais et le collecteur assure la commutation mécanique.",
+    "s2_3_10": "Le circuit de commande alimente les enroulements dans un ordre précis pour assurer la commutation électronique.",
+    "s2_3_11": "Durée de vie spécifiée",
+    "s2_3_12": "3 000 h en service continu à la tension nominale",
+    "s2_3_13": "10 000 h en service continu à la tension nominale",
+    "s2_3_14": "Facteurs influant sur la durée de vie",
+    "s2_3_15": "Usure des balais et du collecteur, charge et échauffement.",
+    "s2_3_16": "Usure des roulements, charge et dissipation thermique du circuit de commande.",
+    "s2_3_17": "Démarrages et arrêts fréquents",
+    "s2_3_18": "Contrôlez le courant de démarrage, l’échauffement et l’usure des balais.",
+    "s2_3_19": "Contrôlez l’échauffement du circuit de commande et vérifiez le redémarrage en charge après un arrêt bref.",
+    "s2_3_20": "Réglage de la vitesse",
+    "s2_3_21": "La vitesse varie avec la tension d’induit. Vérifiez au préalable la plage de tension admise par le modèle choisi.",
+    "s2_3_22": "Le circuit électronique règle la vitesse. Pour une commande PWM externe, choisissez une version équipée de l’entrée correspondante.",
+    "s2_3_23": "<strong>Fréquence des démarrages.</strong> Relevez la durée de fonctionnement quotidienne et le nombre de démarrages par heure. Si la pompe de lavage démarre toutes les quelques secondes, réalisez un essai d’endurance à la contre-pression et à la cadence réelles. Le nombre d’heures en service continu ne permet pas à lui seul d’en déduire la durée de vie en années.",
+    "s2_3_24": "<strong>Câblage et retour de vitesse.</strong> Les deux modèles du tableau démarrent et s’arrêtent par mise sous tension et coupure de l’alimentation. Aucun ne dispose d’un fil dédié à la consigne de vitesse ni d’un fil de retour de vitesse. Sur la DPL30H-24BS sans balais à cinq fils, trois conducteurs s’ajoutent aux deux fils d’alimentation. Le fil PWM reçoit la consigne de vitesse, le fil DIR commande le sens de rotation du moteur et le fil FG transmet le retour de vitesse. Vérifiez le brochage et les niveaux des signaux sur le schéma de câblage du modèle retenu.",
+    "s2_4": "Nombre de têtes et de chambres",
+    "s2_4_1": "Le nombre de têtes décrit la configuration de la pompe et le nombre de chambres sa conception interne. Pour une pompe à deux têtes, repérez le circuit raccordé à chacune et vérifiez si les caractéristiques sont données par tête ou pour la pompe complète avant d’estimer le débit dans l’appareil.",
+    "ch3": "Comment choisir une micropompe à membrane selon le débit, la pression différentielle et le fluide ?",
+    "s3_1": "Définir le fluide et la fonction de la pompe",
+    "s3_1_1": "Identifiez le fluide qui pénètre dans la chambre en fonctionnement normal. Si vous connaissez déjà le débit et la pression différentielle de service, passez au <a>comparatif des modèles de la section 3.8</a>.",
+    "s3_1_2": "<strong>Transfert de liquide.</strong> Déterminez le volume requis au point d’utilisation à chaque cycle et le temps disponible pour le délivrer. Calculez ensuite le débit et la pression différentielle nécessaires. Même si un filtre ou un tube fin crée une forte contre-pression, les critères de sélection restent ceux d’une pompe pour liquides.",
+    "s3_1_3": "<strong>Mise sous vide.</strong> Si la pompe aspire le gaz d’une enceinte étanche, relevez le volume initial de gaz, la pression visée et le temps de pompage admissible. Vérifiez la capacité d’aspiration selon la section 3.4.",
+    "s3_1_4": "<strong>Aspiration d’effluents contenant de l’air.</strong> Si les effluents et l’air traversent la chambre en alternance, évaluez le délai de reprise de l’aspiration du liquide, le temps de vidange et le volume résiduel admissible.",
+    "s3_2": "Calculer le débit de service",
+    "s3_2_1": "En service intermittent, la pompe ne délivre du liquide que pendant une partie du cycle. L’équation (1) donne le débit moyen nécessaire pendant cette phase.",
+    "s3_2_2": "<i>Q</i> désigne le débit moyen requis pendant la distribution (mL/min), <i>V</i> le volume à délivrer par cycle (mL) et <i>t</i> la durée effective de distribution (s).",
+    "s3_2_3": "Prenons un cycle de 10 s pendant lequel la pompe doit délivrer 3 mL en 3 s. L’équation (1) donne <i>Q</i> = 60 mL/min. La moyenne sur le cycle complet n’est que de 18 mL/min. Pour choisir la pompe, vérifiez qu’elle peut fournir 60 mL/min.",
+    "s3_3": "Vérifier la pression différentielle de service",
+    "s3_3_1": "Calculez la pression différentielle requise par le circuit à 60 mL/min, puis vérifiez que la pompe envisagée fournit le débit voulu dans ces conditions. Avant de lire la <a>courbe débit-pression</a>, identifiez la grandeur en abscisse. Il peut s’agir de la dépression à l’entrée, de la contre-pression à la sortie ou de la différence de pression entre la sortie et l’entrée.",
+    "s3_3_2": "Supposons que de l’eau à température ambiante circule dans un tube rond de 1 m et que les autres composants créent une perte de charge totale de 10 kPa. En régime laminaire permanent, une réduction du diamètre intérieur de 2 mm à 1 mm fait passer la pression différentielle nécessaire de 12,5 kPa à 50,7 kPa.",
+    "s3_3_3": "La DPL30 délivre 300 mL/min à écoulement libre. Sur la courbe, le débit est d’environ 160 mL/min pour une contre-pression de 100 kPa à la sortie. Si l’entrée est aussi en dépression, relevez les deux pressions séparément et répétez l’essai dans les conditions réelles d’aspiration. <a>Déterminer le point de fonctionnement à partir des courbes de la pompe et du circuit</a>.",
+    "s3_4": "Évaluer l’auto-amorçage et le niveau de vide",
+    "s3_4_1": "<strong>Auto-amorçage d’une pompe pour liquides.</strong> Reproduisez la hauteur verticale entre le niveau minimal du liquide et l’entrée de la pompe, ainsi que la longueur et le diamètre intérieur réels du tube d’aspiration. Mesurez le <a>délai avant la première sortie de liquide au démarrage à sec puis au redémarrage après amorçage</a>. La hauteur d’auto-amorçage et le niveau de vide se mesurent dans des conditions différentes.",
+    "s3_4_2": "<strong>Mise sous vide d’une enceinte.</strong> Précisez si la pression visée est relative ou absolue. Vérifiez sur la courbe de débit de gaz la capacité d’aspiration au voisinage de cette pression. Estimez le <a>temps nécessaire pour passer de la pression initiale à la pression visée</a>, puis mesurez-le sur l’enceinte réelle en tenant compte des fuites et des entrées d’air continues.",
+    "s3_4_3": "La <a>courbe de mise sous vide d’une enceinte de 5 L avec la DPGL800-BS</a> montre qu’il faut environ 3,3 minutes pour passer de 0 à −80 kPa en pression relative, puis 5,7 minutes supplémentaires pour atteindre −90 kPa. Tenez compte de cette dernière phase. La courbe d’origine ne précise pas le raccordement des deux têtes. Mesurez donc le temps de pompage avec le montage et le volume de gaz réels.",
+    "s3_4_4": "<strong>Alternance gaz-liquide.</strong> Faites émerger puis replongez l’orifice d’aspiration à la cadence de l’appareil. Mesurez le délai entre la reprise du contact avec le liquide et le retour à un débit continu, puis le volume résiduel en fin de cycle.",
+    "s3_5": "Compatibilité des matériaux avec les fluides",
+    "s3_5_1": "Pour le liquide de travail, la solution de lavage et le mélange d’effluents, relevez la composition, la concentration, la température et le temps de contact. Vérifiez la compatibilité des <a>matériaux de la tête, de la membrane, des clapets et des joints</a>. Après cette présélection, effectuez des cycles de marche et d’arrêt en charge. Comparez le débit, l’étanchéité et l’auto-amorçage avant et après l’essai.",
+    "s3_6": "Moteur, alimentation et commande",
+    "s3_6_1": "Les DPL30, DPL60 et DPL30H existent en 12 V ou 24 V CC, avec ou sans balais. La DPGL800-BS possède un moteur sans balais de 24 V CC. Pour faire varier la vitesse, vérifiez le <a>câblage et les interfaces de commande du moteur sans balais</a> à partir de la référence complète. Testez le démarrage et le débit à la vitesse minimale prévue.",
+    "s3_7": "Durée de vie et conditions de service",
+    "s3_7_1": "Relevez la durée de chaque marche et de chaque arrêt, le nombre de cycles quotidiens et la pression en charge. Si la <a>durée de vie indiquée provient d’un essai en service continu</a> et que les démarrages sont fréquents, réalisez aussi un essai d’endurance à la cadence réelle. Contrôlez régulièrement le temps de démarrage et le débit de service.",
+    "s3_7_2": "Dans l’exemple de la section 3.2, supposons que la pompe démarre toutes les 10 s et fonctionne pendant 3 s. En 1 heure de fonctionnement de l’appareil, elle cumule 18 minutes de marche et 360 démarrages. Intégrez ces deux données au plan d’essai.",
+    "s3_8": "Comparaison des micropompes à membrane FOREACH",
+    "s3_8_1": "Le tableau 2 facilite la présélection. Les trois premières lignes indiquent le débit libre de liquide et la pression nominale. La dernière donne le débit libre de gaz par tête et la dépression maximale de la pompe pour mélanges gaz-liquide. Sélectionnez un modèle pour consulter ses caractéristiques.",
+    "s3_8_2": "Le débit libre et les valeurs de pression sont mesurés dans des conditions différentes. Le débit de 6 L/min de la DPGL800-BS ne correspond pas au débit d’évacuation des effluents et ne suffit pas à calculer le temps de mise sous vide. Pour un transfert continu de liquide sans gaz, choisissez une pompe pour liquides.",
+    "s3_9": "Exemples de sélection",
+    "s3_9_1": "<strong>Lavage courant.</strong> Délivrer 3 mL en 3 s exige un débit moyen de 60 mL/min. Selon les hypothèses de la section 3.3, un tube de 1 m de long et de 1 mm de diamètre intérieur porte la pression différentielle requise à environ 50,7 kPa. Pour évaluer la DPL30, vérifiez les conditions d’aspiration et la contre-pression de sortie, puis le débit disponible. Ajustez les instants de démarrage et d’arrêt à la cadence réelle et contrôlez le volume délivré à chaque cycle.",
+    "s3_9_2": "<strong>Forte contre-pression.</strong> Supposons que le débit visé reste de 60 mL/min mais que la pression différentielle requise atteigne 150 kPa. Cette valeur dépasse la pression nominale des DPL30 et DPL60. Évaluez en priorité la <a>pompe haute pression DPL30H pour liquides</a>. Vérifiez le débit réel à 150 kPa et la tenue en pression du circuit.",
+    "s3_9_3": "<strong>Collecte sous vide et évacuation d’effluents contenant de l’air.</strong> Pour un même bac, si la pompe aspire l’air au sommet d’un flacon étanche, mesurez le temps de mise sous vide. Si elle aspire directement les effluents avec des entrées d’air intermittentes, mesurez le délai de reprise du pompage du liquide et le volume résiduel. La <a>pompe à membrane DPGL800-BS pour mélanges gaz-liquide</a> peut être évaluée dans les deux montages, avec des critères de réception différents.",
+    "s3_9_4": "Après la présélection, utilisez la <a>liste de contrôle pour la sélection et les essais</a> afin de vérifier les conditions d’utilisation et de préparer les essais sur prototype.",
+    "ch4": "Applications en instrumentation analytique et en impression à jet d’encre",
+    "ch4_1": "Dans un même appareil, plusieurs pompes peuvent assurer séparément l’alimentation en liquide, la mise sous vide et la vidange. Les paramètres à vérifier dépendent de la fonction de chaque circuit.",
+    "s4_1": "Lavage et évacuation des effluents en diagnostic in vitro",
+    "s4_1_1": "Pour laver les cuvettes de réaction d’un analyseur de biochimie, additionnez les débits des aiguilles de lavage ouvertes simultanément. Comparez ensuite les débits des DPL30 et DPL60 à la pression différentielle réelle. À la réception, <a>recueillez le liquide de chaque voie séparément</a>. Un volume total conforme peut masquer un déficit sur une aiguille.",
+    "s4_1_2": "Pour vider le même bac d’effluents, on peut recourir à <a>l’aspiration directe du liquide ou à l’aspiration indirecte par dépression</a>.",
+    "s4_1_3": "En <strong>aspiration directe</strong>, les effluents traversent la tête de pompe. Si l’orifice d’aspiration émerge périodiquement, évaluez la DPGL800-BS en présence d’air. Relevez le délai de reprise après réimmersion et le volume restant au fond du bac.",
+    "s4_1_4": "Lors de la <strong>mise sous vide d’un flacon étanche</strong>, la pompe extrait le gaz et la différence de pression entraîne les effluents dans le flacon. Vérifiez le temps nécessaire pour établir la dépression et prévoyez un moyen d’empêcher le liquide de pénétrer dans le circuit de gaz lorsque le flacon est plein.",
+    "s4_2": "Prélèvement et alimentation des analyseurs d’eau",
+    "s4_2_1": "Les conduites de prélèvement sont souvent longues et la résistance du filtre peut augmenter en service. Pour comparer les performances avant et après un changement de cartouche, conservez la longueur réelle du tube et la hauteur de prélèvement. Mesurez le volume délivré dans le temps imparti. Relevez simultanément les pressions aux deux orifices pour localiser la résistance principale <a>à l’aspiration ou au refoulement</a>.",
+    "s4_2_2": "Si la dépression à l’entrée augmente à mesure que la cartouche s’encrasse, vérifiez d’abord le filtre d’aspiration et le tube de prélèvement. Si la perte de charge provient surtout du filtre de sortie, vérifiez le débit visé avec la perte de charge observée juste avant le remplacement, puis évaluez l’intérêt d’une DPL30H. Dans les deux cas, conservez les mesures effectuées avec une cartouche neuve comme référence.",
+    "s4_3": "Distribution multivoie en laboratoire automatisé",
+    "s4_3_1": "Supposons que chacune des quatre voies doive recevoir 2 mL en 3 secondes. Une ouverture simultanée exige 160 mL/min au total. En mode séquentiel, il faut 40 mL/min par voie et au moins 12 secondes au total, auxquelles s’ajoute le temps de commutation des vannes. Vérifiez la durée maximale admise par la station, puis comparez les points de fonctionnement des DPL30 et DPL60 au débit correspondant.",
+    "s4_4": "Alimentation et retour d’encre en impression à jet d’encre",
+    "s4_4_1": "Dans un circuit de recirculation, la <a>pompe d’alimentation et la pompe de retour</a> ont des fonctions distinctes. La première alimente la tête d’impression en encre, la seconde récupère l’encre non éjectée. Vérifiez le débit de circulation à la température et à la viscosité réelles de l’encre, en tenant compte de la résistance du filtre. Mesurez ensuite les fluctuations de pression à la tête et consultez sa notice pour connaître la plage de pression admissible.",
+    "s4_4_2": "Si la pompe d’évacuation de l’encre usagée aspire aussi de l’air dans la station de maintenance, testez cette phase séparément de l’alimentation continue. Vérifiez la compatibilité de l’encre et du liquide de nettoyage avec les matériaux en contact, puis contrôlez la reprise d’aspiration après une entrée d’air à la cadence réelle de maintenance.",
+    "ch5": "Montage, raccordement et commande du moteur",
+    "s5_1": "Montage et fixation",
+    "s5_1_1": "Repérez les trous de fixation et l’orientation de la tête sur le plan d’encombrement. Réservez l’espace nécessaire aux raccords, aux coudes et au faisceau électrique. Fixez la pompe avant de raccorder les tubes selon le tracé prévu. Comparez sa position avant et après le raccordement. Vérifiez que les tubes ne tirent pas sur la tête et que ni la pompe ni les raccords ne touchent le boîtier.",
+    "s5_2": "Raccordement de l’entrée et de la sortie",
+    "s5_2_1": "Suivez le sens d’écoulement du réservoir jusqu’au point d’utilisation en passant par le tube d’aspiration, la pompe et la vanne de distribution. Relevez le <a>diamètre intérieur</a> et la longueur de chaque tronçon. Recherchez les entrées d’air à l’aspiration, les pincements du tube souple et les efforts latéraux sur les raccords.",
+    "s5_2_2": "Les embouts cannelés des DPL30 et DPL60 acceptent un tube souple de 3,2 mm de diamètre intérieur. Maintenez le corps de pompe et poussez le tube dans l’axe de l’embout en laissant du jeu dans les courbes. La <a>DPL30H utilise des raccords à compression</a> pour tube rigide de 6 mm de diamètre extérieur et 4 mm de diamètre intérieur. Contrôlez l’état de l’extrémité du tube et la profondeur d’insertion avant le montage. La démonstration ci-dessous concerne uniquement les embouts cannelés pour tube souple.",
+    "s5_3": "Câblage et réglage de la vitesse",
+    "s5_3_1": "Prenons la DPL60 sans balais. Sur la version à deux fils, vérifiez la tension d’alimentation et la polarité. Sur la version à cinq fils, contrôlez aussi l’entrée de consigne PWM, le retour de vitesse FG et le signal de sens de rotation. Vérifiez le brochage et les niveaux des signaux sur le schéma correspondant.",
+    "s5_3_2": "Le signal FG indique la vitesse du moteur. Même si le moteur tourne, une poche d’air à l’entrée peut empêcher le liquide d’arriver au point d’utilisation. Pendant la mise au point, enregistrez simultanément les ordres de marche et d’arrêt, l’instant de la première sortie de liquide et le volume délivré par cycle.",
+    "s5_4": "Pulsations du débit et bruit",
+    "s5_4_1": "À vitesse et charge constantes, observez les <a>fluctuations de débit et de pression en sortie</a>, les vibrations de la pompe et le bruit aux points de contact des tubes avec le boîtier. Après modification de la fixation ou du tracé des tubes, mesurez à nouveau le volume délivré au point d’utilisation.",
+    "s5_5": "Conception d’un circuit multivoie",
+    "s5_5_1": "Pour alimenter simultanément quatre aiguilles de lavage à raison de 2 mL par aiguille en 3 secondes, il faut un débit total de 160 mL/min. Recueillez le liquide de chaque voie dans un récipient distinct, soit quatre récipients au total. Dans cet exemple, le volume total atteint bien 8 mL, mais la voie 1 ne reçoit que la moitié du volume prévu.",
+    "s5_6": "Vérification des performances après intégration",
+    "s5_6_1": "Le surplus de 1 mL sur la voie 4 masque le déficit de la voie 1. À vitesse de pompe et durée d’ouverture des vannes constantes, comparez la longueur des tubes, les courbures et l’état des aiguilles. Si toutes les voies sont déficitaires, inspectez le tronçon commun et <a>mesurez le débit en fonction de la pression différentielle</a>.",
+    "ch6": "Diagnostic des pannes courantes des micropompes à membrane",
+    "s6_1": "Symptômes et contrôles",
+    "s6_1_1": "Repérez la phase où le problème apparaît. Suivez les contrôles du tableau en ne modifiant qu’un paramètre à la fois. Notez les résultats avant et après chaque réglage.",
+    "s6_1_2": "<strong>Aucun liquide au démarrage.</strong> Vérifiez le sens de raccordement et l’étanchéité du tube d’aspiration. Comparez ensuite le démarrage à sec et le redémarrage après mouillage.",
+    "s6_1_3": "<strong>Débit normal au départ, puis en baisse.</strong> Contrôlez la <a>mise à l’air du réservoir</a>, puis examinez les pressions d’entrée et de sortie et l’état de la cartouche filtrante.",
+    "s6_1_4": "<strong>Volume insuffisant sur une seule voie.</strong> Inspectez d’abord le tube et l’aiguille de cette voie. Si le défaut concerne toutes les voies, vérifiez le point de fonctionnement sur le tronçon commun.",
+    "s6_1_5": "Tableau 3 – Diagnostic et contrôles des micropompes à membrane",
+    "s6_1_6": "Symptôme",
+    "s6_1_7": "Points à vérifier",
+    "s6_1_8": "Méthode de vérification",
+    "s6_1_9": "<a>Absence d’amorçage au premier démarrage</a>",
+    "s6_1_10": "Sens de raccordement, niveau minimal, étanchéité du raccord d’entrée et poches d’air.",
+    "s6_1_11": "À hauteur d’aspiration identique, comparez le délai avant la première sortie de liquide à sec puis après mouillage.",
+    "s6_1_12": "Débit insuffisant après intégration",
+    "s6_1_13": "Filtre, vannes, diamètre des tubes et résistance au point d’utilisation.",
+    "s6_1_14": "Relevez les pressions d’entrée et de sortie et le volume délivré pour distinguer un déficit global d’une <a>mauvaise répartition entre les voies</a>.",
+    "s6_1_15": "Vidange incomplète après une entrée d’air",
+    "s6_1_16": "Position de l’orifice d’aspiration, durée de l’entrée d’air et fluides admis par la pompe.",
+    "s6_1_17": "Chronométrez la reprise du débit à partir de la réimmersion, puis mesurez le volume résiduel en fin de cycle.",
+    "s6_1_18": "Fuite",
+    "s6_1_19": "Localisation de la fuite aux raccords, aux jonctions des tubes, aux joints ou à la tête de pompe.",
+    "s6_1_20": "Avant toute inspection, arrêtez et dépressurisez l’appareil conformément aux consignes de maintenance. Après réparation, refaites l’essai d’étanchéité prescrit.",
+    "s6_1_21": "<a>Augmentation du bruit ou des vibrations</a>",
+    "s6_1_22": "Points de fixation, contact des tubes avec le boîtier et entrées d’air à l’aspiration.",
+    "s6_1_23": "À vitesse et charge identiques, comparez les résultats avant et après modification de la fixation.",
+    "s6_1_24": "Baisse des performances après un usage prolongé",
+    "s6_1_25": "Heures de marche cumulées, nombre de cycles, changements de fluide et historique de maintenance.",
+    "s6_1_26": "Mesurez à nouveau le débit et le temps de démarrage dans les conditions initiales. Comparez l’évolution aux résultats des essais d’endurance.",
+    "s6_2": "Entretien et contrôles après intervention",
+    "s6_2_1": "Conservez les caractéristiques du circuit, le niveau de liquide, la vitesse et le fluide utilisés lors de la réception initiale. Après chaque intervention, répétez les essais dans les mêmes conditions. Comparez le délai au premier démarrage, le débit de service et l’étanchéité pour distinguer les effets du circuit d’une évolution des performances de la pompe.",
+    "ch7": "Fiches techniques FOREACH et essais sur prototype",
+    "s7_1": "Vérifier les modèles retenus et leur documentation",
+    "s7_1_1": "Après avoir présélectionné une série dans le <a>tableau 2</a>, vérifiez le moteur, l’alimentation, les matériaux en contact avec le fluide et les raccordements à partir de la référence complète. Consultez le plan d’encombrement pour l’intégration mécanique et le schéma de câblage pour l’intégration électrique. Pour une pompe à deux têtes, identifiez le circuit de chacune.",
+    "s7_2": "Préparer la demande de sélection et les essais sur prototype",
+    "s7_2_1": "Indiquez aux ingénieurs FOREACH la fonction de l’appareil, le fluide, le volume ou la pression cible, le temps disponible et les besoins de commande. Si la pression différentielle n’a pas encore été mesurée, joignez à votre demande un schéma indiquant le diamètre et la longueur des tubes ainsi que la position des filtres, des vannes et des aiguilles. Lors des essais sur prototype, consignez les conditions et les écarts dans la liste ci-dessous. Avant le passage en série, suivez la <a>procédure d’intégration OEM</a> pour confirmer la configuration finale et les critères de réception de l’appareil complet.",
+    "s7_2_2": "<strong>Exemple de demande.</strong> Nous utilisons de l’eau pure à température ambiante pour le lavage. La pompe démarre toutes les 10 secondes et doit délivrer 3 mL en 3 secondes. Le niveau minimal est à 0,3 m sous l’entrée de la pompe. Le tube de sortie de 1,5 mm de diamètre intérieur et de 1 m de long se termine par une aiguille de lavage. L’appareil fournit du 24 V CC. Pouvez-vous nous aider à vérifier le temps d’amorçage initial et le débit en charge ?"
+  },
+  "video": {
+    "titles": [
+      "Vidéos · Tenue en pression et choix du moteur",
+      "Vidéos · Sélection et essais de débit",
+      "Vidéos · Montage et raccordement",
+      "Vidéos · Câblage et commande"
+    ],
+    "items": [
+      "Pression maximale relevée lors de l’essai de la série 30H",
+      "Pression maximale relevée lors de l’essai de la série 60",
+      "Pompes à membrane avec ou sans balais, au-delà de la durée de vie",
+      "Quelle pompe pour liquides choisir entre la DPL30 et la DPL30H ?",
+      "Essai de débit de la DPL60 sans balais",
+      "Montage d’une pompe à membrane et précautions à prendre",
+      "Comment éviter de casser un embout cannelé ?",
+      "Pourquoi choisir une pompe sans balais à deux fils ?",
+      "Rôle de chaque fil sur une pompe sans balais à cinq fils"
+    ],
+    "labels": [
+      "Voir l’essai de tenue en pression de la série 30H",
+      "Voir l’essai de tenue en pression de la série 60",
+      "Comparer les moteurs avec et sans balais",
+      "Choisir entre 100 kPa et 600 kPa",
+      "DPL60 – Courbe de débit et contrôles sur l’appareil",
+      "Voir le tutoriel de montage en chinois",
+      "Choisir le diamètre intérieur du tube selon l’embout",
+      "Quand choisir deux ou cinq fils ?",
+      "Schéma de câblage PWM, DIR et FG"
+    ],
+    "close": "Fermer la vidéo",
+    "play": "Lire la vidéo",
+    "watch": "Voir sur YouTube"
+  },
+  "check": {
+    "title": "Liste de contrôle pour la sélection et les essais sur prototype",
+    "intro": "Sélectionnez l’application et cochez les points vérifiés. Vos choix sont conservés lorsque vous passez d’une application à l’autre et effacés au rechargement de la page. Les critères de réception de l’appareil déterminent si le prototype est conforme.",
+    "choose": "Choisir l’application",
+    "progress": "Points vérifiés : {done} / {total}",
+    "headers": [
+      "Point de contrôle",
+      "Avant la sélection",
+      "Essais et mesures sur prototype"
+    ],
+    "send": "Ajouter ces conditions à ma demande",
+    "hint": "Complétez les paramètres dans « Votre demande », puis vérifiez-les avant l’envoi.",
+    "notes": "Indiquez la référence complète, le numéro du prototype, le raccordement des têtes et la date de l’essai. Présentez séparément les valeurs requises, la plage mesurée et les cycles non conformes pour faciliter les nouveaux essais.",
+    "example": "Exemple de relevé avec données fictives",
+    "record": "Chaque aiguille de lavage doit délivrer au moins 3,0 mL en 3 secondes. Les trois mesures donnent 2,8, 3,1 et 3,1 mL. La moyenne atteint 3,0 mL, mais le premier volume est inférieur au seuil. Vérifiez séparément le remplissage initial et la séquence d’ouverture de la vanne.",
+    "error": "Le formulaire ne peut pas être rempli pour le moment. Veuillez réessayer plus tard.",
+    "limit": "Le champ « Votre demande » est limité à {max} caractères. Votre texte a été conservé. Raccourcissez-le avant d’ajouter les conditions.",
+    "checked": "Points vérifiés",
+    "conditions": [
+      {
+        "label": "Alimentation en liquide de lavage",
+        "headline": "Chaque voie reçoit-elle le volume requis dans le délai imparti ?",
+        "template": "Liquide de lavage : ____\nVoies alimentées simultanément : ____\nVolume par voie et par cycle : ____ mL\nDurée effective de distribution : ____ s\nÉcart admissible : ____ mL",
+        "rows": [
+          [
+            "Liquide de lavage",
+            "Notez la composition, la concentration, la température et le temps de contact des liquides de travail et de lavage.",
+            "Vérifiez les matériaux de la tête, de la membrane, des clapets et des joints. Notez les changements après immersion et fonctionnement."
+          ],
+          [
+            "Volume par cycle",
+            "Précisez le volume visé par voie, l’écart admissible, le nombre de voies ouvertes simultanément et la durée effective de distribution.",
+            "Recueillez le liquide de chaque voie à la cadence réelle et relevez séparément les volumes du premier cycle et des suivants."
+          ],
+          [
+            "Résistance du circuit",
+            "Indiquez le diamètre et la longueur des tubes, les caractéristiques des vannes et des aiguilles de lavage et les points de mesure de pression.",
+            "Mesurez simultanément les pressions d’entrée et de sortie et le volume délivré au point d’utilisation. Vérifiez le point de fonctionnement."
+          ],
+          [
+            "Auto-amorçage",
+            "Indiquez le niveau minimal du liquide, la hauteur de l’entrée et l’état initial de la pompe, sèche ou amorcée.",
+            "Relevez le délai d’établissement d’un débit continu au premier démarrage puis le délai de reprise après arrêt."
+          ],
+          [
+            "Cycles répétés",
+            "Notez l’alimentation, la consigne de vitesse, la durée de marche et l’intervalle entre deux marches.",
+            "À réglages constants, relevez le minimum, le maximum et l’écart par voie. Vérifiez la conformité de chaque cycle."
+          ]
+        ]
+      },
+      {
+        "label": "Forte contre-pression",
+        "headline": "Le volume délivré reste-t-il conforme lorsque la résistance du filtre et la charge en bout de ligne varient ?",
+        "template": "Fluide et température : ____\nDébit visé : ____ mL/min\nPression différentielle de service : ____ kPa\nDiamètre intérieur et longueur du tube : ____\nFiltre et charge en bout de ligne : ____",
+        "rows": [
+          [
+            "Conditions visées",
+            "Précisez le volume nécessaire au point d’utilisation, la durée de distribution, la température et la viscosité du liquide.",
+            "À partir du débit visé, consultez la courbe débit-pression différentielle de la configuration envisagée. Relevez les points de fonctionnement à comparer."
+          ],
+          [
+            "Plage de pression",
+            "Pour chaque filtre, vanne, tube et raccord, précisez la pression admissible et la pression différentielle visée.",
+            "Vérifiez les conditions d’utilisation de chaque composant. Repérez celui dont la pression admissible est la plus basse et les prises de pression."
+          ],
+          [
+            "Aspiration",
+            "Indiquez le niveau minimal, la longueur et le diamètre intérieur du tube d’entrée et le filtre d’aspiration.",
+            "Mesurez la pression à l’entrée et le délai avant la première sortie de liquide pour déceler une restriction à l’aspiration."
+          ],
+          [
+            "Résistance du filtre",
+            "Précisez la perte de charge prévue avec une cartouche neuve et en fin de service, ainsi que le débit requis dans chaque cas.",
+            "Comparez les deux résistances dans les limites admises. Relevez les pressions d’entrée et de sortie, le débit et le volume par cycle."
+          ],
+          [
+            "Cycles de marche et d’arrêt",
+            "Relevez la séquence de commutation des vannes, la durée en charge par cycle, l’alimentation et le réglage de vitesse.",
+            "À la cadence réelle, suivez la pression au démarrage, en régime établi et lors des commutations. Mesurez à nouveau le volume délivré."
+          ]
+        ]
+      },
+      {
+        "label": "Mise sous vide",
+        "headline": "La dépression visée est-elle atteinte dans le temps imparti avec l’enceinte réelle ?",
+        "template": "Volume de gaz utile : ____ L\nPression relative ou absolue : ____\nPression initiale : ____ kPa\nPression visée : ____ kPa\nTemps de pompage admis : ____ s",
+        "rows": [
+          [
+            "Circuit de gaz",
+            "Repérez l’orifice d’aspiration, l’enceinte sous vide, le filtre à gaz et les protections contre l’entrée de liquide dans la chambre de pompage.",
+            "Vérifiez l’étanchéité des raccordements et l’efficacité des protections lorsque le réservoir est plein."
+          ],
+          [
+            "Volume utile",
+            "Relevez le volume total de l’enceinte, le niveau initial du liquide et le volume de gaz des conduites raccordées.",
+            "Effectuez les essais aux volumes de gaz maximal et minimal prévus. Conservez les relevés du niveau initial."
+          ],
+          [
+            "Référence de pression",
+            "Définissez la pression initiale, la pression visée, l’écart admissible, le point de mesure et le début du chronométrage.",
+            "Précisez si la pression est relative ou absolue. Relevez son évolution au point de mesure imposé par l’appareil."
+          ],
+          [
+            "Temps de pompage",
+            "Vérifiez l’alimentation, la vitesse, les têtes raccordées et la courbe de débit de gaz dans la plage de pression visée.",
+            "Avec le montage réel, chronométrez la mise sous vide. Notez les cycles où la pression visée n’est pas atteinte."
+          ],
+          [
+            "Rétablissement du vide",
+            "Précisez les exigences de pression en cas d’entrée d’air continue, lors des commutations de vannes et au début du cycle suivant.",
+            "Relevez la variation de pression pendant le maintien du vide et le temps de retour à la dépression visée après une entrée d’air."
+          ]
+        ]
+      },
+      {
+        "label": "Effluents contenant de l’air",
+        "headline": "Après une entrée d’air intermittente, l’aspiration reprend-elle assez vite pour respecter la limite de volume résiduel ?",
+        "template": "Composition des effluents et entrées d’air : ____\nVolume initial de liquide : ____ mL\nVolume résiduel admissible : ____ mL\nDurée maximale de vidange : ____ s\nDélai de reprise admissible : ____ s",
+        "rows": [
+          [
+            "État des effluents",
+            "Relevez la composition, la concentration, la température et la présence éventuelle de mousse ou de particules.",
+            "Vérifiez les fluides admis et les matériaux en contact. Notez le fluide d’essai et ses différences avec les effluents réels."
+          ],
+          [
+            "Objectif de vidange",
+            "Précisez le volume initial, le volume résiduel admissible, la durée maximale de vidange et le nombre de cycles.",
+            "Mesurez la durée de vidange et le volume résiduel à chaque cycle selon les mêmes critères de début et de fin."
+          ],
+          [
+            "Aspiration et refoulement",
+            "Indiquez la hauteur de l’orifice d’aspiration, le diamètre et la longueur des tubes, la contre-pression et les variations de niveau.",
+            "Reproduisez le tracé réel à l’aspiration et au refoulement. Notez les conditions d’entrée, la charge de sortie et le résultat de la vidange."
+          ],
+          [
+            "Alternance air-liquide",
+            "Déterminez la fréquence et la durée d’émersion de l’orifice d’aspiration ainsi que l’instant de sa réimmersion.",
+            "Chronométrez le délai entre la reprise du contact avec le liquide et le retour à un débit continu."
+          ],
+          [
+            "Cycles successifs",
+            "Précisez l’alimentation, la durée de marche, les intervalles et les durées respectives d’aspiration d’air et de liquide.",
+            "Repérez les cycles de vidange incomplète ou sans reprise du pompage du liquide. Examinez le cycle le plus défavorable."
+          ]
+        ]
+      }
+    ]
+  },
+  "tube": {
+    "title": "Peut-on garder la même pompe si le diamètre intérieur passe de 2 mm à 1 mm ?",
+    "intro": "Conservons un débit de 60 mL/min. Supposons que la pompe fournisse une pression différentielle de 30 kPa à ce débit. Les aiguilles, les vannes et les autres composants absorbent 10 kPa. Il reste 20 kPa pour le tube droit. Faites varier sa longueur pour comparer les trois diamètres.",
+    "chart": "Pression différentielle selon le diamètre",
+    "length": "Longueur",
+    "id": "Ø int.",
+    "available": "Δp disponible",
+    "required": "Δp nécessaire",
+    "legend": [
+      "Reste du circuit",
+      "Perte de charge du tube droit",
+      "Perte de charge du tube droit en cas de dépassement"
+    ],
+    "yes": "Après raccourcissement, essayez d’abord la pompe actuelle.",
+    "yesText": "Pour un tube de {m} m de long et de 1,0 mm de diamètre intérieur, le circuit exige {dp} kPa, soit moins que les 30 kPa supposés disponibles. Vérifiez le volume délivré à la cadence réelle.",
+    "no": "Essayez d’abord un tube de 1,5 mm de diamètre intérieur.",
+    "noText": "Pour un tube de {m} m de long et de 1,0 mm de diamètre intérieur, il faut {dp} kPa, soit plus que les 30 kPa disponibles. Avec un diamètre de 1,5 mm, il suffit de {alt} kPa. Si le diamètre doit rester à 1,0 mm, essayez une longueur de 0,4 m. Si la longueur est aussi imposée, comparez les pressions différentielles d’autres pompes à 60 mL/min.",
+    "note": "Calcul en régime laminaire permanent dans un tube circulaire de diamètre constant, avec une viscosité dynamique de l’eau de 1,0 mPa·s. La pression différentielle de la pompe est une hypothèse. Les valeurs du graphique sont calculées.",
+    "why": "Pourquoi diviser le diamètre intérieur par deux multiplie-t-il la perte de charge du tube droit par 16 ?",
+    "law": "En négligeant les effets d’entrée, la loi de Poiseuille permet d’estimer la perte de charge dans un tube circulaire en régime laminaire permanent pleinement développé.",
+    "math": "La perte de charge du tube droit vaut 128 fois la viscosité dynamique multipliée par la longueur du tube et le débit volumique, le tout divisé par le produit de pi et du diamètre intérieur à la puissance quatre.",
+    "explain": [
+      "Δp désigne la perte de charge du tube droit (Pa), μ la viscosité dynamique (Pa·s), L la longueur du tube (m), q le débit volumique (m³/s) et d le diamètre intérieur (m).",
+      "Prenons μ = 0,001 Pa·s et L = 1 m. Un débit de 60 mL/min correspond à q = 1,0 × 10⁻⁶ m³/s. Pour des diamètres intérieurs de 2,0, 1,5 et 1,0 mm, les pertes de charge du tube droit sont respectivement d’environ 2,55, 8,05 et 40,74 kPa. Ajoutez les 10 kPa des autres composants pour obtenir la pression différentielle nécessaire au circuit.",
+      "À débit, viscosité et longueur constants, le passage de 2 mm à 1 mm de diamètre intérieur multiplie la perte de charge par (2 ÷ 1)⁴ = 16. Ce facteur ne concerne que le tronçon droit remplacé.",
+      "Pour un diamètre intérieur de 1 mm, une longueur d’environ 0,49 m suffit à consommer les 20 kPa disponibles. Une fois la pompe intégrée, les pulsations, les pertes de charge singulières et les démarrages et arrêts influent aussi sur le résultat. Relevez à la fois la pression différentielle aux bornes de la pompe et le volume réellement délivré pendant les 3 secondes de distribution de chaque cycle de 10 secondes."
+    ],
+    "source": "Source de la formule"
+  }
+}

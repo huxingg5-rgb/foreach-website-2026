@@ -1,0 +1,465 @@
+{
+  "index": {
+    "title": "Miniatur-Membranpumpen von FOREACH – Funktion, Auswahl und Anwendungen",
+    "description": "So arbeiten Membranpumpen. Vergleichen Sie DPL30, DPL60, DPL30H und DPGL800-BS nach Medium, Volumenstrom und Differenzdruck. Mit Beispielen und Prüfcheckliste.",
+    "short": "Miniatur-Membranpumpen",
+    "group": "Produktleitfäden",
+    "related": "Verwandte Themen",
+    "summary": "Wählen Sie anhand von Medium, Volumenstrom und Differenzdruck eine Pumpe zum Fördern, Spülen oder Absaugen aus.",
+    "enter": "Zum Leitfaden",
+    "quick": "Direktzugriff auf Informationen zu Miniatur-Membranpumpen",
+    "actions": [
+      "Modellvergleich",
+      "Montage und Leitungen",
+      "Anschluss und Steuerung",
+      "Datenblätter"
+    ],
+    "contents": [
+      "Grundlagen",
+      "Pumpentypen",
+      "Pumpenauswahl",
+      "Anwendungen",
+      "Einbau und Betrieb",
+      "Fehlersuche",
+      "Produkte und technische Beratung"
+    ]
+  },
+  "ui": {
+    "home": "Startseite",
+    "resources": "Ressourcen",
+    "articles": "Fachartikel",
+    "back": "Zurück",
+    "toc": "Inhalt",
+    "intro": "Miniatur-Membranpumpen von FOREACH fördern Flüssigkeiten, halten sie im Umlauf, versorgen Spülsysteme und saugen Abfallflüssigkeiten ab. Wählen Sie für die Flüssigkeitsförderung eine Pumpe der DPL-Baureihe nach Volumenstrom und Differenzdruck am Betriebspunkt aus. Zur Wahl stehen Ausführungen mit einem freien Volumenstrom von 300 mL/min oder 600 mL/min und Gleichstrommotoren mit oder ohne Bürsten für 12 V oder 24 V. Gelangen abwechselnd Flüssigkeit und Luft in die Pumpenkammer, kommt die DPGL800-BS mit zwei Pumpenköpfen infrage. Diese Membranpumpe für Gas-Flüssigkeits-Gemische kann auch als Vakuumpumpe arbeiten. Die Bezeichnung der Pumpe richtet sich häufig nach der Aufgabe. Bei Tintenstrahldruckern spricht man etwa von Tintenzufuhr-, Rücklauf- und Resttintenpumpen, bei Trinkbrunnen für Haustiere von Zulauf- und Ablaufpumpen.",
+    "hero": "Miniatur-Membranpumpen von FOREACH im Größenvergleich",
+    "pump": "Miniatur-Membranpumpe",
+    "types": [
+      "Miniatur-Membranpumpe für Flüssigkeiten",
+      "Membranpumpe für Flüssigkeiten bei hohem Gegendruck",
+      "Membranpumpe für Gas-Flüssigkeits-Gemische"
+    ],
+    "dual": "Zwei Pumpenköpfe",
+    "free": "Freier Volumenstrom",
+    "rated": "Nenndruck",
+    "vacuum": "Maximaler Unterdruck",
+    "gas": "Gas je Pumpenkopf",
+    "datasheet": "Datenblatt herunterladen",
+    "english": "Englisch",
+    "chinese": "Chinesisch",
+    "reading": "Weiterführende Artikel",
+    "groups": "Fachartikel nach Pumpentyp",
+    "table": "Tabelle 2. Einsatzbereiche und technische Daten der Miniatur-Membranpumpen von FOREACH",
+    "head": [
+      "Baureihe oder Modell",
+      "Freier Volumenstrom",
+      "Druckangabe",
+      "Auswahlkriterien"
+    ],
+    "uses": [
+      "Für Spülvorgänge, Nachfüllen und Umpumpen das Selbstansaugvermögen beim niedrigsten Flüssigkeitsstand prüfen.",
+      "Bei größeren Spülmengen oder Flüssigkeitswechseln die Förderzeit beim tatsächlichen Differenzdruck prüfen.",
+      "Bei Filtern und engen Leitungen den Volumenstrom unter Last prüfen.",
+      "Bei Vakuumerzeugung oder Abfallabsaugung mit Lufteintrag die Evakuierungszeit, die Zeit bis zur erneuten Flüssigkeitsförderung und das Restvolumen prüfen."
+    ],
+    "cycle": "Abbildung 1. Saug- und Druckhub der Miniatur-Membranpumpe DPL30-BB für Flüssigkeiten",
+    "cycleNote": "Die Schnittansicht zeigt die Pumpenkammer. In der Draufsicht und der Ansicht von rechts ist der Leitungsverlauf zu sehen. Weiße Pfeile zeigen die Strömungsrichtung. Die Geschwindigkeit der Animation dient nur der Veranschaulichung.",
+    "play": "Abspielen",
+    "pause": "Pause",
+    "figures": [
+      "Abbildung 2. Kennlinie der DPL30 mit Unterdruck am Einlass links und Gegendruck am Auslass rechts",
+      "Abbildung 3. Evakuierungszeit der DPGL800 für einen Behälter mit 5 L Gasvolumen. Die waagerechte Achse zeigt den Relativdruck, die senkrechte die verstrichene Zeit.",
+      "Abbildung 4. Vollständiger Leitungsplan eines Geräts für die In-vitro-Diagnostik"
+    ],
+    "ivd": "Verbindungen zwischen den Behältern für Waschlösung, Pre-Trigger-Lösung, Trigger-Lösung und Abfallflüssigkeit sowie den Pumpen, Ventilen und Spülnadeln",
+    "zoom": "Zum Vergrößern anklicken",
+    "formula": "Der erforderliche Volumenstrom Q ergibt sich aus 60 mal dem Volumen V pro Zyklus geteilt durch die effektive Förderzeit t",
+    "branch": "Beispiel für das Fördervolumen pro Zyklus in vier Kanälen mit einem Sollwert von je 2 mL",
+    "goal": "Sollwert 2 mL",
+    "line": "Kanal {n}"
+  },
+  "body": {
+    "ch1": "Aufbau und Funktionsweise einer Miniatur-Membranpumpe",
+    "s1_1": "Was ist eine Miniatur-Membranpumpe?",
+    "s1_1_1": "Eine Miniatur-Membranpumpe ist eine kleine Verdrängerpumpe. Der Antrieb bewegt eine flexible Membran hin und her. Dadurch ändert sich das Volumen der Pumpenkammer periodisch. Die Pumpe saugt das Medium an und stößt es wieder aus.",
+    "s1_2": "Bauteile und ihre Funktion",
+    "s1_2_1": "Bei der Einkammerpumpe in Abbildung 1 trennt die Membran die Pumpenkammer vom Antrieb. Ein Exzenterzapfen und eine Pleuelstange wandeln die Drehbewegung der Motorwelle in eine Hubbewegung der Membran um. So vergrößert und verkleinert sich die Pumpenkammer im Wechsel. Je ein Rückschlagventil am Einlass und am Auslass des Pumpenkopfs gibt die Strömungsrichtung vor.",
+    "s1_3": "Saug- und Druckhub",
+    "s1_3_1": "<strong>Beim Saughub</strong> bewegt sich die Membran vom Pumpenkopf weg. Das Kammervolumen nimmt zu und der Druck sinkt. Das Einlassventil öffnet, das Auslassventil schließt und das Medium strömt in die Kammer.",
+    "s1_3_2": "<strong>Beim Druckhub</strong> bewegt sich die Membran zum Pumpenkopf hin. Das Kammervolumen nimmt ab und der Druck steigt. Das Einlassventil schließt, das Auslassventil öffnet und das Medium strömt aus.",
+    "s1_4": "Förderverhalten und Einsatzgrenzen",
+    "s1_4_1": "Eine Einkammerpumpe fördert nur während des Druckhubs. Dadurch pulsiert der Volumenstrom am Auslass. Ändert sich der Strömungswiderstand, kann die in einer bestimmten Zeit geförderte Menge auch bei konstanter Drehzahl schwanken. Wenn es auf das Volumen pro Zyklus ankommt, prüfen Sie die Wiederholgenauigkeit im eingebauten System.",
+    "s1_5": "Membran-, Peristaltik- und Kolbenpumpen im Vergleich",
+    "s1_5_1": "Merkmal",
+    "s1_5_2": "Miniatur-Membranpumpe",
+    "s1_5_3": "Peristaltikpumpe",
+    "s1_5_4": "Kolbenpumpe",
+    "s1_5_5": "Funktionsprinzip",
+    "s1_5_6": "Eine Membran bewegt sich hin und her",
+    "s1_5_7": "Rollen drücken einen Schlauch zusammen",
+    "s1_5_8": "Ein Kolben bewegt sich hin und her",
+    "s1_5_9": "Typische Anwendungen",
+    "s1_5_10": "Versorgen, Umwälzen und Absaugen von Flüssigkeiten",
+    "s1_5_11": "Förderung mit Medienkontakt nur im Schlauch",
+    "s1_5_12": "Dosieren definierter Flüssigkeitsmengen",
+    "s1_5_13": "Auswahlkriterien",
+    "s1_5_14": "Volumenstrom, Differenzdruck und Selbstansaugvermögen",
+    "s1_5_15": "Schlauchwerkstoff und Lebensdauer des Schlauchs",
+    "s1_5_16": "Verdrängungsvolumen, Genauigkeit und Wiederholgenauigkeit",
+    "ch2": "Membranpumpen für Flüssigkeiten, Gase und Gas-Flüssigkeits-Gemische",
+    "s2_1": "Auswahl nach Fördermedium",
+    "s2_1_1": "Entscheidend ist, welches Medium im Normalbetrieb in die Pumpenkammer gelangt. Eine selbstansaugende Flüssigkeitspumpe kann beim Anlaufen die Luft aus der Saugleitung fördern. Saugt die Pumpe im Betrieb jedoch häufig abwechselnd Luft und Flüssigkeit an, prüfen Sie, ob eine Membranpumpe für Gas-Flüssigkeits-Gemische infrage kommt.",
+    "s2_1_2": "Tabelle 1. Auswahl einer Miniatur-Membranpumpe nach Fördermedium",
+    "s2_1_3": "Pumpentyp",
+    "s2_1_4": "Medium in der Pumpenkammer",
+    "s2_1_5": "Auswahlkriterien",
+    "s2_1_6": "Miniatur-Membranpumpe für Flüssigkeiten",
+    "s2_1_7": "Flüssigkeiten wie Waschlösungen und Reagenzien",
+    "s2_1_8": "Volumenstrom beim tatsächlichen Differenzdruck, Selbstansaugvermögen und medienberührte Werkstoffe.",
+    "s2_1_9": "Miniatur-Membranpumpe für Gase",
+    "s2_1_10": "Luft oder andere geeignete Gase",
+    "s2_1_11": "Saugvermögen beim Zieldruck, Behältervolumen und Evakuierungszeit.",
+    "s2_1_12": "Miniatur-Membranpumpe für Gas-Flüssigkeits-Gemische",
+    "s2_1_13": "Abwechselnd Flüssigkeit und Luft oder Flüssigkeit mit eingeschlossenen Luftblasen",
+    "s2_1_14": "Setzt die Flüssigkeitsförderung nach dem Ansaugen von Luft wieder ein? Lässt sich der Behälter in der vorgegebenen Zeit entleeren?",
+    "s2_2": "Auswahl nach Betriebsdruck",
+    "s2_2_1": "Beim Umpumpen zwischen offenen Behältern kann ein ganz anderer Differenzdruck erforderlich sein als bei der Förderung durch enge Leitungen und Filter. Vergleichen Sie bei hohem Strömungswiderstand, welchen Differenzdruck <a>Flüssigkeitspumpen für hohen Gegendruck und Standardpumpen</a> beim gewünschten Volumenstrom erreichen. Maßgeblich ist der Nenndruck laut Datenblatt. Der Spitzenwert aus einer Druckprüfung lässt sich dafür nicht heranziehen.",
+    "s2_3": "Auswahl nach Antriebsmotor",
+    "s2_3_1": "Bürstenmotoren und bürstenlose Motoren unterscheiden sich in der Art der Kommutierung. Die Bezeichnungen „zweiadrig“ und „fünfadrig“ geben die Anzahl der Anschlussadern an. Beide aufgeführten Varianten der FOREACH DPL30 haben zwei Anschlussadern und arbeiten mit 24 V Gleichspannung.",
+    "s2_3_2": "Merkmal",
+    "s2_3_3": "Gleichstrommotor mit Bürsten",
+    "s2_3_4": "Bürstenloser Gleichstrommotor",
+    "s2_3_5": "Modellbeispiel",
+    "s2_3_6": "DPL30-24DB-EP/PS",
+    "s2_3_7": "DPL30-24BB-EP/PS",
+    "s2_3_8": "Aufbau und Kommutierung",
+    "s2_3_9": "Die Bürsten liegen am Kollektor an und schalten den Strom mechanisch um.",
+    "s2_3_10": "Die Ansteuerelektronik bestromt die Wicklungen in einer festgelegten Reihenfolge und übernimmt so die Kommutierung.",
+    "s2_3_11": "Angegebene Lebensdauer",
+    "s2_3_12": "3 000 h im Dauerbetrieb bei Nennspannung",
+    "s2_3_13": "10 000 h im Dauerbetrieb bei Nennspannung",
+    "s2_3_14": "Einflüsse auf die Lebensdauer",
+    "s2_3_15": "Verschleiß von Bürsten und Kollektor, Last und Erwärmung.",
+    "s2_3_16": "Lagerverschleiß, Last und Wärmeabfuhr an der Ansteuerelektronik.",
+    "s2_3_17": "Häufiges Ein- und Ausschalten",
+    "s2_3_18": "Anlaufstrom, Erwärmung und Bürstenverschleiß prüfen.",
+    "s2_3_19": "Erwärmung der Ansteuerelektronik prüfen und testen, ob der Motor nach kurzen Pausen unter Last wieder anläuft.",
+    "s2_3_20": "Drehzahlsteuerung",
+    "s2_3_21": "Über die Ankerspannung lässt sich die Drehzahl verändern. Prüfen Sie vorab den zulässigen Spannungsbereich der Pumpe.",
+    "s2_3_22": "Die Ansteuerelektronik steuert die Drehzahl. Für die externe Ansteuerung per PWM benötigen Sie eine Ausführung mit entsprechendem Signaleingang.",
+    "s2_3_23": "<strong>Schalthäufigkeit.</strong> Erfassen Sie sowohl die tägliche Laufzeit als auch die Zahl der Starts pro Stunde. Wenn eine Spülpumpe alle paar Sekunden anläuft, prüfen Sie die Lebensdauer beim tatsächlichen Gegendruck und im vorgesehenen Schaltzyklus. Aus den Betriebsstunden im Dauerbetrieb lässt sich die Nutzungsdauer in Jahren für diesen Einsatz nicht direkt ableiten.",
+    "s2_3_24": "<strong>Anschluss und Rückmeldung.</strong> Beide Modelle in der Tabelle werden über die Versorgungsspannung ein- und ausgeschaltet. Sie haben keine separaten Adern für die Drehzahlvorgabe und die Drehzahlrückmeldung. Die fünfadrige bürstenlose Ausführung der DPL30H-24BS hat neben den beiden Versorgungsadern drei Signaladern. PWM gibt die Drehzahl vor, DIR bestimmt die Drehrichtung des Motors und FG meldet die Drehzahl zurück. Prüfen Sie die Anschlussbelegung und die Signalpegel im Schaltplan der gewählten Ausführung.",
+    "s2_4": "Pumpenköpfe und Pumpenkammern",
+    "s2_4_1": "Die Anzahl der Pumpenköpfe beschreibt die Ausstattung der Pumpe, die Anzahl der Pumpenkammern ihren inneren Aufbau. Prüfen Sie bei einer Pumpe mit zwei Köpfen zunächst, an welchen Kreislauf jeder Kopf angeschlossen ist und ob die Daten für einen einzelnen Kopf oder die gesamte Pumpe gelten. Erst dann lässt sich der Volumenstrom im Gerät abschätzen.",
+    "ch3": "Miniatur-Membranpumpen nach Volumenstrom, Differenzdruck und Medium auswählen",
+    "s3_1": "Fördermedium und Aufgabe festlegen",
+    "s3_1_1": "Klären Sie zunächst, welches Medium im Normalbetrieb in die Pumpenkammer gelangt. Wenn Sie Volumenstrom und Differenzdruck am Betriebspunkt bereits kennen, können Sie direkt zum <a>Modellvergleich in Abschnitt 3.8</a> gehen.",
+    "s3_1_2": "<strong>Flüssigkeiten fördern.</strong> Ermitteln Sie, wie viel Flüssigkeit pro Zyklus an der Entnahmestelle ankommen muss und wie viel Zeit dafür bleibt. Berechnen Sie dann den erforderlichen Volumenstrom und Differenzdruck. Auch bei hohem Gegendruck durch Filter oder enge Leitungen wählen Sie die Pumpe nach den Anforderungen der Flüssigkeitsförderung aus.",
+    "s3_1_3": "<strong>Behälter evakuieren.</strong> Ist die Pumpe an die Gasleitung eines geschlossenen Behälters angeschlossen, erfassen Sie das anfängliche Gasvolumen, den Zieldruck und die zulässige Evakuierungszeit. Prüfen Sie das Saugvermögen wie in Abschnitt 3.4 beschrieben.",
+    "s3_1_4": "<strong>Abfallflüssigkeit mit Lufteintrag absaugen.</strong> Strömen abwechselnd Abfallflüssigkeit und Luft durch die Pumpenkammer, sind drei Größen entscheidend. Wie schnell setzt die Flüssigkeitsförderung wieder ein? Wie lange dauert die Entleerung? Wie viel Flüssigkeit darf zurückbleiben?",
+    "s3_2": "Erforderlichen Volumenstrom berechnen",
+    "s3_2_1": "Bei intermittierendem Betrieb fördert die Pumpe nur während eines Teils des Zyklus Flüssigkeit. Den mittleren Volumenstrom für diese Förderphase berechnen Sie mit Gleichung (1).",
+    "s3_2_2": "Dabei ist <i>Q</i> der erforderliche mittlere Volumenstrom während der Förderphase (mL/min), <i>V</i> das Fördervolumen pro Zyklus (mL) und <i>t</i> die effektive Förderzeit (s).",
+    "s3_2_3": "Angenommen, die Pumpe soll in jedem Zyklus von 10 s innerhalb von 3 s ein Volumen von 3 mL fördern. Aus Gleichung (1) ergibt sich <i>Q</i> = 60 mL/min. Über den gesamten Zyklus gemittelt sind es nur 18 mL/min. Prüfen Sie bei der Auswahl, ob die Pumpe 60 mL/min erreicht.",
+    "s3_3": "Differenzdruck am Betriebspunkt prüfen",
+    "s3_3_1": "Berechnen Sie zunächst, welchen Differenzdruck das System bei 60 mL/min benötigt. Prüfen Sie dann, ob die Pumpe unter diesen Bedingungen den geforderten Volumenstrom erreicht. Achten Sie bei der <a>Volumenstrom-Druck-Kennlinie</a> darauf, ob die waagerechte Achse den Unterdruck am Einlass, den Gegendruck am Auslass oder den Differenzdruck zwischen beiden Anschlüssen angibt.",
+    "s3_3_2": "Als Beispiel dient eine 1 m lange Leitung mit rundem Querschnitt, die Wasser bei Raumtemperatur führt. Der Druckverlust der übrigen Bauteile beträgt zusammen 10 kPa. Bei stationärer, laminarer Strömung steigt der rechnerisch erforderliche Differenzdruck von 12,5 kPa auf 50,7 kPa, wenn der Innendurchmesser von 2 mm auf 1 mm sinkt.",
+    "s3_3_3": "Der freie Volumenstrom der DPL30 ist mit 300 mL/min angegeben. Bei 100 kPa Gegendruck am Auslass lassen sich aus der Kennlinie etwa 160 mL/min ablesen. Herrscht zusätzlich Unterdruck am Einlass, erfassen Sie beide Drücke getrennt und wiederholen Sie die Messung unter den tatsächlichen Ansaugbedingungen. <a>So bestimmen Sie den Betriebspunkt aus Pumpen- und Anlagenkennlinie</a>.",
+    "s3_4": "Selbstansaugvermögen und Vakuum",
+    "s3_4_1": "<strong>Selbstansaugende Flüssigkeitspumpen.</strong> Messen Sie den Höhenunterschied zwischen dem niedrigsten Flüssigkeitsstand und dem Pumpeneinlass. Verwenden Sie eine Saugleitung mit der vorgesehenen Länge und dem vorgesehenen Innendurchmesser. Vergleichen Sie die <a>Zeit bis zum ersten Flüssigkeitsaustritt beim Trockenstart und beim Neustart mit gefüllter Pumpe</a>. Für Selbstansaughöhe und Vakuum gelten unterschiedliche Prüfbedingungen.",
+    "s3_4_2": "<strong>Evakuieren eines Behälters.</strong> Geben Sie den Zieldruck als Relativ- oder Absolutdruck an. Prüfen Sie anhand der Gaskennlinie das Saugvermögen in der Nähe des Zieldrucks. Schätzen Sie die <a>Zeit vom Ausgangsdruck bis zum Zieldruck</a> ab und messen Sie diese anschließend am tatsächlichen Behälter. Prüfen Sie den Einfluss von Leckagen und ständig nachströmendem Gas.",
+    "s3_4_3": "Laut <a>Evakuierungskurve der DPGL800-BS für einen Behälter mit 5 L Gasvolumen</a> sinkt der Relativdruck in etwa 3,3 Minuten von 0 auf −80 kPa. Bis −90 kPa vergehen weitere 5,7 Minuten. Berücksichtigen Sie diese letzte Phase bei der Auswahl. Die Grafik zeigt nicht, wie die beiden Pumpenköpfe verschaltet waren. Messen Sie die Evakuierungszeit mit der vorgesehenen Verschaltung und dem tatsächlichen Gasvolumen im Gerät erneut.",
+    "s3_4_4": "<strong>Wechsel zwischen Flüssigkeit und Luft.</strong> Heben Sie die Ansaugöffnung im Takt des Geräts aus der Flüssigkeit und tauchen Sie sie wieder ein. Messen Sie die Zeit vom Wiedereintauchen bis zur erneuten kontinuierlichen Förderung. Ermitteln Sie anschließend das Restvolumen am Zyklusende.",
+    "s3_5": "Medienberührte Werkstoffe und chemische Beständigkeit",
+    "s3_5_1": "Erfassen Sie Zusammensetzung, Konzentration, Temperatur und Kontaktzeit der Betriebs- und Reinigungsflüssigkeiten sowie der Abfallgemische. Prüfen Sie die <a>Werkstoffe von Pumpenkopf, Membran, Ventilplättchen und Dichtungen</a> einzeln. Testen Sie nach der Werkstoffauswahl wiederholte Starts und Stopps unter Last. Vergleichen Sie Volumenstrom, Dichtheit und Selbstansaugvermögen vor und nach dem Test.",
+    "s3_6": "Motor, Stromversorgung und Ansteuerung",
+    "s3_6_1": "Für die DPL30, DPL60 und DPL30H stehen Gleichstrommotoren mit und ohne Bürsten für 12 V oder 24 V zur Wahl. Die DPGL800-BS hat einen bürstenlosen Gleichstrommotor für 24 V. Wenn Sie die Drehzahl steuern möchten, prüfen Sie <a>Verdrahtung und Steuereingänge des bürstenlosen Motors</a> anhand des vollständigen Modellcodes. Testen Sie den Anlauf und die Flüssigkeitsförderung bei der niedrigsten vorgesehenen Drehzahl.",
+    "s3_7": "Lebensdauer und Betriebsbedingungen",
+    "s3_7_1": "Erfassen Sie die Laufzeit pro Zyklus, die Pausendauer, die Zahl der Schaltzyklen pro Tag und den Druck unter Last. Wenn die <a>Lebensdauerangabe im Datenblatt auf einem Dauerlaufversuch beruht</a>, testen Sie häufig geschaltete Pumpen zusätzlich im tatsächlichen Betriebszyklus. Messen Sie Anlaufzeit und Volumenstrom am Betriebspunkt in regelmäßigen Abständen erneut.",
+    "s3_7_2": "Im Beispiel aus Abschnitt 3.2 läuft die Pumpe alle 10 s für jeweils 3 s. In 1 Stunde Betrieb kommt die Pumpe auf 18 Minuten Laufzeit und 360 Starts. Halten Sie beide Werte im Prüfplan fest.",
+    "s3_8": "Miniatur-Membranpumpen von FOREACH im Vergleich",
+    "s3_8_1": "Tabelle 2 erleichtert die Vorauswahl. Die ersten drei Zeilen zeigen den freien Flüssigkeitsvolumenstrom und den Nenndruck der Flüssigkeitspumpen. In der letzten Zeile stehen der freie Gasvolumenstrom je Pumpenkopf und der maximale Unterdruck der Pumpe für Gas-Flüssigkeits-Gemische. Wählen Sie ein Modell aus, um die technischen Daten aufzurufen.",
+    "s3_8_2": "Für freien Volumenstrom und Druck gelten unterschiedliche Prüfbedingungen. Die Angabe von 6 L/min für die DPGL800-BS lässt weder auf die Förderleistung für Abfallflüssigkeiten noch auf die Zeit bis zum gewünschten Unterdruck schließen. Wenn Sie durchgehend reine Flüssigkeit fördern, wählen Sie eine Flüssigkeitspumpe.",
+    "s3_9": "Auswahlbeispiele aus der Praxis",
+    "s3_9_1": "<strong>Spülflüssigkeit fördern.</strong> Um in 3 s jeweils 3 mL zu fördern, sind im Mittel 60 mL/min erforderlich. Unter den Annahmen aus Abschnitt 3.3 benötigt das System bei 1 m Leitungslänge und 1 mm Innendurchmesser rund 50,7 kPa Differenzdruck. Prüfen Sie für die DPL30 zunächst die Ansaugbedingungen und den Gegendruck am Auslass. Überprüfen Sie dann die Förderleistung. Passen Sie die Schaltzeiten an den Gerätezyklus an und messen Sie bei jedem Durchlauf, ob die Fördermenge im zulässigen Bereich liegt.",
+    "s3_9_2": "<strong>Flüssigkeit bei hohem Gegendruck fördern.</strong> Angenommen, der Zielvolumenstrom bleibt bei 60 mL/min und der erforderliche Differenzdruck steigt auf 150 kPa. Dieser Wert liegt über dem Nenndruck der DPL30 und DPL60. Prüfen Sie zunächst die <a>DPL30H für hohen Gegendruck</a>. Ermitteln Sie den tatsächlichen Volumenstrom bei 150 kPa und prüfen Sie die Druckfestigkeit der Leitungen und Anschlüsse.",
+    "s3_9_3": "<strong>Abfallflüssigkeit per Unterdruck oder mit Lufteintrag absaugen.</strong> Dieselbe Auffangwanne lässt sich auf zwei Arten entleeren. Wenn die Pumpe oben an einer geschlossenen Sammelflasche Gas absaugt, messen Sie die Evakuierungszeit. Saugt die Pumpe die Flüssigkeit direkt an und zieht zeitweise Luft, messen Sie die Zeit bis zur erneuten Förderung und das Restvolumen. Die <a>Membranpumpe DPGL800-BS für Gas-Flüssigkeits-Gemische</a> kommt für beide Varianten infrage. Die Abnahmekriterien unterscheiden sich.",
+    "s3_9_4": "Nutzen Sie nach der Vorauswahl die <a>Checkliste für Auswahl und Erprobung</a>, um die Anforderungen für Ihren Einsatzfall zu prüfen und die Versuche am Prototyp zu planen.",
+    "ch4": "Miniatur-Membranpumpen in Analysegeräten und Tintenstrahldruckern",
+    "ch4_1": "In einem Gerät können verschiedene Pumpen die Flüssigkeitsversorgung, die Vakuumerzeugung und die Entleerung übernehmen. Die folgenden Beispiele zeigen, welche Größen Sie in den einzelnen Kreisläufen prüfen sollten.",
+    "s4_1": "Spülen und Absaugen in Geräten für die In-vitro-Diagnostik",
+    "s4_1_1": "Für die Reinigung der Reaktionsküvetten in einem klinisch-chemischen Analysator addieren Sie zunächst die Volumenströme aller gleichzeitig geöffneten Spülnadeln. Vergleichen Sie die DPL30 und DPL60 beim tatsächlichen Differenzdruck. Fangen Sie bei der Abnahme <a>die Flüssigkeit jedes Kanals getrennt auf</a>. Auch wenn die Gesamtmenge stimmt, kann eine einzelne Nadel zu wenig liefern.",
+    "s4_1_2": "Zum Entleeren derselben Auffangwanne können Sie <a>die Flüssigkeit direkt abpumpen oder indirekt über Unterdruck absaugen</a>.",
+    "s4_1_3": "<strong>Bei der direkten Förderung</strong> fließt die Abfallflüssigkeit durch den Pumpenkopf. Liegt die Ansaugöffnung zeitweise über dem Flüssigkeitsspiegel, können Sie die DPGL800-BS unter diesen Bedingungen mit Lufteintrag testen. Messen Sie die Zeit vom Wiedereintauchen bis zur erneuten Förderung und die Restmenge in der Wanne.",
+    "s4_1_4": "<strong>Beim Evakuieren einer geschlossenen Sammelflasche</strong> saugt die Pumpe Gas aus der Flasche ab. Durch den Druckunterschied strömt die Flüssigkeit in die Flasche. Ermitteln Sie die Zeit bis zum gewünschten Unterdruck und sehen Sie für den Fall einer vollen Flasche einen Schutz gegen Flüssigkeitseintritt in die Gasleitung vor.",
+    "s4_2": "Probenahme und Flüssigkeitsversorgung in Wasseranalysegeräten",
+    "s4_2_1": "Wasseranalysegeräte haben oft lange Probenleitungen. Zudem kann der Strömungswiderstand des Filters mit der Zeit steigen. Vergleichen Sie die Fördermenge vor und nach dem Filterwechsel bei gleicher Leitungslänge und Saughöhe wie im Gerät. Messen Sie, wie viel Flüssigkeit in der vorgegebenen Zeit am Leitungsende ankommt. Erfassen Sie gleichzeitig den Druck an Ein- und Auslass. So lässt sich die größte Engstelle der <a>Saug- oder Druckseite</a> zuordnen.",
+    "s4_2_2": "Nimmt der Unterdruck am Einlass mit der Betriebsdauer des Filters zu, prüfen Sie zuerst den saugseitigen Filtereinsatz und die Probenleitung. Entsteht der größte Druckverlust am druckseitigen Filter, prüfen Sie, ob der gewünschte Volumenstrom beim Druckverlust kurz vor dem Filterwechsel noch erreicht wird. Entscheiden Sie danach, ob Sie die DPL30H benötigen. Bewahren Sie in beiden Fällen die Messwerte des neuen Filters zum Vergleich auf.",
+    "s4_3": "Mehrkanalige Flüssigkeitsversorgung in der Laborautomation",
+    "s4_3_1": "Angenommen, jeder von vier Kanälen soll in 3 Sekunden 2 mL erhalten. Sind alle Kanäle gleichzeitig offen, werden zusammen 160 mL/min benötigt. Öffnen Sie die Kanäle nacheinander, sind 40 mL/min je Kanal erforderlich. Der Ablauf dauert dann mindestens 12 Sekunden zuzüglich der Ventilschaltzeiten. Prüfen Sie die verfügbare Gesamtzeit der Laborstation und vergleichen Sie die Betriebspunkte der DPL30 und DPL60 beim jeweiligen Volumenstrom.",
+    "s4_4": "Tintenzufuhr und Rücklauf in Tintenstrahldruckern",
+    "s4_4_1": "In einem Tintenkreislauf arbeiten <a>Zufuhr- und Rücklaufpumpe</a> zusammen. Die eine versorgt den Druckkopf mit Tinte, die andere führt die ungenutzte Tinte zurück. Prüfen Sie den Volumenstrom im Kreislauf unter Berücksichtigung der tatsächlichen Tintentemperatur, der Viskosität und des Filterwiderstands. Messen Sie die Druckschwankungen am Druckkopf und vergleichen Sie sie mit dem zulässigen Druckbereich im Handbuch des Druckkopfs.",
+    "s4_4_2": "Saugt die Resttintenpumpe der Wartungsstation auch Luft an, testen Sie diesen Vorgang getrennt von der kontinuierlichen Tintenzufuhr. Prüfen Sie die Verträglichkeit der medienberührten Werkstoffe mit Tinte und Reinigungsflüssigkeit. Testen Sie dann im tatsächlichen Wartungszyklus, ob die Förderung nach dem Ansaugen von Luft wieder einsetzt.",
+    "ch5": "Montage, Leitungsanschluss und Ansteuerung von Miniatur-Membranpumpen",
+    "s5_1": "Pumpe befestigen",
+    "s5_1_1": "Prüfen Sie anhand der Maßzeichnung die Lage der Befestigungsbohrungen und die Ausrichtung des Pumpenkopfs. Lassen Sie Platz für Anschlüsse, Leitungsbögen und Kabelbaum. Befestigen Sie zuerst die Pumpe und schließen Sie dann die Leitungen wie vorgesehen an. Vergleichen Sie die Position der Pumpe vor und nach dem Anschluss. Prüfen Sie, ob die Leitungen am Pumpenkopf ziehen oder die Pumpe bzw. die Anschlüsse das Gehäuse berühren.",
+    "s5_2": "Einlass, Auslass und Leitungen anschließen",
+    "s5_2_1": "Folgen Sie der Strömungsrichtung vom Vorratsbehälter über Saugleitung, Pumpe und Verteilerventil bis zur Entnahmestelle. Erfassen Sie <a>Innendurchmesser</a> und Länge jedes Leitungsabschnitts. Prüfen Sie, ob auf der Saugseite Luft eintritt, Schläuche geknickt sind oder seitliche Zugkräfte auf die Anschlüsse wirken.",
+    "s5_2_2": "Die Schlauchtüllen der DPL30 und DPL60 passen zu Schläuchen mit 3,2 mm Innendurchmesser. Stützen Sie die Pumpe ab, schieben Sie den Schlauch gerade auf die Tülle und lassen Sie an Bögen ausreichend Spiel. Die <a>DPL30H hat Klemmverschraubungen</a> für starre Leitungen mit 6 mm Außen- und 4 mm Innendurchmesser. Prüfen Sie vor der Montage die Beschaffenheit der Rohrenden und die Einstecktiefe. Die folgende Anleitung zum Schlauchanschluss gilt nur für Schlauchtüllen.",
+    "s5_3": "Elektrischer Anschluss und Drehzahlsteuerung",
+    "s5_3_1": "Prüfen Sie bei der zweiadrigen Ausführung der bürstenlosen DPL60 zuerst Versorgungsspannung und Polarität. Bei der fünfadrigen Variante prüfen Sie zusätzlich den PWM-Eingang für die Drehzahlvorgabe, die FG-Drehzahlrückmeldung und das Signal für die Drehrichtung. Entnehmen Sie die Anschlussbelegung und Signalpegel dem zugehörigen Schaltplan.",
+    "s5_3_2": "Das FG-Signal gibt die Motordrehzahl an. Trotz laufendem Motor kann Luft am Einlass verhindern, dass Flüssigkeit an der Entnahmestelle ankommt. Erfassen Sie bei der Inbetriebnahme die Ein- und Ausschaltbefehle zusammen mit dem Zeitpunkt des ersten Flüssigkeitsaustritts und der Fördermenge pro Zyklus.",
+    "s5_4": "Pulsation und Geräusche",
+    "s5_4_1": "Untersuchen Sie bei gleicher Drehzahl und Last die <a>Schwankungen von Volumenstrom und Druck am Auslass</a>, die Schwingungen der Pumpe und Geräusche an den Kontaktstellen zwischen Leitungen und Gehäuse. Messen Sie die Fördermenge an der Entnahmestelle erneut, nachdem Sie die Befestigung oder Leitungsführung geändert haben.",
+    "s5_5": "Auslegung eines Mehrkanalsystems",
+    "s5_5_1": "Vier Spülnadeln sollen in 3 Sekunden jeweils 2 mL erhalten. Bei gleichzeitiger Öffnung sind insgesamt 160 mL/min erforderlich. Fangen Sie die Flüssigkeit in vier getrennten Gefäßen auf. Im folgenden Beispiel ergeben die Messwerte zusammen genau 8 mL, obwohl Kanal 1 nur die Hälfte des Sollwerts erreicht.",
+    "s5_6": "Leistung nach dem Einbau prüfen",
+    "s5_6_1": "Kanal 4 liefert 1 mL zu viel. Dadurch fällt die Fehlmenge in Kanal 1 bei der Gesamtmessung nicht auf. Halten Sie Pumpendrehzahl und Ventilöffnungszeit konstant. Vergleichen Sie Leitungslängen, Bögen und Zustand der Nadeln in den einzelnen Zweigen. Liefert jeder Kanal zu wenig, prüfen Sie die gemeinsame Zuleitung und <a>messen Sie Differenzdruck und Volumenstrom zusammen</a>.",
+    "ch6": "Fehlersuche bei Miniatur-Membranpumpen",
+    "s6_1": "Störungen erkennen und Ursachen prüfen",
+    "s6_1_1": "Stellen Sie zuerst fest, in welcher Betriebsphase die Störung auftritt. Gehen Sie anschließend die Tabelle Schritt für Schritt durch. Ändern Sie jeweils nur eine Bedingung und halten Sie die Ergebnisse vor und nach der Änderung fest.",
+    "s6_1_2": "<strong>Beim Start kommt keine Flüssigkeit.</strong> Prüfen Sie die Zuordnung von Ein- und Auslass und die Dichtheit der Saugleitung. Vergleichen Sie dann den Start mit trockener Pumpe und den Neustart nach dem Benetzen.",
+    "s6_1_3": "<strong>Der Volumenstrom sinkt nach normalem Anlauf.</strong> Prüfen Sie zuerst die <a>Belüftung des Vorratsbehälters</a>. Vergleichen Sie anschließend die Drücke am Ein- und Auslass und kontrollieren Sie den Filtereinsatz.",
+    "s6_1_4": "<strong>Nur ein Kanal liefert zu wenig.</strong> Prüfen Sie zuerst den Schlauch und die Nadel dieses Kanals. Sind alle Kanäle betroffen, kontrollieren Sie den Betriebspunkt in der gemeinsamen Zuleitung.",
+    "s6_1_5": "Tabelle 3. Häufige Störungen bei Miniatur-Membranpumpen und geeignete Prüfungen",
+    "s6_1_6": "Störung",
+    "s6_1_7": "Prüfpunkte",
+    "s6_1_8": "Vorgehen",
+    "s6_1_9": "<a>Pumpe saugt beim ersten Start keine Flüssigkeit an</a>",
+    "s6_1_10": "Zuordnung von Ein- und Auslass, Mindestfüllstand, Dichtheit des Einlassanschlusses und Lufteinschlüsse.",
+    "s6_1_11": "Vergleichen Sie bei gleicher Saughöhe die Zeit bis zum ersten Flüssigkeitsaustritt mit trockener und mit benetzter Pumpe.",
+    "s6_1_12": "Volumenstrom nach dem Einbau zu gering",
+    "s6_1_13": "Filter, Ventile, Leitungsdurchmesser und Strömungswiderstand an der Entnahmestelle.",
+    "s6_1_14": "Erfassen Sie die Drücke am Ein- und Auslass und die tatsächlichen Fördermengen. Prüfen Sie, ob die Gesamtmenge zu gering ist oder sich die <a>Flüssigkeit ungleich auf die Kanäle verteilt</a>.",
+    "s6_1_15": "Unvollständige Entleerung nach Lufteintritt",
+    "s6_1_16": "Lage der Ansaugöffnung, Dauer des Lufteintritts und zulässige Fördermedien.",
+    "s6_1_17": "Messen Sie die Zeit vom erneuten Flüssigkeitskontakt bis zum Wiedereinsetzen der Förderung und das Restvolumen am Zyklusende.",
+    "s6_1_18": "Leckage",
+    "s6_1_19": "Undichte Stellen an Leitungsanschlüssen, Dichtungen und Pumpenkopf.",
+    "s6_1_20": "Schalten Sie die Anlage nach Wartungsvorgabe ab und machen Sie sie vor der Prüfung drucklos. Wiederholen Sie nach der Reparatur die vorgeschriebene Dichtheitsprüfung.",
+    "s6_1_21": "<a>Stärkere Geräusche oder Schwingungen</a>",
+    "s6_1_22": "Befestigungspunkte, Berührung der Leitungen mit dem Gehäuse und Lufteintritt am Einlass.",
+    "s6_1_23": "Vergleichen Sie das Verhalten vor und nach der Anpassung der Befestigung bei gleicher Drehzahl und Last.",
+    "s6_1_24": "Leistungsverlust nach längerer Betriebszeit",
+    "s6_1_25": "Betriebsstunden, Zahl der Schaltzyklen, Änderungen des Mediums und Wartungsprotokolle.",
+    "s6_1_26": "Messen Sie Volumenstrom und Anlaufzeit unter den ursprünglichen Prüfbedingungen erneut. Beziehen Sie zur Beurteilung die Ergebnisse der Lebensdauerprüfung ein.",
+    "s6_2": "Wartung und Nachprüfung",
+    "s6_2_1": "Dokumentieren Sie bei der Erstabnahme Leitungsführung, Flüssigkeitsstand, Drehzahl und Prüfmedium. Prüfen Sie die Pumpe nach jeder Wartung unter denselben Bedingungen. Vergleichen Sie die Anlaufzeit beim ersten Start, den Volumenstrom im Betrieb und die Dichtheit. So erkennen Sie, ob sich die Leitungsbedingungen oder die Pumpenleistung verändert haben.",
+    "ch7": "Datenblätter für FOREACH Miniatur-Membranpumpen und Checkliste für die Erprobung",
+    "s7_1": "Modellauswahl und technische Unterlagen",
+    "s7_1_1": "Wählen Sie anhand von <a>Tabelle 2</a> eine geeignete Baureihe aus. Prüfen Sie dann anhand des vollständigen Modellcodes den Motor, die Stromversorgung, die medienberührten Werkstoffe und die Anschlüsse. Verwenden Sie für die mechanische Auslegung die Maßzeichnung und für den elektrischen Anschluss den Schaltplan. Kennzeichnen Sie bei zwei Pumpenköpfen den jeweiligen Strömungsweg.",
+    "s7_2": "Erprobung am Prototyp und Auswahlberatung",
+    "s7_2_1": "Nennen Sie dem FOREACH-Entwicklungsteam die Aufgabe des Geräts, das Medium, die Zielmenge oder den Zieldruck, die verfügbare Zeit und die Anforderungen an die Ansteuerung. Wenn noch keine Druckmessungen vorliegen, können Sie Ihrer Anfrage einen Leitungsplan mit Durchmessern, Längen und den Positionen von Filtern, Ventilen und Nadeln beifügen. Dokumentieren Sie bei der Erprobung anhand der Checkliste die Prüfbedingungen und alle Abweichungen vom Soll. Prüfen Sie vor dem Serienanlauf im Rahmen der <a>OEM-Integration</a> die endgültige Ausführung und die Abnahmekriterien für das Gesamtgerät.",
+    "s7_2_2": "<strong>Beispielanfrage.</strong> Wir spülen mit Reinwasser bei Raumtemperatur. Die Pumpe startet alle 10 Sekunden und soll jeweils innerhalb von 3 Sekunden 3 mL fördern. Der niedrigste Flüssigkeitsstand liegt 0,3 m unter dem Pumpeneinlass. Die Druckleitung ist 1 m lang, hat einen Innendurchmesser von 1,5 mm und endet an einer Spülnadel. Das Gerät liefert 24 V Gleichspannung. Bitte unterstützen Sie uns dabei, die Ansaugzeit beim ersten Start und den Volumenstrom unter Last zu prüfen."
+  },
+  "video": {
+    "titles": [
+      "Videos · Druckprüfung und Motorwahl",
+      "Videos · Pumpenauswahl und Durchflussmessung",
+      "Videos · Montage und Schlauchanschluss",
+      "Videos · Verdrahtung und Ansteuerung"
+    ],
+    "items": [
+      "Druckprüfung der Baureihe 30H – wie viel hält die Pumpe aus?",
+      "Druckprüfung der Baureihe 60 – wie viel hält die Pumpe aus?",
+      "Wie unterscheiden sich Bürstenmotoren und bürstenlose Motoren außer in der Lebensdauer?",
+      "DPL30 oder DPL30H – welche Pumpe passt zur Anwendung?",
+      "Volumenstrom der bürstenlosen Miniatur-Membranpumpe DPL60 im Test",
+      "Worauf es bei der Montage einer Membranpumpe ankommt",
+      "So schützen Sie die Schlauchtülle einer Membranpumpe vor Bruch",
+      "Wann lohnt sich eine zweiadrige bürstenlose Membranpumpe?",
+      "Steuerleitungen einer fünfadrigen bürstenlosen Membranpumpe"
+    ],
+    "labels": [
+      "Zur Druckprüfung der Baureihe 30H",
+      "Zur Druckprüfung der Baureihe 60",
+      "Motoren mit und ohne Bürsten vergleichen",
+      "100 kPa oder 600 kPa?",
+      "Kennlinie und Einbauprüfung der DPL60",
+      "Montageanleitung auf Chinesisch",
+      "Schlauchinnendurchmesser und Tülle aufeinander abstimmen",
+      "Wann zwei oder fünf Adern sinnvoll sind",
+      "Anschlussplan für PWM, DIR und FG"
+    ],
+    "close": "Video schließen",
+    "play": "Video abspielen",
+    "watch": "Auf YouTube ansehen"
+  },
+  "check": {
+    "title": "Checkliste für Auswahl und Erprobung",
+    "intro": "Wählen Sie einen Einsatzfall und markieren Sie die bereits geprüften Punkte. Beim Wechsel des Einsatzfalls bleiben die Angaben erhalten. Beim Neuladen der Seite werden sie gelöscht. Ob der Prototyp die Prüfung besteht, richtet sich nach den Abnahmekriterien des Geräts.",
+    "choose": "Einsatzfall wählen",
+    "progress": "{done} von {total} geprüft",
+    "headers": [
+      "Prüfpunkt",
+      "Vor der Auswahl klären",
+      "Am Prototyp prüfen und dokumentieren"
+    ],
+    "send": "Betriebsdaten in die Anfrage übernehmen",
+    "hint": "Ergänzen Sie die Werte unter „Ihre Anfrage“ und prüfen Sie die Angaben vor dem Absenden.",
+    "notes": "Geben Sie im Prüfbericht den vollständigen Modellcode, die Nummer des Prototyps, die Verschaltung der Pumpenköpfe und das Prüfdatum an. Listen Sie Sollwerte, gemessene Wertebereiche und Zyklen mit Abweichungen getrennt auf. Das erleichtert die Nachprüfung.",
+    "example": "Beispielprotokoll mit angenommenen Werten",
+    "record": "Eine Spülnadel soll in 3 Sekunden jeweils mindestens 3,0 mL abgeben. Gemessen werden 2,8, 3,1 und 3,1 mL. Der Mittelwert beträgt 3,0 mL, doch der erste Wert liegt unter der Mindestmenge. Prüfen Sie die Erstbefüllung und den Öffnungszeitpunkt des Ventils gesondert.",
+    "error": "Das Anfrageformular ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.",
+    "limit": "Für „Ihre Anfrage“ sind höchstens {max} Zeichen zulässig. Ihr Text ist unverändert. Kürzen Sie ihn, bevor Sie die Betriebsdaten übernehmen.",
+    "checked": "Geprüfte Punkte",
+    "conditions": [
+      {
+        "label": "Spülen",
+        "headline": "Liefert jeder Kanal in der vorgegebenen Zeit die erforderliche Menge?",
+        "template": "Spülflüssigkeit ____\nAnzahl gleichzeitig geöffneter Kanäle ____\nVolumen je Kanal und Zyklus ____ mL\nEffektive Förderzeit ____ s\nZulässige Abweichung ____ mL",
+        "rows": [
+          [
+            "Spülflüssigkeit",
+            "Zusammensetzung, Konzentration, Temperatur und Kontaktzeit der Betriebs- und Reinigungsflüssigkeiten erfassen.",
+            "Werkstoffe von Pumpenkopf, Membran, Ventilplättchen und Dichtungen prüfen. Veränderungen durch Einlagerung im Medium und Betrieb dokumentieren."
+          ],
+          [
+            "Volumen pro Zyklus",
+            "Sollvolumen und Toleranz je Kanal, Anzahl gleichzeitig geöffneter Kanäle und tatsächliche Förderzeit angeben.",
+            "Flüssigkeit im vorgesehenen Takt für jeden Kanal getrennt auffangen. Volumen beim ersten und bei jedem weiteren Durchlauf festhalten."
+          ],
+          [
+            "Strömungswiderstand",
+            "Durchmesser und Längen der Leitungen sowie Daten von Ventilen und Spülnadeln angeben. Druckmessstellen markieren.",
+            "Drücke an Ein- und Auslass sowie die abgegebene Menge gleichzeitig messen und den Betriebspunkt prüfen."
+          ],
+          [
+            "Ansaugverhalten",
+            "Niedrigsten Füllstand und Höhe des Pumpeneinlasses angeben. Festhalten, ob die Pumpe trocken oder gefüllt startet.",
+            "Zeit bis zur kontinuierlichen Förderung beim ersten Start und bis zum Flüssigkeitsaustritt beim Neustart getrennt erfassen."
+          ],
+          [
+            "Wiederholbetrieb",
+            "Stromversorgung, Signal zur Drehzahlvorgabe, Laufzeit je Zyklus und Pausendauer festhalten.",
+            "Einstellungen beibehalten. Minimum, Maximum und Abweichung je Kanal dokumentieren. Jeden Zyklus anhand der Abnahmekriterien prüfen."
+          ]
+        ]
+      },
+      {
+        "label": "Hoher Gegendruck",
+        "headline": "Reicht die Fördermenge auch bei verändertem Filterwiderstand und wechselnder Last am Auslass aus?",
+        "template": "Medium und Temperatur ____\nZielvolumenstrom ____ mL/min\nDifferenzdruck im Betrieb ____ kPa\nInnendurchmesser und Länge der Leitung ____\nFilter und Last am Auslass ____",
+        "rows": [
+          [
+            "Betriebspunkt",
+            "Benötigte Menge an der Entnahmestelle, Förderzeit, Flüssigkeitstemperatur und Viskosität festlegen.",
+            "Betriebspunkt beim gewünschten Volumenstrom aus der Volumenstrom-Druck-Kennlinie der gewählten Ausführung ablesen und zum Vergleich festhalten."
+          ],
+          [
+            "Druckgrenzen",
+            "Zulässige Drücke von Filter, Ventilen, Leitungen und Anschlüssen sowie den angestrebten Differenzdruck angeben.",
+            "Einsatzbedingungen aller Bauteile prüfen. Bauteil mit dem niedrigsten zulässigen Druck und Druckmessstellen kennzeichnen."
+          ],
+          [
+            "Ansaugbedingungen",
+            "Mindestfüllstand, Länge und Innendurchmesser der Saugleitung sowie den saugseitigen Filter eintragen.",
+            "Druck am Einlass und Zeit bis zum ersten Flüssigkeitsaustritt messen. Prüfen, ob die Saugseite die Förderleistung begrenzt."
+          ],
+          [
+            "Filterwiderstand",
+            "Druckverlust bei neuem Filtereinsatz und kurz vor dem geplanten Wechsel jeweils als Bereich mit zugehörigem Sollvolumenstrom angeben.",
+            "Beide Widerstände innerhalb der zulässigen Grenzen testen. Drücke am Ein- und Auslass, Volumenstrom und Menge je Zyklus erfassen."
+          ],
+          [
+            "Schaltzyklus",
+            "Schaltfolge der Ventile, Dauer der Belastung je Zyklus, Spannungsversorgung und Drehzahlvorgabe festhalten.",
+            "Druckverlauf beim Start, im stationären Betrieb und beim Umschalten im Gerätetakt erfassen. Abgegebene Menge erneut messen."
+          ]
+        ]
+      },
+      {
+        "label": "Vakuumerzeugung",
+        "headline": "Erreicht der Behälter im Gerät den gewünschten Unterdruck in der vorgegebenen Zeit?",
+        "template": "Wirksames Gasvolumen ____ L\nDruckbezug (Relativ- oder Absolutdruck) ____\nAnfangsdruck ____ kPa\nZieldruck ____ kPa\nZulässige Evakuierungszeit ____ s",
+        "rows": [
+          [
+            "Gasweg",
+            "Absauganschluss, Vakuumbehälter, Gasfilter und Maßnahmen gegen Flüssigkeitseintritt in die Pumpenkammer kennzeichnen.",
+            "Alle Verbindungen auf Dichtheit prüfen. Schutz vor Flüssigkeitseintritt bei vollem Behälter testen."
+          ],
+          [
+            "Gasvolumen",
+            "Gesamtvolumen des Behälters, Füllstand zu Beginn und Gasvolumen der angeschlossenen Leitungen erfassen.",
+            "Bei größtem und kleinstem zu erwartendem Gasvolumen testen. Anfänglichen Füllstand jeweils festhalten."
+          ],
+          [
+            "Druckbezug",
+            "Anfangsdruck, Zieldruck, zulässige Abweichung, Druckmessstelle und Beginn der Zeitmessung festlegen.",
+            "Relativ- oder Absolutdruck angeben. Druckverlauf an der vom Gerätehersteller vorgesehenen Messstelle erfassen."
+          ],
+          [
+            "Evakuierungszeit",
+            "Stromversorgung, Drehzahl, verwendete Pumpenköpfe und Gaskennlinie im Bereich des Zieldrucks prüfen.",
+            "Mit vorgesehener Verschaltung die Zeit bis zum Zieldruck messen. Zyklen festhalten, in denen der Zieldruck verfehlt wurde."
+          ],
+          [
+            "Vakuumaufbau nach Lufteintritt",
+            "Druckvorgaben bei ständigem Gaszutritt, beim Schalten der Ventile und zu Beginn des nächsten Zyklus festlegen.",
+            "Druckänderung in der Haltephase und Zeit bis zum erneuten Erreichen des gewünschten Unterdrucks nach Gaseintritt getrennt erfassen."
+          ]
+        ]
+      },
+      {
+        "label": "Abfallabsaugung",
+        "headline": "Setzt die Förderung nach zeitweisem Lufteintritt rechtzeitig wieder ein und bleibt höchstens die zulässige Restmenge zurück?",
+        "template": "Zusammensetzung der Abfallflüssigkeit und Lufteintrag ____\nAnfangsvolumen ____ mL\nZulässige Restmenge ____ mL\nMaximale Entleerungszeit ____ s\nZulässige Zeit bis zur erneuten Förderung ____ s",
+        "rows": [
+          [
+            "Abfallflüssigkeit",
+            "Zusammensetzung, Konzentration, Temperatur, Schaumbildung und mögliche Partikel erfassen.",
+            "Zulässige Medien und medienberührte Werkstoffe prüfen. Prüfmedium und Unterschiede zur tatsächlichen Abfallflüssigkeit dokumentieren."
+          ],
+          [
+            "Entleerungsziel",
+            "Anfangsvolumen, zulässige Restmenge, maximale Entleerungszeit und Anzahl der Zyklen angeben.",
+            "Bei gleichen Start- und Endbedingungen die Entleerungszeit und die Restmenge in jedem Zyklus messen."
+          ],
+          [
+            "Saug- und Druckleitung",
+            "Höhe der Ansaugöffnung, Leitungsdurchmesser und -längen, Gegendruck am Auslass und Füllstandsänderungen angeben.",
+            "Leitungsführung wie im Gerät beibehalten. Ansaugbedingungen, Last am Auslass und Ergebnis der Entleerung festhalten."
+          ],
+          [
+            "Lufteintrag",
+            "Festlegen, wie oft und wie lange die Ansaugöffnung über der Flüssigkeit liegt und wann sie wieder eintaucht.",
+            "Ab dem erneuten Flüssigkeitskontakt die Zeit bis zur Wiederaufnahme der kontinuierlichen Förderung messen."
+          ],
+          [
+            "Folgezyklen",
+            "Stromversorgung, Laufzeit, Pausen sowie die Dauer der Luft- und der Flüssigkeitsansaugung getrennt angeben.",
+            "Je Zyklus festhalten, ob die Entleerung unvollständig bleibt oder die Pumpe keine Flüssigkeit mehr ansaugt. Den ungünstigsten Zyklus auswerten."
+          ]
+        ]
+      }
+    ]
+  },
+  "tube": {
+    "title": "Kann die Pumpe bleiben, wenn der Innendurchmesser von 2 mm auf 1 mm sinkt?",
+    "intro": "Der Volumenstrom bleibt bei 60 mL/min. Nehmen wir an, die vorhandene Pumpe liefert dabei 30 kPa Differenzdruck. Auf Nadel, Ventil und weitere Bauteile entfallen 10 kPa. Für das gerade Leitungsstück bleiben 20 kPa. Ändern Sie die Leitungslänge, um drei Innendurchmesser zu vergleichen.",
+    "chart": "Erforderlicher Differenzdruck je Innendurchmesser",
+    "length": "Leitungslänge",
+    "id": "Innendurchmesser",
+    "available": "Verfügbares Δp",
+    "required": "Bedarf Δp",
+    "legend": [
+      "Übriger Kreislauf",
+      "Druckverlust im Rohr",
+      "Druckverlust im Rohr bei zu hohem Gesamtdruckverlust"
+    ],
+    "yes": "Testen Sie die vorhandene Pumpe mit der kürzeren Leitung.",
+    "yesText": "Bei {m} m Länge und 1,0 mm Innendurchmesser benötigt das System {dp} kPa. Das liegt unter den angenommenen 30 kPa. Messen Sie die Fördermenge an der Entnahmestelle im tatsächlichen Betriebszyklus nach.",
+    "no": "Testen Sie zuerst eine Leitung mit 1,5 mm Innendurchmesser.",
+    "noText": "Bei {m} m Länge und 1,0 mm Innendurchmesser benötigt das System {dp} kPa. Damit sind die verfügbaren 30 kPa überschritten. Mit 1,5 mm Innendurchmesser sinkt der Bedarf auf {alt} kPa. Ist der Innendurchmesser von 1,0 mm vorgegeben, versuchen Sie, die Leitung auf 0,4 m zu kürzen. Ist auch die Länge festgelegt, vergleichen Sie den Differenzdruck anderer Pumpen bei 60 mL/min.",
+    "note": "Die Berechnung gilt für stationäre laminare Strömung in einem runden Rohr mit konstantem Durchmesser. Die dynamische Viskosität des Wassers beträgt 1,0 mPa·s. Der Differenzdruck der Pumpe ist ein angenommener Wert. Das Diagramm zeigt Rechenwerte.",
+    "why": "Warum steigt der Druckverlust im geraden Rohr auf das 16-Fache, wenn sich der Innendurchmesser halbiert?",
+    "law": "Bei voll ausgebildeter, stationärer laminarer Strömung in einem runden Rohr lässt sich der Druckverlust mit dem Gesetz von Hagen-Poiseuille abschätzen. Einlaufeffekte bleiben dabei unberücksichtigt.",
+    "math": "Der Druckverlust im geraden Rohr entspricht 128 mal der dynamischen Viskosität mal der Rohrlänge mal dem Volumenstrom, geteilt durch das Produkt aus Pi und der vierten Potenz des Innendurchmessers",
+    "explain": [
+      "Δp bezeichnet den Druckverlust im geraden Rohr (Pa), μ die dynamische Viskosität (Pa·s), L die Rohrlänge (m), q den Volumenstrom (m³/s) und d den Innendurchmesser (m).",
+      "Für die Rechnung gelten μ = 0,001 Pa·s und L = 1 m. Aus 60 mL/min ergibt sich q = 1,0 × 10⁻⁶ m³/s. Bei 2,0, 1,5 und 1,0 mm Innendurchmesser beträgt der Druckverlust im geraden Rohr rund 2,55, 8,05 bzw. 40,74 kPa. Für den Differenzdruck des Systems kommen jeweils 10 kPa für die übrigen Bauteile hinzu.",
+      "Bei gleichem Volumenstrom, gleicher Viskosität und gleicher Rohrlänge ergibt sich beim Wechsel von 2 mm auf 1 mm Innendurchmesser das Druckverlustverhältnis (2 ÷ 1)⁴ = 16. Dieser Faktor gilt nur für das ausgetauschte gerade Rohrstück.",
+      "Bei 1 mm Innendurchmesser sind die verfügbaren 20 kPa bereits nach rund 0,49 m ausgeschöpft. Im Gerät wirken sich auch Pulsationen, örtliche Widerstände und Schaltvorgänge aus. Erfassen Sie den Differenzdruck zwischen Pumpeneinlass und -auslass zusammen mit der tatsächlichen Fördermenge während der 3 Sekunden Förderzeit in jedem Zyklus von 10 Sekunden."
+    ],
+    "source": "Grundlage der Berechnung"
+  }
+}
