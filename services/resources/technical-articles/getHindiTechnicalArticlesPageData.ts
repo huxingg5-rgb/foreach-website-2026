@@ -1,3 +1,4 @@
+import { getInstallationEdition } from "@/data/resources/technical-articles/instrument-fluidics/dpl30h-installation-locales";
 import { getHindiDraftLink, hindiEnglishFallbackSuffix } from "@/lib/i18n/draft-languages";
 import type { TechnicalArticlePrimaryCategory, TechnicalArticleSecondaryCategory, TechnicalArticlesPageData } from "@/data/resources/technical-articles/technical-articles.types";
 import { getCouplingSealLifeEdition } from "@/data/resources/technical-articles/instrument-fluidics/coupling-seal-life-locales";
@@ -5,7 +6,7 @@ import { getPanelInstallationEdition } from "@/data/resources/technical-articles
 import { getPumpDownEdition } from "@/data/resources/technical-articles/instrument-fluidics/pump-down-locales";
 import { getSyringePumpCommunicationEdition } from "@/data/resources/technical-articles/instrument-fluidics/syringe-pump-communication-locales";
 import { getPipettingPumpVolumeErrorEdition } from "@/data/resources/technical-articles/pipetting-pump-volume-error-locales";
-import { vacuumPumpDownSlug, syringePumpCommunicationSlug, commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { dpl30hInstallationIntlSlug, vacuumPumpDownSlug, syringePumpCommunicationSlug, commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getCommonHoseBarbEdition } from "@/data/resources/technical-articles/connector-selection-articles.article";
 import { getHoseBarbTagLabels } from "@/data/resources/technical-articles/common-hose-barb-locales";
 import type { DiaphragmPumpEngineeringArticleCopy, EngineeringArticleBlock } from "@/data/resources/technical-articles/diaphragm-pump-engineering-article.types";
@@ -171,6 +172,7 @@ type HindiSelectionEdition = {
 };
 
 const selectionEditions = new Map<string, HindiSelectionEdition>([
+  [dpl30hInstallationIntlSlug, getInstallationEdition("hi")],
   [vacuumPumpDownSlug, getPumpDownEdition("hi")],
   [syringePumpCommunicationSlug, getSyringePumpCommunicationEdition("hi")],
   [pipettingPumpVolumeErrorSlug, getPipettingPumpVolumeErrorEdition("hi")],

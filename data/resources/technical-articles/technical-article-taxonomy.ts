@@ -1,3 +1,4 @@
+import { dpl30hInstallationIntlSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import type {
   ClassifiedTechnicalArticleItem,
   TechnicalArticleItem,
@@ -504,6 +505,19 @@ const articleClassifications: Record<string, ArticleClassificationDefinition> = 
       "ru": ["2 провода", "5 проводов"],
     }, relatedProducts: ["DPL30", "DPL60", "DPL30H", "DPGL800"] },
   "dpl30h-high-pressure-liquid-diaphragm-pump-selection-guide": { primaryCategory: "pumps", secondaryCategory: "miniature-diaphragm-pumps", tagKeys: ["liquid-pump", "high-pressure", "backpressure", "selection"], relatedProducts: ["DPL30H"] },
+  [dpl30hInstallationIntlSlug]: {
+    primaryCategory: "pumps", secondaryCategory: "miniature-diaphragm-pumps",
+    tagKeys: ["high-pressure", "tubing", "installation", "testing-validation"],
+    literalTags: ["DPL30H", "DPL30H-BS"], relatedProducts: ["DPL30H"],
+    localizedLiteralTags: {
+      "zh-CN": ["DPL30H", "DPL30H-BS", "硬管", "卡套接头", "接管", "检漏"],
+      en: ["DPL30H", "DPL30H-BS", "Rigid tubing", "Compression fittings", "Leak testing"],
+      es: ["DPL30H", "DPL30H-BS", "Tubos rígidos", "Racores de compresión", "Prueba de fugas"],
+      fr: ["DPL30H", "DPL30H-BS", "Tubes rigides", "Raccords à compression", "Contrôle d’étanchéité"],
+      ko: ["DPL30H", "DPL30H-BS", "경질 튜브", "압축 피팅", "누액 점검"],
+      ru: ["DPL30H", "DPL30H-BS", "Жёсткие трубки", "Обжимные фитинги", "Проверка герметичности"],
+    },
+  },
   "vacuum-pump-down-time-calculator": { primaryCategory: "pumps", secondaryCategory: "miniature-diaphragm-pumps", tagKeys: ["pressure", "pump-curve", "selection", "testing-validation"], relatedProducts: ["DPGL800"] },
   "dpgl800-gas-liquid-diaphragm-pump-selection-guide": { primaryCategory: "pumps", secondaryCategory: "miniature-diaphragm-pumps", tagKeys: ["gas-liquid", "self-priming", "waste-handling", "selection"], relatedProducts: ["DPGL800"] },
   "diaphragm-pump-vs-peristaltic-pump": { primaryCategory: "pumps", secondaryCategory: "miniature-diaphragm-pumps", tagKeys: ["liquid-pump", "selection", "dosing", "testing-validation"], relatedProducts: ["DPL30", "DPL60"] },

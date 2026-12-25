@@ -1372,6 +1372,7 @@ export const hindiLocalizedDraftPaths = new Set<string>([
   "/resources/technical-articles/what-is-a-ferrule-fitting/",
   "/resources/technical-articles/what-is-a-luer-fitting/",
   "/resources/technical-articles/what-is-a-programmable-pipetting-pump/",
+  "/resources/technical-articles/high-pressure-diaphragm-pump-rigid-tubing-installation/",
   "/resources/technical-articles/vacuum-pump-down-time-calculator/",
   "/resources/technical-articles/oem-syringe-pump-communication-interfaces/",
   "/resources/technical-articles/pipetting-pump-volume-error-troubleshooting/",

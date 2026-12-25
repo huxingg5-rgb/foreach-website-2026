@@ -1,4 +1,6 @@
-import { vacuumPumpDownSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { Dpl30hChecks, Dpl30hDemo, Dpl30hDiagram } from "./Dpl30hInstallation";
+import { diagrams as installationDiagrams } from "@/data/resources/technical-articles/instrument-fluidics/dpl30h-installation-media.zh";
+import { dpl30hInstallationIntlSlug, vacuumPumpDownSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getPumpDownWidgets } from "./PumpDownArticle";
 import { getLocalizedTechnicalFormula } from "@/data/resources/technical-articles/localized-formula-text";
 import Image from "next/image";
@@ -146,6 +148,35 @@ export function renderBlocks(blocks: readonly EngineeringArticleBlock[], headerL
   return nodes;
 }
 
+function renderDisclosures(blocks: readonly EngineeringArticleBlock[], useHeadings = false) {
+  return <div className={styles.faq}>{blocks.map((block, index) => {
+    const answer = blocks[index + 1];
+    if (block.type !== "subheading" || (answer?.type !== "paragraph" && answer?.type !== "links")) return null;
+    return <details key={index} open={index === 0}>
+      <summary>{useHeadings ? <h3>{block.title}</h3> : block.title}</summary>
+      {answer.type === "links" ? renderBlock(answer, index) : <p>{answer.text}</p>}
+    </details>;
+  })}</div>;
+}
+
+function renderInstallationSection(blocks: readonly EngineeringArticleBlock[], id: string, locale: RplArticleLocale) {
+  if (id === "sec6") {
+    // Symptoms use the site's standard disclosure style, without emitting a separate FAQ schema.
+    return <>{renderBlocks(blocks.slice(0, 1), undefined, undefined, locale)}{renderDisclosures(blocks.slice(1), locale === "zh-CN")}</>;
+  }
+  // Only sections 2–5 contain numbered steps. The tube dimensions in section 1 are not a step.
+  let step = (Number(id.slice(3)) - 2) * 2;
+  return blocks.map((block, index) => {
+    if (block.type === "list") return <Dpl30hChecks key={index} items={block.items} locale={locale} />;
+    if (block.type === "figure") {
+      const diagram = installationDiagrams.findIndex(item => item.src === block.src);
+      if (diagram !== -1) return <Dpl30hDiagram key={index} index={diagram} locale={locale} alt={block.alt} caption={block.caption} />;
+    }
+    const ids = id !== "sec1" && block.type === "subheading" ? [`dh-step-${++step}`] : undefined;
+    return <Fragment key={index}>{renderBlocks([block], undefined, ids, locale)}</Fragment>;
+  });
+}
+
 function renderSection(blocks: readonly EngineeringArticleBlock[], id: string, modelLinks: ReadonlyMap<string, string>, subheadingIds?: readonly string[], locale: RplArticleLocale = "zh-CN") {
   if (id === "faq") {
     return <div className={styles.faq}>{blocks.map((block, index) => {
@@ -260,7 +291,7 @@ export default function RplSelectionArticle({
           </div>
           <div className={styles.intro}>
             {leadContent ?? renderBlocks(copy.leadBlocks, undefined, undefined, locale)}
-            {pumpDown?.afterLeadContent ?? afterLeadContent}
+            {articleId === dpl30hInstallationIntlSlug ? <Dpl30hDemo locale={locale} /> : pumpDown?.afterLeadContent ?? afterLeadContent}
           </div>
         </header>
         <aside className={styles.sidebar} data-article-sidebar>
@@ -279,7 +310,7 @@ export default function RplSelectionArticle({
         <div className={styles.body} data-article-body>
           {copy.sections.map((section, index) => {
             const id = sectionNavigation[index].id;
-            return <section id={id} key={id} aria-labelledby={`${id}-title`}><h2 className={styles.numberedHeading} id={`${id}-title`}><span className={styles.sectionNumber}>{String(index + 1).padStart(2, "0")}</span><span>{section.title}</span></h2>{renderSection(section.blocks, id, modelLinks, sectionNavigation[index].children?.map(child => child.id), locale)}{pumpDown?.sectionFooters[id]}</section>;
+            return <section id={id} key={id} aria-labelledby={`${id}-title`}><h2 className={styles.numberedHeading} id={`${id}-title`}><span className={styles.sectionNumber}>{String(index + 1).padStart(2, "0")}</span><span>{section.title}</span></h2>{articleId === dpl30hInstallationIntlSlug ? renderInstallationSection(section.blocks, id, locale) : renderSection(section.blocks, id, modelLinks, sectionNavigation[index].children?.map(child => child.id), locale)}{pumpDown?.sectionFooters[id]}</section>;
           })}
           {faq?.items.length ? (
             <section id={faq.id} aria-labelledby={`${faq.id}-title`}>

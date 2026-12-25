@@ -353,3 +353,7 @@
     justify-self: center;
   }
 }
+
+.root[id="high-pressure-diaphragm-pump-rigid-tubing-installation-article"] .topicHeading .topicMarker { display: none; }
+.root[id="high-pressure-diaphragm-pump-rigid-tubing-installation-article"] .notice { border-left: 0; padding: 0; }
+.root[id="high-pressure-diaphragm-pump-rigid-tubing-installation-article"] .notice > p:first-child:not(:only-child) { margin-bottom: 6px; font-weight: 600; }

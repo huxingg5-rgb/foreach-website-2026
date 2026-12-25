@@ -1,3 +1,4 @@
+import { installationProducts } from "@/data/resources/technical-articles/instrument-fluidics/dpl30h-installation-locales";
 import { getTubingMaterialArticle } from "@/data/resources/technical-articles/ptfe-tubing.article";
 import { getVideoGuideDetail } from "@/data/resources/installation-guide/video-guide-details.en";
 import { hasFittingOverviewVideo, isFittingOverviewVideo } from "@/data/resources/installation-guide/fitting-video-relations";
@@ -10,7 +11,7 @@ import { fittingSelectionTypes, getFittingTypeCatalogue } from "@/data/products/
 import { controlModuleSelectionProducts } from "@/data/products/selection/control-module-selection.generated";
 import { getControlModulePath } from "@/data/products/selection/control-module-routes";
 import { getTubingAssemblySelectionContent } from "@/data/products/tubing-assemblies/localized";
-import { couplingPanelInstallationSlug, couplingSealLifeSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { dpl30hInstallationIntlSlug, couplingPanelInstallationSlug, couplingSealLifeSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { couplingSealLifeVideoId } from "@/data/resources/technical-articles/instrument-fluidics/coupling-seal-life-locales";
 import { getInstrumentFluidicsArticle } from "@/data/resources/technical-articles/instrument-fluidics-articles.article";
 import { getConnectorSelectionArticle } from "@/data/resources/technical-articles/connector-selection-articles.article";
@@ -91,6 +92,9 @@ function panelInstallationTypeCards(locale: TechnicalArticleLocale, preview?: Pr
 /** Shared footer selection for both editorial templates, independent of the sidebar. */
 export function getArticleFooterResources(article: TechnicalArticleItem, locale: TechnicalArticleLocale, preview?: PreviewLocale): RelatedResourcesData {
   let data: RelatedResourcesData = { locale, products: [], articles: [], videos: [] };
+  if (preview && article.slug === dpl30hInstallationIntlSlug) {
+    return { ...data, products: installationProducts(preview, "en") };
+  }
   const connector = getConnectorSelectionArticle(article.slug, locale)
     ?? getInstrumentFluidicsArticle(article.slug, locale)
     ?? getTubingMaterialArticle(article.slug, locale);

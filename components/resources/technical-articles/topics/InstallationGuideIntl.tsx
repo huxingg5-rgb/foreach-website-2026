@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { dpl30hInstallationIntlSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getTopicPath } from "@/data/resources/technical-articles/topics/diaphragm-pump";
 import { installationHeadings } from "@/data/resources/technical-articles/topics/installation-headings";
 import { installationCopy, type InstallationLocale } from "@/data/resources/technical-articles/topics/installation";
@@ -14,7 +15,7 @@ const assets = "/images/resources/technical-articles/topics/installation/";
 const readings = [
   "300-ml-min-micro-liquid-diaphragm-pump-epdm-ptfe-ffkm",
   "barbed-fitting-expansion-ratio",
-  null,
+  dpl30hInstallationIntlSlug,
   "miniature-diaphragm-pump-noise-vibration-reduction",
   "brushless-diaphragm-pump-2-wire-vs-5-wire",
   null, null,
@@ -34,7 +35,7 @@ const checks = [
   "tube-inner-diameter-affects-diaphragm-pump-flow",
   "suction-vs-discharge-resistance-diaphragm-pump",
   readings[12]!,
-  "#hard-tube",
+  readings[2]!,
   readings[9]!,
   "miniature-diaphragm-pump-backflow-check-valve",
   readings[3]!,

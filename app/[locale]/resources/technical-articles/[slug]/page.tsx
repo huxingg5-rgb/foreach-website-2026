@@ -22,7 +22,7 @@ import { getHindiTechnicalArticleEdition, getHindiTechnicalArticleFields, getHin
 import { getTechnicalArticlesPageData } from "@/services/resources/technical-articles/getTechnicalArticlesPageData";
 import { getGermanTechnicalArticlesPageData, type GermanTechnicalArticleCard } from "@/services/resources/technical-articles/getGermanTechnicalArticlesPageData";
 import { germanTechnicalArticleSlugs } from "@/data/resources/technical-articles/technical-article-slugs.de";
-import { pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { dpl30hInstallationIntlSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getGermanTechnicalArticleCopy } from "@/services/resources/technical-articles/getGermanTechnicalArticleCopy";
 import { getHindiDraftLink, getItalianDraftLink, hindiEnglishFallbackSuffix, italianEnglishFallbackSuffix, languageDraftsEnabled } from "@/lib/i18n/draft-languages";
 import { getItalianArticleFields, getItalianTechnicalArticleEdition, getItalianTechnicalArticlesPageData, italianTechnicalArticleSlugs } from "@/services/resources/technical-articles/getItalianTechnicalArticlesPageData"; // Italian preview editions.
@@ -48,6 +48,9 @@ const TECHNICAL_ARTICLE_LOCALES: TechnicalArticleLocale[] = [
 function getTechnicalArticleLanguageLinks(slug: string) {
   const basePath = `/resources/technical-articles/${slug}/`;
 
+  if (slug === dpl30hInstallationIntlSlug) {
+    return Object.fromEntries([...SUPPORTED_LOCALES, "de", "it", "hi"].map(lang => [lang, "/"+lang+basePath]));
+  }
   const languageLinks: Record<string, string> = {
     "zh-CN": basePath,
     en: `/en${basePath}`,
@@ -164,7 +167,7 @@ async function getPageMetadata({
     return {
       title,
       description,
-      alternates: { canonical },
+      alternates: { canonical, ...(slug === dpl30hInstallationIntlSlug && { languages: getTechnicalArticleLanguageLinks(slug) }) },
       robots: translatedRobots,
       openGraph: { type: "article", locale: "de_DE", url: canonical, title, description, images: [{ url: image, alt: article.coverAlt ?? article.title }] },
       twitter: { card: "summary_large_image", title, description, images: [image] },
@@ -180,7 +183,7 @@ async function getPageMetadata({
     const canonical = "/it/resources/technical-articles/" + slug + "/";
     const image = new URL(article.coverImage ?? "/images/logo/foreach-logo-color.svg", "https://www.foreachtek.com").toString();
     return {
-      title, description, alternates: { canonical }, robots: translatedRobots,
+      title, description, alternates: { canonical, ...(slug === dpl30hInstallationIntlSlug && { languages: getTechnicalArticleLanguageLinks(slug) }) }, robots: translatedRobots,
       openGraph: { type: "article", locale: "it_IT", url: canonical, title, description, images: [{ url: image, alt: article.coverAlt ?? article.title }] },
       twitter: { card: "summary_large_image", title, description, images: [image] },
     };
@@ -194,7 +197,7 @@ async function getPageMetadata({
     const canonical = "/hi/resources/technical-articles/" + slug + "/";
     const image = new URL(article.coverImage, "https://www.foreachtek.com").toString();
     return {
-      title, description, alternates: { canonical }, robots: translatedRobots,
+      title, description, alternates: { canonical, ...(slug === dpl30hInstallationIntlSlug && { languages: getTechnicalArticleLanguageLinks(slug) }) }, robots: translatedRobots,
       openGraph: { type: "article", locale: "hi_IN", url: canonical, title, description, images: [{ url: image, alt: article.coverAlt ?? article.title }] },
       twitter: { card: "summary_large_image", title, description, images: [image] },
     };

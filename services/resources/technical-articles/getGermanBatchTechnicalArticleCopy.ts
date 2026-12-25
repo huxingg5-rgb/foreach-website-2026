@@ -1,3 +1,4 @@
+import { getInstallationEdition } from "@/data/resources/technical-articles/instrument-fluidics/dpl30h-installation-locales";
 import { germanPtfeCopy, germanPtfeNavigation, germanPtfeSlug } from "@/data/resources/technical-articles/what-is-ptfe-tubing.de";
 import { brushlessWiringArticleSlug, getBrushlessWiringArticleCopy } from "@/data/resources/technical-articles/brushless-diaphragm-pump-2-wire-vs-5-wire.article";
 import {
@@ -25,7 +26,7 @@ import { getPanelInstallationEdition } from "@/data/resources/technical-articles
 import { getPumpDownEdition } from "@/data/resources/technical-articles/instrument-fluidics/pump-down-locales";
 import { getSyringePumpCommunicationEdition } from "@/data/resources/technical-articles/instrument-fluidics/syringe-pump-communication-locales";
 import { getPipettingPumpVolumeErrorEdition } from "@/data/resources/technical-articles/pipetting-pump-volume-error-locales";
-import { vacuumPumpDownSlug, syringePumpCommunicationSlug, commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { dpl30hInstallationIntlSlug, vacuumPumpDownSlug, syringePumpCommunicationSlug, commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getCommonHoseBarbEdition, getConnectorSelectionArticle } from "@/data/resources/technical-articles/connector-selection-articles.article";
 import { getInstrumentFluidicsArticle } from "@/data/resources/technical-articles/instrument-fluidics-articles.article";
 import { getPistonPumpArticleCopy } from "@/data/resources/technical-articles/piston-pump-articles.article";
@@ -265,6 +266,10 @@ export function getGermanBatchTechnicalArticleCopy(slug: string) {
   }
   if (slug === commonHoseBarbSlug) {
     const edition: SelectionEdition = { ...getCommonHoseBarbEdition("de"), family: "connector" };
+    return edition;
+  }
+  if (slug === dpl30hInstallationIntlSlug) {
+    const edition: SelectionEdition = getInstallationEdition("de");
     return edition;
   }
   if (slug === vacuumPumpDownSlug) {

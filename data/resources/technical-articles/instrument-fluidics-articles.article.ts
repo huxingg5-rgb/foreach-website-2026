@@ -7,7 +7,7 @@ import { flowTranslations } from "./instrument-fluidics/flow-locales";
 import { getPumpDownCopy } from "./instrument-fluidics/pump-down-locales";
 import { pumpDownEnCopy } from "./instrument-fluidics/vacuum-pump-down-time-calculator.en";
 import { pumpDownAnchors, pumpDownCopy } from "./instrument-fluidics/vacuum-pump-down-time-calculator.zh";
-import { vacuumPumpDownSlug, isTechnicalArticleLocaleAvailable, pipettingPumpVolumeErrorSlug, samplingProbeSectionIds, samplingProbeSelectionSlug, tubingAssemblyConfiguratorSlug } from "./technical-article-availability";
+import { dpl30hInstallationIntlSlug, vacuumPumpDownSlug, isTechnicalArticleLocaleAvailable, pipettingPumpVolumeErrorSlug, samplingProbeSectionIds, samplingProbeSelectionSlug, tubingAssemblyConfiguratorSlug } from "./technical-article-availability";
 import { probeIntrosZh } from "@/data/products/selection/probe-selection.zh";
 import { samplingProbeSelectionCopy } from "./sampling-probe-selection.zh";
 import { samplingProbeMentions, samplingProbeProductNames, samplingProbeTranslations } from "./sampling-probe-selection-locales";
@@ -46,8 +46,13 @@ import {
 import { pipettingPumpVolumeErrorModels } from "./pipetting-pump-volume-error-troubleshooting.zh";
 import { getPipettingPumpVolumeErrorCopy, pipettingPumpVolumeErrorAnchors } from "./pipetting-pump-volume-error-locales";
 
+import { getInstallationCopy, installationProducts } from "./instrument-fluidics/dpl30h-installation-locales";
+import { anchors as installationAnchors } from "./instrument-fluidics/dpl30h-installation-models";
+
 // Model cards are configuration examples, not the unidentified catalogue test samples.
 const definitions = [
+  { slug: dpl30hInstallationIntlSlug, copy: getInstallationCopy("en"), category: "pumps-valves", series: "dpl30h", date: "2026-12-23",
+    models: [], pumpIds: [], anchors: installationAnchors },
   {
     slug: vacuumPumpDownSlug,
     copy: pumpDownCopy,
@@ -169,10 +174,11 @@ const translatedArticles = {
 function definitionsForLocale(locale: TechnicalArticleLocale) {
   return definitions
     .filter(item => isTechnicalArticleLocaleAvailable(item.slug, locale))
-    .filter(item => locale === "zh-CN" || item.slug === vacuumPumpDownSlug
+    .filter(item => locale === "zh-CN" || item.slug === dpl30hInstallationIntlSlug || item.slug === vacuumPumpDownSlug
       || item.slug === couplingPanelInstallationSlug
       || item.slug === syringePumpCommunicationSlug || item.slug === couplingSealLifeSlug || item.slug === pipettingPumpVolumeErrorSlug || item.slug in translatedArticles)
     .map(item => ({ ...item, copy: locale === "zh-CN" ? item.copy
+      : item.slug === dpl30hInstallationIntlSlug ? getInstallationCopy(locale)
       : item.slug === vacuumPumpDownSlug ? (locale === "en" ? pumpDownEnCopy : getPumpDownCopy(locale))
       : item.slug === syringePumpCommunicationSlug ? getSyringePumpCommunicationCopy(locale)
       : item.slug === couplingPanelInstallationSlug ? getPanelInstallationCopy(locale)
@@ -283,7 +289,8 @@ export function getInstrumentFluidicsArticle(slug: string, locale: TechnicalArti
         }];
       })
     : [];
-  const products = "assemblyMaterials" in article
+  const products = article.slug === dpl30hInstallationIntlSlug && locale !== "zh-CN" ? installationProducts(locale)
+    : "assemblyMaterials" in article
     ? article.assemblyMaterials.map(material => tubingAssemblyCard(material, locale))
     : isVirtualLeaksArticle
       ? getHardTubeGuideProducts(locale).products.map(product => ({ ...product, imageAspectRatio: 1 }))
@@ -317,7 +324,7 @@ export function getInstrumentFluidicsArticle(slug: string, locale: TechnicalArti
         : article.series ? article.series.toUpperCase().split(",") : pumpMentions[locale] },
     navigation: copy.sections.map((section, index) => ({
       id: anchors[index],
-      label: article.slug === vacuumPumpDownSlug || article.slug === syringePumpCommunicationSlug || article.slug === couplingPanelInstallationSlug || article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug
+      label: article.slug === dpl30hInstallationIntlSlug || article.slug === vacuumPumpDownSlug || article.slug === syringePumpCommunicationSlug || article.slug === couplingPanelInstallationSlug || article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug
         ? section.tocLabel ?? section.title
         : section.title,
     })),

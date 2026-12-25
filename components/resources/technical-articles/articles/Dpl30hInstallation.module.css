@@ -1,0 +1,34 @@
+/* The site's editorial template owns the article grid, type, headings, figures and captions. */
+.plate, .demo { position: relative; display: block; }
+.labels { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.demo { display: block; width: min(100%, 560px); margin: 18px auto 10px; }
+.demo img, .tutorial video { display: block; width: 100%; height: auto; background: #fff; }
+.videoJump { text-align: center; font-size: 14px; }
+.tutorial { scroll-margin-top: calc(var(--site-header-height, 90px) + 24px); max-width: 680px; margin: 20px auto 32px; text-align: center; }
+.tutorial video { aspect-ratio: 16 / 9; }
+.clip, .tutorial .clip { display: block; width: min(100%, 500px); height: auto; aspect-ratio: 1; margin-inline: auto; }
+.clip::cue { font-size: 85%; }
+.tutorial figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.checks button {
+  background: white; color: var(--brand-blue, #173368); border: 0; min-height: 42px;
+  font: inherit; font-size: 15px; cursor: pointer; padding: 4px 6px;
+}
+.checks { padding: 0; width: 100%; min-width: 0; margin: 18px 0 24px; border: 0; border-bottom: 1px solid var(--line); }
+.checks legend { padding-bottom: 10px; }
+.checks label, .checks > div { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.checks label { align-items: flex-start; cursor: pointer; }
+.checks input { flex: none; margin: .38em 0 0; width: 18px; height: 18px; accent-color: var(--brand-blue, #173368); }
+.checks > div { align-items: center; justify-content: space-between; font-size: 14px; color: var(--muted); padding: 4px 0; }
+.checks button { text-decoration: underline; text-underline-offset: 4px; }
+.diagram { padding-block: 12px; }
+.diagram > span { display: block; }
+.diagram > span + span { display: none; }
+@media (max-width: 600px) {
+  .diagram[data-pair="true"] > span { display: block; overflow: hidden; }
+  .diagram > span + span { margin-top: 15px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .diagram[data-pair="true"] .plate { width: 200%; max-width: none; }
+  .diagram > span + span .plate { transform: translateX(-50%); }
+}
+@media print {
+  .tutorial, .videoJump, .checks button { display: none; }
+}

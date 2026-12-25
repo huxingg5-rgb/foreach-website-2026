@@ -5,7 +5,7 @@ import { germanGeneralArticleCards } from "@/data/resources/technical-articles/t
 import { germanPumpArticleCards } from "@/data/resources/technical-articles/technical-article-cards.de.pumps";
 import { germanTechnicalArticleSlugs } from "@/data/resources/technical-articles/technical-article-slugs.de";
 import { getGermanTechnicalArticleCopy } from "./getGermanTechnicalArticleCopy";
-import { vacuumPumpDownSlug, syringePumpCommunicationSlug, commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug, samplingProbeSelectionSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { dpl30hInstallationIntlSlug, vacuumPumpDownSlug, syringePumpCommunicationSlug, commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug, samplingProbeSelectionSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getHoseBarbTagLabels } from "@/data/resources/technical-articles/common-hose-barb-locales";
 import type { EngineeringArticleBlock } from "@/data/resources/technical-articles/diaphragm-pump-engineering-article.types";
 import { pistonPumpCopyToArticle } from "@/data/resources/technical-articles/piston-pump-articles.types";
@@ -31,14 +31,14 @@ const cardCopy: Record<string, readonly [title: string, summary: string]> = {
 };
 
 export function getGermanTechnicalArticleCardText(slug: string) {
-  if (slug === vacuumPumpDownSlug || slug === syringePumpCommunicationSlug || slug === commonHoseBarbSlug || slug === couplingPanelInstallationSlug || slug === couplingSealLifeSlug || slug === pipettingPumpVolumeErrorSlug) {
+  if (slug === dpl30hInstallationIntlSlug || slug === vacuumPumpDownSlug || slug === syringePumpCommunicationSlug || slug === commonHoseBarbSlug || slug === couplingPanelInstallationSlug || slug === couplingSealLifeSlug || slug === pipettingPumpVolumeErrorSlug) {
     const edition = getGermanTechnicalArticleCopy(slug);
     if (edition?.kind === "selection") {
       const { title, coverImage } = edition.copy.metadata;
       return {
         title,
         summary: edition.copy.deck,
-        ...(slug === pipettingPumpVolumeErrorSlug || slug === couplingPanelInstallationSlug ? { coverImage } : {}),
+        ...(slug === dpl30hInstallationIntlSlug || slug === pipettingPumpVolumeErrorSlug || slug === couplingPanelInstallationSlug ? { coverImage } : {}),
       };
     }
   }
@@ -262,7 +262,7 @@ export function getGermanTechnicalArticlesPageData(): GermanTechnicalArticlesPag
           seoTitle: edition.copy.seoTitle,
           seoDescription: edition.copy.seoDescription,
         } : {}),
-        ...(((article.slug === vacuumPumpDownSlug || article.slug === syringePumpCommunicationSlug || article.slug === commonHoseBarbSlug || article.slug === couplingPanelInstallationSlug || article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug) && edition?.kind === "selection") || (article.slug === samplingProbeSelectionSlug && edition?.kind === "engineering") || edition?.kind === "cv-kv" || edition?.kind === "dpl30h" || edition?.kind === "dpgl800" || edition?.kind === "standard-diaphragm" ? {
+        ...(((article.slug === dpl30hInstallationIntlSlug || article.slug === vacuumPumpDownSlug || article.slug === syringePumpCommunicationSlug || article.slug === commonHoseBarbSlug || article.slug === couplingPanelInstallationSlug || article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug) && edition?.kind === "selection") || (article.slug === samplingProbeSelectionSlug && edition?.kind === "engineering") || edition?.kind === "cv-kv" || edition?.kind === "dpl30h" || edition?.kind === "dpgl800" || edition?.kind === "standard-diaphragm" ? {
           seoTitle: edition.copy.metadata.seoTitle,
           seoDescription: edition.copy.metadata.seoDescription,
         } : {}),

@@ -3,13 +3,14 @@ import { dpl60ArticleSlug } from "./dpl60-liquid-diaphragm-pump.article";
 import { dpl30ArticleSlug } from "./dpl30-liquid-diaphragm-pump.article";
 import { dpl30hArticleSlug } from "./dpl30h-high-pressure-liquid-diaphragm-pump.article";
 import { cvKvMicrofluidicsSlug } from "./cv-kv-microfluidics.de";
-import { vacuumPumpDownSlug, syringePumpCommunicationSlug, commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug, samplingProbeSelectionSlug } from "./technical-article-availability";
+import { dpl30hInstallationIntlSlug, vacuumPumpDownSlug, syringePumpCommunicationSlug, commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug, samplingProbeSelectionSlug } from "./technical-article-availability";
 import { germanBatchEngineeringArticleSlugs } from "./engineering-article-slugs.de";
 import { germanBatchTechnicalArticleSlugs } from "./technical-article-batch-slugs.de";
 
 // Only complete, reviewed German article bodies belong in this preview route list.
 export const germanTechnicalArticleSlugs: readonly string[] = [
   commonHoseBarbSlug,
+  dpl30hInstallationIntlSlug,
   vacuumPumpDownSlug,
   syringePumpCommunicationSlug,
   pipettingPumpVolumeErrorSlug,

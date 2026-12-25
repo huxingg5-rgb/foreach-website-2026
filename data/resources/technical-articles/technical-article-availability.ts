@@ -18,6 +18,7 @@ export const femaleThreadAdaptersSlug = "female-thread-adapters-selection-guide"
 export const bulkheadBarbedFittingSlug = "what-is-a-bulkhead-barbed-fitting";
 export const samplingProbeSelectionSlug = "sampling-probe-selection-guide";
 export const pipettingPumpVolumeErrorSlug = "pipetting-pump-volume-error-troubleshooting";
+export const dpl30hInstallationIntlSlug = "high-pressure-diaphragm-pump-rigid-tubing-installation";
 export const vacuumPumpDownSlug = "vacuum-pump-down-time-calculator";
 export const syringePumpCommunicationSlug = "oem-syringe-pump-communication-interfaces";
 export const samplingProbeSectionIds = ["selection-inputs", "inner-diameter", "outer-diameter", "effective-length", "tip-geometry", "side-holes"] as const;
@@ -25,6 +26,7 @@ export const samplingProbeSectionIds = ["selection-inputs", "inner-diameter", "o
 // Locale-limited articles share this small registry with the header so the
 // language switcher never needs to ship article bodies to the browser.
 const limitedLocales: Partial<Record<string, readonly TechnicalArticleLocale[]>> = {
+  [dpl30hInstallationIntlSlug]: ["en", "es", "fr", "ko", "ru"],
   "quick-disconnect-coupling-pressure-rating": ["zh-CN"],
   // Temporarily hidden at the user's request; retain the source for restoration.
   "diaphragm-pump-noise-test-conditions": [],

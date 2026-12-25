@@ -1,3 +1,4 @@
+import { getInstallationEdition } from "@/data/resources/technical-articles/instrument-fluidics/dpl30h-installation-locales";
 import { getTechnicalArticlesPageData } from "./getTechnicalArticlesPageData";
 import type {
   ClassifiedTechnicalArticleItem,
@@ -12,7 +13,7 @@ import { getPanelInstallationEdition } from "@/data/resources/technical-articles
 import { getPumpDownEdition } from "@/data/resources/technical-articles/instrument-fluidics/pump-down-locales";
 import { getSyringePumpCommunicationEdition } from "@/data/resources/technical-articles/instrument-fluidics/syringe-pump-communication-locales";
 import { getPipettingPumpVolumeErrorEdition } from "@/data/resources/technical-articles/pipetting-pump-volume-error-locales";
-import { vacuumPumpDownSlug, syringePumpCommunicationSlug, commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { dpl30hInstallationIntlSlug, vacuumPumpDownSlug, syringePumpCommunicationSlug, commonHoseBarbSlug, couplingPanelInstallationSlug, couplingSealLifeSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getCommonHoseBarbEdition } from "@/data/resources/technical-articles/connector-selection-articles.article";
 import { getHoseBarbTagLabels } from "@/data/resources/technical-articles/common-hose-barb-locales";
 import itEngineeringWhiteInkCirculationPumpSelectionSedimentation from "@/data/resources/technical-articles/engineering-locales/it/white-ink-circulation-pump-selection-sedimentation.json";
@@ -198,6 +199,7 @@ type ItalianSelectionArticleEdition = {
 };
 
 const italianSelectionArticles = new Map<string, ItalianSelectionArticleEdition>([
+  [dpl30hInstallationIntlSlug, getInstallationEdition("it")],
   [vacuumPumpDownSlug, getPumpDownEdition("it")],
   [syringePumpCommunicationSlug, getSyringePumpCommunicationEdition("it")],
   [pipettingPumpVolumeErrorSlug, getPipettingPumpVolumeErrorEdition("it")],
