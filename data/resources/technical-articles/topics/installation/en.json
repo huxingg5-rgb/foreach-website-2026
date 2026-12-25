@@ -1,0 +1,183 @@
+{
+  "intro": [
+    "Before installing a micro diaphragm pump, [1]download the datasheet for your model[/1] and check the illustrations for [2]mounting and tubing connections[/2]. The DPL30 and DPL60 use flexible tubing on hose barbs. The DPL30H uses rigid tubing with compression fittings. For the DPGL800-BS, use the system fluid diagram to identify the inlet and outlet of each of its two pump heads.",
+    "Check the [3]wiring and speed control[/3] for your motor type before the [4]first test run[/4]. If the pump supplies several wash needles, [5]measure flow and pressure[/5] in the installed circuit and collect the output from each needle separately. For direct waste aspiration, check whether the pump resumes drawing liquid after taking in air. If flow stops or drops, or the pump gets louder, [6]troubleshoot by symptom[/6]."
+  ],
+  "body": [
+    "Check the rated voltage, motor type, port connections and wetted materials. Mounting dimensions and wiring harnesses can vary within a series. Verify that the drawing matches the pump before drilling holes, connecting tubing or applying power.",
+    "Identify the inlet and outlet from the flow markings on the pump head. When you face the DPL30H-BS as shown in Figure 2(b), liquid enters on the right and exits on the left. Check the ferrule orientation and the insertion depth of the rigid tube before tightening the nut.",
+    "Both brushed and brushless motors can have two leads. Disconnect power and prevent accidental startup. Check supply polarity and pin assignments against the wiring diagram supplied with the pump. On five-wire brushless models, also check the speed control, direction and speed feedback signals. Follow the model instructions for unused control inputs.",
+    "Check that the outlet is clear. Never block it to test pressure. For liquid delivery, note when liquid reaches the pump inlet, the outlet and the point of use. For direct waste aspiration, check that liquid flow resumes after air enters the pump. For vacuum collection in a sealed bottle, time how long it takes to reach the target vacuum.",
+    "Reconnect the filters, valve manifold and end devices used in the instrument. For continuous delivery, measure flow at the point of use and pressure at the pump inlet and outlet. For timed dispensing, record the volume per cycle at first startup, during steady operation and after restarting from standby.",
+    "Follow the equipment shutdown procedure if you see leakage, unusual heating or abnormal pressure, or if no liquid appears within the permitted priming time. Before disassembly, isolate the power and pressure sources, prevent accidental startup and verify that the pressure differential is zero. Never loosen a fitting to relieve pressure.",
+    "For technical support, send the full pump model number, a fluid circuit diagram and a video showing the issue. Mention any recent changes to the tubing, fluid or control program."
+  ],
+  "figures": [
+    [
+      "Figure 1. Representative FOREACH miniature diaphragm pump models",
+      "DPL30-DB, DPL60-BB, DPL30H-DS and DPGL800-BS"
+    ],
+    [
+      "Figure 2(b). Flow markings on the front of the DPL30H-BS pump head",
+      "In this front view, the inlet is on the right and the outlet is on the left. Follow the flow markings on the actual pump."
+    ],
+    [
+      "Figure 3(a). Lead functions for two- and five-wire DPL60 brushless motors. Check the wire order against the supplied harness diagram.",
+      "The two-wire version shows VCC and GND. The five-wire version adds PWM for speed control, DIR for direction and FG for speed feedback."
+    ],
+    [
+      "Figure 3(b). Positive and negative terminals on the brushed DPL30 motor",
+      "In this view of the motor end cap, the upper right tab next to the plus sign is positive. The lower left tab is negative."
+    ],
+    [
+      "Figure 4. DPL30 priming test circuit and observation points",
+      "The reservoir feeds the DPL30, which discharges into a graduated cylinder. The vertical dimension shows the height difference between the liquid surface and the inlet."
+    ],
+    [
+      "Figure 5. Installed flow test circuit and inlet and outlet pressure measurement points",
+      "Measure pressure at both pump ports and collect liquid at the point of use in the working circuit."
+    ]
+  ],
+  "polarity": [
+    "Positive",
+    "Negative"
+  ],
+  "original": "Open the original image in a new window",
+  "groups": [
+    "Model and component checks",
+    "Mounting and tubing connections",
+    "Mounting and tubing videos",
+    "Wiring and speed control",
+    "Wiring video",
+    "Priming and waste aspiration tests",
+    "Vacuum test video",
+    "Measuring flow, pressure and volume per cycle",
+    "Flow test video"
+  ],
+  "readings": [
+    [
+      "Are the diaphragm and valves compatible with your reagents and cleaning fluids?",
+      "Compare the operating conditions for EPDM, PTFE and FFKM and learn how to verify material compatibility."
+    ],
+    [
+      "Why do tubes with the same inside diameter fit a barb differently?",
+      "Check the barb dimensions, tube wall thickness and hardness to assess the fit."
+    ],
+    [
+      "How do you install rigid tubing and a ferrule on the DPL30H-BS?",
+      "Check the ferrule orientation, tube insertion depth and nut position. Inspect the connection for leaks after assembly."
+    ],
+    [
+      "Why is the pump louder inside the enclosure?",
+      "Compare noise levels before and after securing the bracket, connecting the tubing and fitting the cover to locate the source of vibration."
+    ],
+    [
+      "How do two- and five-wire brushless diaphragm pumps differ?",
+      "Compare the wiring diagrams to identify the power, start/stop and speed control connections required on the controller."
+    ],
+    [
+      "Which lead is positive on a brushless diaphragm pump?",
+      "In Figure 3(a), the red lead (VCC) connects to supply positive and the black lead (GND) to supply negative. Follow the diagram supplied with your pump."
+    ],
+    [
+      "Which tab is positive on a brushed diaphragm pump?",
+      "Find the plus sign on the motor end cap. Connect the adjacent tab to supply positive and the other tab to supply negative."
+    ],
+    [
+      "How long does the pump take to draw liquid after startup?",
+      "Compare startup times with empty and filled tubing to see how suction lift and tubing volume affect priming."
+    ],
+    [
+      "How does direct waste aspiration differ from vacuum collection in a sealed bottle?",
+      "Trace each flow path to see whether waste passes through the pump head and where the collection bottle and protective devices are installed."
+    ],
+    [
+      "How do you assess DPGL800 waste aspiration performance?",
+      "Distinguish free air flow, vacuum level and evacuation time, then identify what to measure during waste aspiration."
+    ],
+    [
+      "How long does a sealed vessel take to reach the target vacuum?",
+      "Use the 5 L example and calculator to estimate evacuation time at different volumes and target pressures."
+    ],
+    [
+      "Why is installed flow lower than the free flow in the datasheet?",
+      "Use the pressure difference across the pump and the flow curve to find the operating point in your circuit."
+    ],
+    [
+      "How do you check delivery to each wash needle?",
+      "Collect each branch separately over identical cycles to find an underperforming needle even when the total volume meets the target."
+    ],
+    [
+      "What if the flowmeter reading differs from the volume collected?",
+      "Compare the totalizer reading with the volume collected over the same interval. Check how pulsation and sampling affect the result."
+    ]
+  ],
+  "videos": [
+    "Diaphragm pump mounting methods and precautions",
+    "How to prevent hose barb breakage",
+    "Fitting the DPL30H-BS outlet tube",
+    "What do the five leads on a brushless diaphragm pump do?",
+    "DPGL800 dual-head gas–liquid diaphragm pump vacuum test",
+    "DPL60 brushless micro diaphragm pump flow test"
+  ],
+  "watch": "View video details",
+  "table": [
+    "Table 1. Troubleshooting by symptom",
+    "Symptom",
+    "What to check first"
+  ],
+  "faults": [
+    [
+      "Motor does not start when powered",
+      "Check the power supply and control inputs"
+    ],
+    [
+      "Motor runs but no liquid flows",
+      "Trace the flow direction, inlet seal and outlet path"
+    ],
+    [
+      "Flow starts normally, then drops",
+      "Check reservoir venting, liquid level and inlet pressure"
+    ],
+    [
+      "Flow drops after a tubing change",
+      "Compare inside diameter, length and bends in the old and new tubing"
+    ],
+    [
+      "All branches deliver too little",
+      "Use inlet and outlet pressures to locate resistance on the suction or discharge side"
+    ],
+    [
+      "Only one wash needle delivers too little",
+      "Compare branch volumes, valve operation and needle condition"
+    ],
+    [
+      "DPL30H rigid tube fitting leaks",
+      "After shutdown and depressurization, check ferrule orientation and tube insertion depth"
+    ],
+    [
+      "DPGL800 leaves waste behind",
+      "Check the suction conditions and how the pump handles alternating air and liquid"
+    ],
+    [
+      "Backflow or dripping after shutdown",
+      "Use flow direction to distinguish backflow, siphoning and residual pressure drips"
+    ],
+    [
+      "Noise increases inside the enclosure",
+      "Check vibration at the bracket, tubing clamps and cover in turn"
+    ]
+  ],
+  "more": [
+    "Further reading",
+    "To select a pump or check whether your current model meets the instrument’s requirements, compare model specifications, worked examples and application cases under conditions close to yours.",
+    "View the miniature diaphragm pump selection and application guide"
+  ],
+  "legend": [
+    "Pump inlet",
+    "Pump outlet",
+    "Graduated cylinder",
+    "Reservoir liquid level",
+    "Height difference"
+  ]
+}

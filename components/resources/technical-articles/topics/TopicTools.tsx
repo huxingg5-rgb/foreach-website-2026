@@ -285,7 +285,7 @@ export type TopicClip = {
   title: string;
   thumbnail?: string;
   src: string;
-  detail: string;
+  detail?: string;
   label: string;
   seconds: number;
   youtubeId?: string;
@@ -344,7 +344,7 @@ export function VideoGroup({ id, clips, text }: {
               <video src={clip.src} poster={clip.thumbnail} aria-label={clip.title} controls playsInline autoPlay />
             )}
             <div className={styles.playerLinks}>
-              <a href={clip.detail} target="_blank" rel="noopener noreferrer">{clip.label} ↗</a>
+              {clip.detail && <a href={clip.detail} target="_blank" rel="noopener noreferrer">{clip.label} ↗</a>}
               {clip.youtubeId && <a href={`https://www.youtube.com/watch?v=${clip.youtubeId}`} target="_blank" rel="noopener noreferrer">{text.watch} ↗</a>}
             </div>
           </>

@@ -1,0 +1,183 @@
+{
+  "intro": [
+    "Prima di installare una micropompa a membrana, [1]scarica la scheda tecnica del tuo modello[/1] e consulta le illustrazioni per verificare [2]come fissare la pompa e collegare i tubi[/2]. I raccordi portagomma delle DPL30 e DPL60 sono adatti ai tubi flessibili, mentre i raccordi a ogiva della DPL30H richiedono tubi rigidi. La DPGL800-BS ha due testate. Individua l’ingresso e l’uscita di ciascuna sullo schema del circuito dei fluidi dell’apparecchiatura.",
+    "Verifica il [3]cablaggio e la modalità di regolazione della velocità[/3] in base al tipo di motore prima di eseguire la [4]prima prova di funzionamento[/4]. Se la pompa alimenta più aghi di lavaggio, oltre a [5]misurare la portata e la pressione[/5] nel circuito effettivo, controlla il volume erogato da ciascun ago. Se aspiri direttamente i liquidi di scarto, verifica che la pompa riprenda ad aspirare liquido dopo aver aspirato aria. Se la pompa non eroga liquido, la portata cala o il rumore aumenta, [6]cerca la causa in base al sintomo osservato[/6]."
+  ],
+  "body": [
+    "Controlla innanzitutto la tensione nominale, il tipo di motore, i raccordi e i materiali a contatto con il liquido. Le quote di montaggio e il cablaggio possono variare anche nella stessa serie. Prima di praticare i fori, collegare i tubi o alimentare la pompa, verifica che i disegni corrispondano al modello ricevuto.",
+    "Prima di collegare i tubi, individua l’ingresso e l’uscita seguendo le indicazioni del senso di flusso sulla testata. Nella DPL30H-BS della figura 2(b), guardando la testata di fronte, il liquido entra da destra ed esce a sinistra. Per collegare un tubo rigido, controlla il verso dell’ogiva e la profondità di inserimento del tubo prima di serrare il dado.",
+    "Un motore a due fili può essere a spazzole o brushless. Disinserisci l’alimentazione e impedisci l’avviamento accidentale, poi verifica la polarità dell’alimentazione e la piedinatura sullo schema elettrico fornito con la pompa. Sui modelli brushless a cinque fili verifica anche i segnali di regolazione della velocità, di comando del senso di rotazione e di retroazione della velocità. Per i terminali di comando inutilizzati segui le istruzioni specifiche del modello.",
+    "Verifica innanzitutto che l’uscita sia libera. Non ostruirla mai per eseguire una prova di pressione. Durante l’erogazione, osserva quando il liquido raggiunge l’ingresso della pompa, l’uscita e il punto di utilizzo. Se aspiri direttamente i liquidi di scarto, verifica che la pompa riprenda ad aspirare liquido dopo aver aspirato aria. Se raccogli gli scarti in un flacone ermetico in depressione, registra il tempo necessario per raggiungere la depressione desiderata.",
+    "Ricollega i filtri, il gruppo valvole e i componenti terminali effettivamente utilizzati nell’apparecchiatura. Per l’erogazione continua, misura la portata al punto di utilizzo e le pressioni all’ingresso e all’uscita della pompa. Per l’erogazione temporizzata, registra il volume per ciclo al primo avviamento, a regime stabile e alla ripartenza dopo un periodo di standby.",
+    "Se rilevi perdite, un aumento anomalo della temperatura o una pressione anomala, oppure se allo scadere del tempo di adescamento consentito non esce liquido, arresta l’apparecchiatura secondo la procedura prevista. Prima del montaggio o dello smontaggio, isola l’alimentazione elettrica e le fonti di pressione, impedisci l’avviamento accidentale e verifica che non vi siano più differenze di pressione. Non allentare mai un raccordo per scaricare la pressione.",
+    "Per richiedere assistenza tecnica, indica il codice completo della pompa e allega lo schema del circuito dei fluidi e un video che mostri l’anomalia. Specifica se di recente hai cambiato i tubi, il fluido o il programma di controllo."
+  ],
+  "figures": [
+    [
+      "Figura 1 – Modelli rappresentativi delle serie di micropompe a membrana FOREACH",
+      "Micropompe a membrana FOREACH delle serie DPL30, DPL60, DPL30H e DPGL800."
+    ],
+    [
+      "Figura 2(b) – Indicazioni del senso di flusso sulla parte frontale della testata della DPL30H-BS",
+      "In questa vista frontale il liquido entra da destra ed esce a sinistra. Per collegare i tubi segui le indicazioni del senso di flusso riportate sulla pompa."
+    ],
+    [
+      "Figura 3(a) – Funzione dei fili dei motori brushless a due e cinque fili della DPL60. Per l’ordine dei fili consulta lo schema del cablaggio in dotazione.",
+      "La versione a due fili mostra il positivo dell’alimentazione e la massa. Quella a cinque fili include anche la regolazione della velocità PWM, il senso di rotazione DIR e il segnale di retroazione della velocità FG."
+    ],
+    [
+      "Figura 3(b) – Polarità dei terminali del motore a spazzole della DPL30",
+      "Sul fondello del motore a spazzole della DPL30, il terminale in alto a destra, vicino al segno «+», è positivo. Quello in basso a sinistra è negativo."
+    ],
+    [
+      "Figura 4 – Circuito di prova e punti di osservazione per il primo adescamento della DPL30",
+      "Il flacone di alimentazione, la DPL30 e il cilindro graduato di raccolta sono collegati in serie. La quota verticale indica il dislivello tra la superficie del liquido e l’ingresso della pompa."
+    ],
+    [
+      "Figura 5 – Circuito di misura della portata a pompa installata e punti di misura della pressione in ingresso e in uscita",
+      "Nel circuito di alimentazione effettivo si misurano le pressioni all’ingresso e all’uscita della pompa e il volume raccolto al punto di utilizzo."
+    ]
+  ],
+  "polarity": [
+    "Positivo",
+    "Negativo"
+  ],
+  "original": "Apri l’immagine originale in una nuova finestra",
+  "groups": [
+    "Verifica del modello e degli accessori",
+    "Montaggio e collegamento dei tubi",
+    "Video sul montaggio e sul collegamento dei tubi",
+    "Cablaggio e regolazione della velocità",
+    "Video sul cablaggio",
+    "Prove di primo adescamento e di aspirazione dei liquidi di scarto",
+    "Video della prova di vuoto",
+    "Misura di portata, pressione e volume per ciclo",
+    "Video della prova di portata"
+  ],
+  "readings": [
+    [
+      "Come verificare che la membrana e le lamelle delle valvole siano adatte ai reagenti e alle soluzioni di lavaggio?",
+      "Confronta le condizioni d’impiego di EPDM, PTFE e FFKM e scopri come verificare la compatibilità chimica dei materiali."
+    ],
+    [
+      "Perché tubi flessibili con lo stesso diametro interno aderiscono diversamente allo stesso portagomma?",
+      "Valuta l’accoppiamento tra tubo e raccordo in base alle dimensioni delle nervature del portagomma, allo spessore della parete del tubo e alla sua durezza."
+    ],
+    [
+      "Come montare il tubo rigido e l’ogiva sulla DPL30H-BS?",
+      "Controlla il verso dell’ogiva, la profondità di inserimento del tubo e la posizione del dado. Dopo il montaggio verifica che non ci siano perdite."
+    ],
+    [
+      "Perché la pompa è più rumorosa dopo il montaggio nell’alloggiamento?",
+      "Per individuare l’origine delle vibrazioni, confronta il rumore prima e dopo ogni operazione, dal fissaggio della staffa al collegamento dei tubi fino alla chiusura del coperchio."
+    ],
+    [
+      "Che differenza c’è tra le versioni a due e a cinque fili di una pompa a membrana con motore brushless?",
+      "Confronta i due schemi elettrici per individuare i collegamenti necessari sulla scheda di controllo per l’alimentazione, l’avvio, l’arresto e la regolazione della velocità."
+    ],
+    [
+      "Come riconoscere la polarità dell’alimentazione di una pompa a membrana con motore brushless?",
+      "Nella figura 3(a) il filo rosso (VCC) va collegato al positivo dell’alimentazione e quello nero (GND) al negativo. Per il cablaggio segui lo schema fornito con la pompa."
+    ],
+    [
+      "Come riconoscere la polarità dell’alimentazione di una pompa a membrana con motore a spazzole?",
+      "Individua il segno «+» sul fondello del motore. Collega il terminale più vicino al segno «+» al positivo dell’alimentazione e l’altro terminale al negativo."
+    ],
+    [
+      "Quanto tempo impiega la pompa ad aspirare il liquido dopo l’avviamento?",
+      "Confronta i tempi di adescamento a tubo vuoto e a circuito già pieno per valutare l’effetto dell’altezza di aspirazione e del volume interno del tubo."
+    ],
+    [
+      "Che differenza c’è tra l’aspirazione diretta dei liquidi di scarto e la raccolta in un flacone ermetico in depressione?",
+      "Segui il percorso dei liquidi di scarto nei due schemi per verificare se attraversano la testata della pompa e individuare la posizione del flacone di raccolta e dei dispositivi di protezione."
+    ],
+    [
+      "Come valutare la capacità della DPGL800 di aspirare i liquidi di scarto?",
+      "Distingui tra la portata di gas a vuoto, la depressione e il tempo necessario per raggiungerla, così da stabilire quali grandezze misurare durante l’aspirazione effettiva."
+    ],
+    [
+      "Quanto tempo occorre per raggiungere la depressione desiderata in un recipiente ermetico?",
+      "Usa l’esempio di calcolo per un recipiente da 5 L e il calcolatore per stimare il tempo di evacuazione al variare del volume e della pressione da raggiungere."
+    ],
+    [
+      "Perché la portata a pompa installata è inferiore alla portata a vuoto indicata nella scheda tecnica?",
+      "Determina il punto di lavoro della pompa nel circuito effettivo in base alla differenza di pressione tra ingresso e uscita e alla curva di portata."
+    ],
+    [
+      "Come verificare il volume erogato da ogni ramo quando si alimentano più aghi di lavaggio contemporaneamente?",
+      "Raccogli separatamente il liquido di ogni ramo mantenendo la stessa cadenza di lavoro. Potrai così capire perché un ramo eroga troppo poco liquido anche se il volume totale è corretto."
+    ],
+    [
+      "Come verificare la misura se la lettura del flussometro non coincide con il volume raccolto?",
+      "Confronta il volume totalizzato dal flussometro con quello raccolto nello stesso intervallo di tempo. Verifica l’effetto delle pulsazioni di portata e del metodo di campionamento."
+    ]
+  ],
+  "videos": [
+    "Montaggio di una pompa a membrana e precauzioni da adottare",
+    "Come evitare la rottura dei raccordi portagomma?",
+    "Dimostrazione del montaggio del tubo di uscita della DPL30H-BS",
+    "A cosa serve ciascuno dei cinque fili di una pompa a membrana con motore brushless?",
+    "Prova di vuoto della DPGL800, pompa a membrana a doppia testata per miscele di gas e liquidi",
+    "Prova di portata della micropompa a membrana DPL60 con motore brushless"
+  ],
+  "watch": "Vedi i dettagli del video",
+  "table": [
+    "Tabella 1 – Diagnosi in base al sintomo osservato",
+    "Sintomo osservato",
+    "Cosa controllare per prima cosa"
+  ],
+  "faults": [
+    [
+      "Il motore non gira quando si inserisce l’alimentazione",
+      "Verifica l’alimentazione e lo stato dei terminali di comando"
+    ],
+    [
+      "Il motore gira ma non esce liquido",
+      "Segui il circuito e controlla il senso di flusso, la tenuta all’ingresso e il libero passaggio all’uscita"
+    ],
+    [
+      "La portata è normale all’avvio, poi diminuisce",
+      "Verifica l’ingresso dell’aria nel flacone di alimentazione, il livello del liquido e la pressione in ingresso"
+    ],
+    [
+      "La portata diminuisce dopo la sostituzione dei tubi",
+      "Confronta il diametro interno, la lunghezza e le curve dei tubi nuovi e di quelli precedenti"
+    ],
+    [
+      "Tutti i rami erogano poco liquido",
+      "Usa le pressioni in ingresso e in uscita per stabilire se la resistenza è sul lato di aspirazione o di mandata"
+    ],
+    [
+      "Un solo ago di lavaggio eroga poco liquido",
+      "Confronta il volume erogato, il funzionamento delle valvole e lo stato degli aghi nei vari rami"
+    ],
+    [
+      "Il raccordo del tubo rigido della DPL30H perde",
+      "Dopo aver arrestato la pompa e scaricato la pressione, verifica il verso dell’ogiva e la profondità di inserimento del tubo rigido"
+    ],
+    [
+      "La DPGL800 non aspira tutto il liquido di scarto",
+      "Verifica le condizioni di aspirazione e il comportamento della pompa nel passaggio dal gas al liquido e viceversa"
+    ],
+    [
+      "Dopo l’arresto si verifica un riflusso o un gocciolamento",
+      "Osserva il senso di flusso per distinguere tra riflusso, effetto sifone e gocciolamento dovuto alla pressione residua"
+    ],
+    [
+      "Il rumore aumenta dopo il montaggio nell’alloggiamento",
+      "Controlla separatamente le vibrazioni della staffa, dei fermatubi e del coperchio"
+    ]
+  ],
+  "more": [
+    "Approfondimenti",
+    "Se devi ancora scegliere la micropompa a membrana o vuoi verificare che il modello attuale soddisfi i requisiti dell’apparecchiatura, confronta le specifiche dei modelli e consulta gli esempi di calcolo per la scelta della pompa e i casi applicativi di settore. Potrai così individuare la pompa adatta alle condizioni di esercizio effettive.",
+    "Consulta le guide alla scelta e alle applicazioni delle micropompe a membrana"
+  ],
+  "legend": [
+    "Ingresso pompa",
+    "Uscita pompa",
+    "Cilindro graduato",
+    "Livello nel serbatoio",
+    "Dislivello"
+  ]
+}

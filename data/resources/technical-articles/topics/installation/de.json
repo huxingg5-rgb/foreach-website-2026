@@ -1,0 +1,183 @@
+{
+  "intro": [
+    "Bevor Sie eine Mikromembranpumpe einbauen, [1]laden Sie das Datenblatt des Modells herunter[/1]. Prüfen Sie anhand der Abbildungen, [2]wie Sie die Pumpe befestigen und die Leitungen anschließen[/2]. Die Schlauchtüllen von DPL30 und DPL60 sind für flexible Schläuche ausgelegt, die Klemmringverschraubungen der DPL30H für starre Rohre. Ordnen Sie bei der DPGL800-BS anhand des Fluidplans jedem der beiden Pumpenköpfe Ein- und Auslass zu.",
+    "Prüfen Sie die [3]Verdrahtung und Drehzahlregelung[/3] für Ihren Motortyp, bevor Sie den [4]ersten Probelauf[/4] starten. Versorgt die Pumpe mehrere Waschnadeln, [5]messen Sie Durchfluss und Druck[/5] im eingebauten Zustand und erfassen Sie die Abgabemenge jeder Nadel einzeln. Prüfen Sie beim direkten Absaugen von Abfallflüssigkeit, ob die Pumpe nach dem Ansaugen von Luft wieder Flüssigkeit fördert. Bei ausbleibender oder nachlassender Förderung oder lauteren Betriebsgeräuschen hilft die [6]Fehlersuche nach Symptomen[/6]."
+  ],
+  "body": [
+    "Prüfen Sie Nennspannung, Motortyp, Anschlüsse und medienberührte Werkstoffe. Einbaumaße und Kabelbäume können innerhalb einer Baureihe variieren. Gleichen Sie vor dem Bohren, dem Anschließen der Leitungen und dem Einschalten die Zeichnung mit der Pumpe ab.",
+    "Bestimmen Sie vor dem Anschließen Ein- und Auslass anhand der Fließrichtungsmarkierungen am Pumpenkopf. Bei der DPL30H-BS in der Vorderansicht in Abb. 2(b) strömt die Flüssigkeit rechts ein und links aus. Prüfen Sie vor dem Anziehen der Überwurfmutter die Ausrichtung des Klemmrings und die Einstecktiefe des Rohrs.",
+    "Sowohl Bürstenmotoren als auch bürstenlose Motoren können zwei Anschlussleitungen haben. Schalten Sie die Spannungsversorgung ab und sichern Sie die Pumpe gegen Wiedereinschalten. Prüfen Sie Polarität und Pinbelegung anhand des mitgelieferten Schaltplans. Kontrollieren Sie bei bürstenlosen Fünfleitervarianten auch die Signale für Drehzahlvorgabe, Drehrichtung und Drehzahlrückmeldung. Beachten Sie die Modellvorgaben für unbenutzte Steuereingänge.",
+    "Stellen Sie sicher, dass der Auslass frei ist. Verschließen Sie ihn niemals zur Druckprüfung. Beobachten Sie, wann Flüssigkeit den Pumpeneinlass, den Auslass und die Entnahmestelle erreicht. Prüfen Sie beim direkten Absaugen, ob die Förderung nach dem Ansaugen von Luft wieder einsetzt. Messen Sie beim Sammeln in einer geschlossenen Flasche die Zeit bis zum Erreichen des Sollunterdrucks.",
+    "Schließen Sie die im Gerät verwendeten Filter, Ventilblöcke und Endkomponenten wieder an. Messen Sie bei kontinuierlicher Förderung den Durchfluss an der Entnahmestelle sowie den Druck am Pumpeneinlass und -auslass. Erfassen Sie bei zeitgesteuerter Dosierung die Menge pro Zyklus beim ersten Start, im stabilen Betrieb und nach dem Neustart aus dem Standby.",
+    "Stellen Sie das Gerät gemäß Betriebsanweisung ab, wenn Flüssigkeit austritt, Temperatur oder Druck auffällig sind oder nach Ablauf der zulässigen Ansaugzeit keine Flüssigkeit austritt. Trennen Sie vor der Demontage die Strom- und Druckversorgung, sichern Sie das Gerät gegen Wiedereinschalten und prüfen Sie, dass keine Druckdifferenz mehr besteht. Lösen Sie niemals eine Verschraubung zum Druckabbau.",
+    "Senden Sie dem technischen Kundendienst die vollständige Modellbezeichnung, den Fluidplan und ein Video der Störung. Geben Sie an, ob Leitungen, Medium oder Steuerprogramm kürzlich geändert wurden."
+  ],
+  "figures": [
+    [
+      "Abb. 1. Beispielmodelle der FOREACH Miniatur-Membranpumpen",
+      "DPL30-DB, DPL60-BB, DPL30H-DS und DPGL800-BS"
+    ],
+    [
+      "Abb. 2(b). Fließrichtungsmarkierungen an der Vorderseite des Pumpenkopfs der DPL30H-BS",
+      "In dieser Ansicht liegt der Einlass rechts und der Auslass links. Maßgeblich sind die Markierungen an der Pumpe."
+    ],
+    [
+      "Abb. 3(a). Anschlussleitungen der bürstenlosen DPL60 mit zwei und fünf Leitungen. Die Belegung entnehmen Sie dem Kabelbaumplan.",
+      "Zwei Leitungen dienen der Stromversorgung über VCC und GND. Bei fünf Leitungen kommen Drehzahlvorgabe PWM, Drehrichtung DIR und Drehzahlrückmeldung FG hinzu."
+    ],
+    [
+      "Abb. 3(b). Plus- und Minuspol am Bürstenmotor der DPL30",
+      "Die Anschlussfahne oben rechts am Pluszeichen ist der Pluspol, die Fahne unten links der Minuspol."
+    ],
+    [
+      "Abb. 4. Prüfaufbau und Beobachtungspunkte beim ersten Ansaugen der DPL30",
+      "Vom Vorratsbehälter führt die Leitung über die DPL30 zum Messzylinder. Die vertikale Maßlinie zeigt den Höhenunterschied zwischen Flüssigkeitsspiegel und Einlass."
+    ],
+    [
+      "Abb. 5. Durchflussmessung im Gerät und Druckmessstellen am Ein- und Auslass",
+      "Messen Sie im eingebauten Kreislauf beide Drücke und die aufgefangene Flüssigkeitsmenge an der Entnahmestelle."
+    ]
+  ],
+  "polarity": [
+    "Pluspol",
+    "Minuspol"
+  ],
+  "original": "Originalbild in einem neuen Fenster öffnen",
+  "groups": [
+    "Modell und Zubehör prüfen",
+    "Befestigung und Leitungsanschluss",
+    "Videos zur Montage und zum Leitungsanschluss",
+    "Verdrahtung und Drehzahlregelung",
+    "Video zur Verdrahtung",
+    "Ansaugen und Abfallentsorgung prüfen",
+    "Video zur Unterdruckprüfung",
+    "Durchfluss, Druck und Menge pro Zyklus messen",
+    "Video zur Durchflussmessung"
+  ],
+  "readings": [
+    [
+      "Sind Membran und Ventilplättchen mit den Reagenzien und Reinigungsmitteln verträglich?",
+      "Vergleichen Sie die Einsatzbedingungen von EPDM, PTFE und FFKM und prüfen Sie die Werkstoffverträglichkeit."
+    ],
+    [
+      "Warum sitzen Schläuche mit gleichem Innendurchmesser unterschiedlich fest?",
+      "Vergleichen Sie Tüllenmaße, Wandstärke und Härte des Schlauchs."
+    ],
+    [
+      "Wie montiert man Rohr und Klemmring an der DPL30H-BS?",
+      "Prüfen Sie die Ausrichtung des Klemmrings, die Einstecktiefe und den Sitz der Überwurfmutter. Kontrollieren Sie die Verbindung anschließend auf Dichtheit."
+    ],
+    [
+      "Warum wird die Pumpe nach dem Einbau ins Gehäuse lauter?",
+      "Vergleichen Sie das Geräusch vor und nach Befestigung der Halterung, Anschluss der Leitungen und Schließen der Abdeckung, um die Schwingungsquelle zu finden."
+    ],
+    [
+      "Wie unterscheiden sich bürstenlose Membranpumpen mit zwei und fünf Leitungen?",
+      "Vergleichen Sie die Schaltpläne und ermitteln Sie, welche Anschlüsse die Steuerplatine für Versorgung, Start/Stopp und Drehzahl braucht."
+    ],
+    [
+      "Wie erkennt man die Polarität bei einer bürstenlosen Membranpumpe?",
+      "In Abb. 3(a) liegt die rote Leitung (VCC) an Plus und die schwarze Leitung (GND) an Minus. Maßgeblich ist der Schaltplan der gelieferten Pumpe."
+    ],
+    [
+      "Wie erkennt man die Polarität am Bürstenmotor?",
+      "Suchen Sie das Pluszeichen am Motordeckel. Die benachbarte Anschlussfahne wird mit Plus verbunden, die andere mit Minus."
+    ],
+    [
+      "Wie lange dauert es nach dem Start, bis die Pumpe Flüssigkeit ansaugt?",
+      "Vergleichen Sie die Anlaufzeit bei leerer und gefüllter Leitung und prüfen Sie den Einfluss von Saughöhe und Leitungsvolumen."
+    ],
+    [
+      "Wie unterscheiden sich direktes Absaugen und Unterdrucksammlung in einer geschlossenen Flasche?",
+      "Verfolgen Sie in beiden Plänen, ob die Abfallflüssigkeit den Pumpenkopf durchläuft und wo sich Sammelflasche und Schutzeinrichtungen befinden."
+    ],
+    [
+      "Wie beurteilt man die Absaugleistung der DPGL800?",
+      "Unterscheiden Sie freien Luftvolumenstrom, Unterdruck und Evakuierungszeit und ermitteln Sie die relevanten Messwerte im Betrieb."
+    ],
+    [
+      "Wie lange dauert es, bis ein geschlossener Behälter den Sollunterdruck erreicht?",
+      "Schätzen Sie mit dem 5-Liter-Beispiel und dem Rechner die Evakuierungszeit bei unterschiedlichen Volumina und Zieldrücken."
+    ],
+    [
+      "Warum liegt der Durchfluss im Gerät unter dem freien Durchfluss im Datenblatt?",
+      "Ermitteln Sie anhand der Druckdifferenz und der Förderkennlinie den Betriebspunkt im realen Leitungssystem."
+    ],
+    [
+      "Wie lässt sich die Abgabemenge jeder Waschnadel überprüfen?",
+      "Fangen Sie die Flüssigkeit bei gleichem Takt je Zweig getrennt auf, um trotz ausreichender Gesamtmenge eine Unterversorgung einzelner Nadeln zu erkennen."
+    ],
+    [
+      "Was tun, wenn Durchflussmesser und aufgefangene Menge nicht übereinstimmen?",
+      "Vergleichen Sie den Zählerwert mit der aufgefangenen Menge im selben Zeitraum und prüfen Sie den Einfluss von Pulsation und Abtastung."
+    ]
+  ],
+  "videos": [
+    "Montagearten und Hinweise zum Einbau von Membranpumpen",
+    "So vermeiden Sie Schäden an Schlauchtüllen",
+    "Montage der Auslassleitung an der DPL30H-BS",
+    "Welche Aufgaben haben die fünf Leitungen einer bürstenlosen Membranpumpe?",
+    "Unterdruckprüfung der zweiköpfigen Gas-Flüssigkeits-Membranpumpe DPGL800",
+    "Durchflussmessung an der bürstenlosen Mikromembranpumpe DPL60"
+  ],
+  "watch": "Videodetails ansehen",
+  "table": [
+    "Tabelle 1. Fehlersuche nach Symptomen",
+    "Symptom",
+    "Zuerst prüfen"
+  ],
+  "faults": [
+    [
+      "Motor läuft trotz Versorgung nicht an",
+      "Stromversorgung und Steuereingänge prüfen"
+    ],
+    [
+      "Motor läuft, aber es fließt keine Flüssigkeit",
+      "Fließrichtung, Dichtheit am Einlass und freien Auslass prüfen"
+    ],
+    [
+      "Durchfluss nimmt nach normalem Start ab",
+      "Belüftung, Füllstand und Einlassdruck prüfen"
+    ],
+    [
+      "Durchfluss sinkt nach Leitungswechsel",
+      "Innendurchmesser, Länge und Biegungen beider Leitungen vergleichen"
+    ],
+    [
+      "Alle Zweige liefern zu wenig",
+      "Widerstand anhand der Drücke der Saug- oder Druckseite zuordnen"
+    ],
+    [
+      "Nur eine Waschnadel liefert zu wenig",
+      "Mengen je Zweig, Ventilfunktion und Nadelzustand vergleichen"
+    ],
+    [
+      "Rohrverschraubung der DPL30H ist undicht",
+      "Nach Stillsetzen und Druckabbau Klemmring und Einstecktiefe prüfen"
+    ],
+    [
+      "DPGL800 saugt unvollständig ab",
+      "Saugbedingungen und Wechsel zwischen Gas und Flüssigkeit prüfen"
+    ],
+    [
+      "Rückfluss oder Nachtropfen nach dem Abschalten",
+      "Anhand der Fließrichtung Rückfluss, Heberwirkung und Nachtropfen durch Restdruck unterscheiden"
+    ],
+    [
+      "Pumpe im Gehäuse lauter",
+      "Halterung, Leitungsschellen und Abdeckung einzeln auf Schwingungen prüfen"
+    ]
+  ],
+  "more": [
+    "Weiterführende Informationen",
+    "Vergleichen Sie technische Daten, Rechenbeispiele und Anwendungsfälle, um eine passende Pumpe auszuwählen oder die Eignung Ihres Modells für die Betriebsbedingungen im Gerät zu prüfen.",
+    "Leitfaden zur Auswahl und Anwendung von Miniatur-Membranpumpen"
+  ],
+  "legend": [
+    "Pumpeneinlass",
+    "Pumpenauslass",
+    "Messzylinder",
+    "Flüssigkeitsspiegel im Behälter",
+    "Höhenunterschied"
+  ]
+}

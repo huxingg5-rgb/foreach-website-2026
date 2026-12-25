@@ -1,0 +1,183 @@
+{
+  "intro": [
+    "Antes de instalar una microbomba de diafragma, [1]descargue la ficha técnica de su modelo[/1] y consulte las ilustraciones para comprobar [2]cómo fijar la bomba y conectar los tubos[/2]. Las espigas de las DPL30 y DPL60 admiten tubos flexibles y los racores con férula de la DPL30H están diseñados para tubos rígidos. La DPGL800-BS tiene dos cabezales. Identifique la entrada y la salida de cada uno en el esquema del circuito de fluidos del equipo.",
+    "Compruebe el [3]cableado y el método de regulación de la velocidad[/3] según el tipo de motor antes de realizar la [4]primera prueba de funcionamiento[/4]. Si la bomba alimenta varias agujas de lavado, además de [5]medir el caudal y la presión[/5] en el circuito real, compruebe el volumen que dispensa cada aguja. Si extrae directamente los residuos líquidos, observe si la bomba vuelve a aspirar líquido después de aspirar aire. Si la bomba no impulsa líquido, baja el caudal o aumenta el ruido, [6]busque la causa según el síntoma observado[/6]."
+  ],
+  "body": [
+    "Compruebe primero la tensión nominal, el tipo de motor, las conexiones y los materiales en contacto con el líquido. Las dimensiones de montaje y el mazo de cables pueden variar dentro de una misma serie. Antes de taladrar, conectar los tubos o alimentar la bomba, asegúrese de que los planos coincidan con la unidad recibida.",
+    "Antes de conectar los tubos, identifique la entrada y la salida según las marcas del sentido de flujo en el cabezal. En la DPL30H-BS de la figura 2(b), con el cabezal de frente, el líquido entra por la derecha y sale por la izquierda. Al instalar un tubo rígido, compruebe la orientación de la férula y la profundidad de inserción del tubo antes de apretar la tuerca.",
+    "Un motor de dos cables puede ser con o sin escobillas. Desconecte la alimentación y evite cualquier arranque accidental. A continuación, compruebe la polaridad de la alimentación y la asignación de los pines en el esquema de cableado suministrado con la bomba. En los modelos sin escobillas de cinco cables, compruebe también las señales de regulación de velocidad, sentido de giro y realimentación de velocidad. Para los terminales de control que no utilice, siga las instrucciones del modelo.",
+    "Compruebe primero que la salida esté libre. Nunca la bloquee para hacer una prueba de presión. Durante el suministro, observe cuándo llega el líquido a la entrada de la bomba, a la salida y al punto de uso. Si extrae directamente los residuos líquidos, compruebe si la bomba vuelve a aspirar líquido después de aspirar aire. Si los recoge por vacío en un frasco hermético, registre el tiempo que tarda en alcanzarse el nivel de vacío deseado.",
+    "Vuelva a conectar los filtros, el bloque de válvulas y los componentes del extremo del circuito que se utilizan en el equipo. Si el suministro es continuo, mida el caudal en el punto de uso y las presiones de entrada y salida de la bomba. Si la dosificación es temporizada, registre el volumen por ciclo en el primer arranque, en régimen estable y al reanudar el funcionamiento tras un periodo de espera.",
+    "Si detecta fugas, un calentamiento anormal o una presión anómala, o si no sale líquido una vez transcurrido el tiempo de cebado permitido, detenga el equipo según el procedimiento establecido. Antes de montar o desmontar la bomba, aísle la alimentación eléctrica y las fuentes de presión, evite cualquier arranque accidental y compruebe que no quede diferencia de presión. Nunca afloje un racor para despresurizar el circuito.",
+    "Para solicitar asistencia técnica, indique la referencia completa de la bomba y adjunte el esquema del circuito de fluidos y un vídeo en el que se aprecie la anomalía. Especifique si ha cambiado recientemente los tubos, el fluido o el programa de control."
+  ],
+  "figures": [
+    [
+      "Figura 1 – Modelos representativos de las series de microbombas de diafragma FOREACH",
+      "Microbombas de diafragma FOREACH de las series DPL30, DPL60, DPL30H y DPGL800."
+    ],
+    [
+      "Figura 2(b) – Marcas del sentido de flujo en la cara frontal del cabezal de la DPL30H-BS",
+      "En esta vista frontal, el líquido entra por la derecha y sale por la izquierda. Al conectar los tubos, siga las marcas del sentido de flujo de su bomba."
+    ],
+    [
+      "Figura 3(a) – Función de los cables de los motores sin escobillas de dos y cinco cables de la DPL60. Para confirmar el orden de los cables, consulte el esquema del mazo suministrado.",
+      "La versión de dos cables muestra el positivo de alimentación y la masa. La de cinco cables incluye además la regulación de velocidad PWM, el sentido de giro DIR y la realimentación de velocidad FG."
+    ],
+    [
+      "Figura 3(b) – Polaridad de los terminales del motor con escobillas de la DPL30",
+      "En la tapa del motor con escobillas de la DPL30, el terminal superior derecho, junto al signo «+», es el positivo. El inferior izquierdo es el negativo."
+    ],
+    [
+      "Figura 4 – Circuito de prueba y puntos de observación del primer cebado de la DPL30",
+      "El frasco de suministro, la DPL30 y la probeta graduada de recogida están conectados en serie. La cota vertical indica el desnivel entre la superficie del líquido y la entrada de la bomba."
+    ],
+    [
+      "Figura 5 – Circuito de medición del caudal con la bomba instalada y puntos de medida de la presión de entrada y salida",
+      "En el circuito de suministro real se miden las presiones de entrada y salida de la bomba y el volumen recogido en el punto de uso."
+    ]
+  ],
+  "polarity": [
+    "Positivo",
+    "Negativo"
+  ],
+  "original": "Abrir la imagen original en una ventana nueva",
+  "groups": [
+    "Comprobación del modelo y los accesorios",
+    "Montaje y conexión de los tubos",
+    "Vídeos de montaje y conexión de los tubos",
+    "Cableado y regulación de la velocidad",
+    "Vídeo de cableado",
+    "Pruebas de cebado inicial y extracción de residuos líquidos",
+    "Vídeo de la prueba de vacío",
+    "Medición del caudal, la presión y el volumen por ciclo",
+    "Vídeo de la prueba de caudal"
+  ],
+  "readings": [
+    [
+      "¿Cómo comprobar si el diafragma y las láminas de las válvulas son compatibles con los reactivos y las soluciones de limpieza?",
+      "Compare las condiciones de uso del EPDM, el PTFE y el FFKM y consulte cómo verificar la compatibilidad química de los materiales."
+    ],
+    [
+      "¿Por qué dos tubos flexibles del mismo diámetro interior quedan más o menos ajustados en una misma espiga?",
+      "Evalúe el ajuste entre el tubo y la espiga según las dimensiones de los resaltes de la espiga, el espesor de la pared del tubo y su dureza."
+    ],
+    [
+      "¿Cómo se montan el tubo rígido y la férula en la DPL30H-BS?",
+      "Compruebe la orientación de la férula, la profundidad de inserción y la posición de la tuerca. Al terminar, compruebe que no haya fugas."
+    ],
+    [
+      "¿Por qué aumenta el ruido al instalar la bomba en la carcasa del equipo?",
+      "Para localizar el origen de las vibraciones, compare el ruido antes y después de cada paso de montaje, desde la fijación del soporte hasta la conexión de los tubos y el cierre de la tapa."
+    ],
+    [
+      "¿En qué se diferencian las versiones de dos y cinco cables de una bomba de diafragma con motor sin escobillas?",
+      "Compare los dos esquemas de cableado para saber qué conexiones de alimentación, arranque, parada y regulación de velocidad necesita la placa de control."
+    ],
+    [
+      "¿Cómo identificar la polaridad de la alimentación en una bomba de diafragma con motor sin escobillas?",
+      "En la figura 3(a), el cable rojo (VCC) se conecta al positivo de la alimentación y el negro (GND) al negativo. Para realizar las conexiones, siga el esquema suministrado con la bomba."
+    ],
+    [
+      "¿Cómo identificar la polaridad de la alimentación en una bomba de diafragma con motor de escobillas?",
+      "Busque el signo «+» en la tapa del motor. Conecte el terminal más próximo al signo «+» al positivo de la alimentación y el otro terminal al negativo."
+    ],
+    [
+      "¿Cuánto tarda la bomba en aspirar líquido después del arranque?",
+      "Compare el tiempo de cebado con el tubo vacío y con el circuito ya lleno para evaluar el efecto de la altura de aspiración y del volumen interno del tubo."
+    ],
+    [
+      "¿En qué se diferencian la extracción directa de residuos líquidos y la recogida por vacío en un frasco hermético?",
+      "Siga el recorrido de los residuos en ambos esquemas para comprobar si pasan por el cabezal de la bomba y localizar el frasco de recogida y los dispositivos de protección."
+    ],
+    [
+      "¿Cómo evaluar la capacidad de la DPGL800 para extraer residuos líquidos?",
+      "Distinga entre el caudal de gas sin carga, el nivel de vacío y el tiempo necesario para alcanzarlo. Así podrá determinar qué medir durante la extracción real."
+    ],
+    [
+      "¿Cuánto tarda un recipiente hermético en alcanzar el nivel de vacío deseado?",
+      "Utilice el ejemplo de un recipiente de 5 L y la calculadora para estimar el tiempo de evacuación con distintos volúmenes y presiones objetivo."
+    ],
+    [
+      "¿Por qué el caudal con la bomba instalada es inferior al caudal sin carga de la ficha técnica?",
+      "Determine el punto de funcionamiento de la bomba en el circuito real a partir de la diferencia de presión entre la entrada y la salida y de la curva de caudal."
+    ],
+    [
+      "¿Cómo comprobar el volumen de cada ramal cuando se alimentan varias agujas de lavado a la vez?",
+      "Recoja el líquido de cada ramal por separado con la misma cadencia de trabajo. Así podrá averiguar por qué un ramal dispensa menos líquido del previsto aunque el volumen total sea correcto."
+    ],
+    [
+      "¿Qué hacer si la lectura del caudalímetro no coincide con el volumen recogido?",
+      "Compare el volumen acumulado que indica el caudalímetro con el volumen recogido durante el mismo intervalo. Compruebe el efecto de las pulsaciones del caudal y del método de muestreo."
+    ]
+  ],
+  "videos": [
+    "Montaje de una bomba de diafragma y precauciones que deben tomarse",
+    "¿Cómo evitar que se rompan las espigas para tubos flexibles?",
+    "Demostración del montaje del tubo de salida de la DPL30H-BS",
+    "¿Para qué sirve cada uno de los cinco cables de una bomba de diafragma con motor sin escobillas?",
+    "Prueba de vacío de la DPGL800, bomba de diafragma de doble cabezal para mezclas de gas y líquido",
+    "Prueba de caudal de la microbomba de diafragma DPL60 con motor sin escobillas"
+  ],
+  "watch": "Ver detalles del vídeo",
+  "table": [
+    "Tabla 1 – Diagnóstico según el síntoma observado",
+    "Síntoma observado",
+    "Qué comprobar primero"
+  ],
+  "faults": [
+    [
+      "El motor no gira al conectar la alimentación",
+      "Compruebe la alimentación y el estado de los terminales de control"
+    ],
+    [
+      "El motor gira, pero no sale líquido",
+      "Revise el sentido de flujo, la estanqueidad de la entrada y el paso libre por la salida a lo largo del circuito"
+    ],
+    [
+      "El caudal es normal al arrancar y luego disminuye",
+      "Compruebe la entrada de aire en el frasco de suministro, el nivel de líquido y la presión de entrada"
+    ],
+    [
+      "El caudal disminuye tras cambiar los tubos",
+      "Compare el diámetro interior, la longitud y las curvas de los tubos nuevos y los anteriores"
+    ],
+    [
+      "Todos los ramales dispensan poco líquido",
+      "Use las presiones de entrada y salida para determinar si la resistencia está en la aspiración o en la impulsión"
+    ],
+    [
+      "Solo una aguja de lavado dispensa poco líquido",
+      "Compare el volumen dispensado, el funcionamiento de las válvulas y el estado de las agujas en cada ramal"
+    ],
+    [
+      "Hay una fuga en el racor del tubo rígido de la DPL30H",
+      "Tras detener la bomba y despresurizar el circuito, compruebe la orientación de la férula y la profundidad de inserción del tubo rígido"
+    ],
+    [
+      "La DPGL800 no extrae todos los residuos líquidos",
+      "Compruebe las condiciones de aspiración y la respuesta de la bomba al pasar de gas a líquido y viceversa"
+    ],
+    [
+      "Hay retorno de líquido o goteo tras la parada",
+      "Observe el sentido de flujo para distinguir entre retorno, sifonamiento y goteo por presión residual"
+    ],
+    [
+      "Aumenta el ruido al instalar la bomba en la carcasa",
+      "Compruebe por separado las vibraciones del soporte, las abrazaderas de los tubos y la tapa"
+    ]
+  ],
+  "more": [
+    "Lecturas complementarias",
+    "Si aún no ha elegido una microbomba de diafragma o necesita confirmar que su modelo cumple los requisitos del equipo, compare las especificaciones de los modelos y consulte los ejemplos de cálculo para la selección y los casos de aplicación por sector. Así podrá elegir la bomba adecuada para las condiciones reales de uso.",
+    "Ver las guías de selección y aplicación de microbombas de diafragma"
+  ],
+  "legend": [
+    "Entrada de la bomba",
+    "Salida de la bomba",
+    "Probeta graduada",
+    "Nivel del depósito",
+    "Diferencia de altura"
+  ]
+}

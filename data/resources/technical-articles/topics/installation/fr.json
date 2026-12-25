@@ -1,0 +1,183 @@
+{
+  "intro": [
+    "Avant d’installer une micropompe à membrane, [1]téléchargez la fiche technique de votre modèle[/1] et consultez les illustrations pour vérifier [2]comment fixer la pompe et raccorder les tubes[/2]. Les embouts cannelés des DPL30 et DPL60 reçoivent des tuyaux souples, tandis que les raccords à bague de la DPL30H sont conçus pour des tubes rigides. La DPGL800-BS comporte deux têtes de pompe. Repérez l’entrée et la sortie de chacune sur le schéma du circuit de l’appareil.",
+    "Vérifiez le [3]câblage et le mode de réglage de la vitesse[/3] en fonction du type de moteur avant de procéder au [4]premier essai[/4]. Si la pompe alimente plusieurs aiguilles de lavage, [5]mesurez le débit et la pression[/5] dans le circuit réel et contrôlez le volume délivré par chaque aiguille. En cas d’aspiration directe des effluents, vérifiez que la pompe recommence à aspirer du liquide après avoir aspiré de l’air. Si la pompe ne débite pas, si le débit diminue ou si le bruit augmente, [6]recherchez la cause selon le symptôme observé[/6]."
+  ],
+  "body": [
+    "Vérifiez d’abord la tension nominale, le type de moteur, les raccords et les matériaux en contact avec le liquide. Les cotes de montage et le faisceau de câbles peuvent varier au sein d’une même série. Avant de percer, de raccorder les tubes ou de mettre la pompe sous tension, assurez-vous que les plans correspondent à la pompe livrée.",
+    "Avant de raccorder les tubes, repérez l’entrée et la sortie à l’aide des marques indiquant le sens d’écoulement sur la tête de pompe. Sur la DPL30H-BS de la figure 2(b), lorsque vous êtes face à la tête de pompe, l’entrée se trouve à droite et la sortie à gauche. Pour un tube rigide, vérifiez le sens de la bague et la profondeur d’insertion du tube avant de serrer l’écrou.",
+    "Un moteur à deux fils peut être à balais ou sans balais. Coupez l’alimentation et empêchez tout démarrage intempestif, puis vérifiez la polarité de l’alimentation et le brochage sur le schéma fourni avec la pompe. Sur les modèles sans balais à cinq fils, vérifiez aussi les signaux de commande de vitesse, de sens de rotation et de retour de vitesse. Pour les bornes de commande inutilisées, suivez les consignes propres au modèle.",
+    "Vérifiez d’abord que la sortie est libre. Ne l’obstruez jamais pour effectuer un essai de pression. Lors de l’alimentation en liquide, notez à quel moment celui-ci atteint l’entrée de la pompe, sa sortie, puis le point d’utilisation. En cas d’aspiration directe des effluents, vérifiez que la pompe recommence à aspirer du liquide après avoir aspiré de l’air. Si les effluents sont recueillis dans un flacon étanche mis en dépression, relevez le temps nécessaire pour atteindre la dépression visée.",
+    "Rebranchez les filtres, le bloc de vannes et les composants en bout de circuit utilisés sur l’appareil. En alimentation continue, mesurez le débit au point d’utilisation et la pression à l’entrée et à la sortie de la pompe. En distribution temporisée, relevez le volume par cycle au premier démarrage, en régime stable et au redémarrage après une période de veille.",
+    "En cas de fuite, d’échauffement anormal, de pression anormale ou d’absence de débit à la fin du temps d’amorçage autorisé, arrêtez l’appareil selon la procédure prévue. Avant toute intervention, isolez l’alimentation électrique et les sources de pression, empêchez tout redémarrage intempestif et vérifiez qu’il ne subsiste aucune différence de pression. Ne desserrez jamais un raccord pour dépressuriser le circuit.",
+    "Pour obtenir une assistance technique, indiquez la référence complète de la pompe et joignez le schéma du circuit ainsi qu’une vidéo montrant l’anomalie. Précisez si vous avez récemment changé les tubes, le fluide ou le programme de commande."
+  ],
+  "figures": [
+    [
+      "Figure 1 – Modèles représentatifs des différentes séries de micropompes à membrane FOREACH",
+      "Micropompes à membrane FOREACH des séries DPL30, DPL60, DPL30H et DPGL800."
+    ],
+    [
+      "Figure 2(b) – Repères du sens d’écoulement sur la face avant de la tête de pompe DPL30H-BS",
+      "Dans cette vue de face, le liquide entre à droite et sort à gauche. Pour le raccordement, fiez-vous aux repères de sens d’écoulement sur votre pompe."
+    ],
+    [
+      "Figure 3(a) – Fonction des fils des moteurs sans balais à deux et cinq fils de la DPL60. Pour l’ordre des fils, reportez-vous au schéma du faisceau fourni.",
+      "La version à deux fils comporte le positif de l’alimentation et la masse. La version à cinq fils comporte aussi la commande de vitesse PWM, le sens de rotation DIR et le retour de vitesse FG."
+    ],
+    [
+      "Figure 3(b) – Polarité des cosses du moteur à balais de la DPL30",
+      "Sur le flasque du moteur à balais de la DPL30, la cosse en haut à droite, près du signe « + », est positive. Celle en bas à gauche est négative."
+    ],
+    [
+      "Figure 4 – Circuit d’essai et points d’observation du premier amorçage de la DPL30",
+      "Le flacon de réserve, la DPL30 et l’éprouvette graduée de collecte sont raccordés en série. La cote verticale indique la différence de hauteur entre la surface du liquide et l’entrée de la pompe."
+    ],
+    [
+      "Figure 5 – Circuit de mesure du débit sur l’appareil et points de mesure de la pression à l’entrée et à la sortie de la pompe",
+      "Sur le circuit d’alimentation réel, on mesure les pressions à l’entrée et à la sortie de la pompe ainsi que le volume recueilli au point d’utilisation."
+    ]
+  ],
+  "polarity": [
+    "Positif",
+    "Négatif"
+  ],
+  "original": "Ouvrir l’image d’origine dans une nouvelle fenêtre",
+  "groups": [
+    "Vérification du modèle et des accessoires",
+    "Montage et raccordement des tubes",
+    "Vidéos de montage et de raccordement",
+    "Câblage et réglage de la vitesse",
+    "Vidéo de câblage",
+    "Essais d’amorçage et d’évacuation des effluents",
+    "Vidéo de l’essai de mise en dépression",
+    "Mesure du débit, de la pression et du volume par cycle",
+    "Vidéo de l’essai de débit"
+  ],
+  "readings": [
+    [
+      "Comment vérifier que la membrane et les clapets conviennent aux réactifs et aux solutions de nettoyage utilisés ?",
+      "Comparez les conditions d’utilisation de l’EPDM, du PTFE et du FFKM et découvrez comment vérifier leur compatibilité chimique."
+    ],
+    [
+      "Pourquoi des tuyaux souples de même diamètre intérieur tiennent-ils plus ou moins bien sur un même embout ?",
+      "Pour évaluer l’ajustement du tuyau sur l’embout, tenez compte des dimensions des cannelures, de l’épaisseur de la paroi du tuyau et de sa dureté."
+    ],
+    [
+      "Comment monter le tube rigide et la bague sur la DPL30H-BS ?",
+      "Vérifiez le sens de la bague, la profondeur d’insertion du tube et la position de l’écrou. Contrôlez ensuite l’étanchéité du raccord."
+    ],
+    [
+      "Pourquoi la pompe fait-elle plus de bruit une fois montée dans le boîtier ?",
+      "Pour localiser la source des vibrations, comparez le bruit avant et après chaque étape de montage, de la fixation du support au raccordement des tubes puis à la fermeture du capot."
+    ],
+    [
+      "Quelle est la différence entre une pompe à membrane à moteur sans balais à deux fils et une version à cinq fils ?",
+      "Comparez les deux schémas de câblage pour déterminer les connexions nécessaires sur la carte de commande pour l’alimentation, la marche et l’arrêt ainsi que le réglage de la vitesse."
+    ],
+    [
+      "Comment repérer la polarité de l’alimentation d’une pompe à membrane à moteur sans balais ?",
+      "Sur la figure 3(a), le fil rouge (VCC) se raccorde au pôle positif de l’alimentation et le fil noir (GND) au pôle négatif. Pour le câblage, suivez le schéma fourni avec la pompe."
+    ],
+    [
+      "Comment repérer la polarité de l’alimentation d’une pompe à membrane à moteur à balais ?",
+      "Repérez le signe « + » sur le flasque du moteur. Raccordez la cosse la plus proche du signe « + » au pôle positif de l’alimentation et l’autre cosse au pôle négatif."
+    ],
+    [
+      "Combien de temps faut-il à la pompe pour aspirer le liquide après le démarrage ?",
+      "Comparez le temps d’amorçage avec une conduite vide puis avec une conduite déjà remplie pour évaluer l’effet de la hauteur d’aspiration et du volume intérieur de la conduite."
+    ],
+    [
+      "Quelle différence y a-t-il entre l’aspiration directe des effluents et leur collecte dans un flacon étanche en dépression ?",
+      "Suivez le trajet des effluents sur les deux schémas pour voir s’ils traversent la tête de pompe et repérer le flacon de collecte et les dispositifs de protection."
+    ],
+    [
+      "Comment évaluer la capacité de la DPGL800 à évacuer les effluents ?",
+      "Distinguez le débit de gaz à vide, la dépression et le temps de mise en dépression pour déterminer les mesures à effectuer en conditions réelles d’évacuation."
+    ],
+    [
+      "Combien de temps faut-il pour atteindre la dépression visée dans un récipient étanche ?",
+      "Utilisez l’exemple d’un récipient de 5 L et le calculateur pour estimer le temps de mise sous vide selon le volume et la pression visée."
+    ],
+    [
+      "Pourquoi le débit mesuré sur l’appareil est-il inférieur au débit à vide de la fiche technique ?",
+      "À partir de la différence de pression entre l’entrée et la sortie et de la courbe de débit, déterminez le point de fonctionnement de la pompe dans le circuit réel."
+    ],
+    [
+      "Comment contrôler le volume de chaque branche quand plusieurs aiguilles de lavage sont alimentées simultanément ?",
+      "Recueillez séparément le liquide de chaque branche à cadence identique pour déterminer pourquoi une branche délivre trop peu de liquide alors que le volume total est conforme."
+    ],
+    [
+      "Comment vérifier la mesure si le débitmètre et le volume recueilli ne concordent pas ?",
+      "Comparez le volume cumulé indiqué par le débitmètre au volume recueilli sur la même période. Vérifiez l’influence des pulsations du débit et du mode d’échantillonnage."
+    ]
+  ],
+  "videos": [
+    "Montage d’une pompe à membrane et précautions à prendre",
+    "Comment éviter la rupture des embouts cannelés pour tuyaux souples ?",
+    "Démonstration du montage du tube de sortie de la DPL30H-BS",
+    "À quoi servent les cinq fils d’une pompe à membrane à moteur sans balais ?",
+    "Essai de mise en dépression de la DPGL800, pompe à membrane à deux têtes pour mélanges gaz-liquide",
+    "Essai de débit de la micropompe à membrane DPL60 à moteur sans balais"
+  ],
+  "watch": "Voir les détails de la vidéo",
+  "table": [
+    "Tableau 1 – Diagnostic selon le symptôme observé",
+    "Symptôme observé",
+    "Vérifications prioritaires"
+  ],
+  "faults": [
+    [
+      "Le moteur ne tourne pas à la mise sous tension",
+      "Vérifiez l’alimentation et l’état des bornes de commande"
+    ],
+    [
+      "Le moteur tourne mais la pompe ne débite pas",
+      "Suivez le circuit et vérifiez le sens d’écoulement, l’étanchéité à l’entrée et le libre passage à la sortie"
+    ],
+    [
+      "Le débit est normal au démarrage, puis diminue",
+      "Vérifiez la mise à l’air du flacon de réserve, le niveau de liquide et la pression à l’entrée"
+    ],
+    [
+      "Le débit diminue après le remplacement des tubes",
+      "Comparez le diamètre intérieur, la longueur et les courbures des anciens et des nouveaux tubes"
+    ],
+    [
+      "Toutes les branches délivrent trop peu de liquide",
+      "Utilisez les pressions d’entrée et de sortie pour localiser la résistance à l’aspiration ou au refoulement"
+    ],
+    [
+      "Une seule aiguille de lavage délivre trop peu de liquide",
+      "Comparez les volumes délivrés, le fonctionnement des vannes et l’état des aiguilles des différentes branches"
+    ],
+    [
+      "Le raccord du tube rigide de la DPL30H fuit",
+      "Après l’arrêt et la dépressurisation, vérifiez le sens de la bague et la profondeur d’insertion du tube rigide"
+    ],
+    [
+      "La DPGL800 n’évacue pas tous les effluents",
+      "Vérifiez les conditions d’aspiration et le comportement de la pompe lors du passage du gaz au liquide et inversement"
+    ],
+    [
+      "Le liquide reflue ou goutte après l’arrêt",
+      "Observez le sens d’écoulement pour distinguer un reflux, un siphonnage ou un égouttement dû à la pression résiduelle"
+    ],
+    [
+      "Le bruit augmente après le montage dans le boîtier",
+      "Vérifiez successivement les vibrations du support, des colliers de fixation des tubes et du capot"
+    ]
+  ],
+  "more": [
+    "Pour aller plus loin",
+    "Si vous hésitez encore entre plusieurs micropompes à membrane ou souhaitez vérifier que votre modèle répond aux besoins de votre appareil, comparez les caractéristiques des modèles et consultez les exemples de calcul et les cas d’application par secteur. Vous pourrez ainsi choisir la pompe adaptée à vos conditions de fonctionnement.",
+    "Consulter les guides de sélection et d’application des micropompes à membrane"
+  ],
+  "legend": [
+    "Entrée de pompe",
+    "Sortie de pompe",
+    "Éprouvette graduée",
+    "Niveau du réservoir",
+    "Différence de hauteur"
+  ]
+}

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { cache, type ReactNode } from "react";
+import { cache, Fragment, type ReactNode } from "react";
 import { datasheetEnItems } from "@/data/resources/datasheets.en";
 import { getTopicCopy, type TopicLocale } from "@/data/resources/technical-articles/topics/topic-copy";
 import { pumpCycleLabels } from "@/data/resources/technical-articles/topics/pump-cycle-labels";
@@ -8,11 +8,9 @@ import { getGermanTechnicalArticlesPageData } from "@/services/resources/technic
 import { getItalianTechnicalArticlesPageData } from "@/services/resources/technical-articles/getItalianTechnicalArticlesPageData";
 import { getHindiTechnicalArticlesPageData } from "@/services/resources/technical-articles/getHindiTechnicalArticlesPageData";
 import { datasheetZhItems } from "@/data/resources/datasheets.zh";
-import { getDiaphragmPumpCardPhoto } from "@/data/products/detail/diaphragm-pump-reference-models";
+import { diaphragmPumpReferenceModels, getDiaphragmPumpCardPhoto } from "@/data/products/detail/diaphragm-pump-reference-models";
 import { getDiaphragmPumpPath } from "@/data/products/detail/diaphragm-pump-routes";
-import { getChannelVideoAdditions, getChineseChannelBackfill } from "@/data/resources/installation-guide/installation-guide.channel-additions";
-import { installationGuideZhData } from "@/data/resources/installation-guide/installation-guide.zh";
-import videoMetadata from "@/data/resources/installation-guide/video-guide-source-metadata.json";
+import { getVideoGuideDetail } from "@/data/resources/installation-guide/video-guide-details.en";
 import { getTechnicalArticlesPageData } from "@/services/resources/technical-articles/getTechnicalArticlesPageData";
 import { TopicArticleLink } from "./TopicNavigation";
 import { PumpCycle, VideoGroup, type TopicClip } from "./TopicTools";
@@ -21,6 +19,22 @@ import styles from "./DiaphragmTopic.module.css";
 
 export { TubeCase, TestChecklist } from "./TopicTools";
 
+// Translations can move the emphasis and link within a sentence. URLs stay in the template.
+export function rich(text: string, link?: (label: string) => ReactNode) {
+  const parts: ReactNode[] = [];
+  let cursor = 0;
+  for (const match of text.matchAll(/<(strong|i|a)>(.*?)<\/\1>/g)) {
+    const [token, tag, label] = match;
+    const start = match.index!;
+    parts.push(text.slice(cursor, start));
+    const content = tag === "a" ? link?.(label) ?? label
+      : tag === "i" ? <i>{label}</i> : <strong>{label}</strong>;
+    parts.push(<Fragment key={start}>{content}</Fragment>);
+    cursor = start + token.length;
+  }
+  return [...parts, text.slice(cursor)];
+}
+
 type LocalProps = { locale: TopicLocale };
 const prefix = (locale: TopicLocale) => locale === "zh-CN" ? "" : "/" + locale;
 
@@ -28,9 +42,9 @@ const videoGroups = {
   "pressure-motor-videos": {
     group: 0,
     guides: [
-      { id: "zh-tutorial-002-a92d2b71b4", seconds: 22, item: 0 },
-      { id: "zh-tutorial-003-57a6bc1c94", seconds: 21, item: 1 },
-      { id: "zh-tutorial-005-c4e9e2aa2a", seconds: 16, item: 2 },
+      { id: "youtube-30h-series-pressure", item: 0 },
+      { id: "youtube-60-series-pressure", item: 1 },
+      { id: "youtube-brushed-vs-brushless-lifespan", item: 2 },
     ],
   },
   videos: {
@@ -43,7 +57,7 @@ const videoGroups = {
   "installation-videos": {
     group: 2,
     guides: [
-      { id: "zh-tutorial-001-6cadad8155", seconds: 21, item: 5 },
+      { id: "youtube-diaphragm-installation", item: 5 },
       { id: "youtube-diaphragm-pump-hose-barb-protection", article: "common-hose-barb-fittings", item: 6 },
     ],
   },
@@ -56,45 +70,36 @@ const videoGroups = {
   },
 };
 
-// Resolve the catalogue on the server. Only the selected clips reach the player.
-const guides = new Map([
-  ...installationGuideZhData.guides,
-  ...getChineseChannelBackfill(),
-  ...getChannelVideoAdditions("zh-CN"),
-].map(guide => [guide.id, guide]));
-
-function topicClip(locale: TopicLocale, { id, article, item, seconds }: {
-  id: string; article?: string; item: number; seconds?: number;
-}): TopicClip {
-  const guide = guides.get(id);
-  if (!guide?.videoUrl) throw new Error(`Missing topic video: ${id}`);
+export function topicClip(locale: TopicLocale, options: { id: string; seconds?: number } & (
+  { article?: string; item: number } | { title: string; label: string }
+)): TopicClip {
+  const { id } = options;
   const { ui, video } = getTopicCopy(locale);
-  const { thumbnail, videoUrl } = guide;
-  const title = video.items[item];
-  const label = video.labels[item];
-  if (guide.videoPlatform !== "youtube") {
-    if (!seconds) throw new Error(`Missing duration: ${id}`);
-    return {
-      title: locale === "zh-CN" ? title : `${title} (${ui.chinese})`, thumbnail, src: videoUrl,
-      detail: `/resources/installation-guide/${id}/`, label, seconds,
-    };
-  }
-  if (!article) throw new Error(`Missing reading for ${id}`);
-  const related = articleTarget(locale, article);
-  const url = new URL(videoUrl);
+  const title = "title" in options ? options.title : video.items[options.item];
+  const label = "label" in options ? options.label : video.labels[options.item];
+  // Some translated catalogue entries have no watch page in that language.
+  const guide = getVideoGuideDetail(locale, id) ?? getVideoGuideDetail("en", id);
+  if (!guide) throw new Error("Missing topic video: " + id);
+  const article = "article" in options && options.article ? articleTarget(locale, options.article) : null;
+  const suffix = article?.suffix ?? (guide.locale !== locale && locale !== "zh-CN" ? ` (${ui.english})` : "");
+  const url = new URL(guide.embedUrl);
+  url.searchParams.set("hl", locale === "zh-CN" ? "zh-Hans" : locale);
   url.searchParams.set("autoplay", "1");
   url.searchParams.set("cc_load_policy", "1");
   url.searchParams.set("cc_lang_pref", locale === "zh-CN" ? "zh" : locale);
-  const youtubeId = url.pathname.split("/").pop() as keyof typeof videoMetadata;
-  const duration = videoMetadata[youtubeId]?.duration.match(/^PT(?:(\d+)M)?(\d+)S$/);
+  const youtubeId = url.pathname.split("/").pop();
+  if (!youtubeId) throw new Error(`Missing YouTube ID: ${id}`);
+  const duration = guide.duration.match(/^PT(?:(\d+)M)?(\d+)S$/);
   if (!duration) throw new Error(`Missing duration: ${id}`);
   return {
-    title, youtubeId, src: url.href, detail: related.href, label: label + related.suffix,
+    title, youtubeId, src: url.href,
+    detail: article?.href ?? guide.detailHref,
+    label: label + suffix,
     seconds: Number(duration[1] ?? 0) * 60 + Number(duration[2]),
   };
 }
 
-function ResourceList({ id, title, children }: {
+export function ResourceList({ id, title, children }: {
   id?: string; title: string; children: ReactNode;
 }) {
   return (
@@ -130,6 +135,23 @@ function pumpHref(locale: TopicLocale, slug: string) {
   return prefix(locale) + getDiaphragmPumpPath("zh", slug);
 }
 
+export function PumpGuideBanner({ locale }: LocalProps) {
+  const { index, ui } = getTopicCopy(locale);
+  return (
+    <figure className={styles.banner}>
+      <Image
+        src="/images/resources/technical-articles/topics/miniature-diaphragm-pumps-banner-2560x720-v3.webp"
+        alt={ui.hero}
+        width={2560}
+        height={720}
+        loading="eager"
+        unoptimized
+      />
+      <figcaption className={styles.bannerTitle}>FOREACH <span>{index.short}</span></figcaption>
+    </figure>
+  );
+}
+
 export function PumpIntroduction({ locale }: LocalProps) {
   const { ui } = getTopicCopy(locale);
   return (
@@ -147,13 +169,16 @@ function PumpCards({ locale, withDownloads = false }: LocalProps & { withDownloa
   return (
     <ul className={styles.products} aria-label={withDownloads ? ui.datasheet : ui.pump}>
       {pumps.map((pump, i) => {
-        const photo = getDiaphragmPumpCardPhoto(pump.photo);
+        // Cards show one configuration. The comparison table and PDFs cover the series.
+        const reference = diaphragmPumpReferenceModels.find(item => item.copyKey === pump.photo);
+        if (!reference) throw new Error(`Missing pump model for ${pump.photo}`);
+        const photo = getDiaphragmPumpCardPhoto(reference.copyKey);
         const spec = i < 2 ? ui.free + " " + pump.flow : i === 2 ? ui.rated + " " + pump.pressure : ui.dual;
         return (
           <li key={pump.name}>
-            <Link className={styles.product} href={pumpHref(locale, pump.path)} prefetch={false}>
+            <Link className={styles.product} href={pumpHref(locale, reference.slug)} prefetch={false}>
               {photo && <Image src={photo} alt="" sizes="142px" width={320} height={320} />}
-              <strong>{pump.name}</strong><span>{ui.types[Math.max(i - 1, 0)]}</span><small>{spec}</small>
+              <strong>{reference.model}</strong><span>{ui.types[Math.max(i - 1, 0)]}</span><small>{spec}</small>
             </Link>
             {withDownloads && <DatasheetDownload locale={locale} name={pump.name} />}
           </li>
@@ -256,8 +281,7 @@ export function TopicFigure({ name, locale }: LocalProps & { name: keyof typeof 
   );
 }
 
-function DatasheetDownload({ locale, name }: LocalProps & { name: string }) {
-  const { ui } = getTopicCopy(locale);
+export function pumpDatasheet(locale: TopicLocale, name: string) {
   const series = name.split("-")[0];
   const zh = locale === "zh-CN";
   const sheet = (zh ? datasheetZhItems : datasheetEnItems).find(item => item.id === series.toLowerCase() + "-diaphragm-pump");
@@ -266,15 +290,22 @@ function DatasheetDownload({ locale, name }: LocalProps & { name: string }) {
   const href = process.env.NODE_ENV === "development"
     ? `/api/pdf-preview/?path=${encodeURIComponent(sheet.downloadHref)}&format=inline`
     : encodeURI(sheet.downloadHref);
+  return { href, id: sheet.id, filename: sheet.downloadHref.split("/").pop() };
+}
+
+function DatasheetDownload({ locale, name }: LocalProps & { name: string }) {
+  const { ui } = getTopicCopy(locale);
+  const zh = locale === "zh-CN";
+  const { href, id, filename } = pumpDatasheet(locale, name);
   return (
     <a
       className={styles.download}
       href={href}
-      download={sheet.downloadHref.split("/").pop()}
+      download={filename}
       aria-label={`${ui.datasheet} · ${name} (${zh ? ui.chinese : ui.english} PDF)`}
       data-site-button
       data-analytics-resource-action="download"
-      data-analytics-resource-id={sheet.id}
+      data-analytics-resource-id={id}
       data-analytics-resource-type="datasheet"
       data-analytics-resource-file-type="pdf"
       data-analytics-section="diaphragm_pump_topic"
@@ -296,11 +327,11 @@ function ReadingList({ locale, title, slugs }: LocalProps & { title: string; slu
   );
 }
 
-export function Chapter({ locale, n, title, readings, children }: LocalProps & {
-  n: number; title: string; readings: readonly string[]; children: ReactNode;
+export function Chapter({ locale, n, id = `ch${n}`, title, readings, children }: LocalProps & {
+  n: number; id?: string; title: string; readings: readonly string[]; children: ReactNode;
 }) {
   return (
-    <section id={`ch${n}`} data-topic-chapter aria-labelledby={`chapter-title-${n}`}>
+    <section id={id} data-topic-chapter aria-labelledby={`chapter-title-${n}`}>
       <h2 id={`chapter-title-${n}`} className={editorial.numberedHeading}>
         <span className={editorial.sectionNumber}>{String(n).padStart(2, "0")}</span> {title}
       </h2>

@@ -1,3 +1,5 @@
+import { installationHeadings } from "@/data/resources/technical-articles/topics/installation-headings";
+import { publishedTranslationBuild } from "@/lib/i18n/published-translations";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -9,7 +11,7 @@ import { pumpDirectoryCopy } from "@/data/resources/technical-articles/topics/pu
 import { getPumpDirectoryPath, getPumpGuides } from "@/data/resources/technical-articles/topics/guide-paths";
 import { languageDraftsEnabled, isDraftLocale } from "@/lib/i18n/draft-languages";
 import { SITE_ORIGIN } from "@/lib/seo/site-url";
-import { publishedTranslations } from "./topics/DiaphragmTopic";
+import { publishedTranslations, guideAlternates } from "./topics/DiaphragmTopic";
 import topicStyles from "./topics/DiaphragmTopic.module.css";
 import editorial from "./articles/RplSelectionArticle.module.css";
 import ArticleBackLink from "./GuideBackLink";
@@ -31,15 +33,15 @@ export async function guideLocale({ params }: GuideParams) {
 
 export function guideMetadata(locale: TopicLocale, installation = false): Metadata {
   const labels = guideLabels[locale];
-  const title = installation ? labels.installation : labels.directoryTitle ?? labels.heading + " | FOREACH";
+  const title = installation && locale !== "zh-CN" ? installationHeadings[locale].seoTitle : labels.directoryTitle ?? labels.heading + " | FOREACH";
   const description = installation ? labels.summary : labels.directoryDescription ?? labels.overview;
   const canonical = SITE_ORIGIN + getPumpDirectoryPath(locale, installation);
   const draft = isDraftLocale(locale);
-  const languages = Object.fromEntries((["zh-CN", ...publishedTranslations, "x-default"] as const)
-    .map(code => [code, SITE_ORIGIN + getPumpDirectoryPath(code === "x-default" ? "zh-CN" : code, installation)]));
+  const languages = Object.fromEntries(guideAlternates
+    .map(code => [code, SITE_ORIGIN + getPumpDirectoryPath(code, installation)]));
   return {
     title: { absolute: title }, description,
-    alternates: { canonical, languages: draft ? undefined : languages },
+    alternates: { canonical, languages: draft && !publishedTranslationBuild ? undefined : languages },
     robots: draft ? { index: false, follow: true } : undefined,
     openGraph: { title, description, type: "website", url: canonical },
   };
