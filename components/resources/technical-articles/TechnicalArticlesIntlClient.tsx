@@ -2,7 +2,7 @@
 
 import { trackSearchWithResults } from "@/lib/analytics/track-event";
 
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import type { ComponentType } from "react";
 
 import SiteBreadcrumb from "@/components/common/SiteBreadcrumb";
@@ -16,6 +16,8 @@ import ArticleTopicIndex, { DiaphragmTopicLink } from "./ArticleTopicIndex";
 import type { TopicIndex, TopicLocale } from "@/data/resources/technical-articles/topics/topic-copy";
 import { guideLabels } from "@/data/resources/technical-articles/topics/guide-labels";
 import { getPumpGuides } from "@/data/resources/technical-articles/topics/guide-paths";
+import ArticleSearchCorrection from "./ArticleSearchCorrection";
+import { createArticleSearch, normalizeArticleText } from "./articleSearch";
 import articleListStyles from "./TechnicalArticleListItem.module.css";
 import { replaceArticleListQuery, takeArticleListScroll, useArticleNavigationSnapshot } from "./guideArticleNavigation";
 import type {
@@ -218,10 +220,11 @@ function resolveCategoryFilter(pageData: ArticleListPageData, category: string |
 }
 
 function matchesTopicTitle(value: string, topic: TopicIndex, locale: TopicLocale) {
+  const labels = guideLabels[locale];
   const titles = getPumpGuides(locale, topic).map(guide => guide.title);
-  const query = value.replace(/\s+/g, "").toLowerCase();
-  return query.length > 0 && [guideLabels[locale].heading, topic.short, ...titles].some(title =>
-    title.replace(/\s+/g, "").toLowerCase().includes(query),
+  const query = normalizeArticleText(value).replaceAll(" ", "");
+  return query.length > 0 && [labels.heading, topic.short, topic.title, labels.installation, ...titles].some(title =>
+    normalizeArticleText(title).replaceAll(" ", "").includes(query),
   );
 }
 
@@ -274,53 +277,22 @@ export default function TechnicalArticlesClient({
     return { primary, secondary };
   }, [pageData.articles, pageData.taxonomy]);
 
-  const filterArticles = useCallback((value: string) => {
-    const normalizedKeyword = value.trim().toLowerCase();
-
-    return pageData.articles.filter((article) => {
-      const matchCategory =
-        activeFilter.type === "all" ||
-        (activeFilter.type === "primary" &&
-          article.primaryCategory === activeFilter.key) ||
-        (activeFilter.type === "secondary" &&
-          article.secondaryCategory === activeFilter.key);
-
-      const searchableText = [
-        article.title,
-        article.summary,
-        article.date,
-        getCategoryPathLabel(pageData, article),
-        ...article.tags,
-        ...article.relatedProducts,
-        ...(article.relationKeys ?? []),
-        ...article.content.map((block) => `${block.title} ${block.content}`),
-      ]
-        .join(" ")
-        .toLowerCase();
-
-      return (
-        matchCategory &&
-        (!normalizedKeyword || searchableText.includes(normalizedKeyword))
-      );
-    });
-  }, [activeFilter, pageData]);
-  const filteredArticles = useMemo(() => {
-    if (showTopics) return [];
-    const articles = filterArticles(keyword);
-
-    if (activeFilter.type === "all") {
-      articles.sort((left, right) => right.date.localeCompare(left.date));
-    }
-
-    return articles;
-  }, [activeFilter.type, filterArticles, keyword, showTopics]);
+  const search = useMemo(() => createArticleSearch(
+    pageData.articles, article => getCategoryPathLabel(pageData, article),
+  ), [pageData]);
+  const categoryKey = activeFilter.type === "all" ? undefined : activeFilter.key;
+  const originalOnly = params.get("original") === "1";
+  const { articles: filteredArticles, corrected } = useMemo(
+    () => search(keyword, categoryKey, originalOnly),
+    [search, keyword, categoryKey, originalOnly],
+  );
 
   const totalPages = Math.max(
     1,
     Math.ceil(filteredArticles.length / TECHNICAL_ARTICLES_PAGE_SIZE),
   );
   const safeCurrentPage = Math.min(currentPage, totalPages);
-  const topicMatch = safeCurrentPage === 1 && canSearchTopic && matchesTopicTitle(keyword, topic, pageData.locale);
+  const topicMatch = safeCurrentPage === 1 && canSearchTopic && matchesTopicTitle(corrected ?? keyword, topic, pageData.locale);
   const showTopicIndex = showTopics || (topicMatch && filteredArticles.length === 0);
   const headingId = showTopicIndex ? "article-topics-title" : "article-category-title";
   const heading = showTopicIndex ? topic.group
@@ -367,7 +339,17 @@ export default function TechnicalArticlesClient({
   }, [filteredArticles, safeCurrentPage]);
 
   function handleKeywordChange(value: string) {
-    updateList({ q: value, page: null });
+    updateList({ q: value, page: null, original: null });
+  }
+
+  function submitSearch(value: string, useOriginal = false) {
+    updateList({ q: value, page: null, original: useOriginal ? "1" : null });
+    const result = search(value, categoryKey, useOriginal);
+    const includesTopic = canSearchTopic && matchesTopicTitle(result.corrected ?? value, topic, pageData.locale);
+    trackSearchWithResults({
+      searchTerm: value, searchLocation: "technical_articles",
+      locale: pageData.locale, resultCount: result.articles.length + Number(includesTopic),
+    });
   }
 
   function updateList(values: Record<string, string | null>) {
@@ -424,13 +406,7 @@ export default function TechnicalArticlesClient({
         <ResourceSearchBar
           value={keyword}
           onChange={handleKeywordChange}
-          onSearch={(value) => {
-            handleKeywordChange(value);
-            trackSearchWithResults({
-              searchTerm: value, searchLocation: "technical_articles",
-              locale: pageData.locale, resultCount: filterArticles(value).length + Number(canSearchTopic && matchesTopicTitle(value, topic, pageData.locale)),
-            });
-          }}
+          onSearch={submitSearch}
           placeholder={pageData.search.placeholder}
           searchButtonText={
             ui?.search ?? (pageData.locale === "zh-CN" ? "搜索" : "Search")
@@ -454,7 +430,7 @@ export default function TechnicalArticlesClient({
               label: topic.group,
               countLabel: formatArticleCount(pageData.locale, 1),
               active: showTopics,
-              onSelect: () => updateList({ category: null, expanded: null, page: null, q: null }),
+              onSelect: () => updateList({ category: null, expanded: null, page: null, q: null, original: null }),
             },
             ...pageData.taxonomy.map((primary) => ({
               id: primary.key,
@@ -480,6 +456,14 @@ export default function TechnicalArticlesClient({
             <ArticleTopicIndex locale={pageData.locale} topic={topic} />
           ) : (
             <div className="technicalArticlesResults">
+              {corrected && (
+                <ArticleSearchCorrection
+                  locale={pageData.locale}
+                  original={keyword.trim()}
+                  corrected={corrected}
+                  onOriginal={() => submitSearch(keyword.trim(), true)}
+                />
+              )}
               {showTopicLink && <DiaphragmTopicLink locale={pageData.locale} topic={topic} />}
               {filteredArticles.length > 0 ? (
                 <>

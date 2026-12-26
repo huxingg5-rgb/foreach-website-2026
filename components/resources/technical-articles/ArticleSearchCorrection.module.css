@@ -1,0 +1,39 @@
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 18px;
+  padding: 10px 0;
+  color: #425e7d;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.notice bdi {
+  font-weight: 600;
+}
+
+.notice button {
+  max-width: 100%;
+  min-height: 36px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #173368;
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.notice button:hover {
+  text-decoration-thickness: 2px;
+}
+
+.notice button:focus-visible {
+  outline: 2px solid #173368;
+  outline-offset: 3px;
+}

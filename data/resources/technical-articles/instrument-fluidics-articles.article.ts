@@ -7,7 +7,8 @@ import { flowTranslations } from "./instrument-fluidics/flow-locales";
 import { getPumpDownCopy } from "./instrument-fluidics/pump-down-locales";
 import { pumpDownEnCopy } from "./instrument-fluidics/vacuum-pump-down-time-calculator.en";
 import { pumpDownAnchors, pumpDownCopy } from "./instrument-fluidics/vacuum-pump-down-time-calculator.zh";
-import { dpl30hInstallationIntlSlug, vacuumPumpDownSlug, isTechnicalArticleLocaleAvailable, pipettingPumpVolumeErrorSlug, samplingProbeSectionIds, samplingProbeSelectionSlug, tubingAssemblyConfiguratorSlug } from "./technical-article-availability";
+import * as dpl30hInstallation from "./instrument-fluidics/dpl30h-hard-tube-installation.zh";
+import { dpl30hInstallationSlug, dpl30hInstallationIntlSlug, vacuumPumpDownSlug, isTechnicalArticleLocaleAvailable, pipettingPumpVolumeErrorSlug, samplingProbeSectionIds, samplingProbeSelectionSlug, tubingAssemblyConfiguratorSlug } from "./technical-article-availability";
 import { probeIntrosZh } from "@/data/products/selection/probe-selection.zh";
 import { samplingProbeSelectionCopy } from "./sampling-probe-selection.zh";
 import { samplingProbeMentions, samplingProbeProductNames, samplingProbeTranslations } from "./sampling-probe-selection-locales";
@@ -51,6 +52,8 @@ import { anchors as installationAnchors } from "./instrument-fluidics/dpl30h-ins
 
 // Model cards are configuration examples, not the unidentified catalogue test samples.
 const definitions = [
+  { slug: dpl30hInstallationSlug, copy: dpl30hInstallation.copy, category: "pumps-valves", series: "dpl30h", date: "2026-12-23",
+    models: [], pumpIds: [], anchors: dpl30hInstallation.anchors },
   { slug: dpl30hInstallationIntlSlug, copy: getInstallationCopy("en"), category: "pumps-valves", series: "dpl30h", date: "2026-12-23",
     models: [], pumpIds: [], anchors: installationAnchors },
   {
@@ -289,7 +292,8 @@ export function getInstrumentFluidicsArticle(slug: string, locale: TechnicalArti
         }];
       })
     : [];
-  const products = article.slug === dpl30hInstallationIntlSlug && locale !== "zh-CN" ? installationProducts(locale)
+  const products = article.slug === dpl30hInstallationSlug ? dpl30hInstallation.products
+    : article.slug === dpl30hInstallationIntlSlug && locale !== "zh-CN" ? installationProducts(locale)
     : "assemblyMaterials" in article
     ? article.assemblyMaterials.map(material => tubingAssemblyCard(material, locale))
     : isVirtualLeaksArticle
@@ -324,7 +328,7 @@ export function getInstrumentFluidicsArticle(slug: string, locale: TechnicalArti
         : article.series ? article.series.toUpperCase().split(",") : pumpMentions[locale] },
     navigation: copy.sections.map((section, index) => ({
       id: anchors[index],
-      label: article.slug === dpl30hInstallationIntlSlug || article.slug === vacuumPumpDownSlug || article.slug === syringePumpCommunicationSlug || article.slug === couplingPanelInstallationSlug || article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug
+      label: article.slug === dpl30hInstallationSlug || article.slug === dpl30hInstallationIntlSlug || article.slug === vacuumPumpDownSlug || article.slug === syringePumpCommunicationSlug || article.slug === couplingPanelInstallationSlug || article.slug === couplingSealLifeSlug || article.slug === pipettingPumpVolumeErrorSlug
         ? section.tocLabel ?? section.title
         : section.title,
     })),

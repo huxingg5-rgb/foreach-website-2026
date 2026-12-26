@@ -13,6 +13,7 @@ import { withPublishedTranslationMetadata } from "@/lib/seo/published-translatio
 ========================================================= */
 
 import type { Metadata } from "next";
+import { technicalArticleListAlternates } from "@/data/resources/technical-articles/technical-article-availability";
 import { notFound } from "next/navigation";
 
 import TechnicalArticlesClient from "@/components/resources/technical-articles/TechnicalArticlesIntlClient";
@@ -101,4 +102,10 @@ export default async function TechnicalArticlesIntlPage({
   return <TechnicalArticlesClient topic={getTopicCopy(locale).index} pageData={pageData} />;
 }
 
-export const generateMetadata = withPublishedTranslationMetadata("/resources/technical-articles/", getPageMetadata);
+const getPublishedMetadata = withPublishedTranslationMetadata("/resources/technical-articles/", getPageMetadata);
+
+export async function generateMetadata(props: TechnicalArticlesIntlPageProps): Promise<Metadata> {
+  const { locale } = await props.params;
+  const metadata = await getPublishedMetadata(props);
+  return { ...metadata, alternates: technicalArticleListAlternates(locale) };
+}

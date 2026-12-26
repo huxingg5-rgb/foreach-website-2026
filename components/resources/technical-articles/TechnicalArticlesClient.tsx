@@ -2,7 +2,7 @@
 
 import { trackSearchWithResults } from "@/lib/analytics/track-event";
 
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import type { ComponentType } from "react";
 
 import SiteBreadcrumb from "@/components/common/SiteBreadcrumb";
@@ -11,6 +11,8 @@ import ResourcePagination from "@/components/resources/ResourcePagination";
 import ResourceSearchBar from "@/components/resources/ResourceSearchBar";
 import ResourceSupportCta from "@/components/resources/ResourceSupportCta";
 import TechnicalArticleListItem from "@/components/resources/technical-articles/TechnicalArticleListItem";
+import ArticleSearchCorrection from "./ArticleSearchCorrection";
+import { createArticleSearch, normalizeArticleText } from "./articleSearch";
 import articleListStyles from "./TechnicalArticleListItem.module.css";
 import { replaceArticleListQuery, takeArticleListScroll, useArticleNavigationSnapshot } from "./articleNavigation";
 import type {
@@ -264,45 +266,15 @@ export default function TechnicalArticlesClient({
     return { primary, secondary };
   }, [pageData.articles, pageData.taxonomy]);
 
-  const filterArticles = useCallback((value: string) => {
-    const normalizedKeyword = value.trim().toLowerCase();
-
-    return pageData.articles.filter((article) => {
-      const matchCategory =
-        activeFilter.type === "all" ||
-        (activeFilter.type === "primary" &&
-          article.primaryCategory === activeFilter.key) ||
-        (activeFilter.type === "secondary" &&
-          article.secondaryCategory === activeFilter.key);
-
-      const searchableText = [
-        article.title,
-        article.summary,
-        article.date,
-        getCategoryPathLabel(pageData, article),
-        ...article.tags,
-        ...article.relatedProducts,
-        ...(article.relationKeys ?? []),
-        ...article.content.map((block) => `${block.title} ${block.content}`),
-      ]
-        .join(" ")
-        .toLowerCase();
-
-      return (
-        matchCategory &&
-        (!normalizedKeyword || searchableText.includes(normalizedKeyword))
-      );
-    });
-  }, [activeFilter, pageData]);
-  const filteredArticles = useMemo(() => {
-    const articles = filterArticles(keyword);
-
-    if (activeFilter.type === "all") {
-      articles.sort((left, right) => right.date.localeCompare(left.date));
-    }
-
-    return articles;
-  }, [activeFilter.type, filterArticles, keyword]);
+  const search = useMemo(() => createArticleSearch(
+    pageData.articles, article => getCategoryPathLabel(pageData, article),
+  ), [pageData]);
+  const categoryKey = activeFilter.type === "all" ? undefined : activeFilter.key;
+  const originalOnly = params.get("original") === "1";
+  const { articles: filteredArticles, corrected } = useMemo(
+    () => search(keyword, categoryKey, originalOnly),
+    [search, keyword, categoryKey, originalOnly],
+  );
 
   const totalPages = Math.max(
     1,
@@ -349,7 +321,16 @@ export default function TechnicalArticlesClient({
   }, [filteredArticles, safeCurrentPage]);
 
   function handleKeywordChange(value: string) {
-    updateList({ q: value, page: null });
+    updateList({ q: value, page: null, original: null });
+  }
+
+  function submitSearch(value: string, useOriginal = false) {
+    updateList({ q: value, page: null, original: useOriginal ? "1" : null });
+    const result = search(value, categoryKey, useOriginal);
+    trackSearchWithResults({
+      searchTerm: value, searchLocation: "technical_articles",
+      locale: pageData.locale, resultCount: result.articles.length,
+    });
   }
 
   function updateList(values: Record<string, string | null>) {
@@ -413,13 +394,7 @@ export default function TechnicalArticlesClient({
         <ResourceSearchBar
           value={keyword}
           onChange={handleKeywordChange}
-          onSearch={(value) => {
-            handleKeywordChange(value);
-            trackSearchWithResults({
-              searchTerm: value, searchLocation: "technical_articles",
-              locale: pageData.locale, resultCount: filterArticles(value).length,
-            });
-          }}
+          onSearch={submitSearch}
           placeholder={pageData.search.placeholder}
           searchButtonText={
             ui?.search ?? (pageData.locale === "zh-CN" ? "搜索" : "Search")
@@ -464,6 +439,14 @@ export default function TechnicalArticlesClient({
         />
 
         <div className="technicalArticlesMain">
+          {corrected && (
+            <ArticleSearchCorrection
+              locale={pageData.locale}
+              original={keyword.trim()}
+              corrected={corrected}
+              onOriginal={() => submitSearch(keyword.trim(), true)}
+            />
+          )}
           {filteredArticles.length > 0 ? (
             <>
               <div className={articleListStyles.list}>

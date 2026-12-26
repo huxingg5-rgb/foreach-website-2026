@@ -37,7 +37,18 @@ export function Dpl30hVideo({ locale }: { locale: InstallationLocale }) {
 }
 
 function Dpl30hTutorial({ locale }: { locale: Locale }) {
-  if (locale === "zh-CN") return null;
+  if (locale === "zh-CN") {
+    const url = "/videos/installation-guide/zh/dpl30h-hard-tube-installation.mp4";
+    return (
+      <figure className={styles.tutorial} data-article-video id="dpl30h-video">
+        <video src={url} poster="/images/resources/installation-guide/zh/dpl30h-hard-tube-installation.webp"
+          aria-label="DPL30H-BS 出液管安装实拍" controls playsInline preload="none" width={1920} height={1080}>
+          <a href={url}>播放安装视频</a>
+        </video>
+        <figcaption>DPL30H-BS 出液管安装实拍 · 约 15 秒</figcaption>
+      </figure>
+    );
+  }
   const t = installationTexts[locale];
   return (
     <figure className={styles.tutorial} data-article-video id="dpl30h-video">

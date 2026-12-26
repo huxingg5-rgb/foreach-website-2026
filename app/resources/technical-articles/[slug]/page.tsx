@@ -12,6 +12,7 @@
    4. 支持静态导出
 ========================================================= */
 
+import { dpl30hInstallationSlug, installationArticleLinks } from "@/data/resources/technical-articles/technical-article-availability";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
@@ -54,6 +55,7 @@ const TECHNICAL_ARTICLE_LOCALES: TechnicalArticleLocale[] = [
 ];
 
 function getTechnicalArticleLanguageLinks(slug: string) {
+  if (slug === dpl30hInstallationSlug) return installationArticleLinks();
   const basePath = `/resources/technical-articles/${slug}/`;
   const languageLinks: Record<string, string> = {
     "zh-CN": basePath,

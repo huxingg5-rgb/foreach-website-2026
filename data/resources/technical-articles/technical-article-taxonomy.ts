@@ -1,4 +1,4 @@
-import { dpl30hInstallationIntlSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { dpl30hInstallationSlug, dpl30hInstallationIntlSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import type {
   ClassifiedTechnicalArticleItem,
   TechnicalArticleItem,
@@ -815,7 +815,7 @@ export function classifyTechnicalArticles(
   locale: TechnicalArticleLocale,
 ): ClassifiedTechnicalArticleItem[] {
   return articles.map((article) => {
-    const classification = articleClassifications[article.slug];
+    const classification = articleClassifications[article.slug === dpl30hInstallationSlug ? dpl30hInstallationIntlSlug : article.slug];
 
     if (!classification) {
       throw new Error(

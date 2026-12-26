@@ -3,7 +3,7 @@ import { localizeValvelessPumpCategoryPath } from "@/data/products/selection/val
 import { getLegacyTubingSelectionTarget, getTubingLanguagePath, resolveTubingPage } from "@/data/products/selection/tubing-selection-routes";
 import { FITTINGS_PATH, FITTING_SELECTION_PATH, getFittingCatalogueTypeFromPath, getFittingTypeSelectionHref, isFittingTypeSelectionId, normalizeFittingSelectionPath } from "@/data/products/selection/fitting-selection-paths";
 import { hasCompleteFittingCatalogue, isFittingCategoryDetailPath, isLocalizedFittingCataloguePath } from "@/lib/i18n/fitting-category-detail-paths";
-import { getTechnicalArticleLanguagePath } from "@/data/resources/technical-articles/technical-article-availability";
+import { dpl30hInstallationSlug, dpl30hInstallationIntlSlug, installationArticleLinks, getTechnicalArticleLanguagePath } from "@/data/resources/technical-articles/technical-article-availability";
 import type { LocaleCode } from "@/lib/i18n";
 import { getDraftHrefForEnglish, getDraftLocaleFromPath, getEnglishDraftSourcePath, isDraftLocale, isLocalizedGermanDraftPath, isLocalizedHindiDraftPath, isLocalizedItalianDraftPath, type DraftLocale } from "@/lib/i18n/draft-languages";
 import inkjetRoutes from "@/data/applications/industrial-inkjet-routes.json";
@@ -156,6 +156,10 @@ export function getLanguageHref(
 ): string {
   pathname = normalizeFittingSelectionPath(getEnglishDraftSourcePath(pathname));
   const guidePath = stripLocalePrefixFromPath(pathname).replace(/\/?$/, "/");
+  if (guidePath === "/resources/technical-articles/" + dpl30hInstallationSlug + "/" ||
+      guidePath === "/resources/technical-articles/" + dpl30hInstallationIntlSlug + "/") {
+    return installationArticleLinks()[locale] + suffix;
+  }
   if (/^\/resources\/technical-articles\/miniature-diaphragm-pumps-topics\/(?:(?:selection-and-applications|installation-and-commissioning)\/)?$/.test(guidePath)) {
     return locale === "zh-CN" ? "/resources/technical-articles/" : "/" + locale + guidePath + suffix;
   }

@@ -7,6 +7,7 @@
 ========================================================= */
 
 import type { Metadata } from "next";
+import { technicalArticleListAlternates } from "@/data/resources/technical-articles/technical-article-availability";
 
 import TechnicalArticlesClient from "@/components/resources/technical-articles/TechnicalArticlesClient";
 import { getTechnicalArticlesPageData } from "@/services/resources/technical-articles/getTechnicalArticlesPageData";
@@ -14,6 +15,7 @@ import { getTechnicalArticlesPageData } from "@/services/resources/technical-art
 import "./technical-articles.css";
 
 export const metadata: Metadata = {
+  alternates: technicalArticleListAlternates("zh-CN"),
   title: "技术文章｜资源中心｜Foreach Technology 恒永达",
   description:
     "恒永达技术文章，分享微流体系统中的产品选型、材料兼容、管路连接、密封方式与应用设计经验。",

@@ -22,7 +22,7 @@ import { getHindiTechnicalArticleEdition, getHindiTechnicalArticleFields, getHin
 import { getTechnicalArticlesPageData } from "@/services/resources/technical-articles/getTechnicalArticlesPageData";
 import { getGermanTechnicalArticlesPageData, type GermanTechnicalArticleCard } from "@/services/resources/technical-articles/getGermanTechnicalArticlesPageData";
 import { germanTechnicalArticleSlugs } from "@/data/resources/technical-articles/technical-article-slugs.de";
-import { dpl30hInstallationIntlSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
+import { installationArticleLinks, dpl30hInstallationIntlSlug, pipettingPumpVolumeErrorSlug } from "@/data/resources/technical-articles/technical-article-availability";
 import { getGermanTechnicalArticleCopy } from "@/services/resources/technical-articles/getGermanTechnicalArticleCopy";
 import { getHindiDraftLink, getItalianDraftLink, hindiEnglishFallbackSuffix, italianEnglishFallbackSuffix, languageDraftsEnabled } from "@/lib/i18n/draft-languages";
 import { getItalianArticleFields, getItalianTechnicalArticleEdition, getItalianTechnicalArticlesPageData, italianTechnicalArticleSlugs } from "@/services/resources/technical-articles/getItalianTechnicalArticlesPageData"; // Italian preview editions.
@@ -49,7 +49,7 @@ function getTechnicalArticleLanguageLinks(slug: string) {
   const basePath = `/resources/technical-articles/${slug}/`;
 
   if (slug === dpl30hInstallationIntlSlug) {
-    return Object.fromEntries([...SUPPORTED_LOCALES, "de", "it", "hi"].map(lang => [lang, "/"+lang+basePath]));
+    return installationArticleLinks();
   }
   const languageLinks: Record<string, string> = {
     "zh-CN": basePath,
