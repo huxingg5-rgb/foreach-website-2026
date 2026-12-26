@@ -1,3 +1,4 @@
+import { breadcrumbOverflowLabels } from "@/components/common/breadcrumb-overflow-labels";
 import { PRODUCT_CENTER_BREADCRUMB_LABELS } from "@/lib/seo/product-breadcrumb-label";
 
 const home = {
@@ -7,13 +8,6 @@ const home = {
 export type CatalogLocale = keyof typeof home;
 
 const products: Record<string, string> = { ...PRODUCT_CENTER_BREADCRUMB_LABELS, de: "Produkte", it: "Prodotti", hi: "उत्पाद" };
-const overflowLabels: Record<CatalogLocale, string> = {
-  zh: "展开上级面包屑", en: "Show earlier breadcrumb links",
-  es: "Mostrar niveles anteriores", fr: "Afficher les niveaux précédents",
-  ko: "상위 경로 보기", ru: "Показать предыдущие уровни",
-  de: "Übergeordnete Seiten anzeigen", it: "Mostra i livelli precedenti",
-  hi: "पिछले स्तर दिखाएँ",
-};
 
 /** Navigation and schema must use the public locale, even when a draft borrows English content. */
 export function getCatalogRoot(pathname: string | null) {
@@ -27,5 +21,5 @@ export function getCatalogRoot(pathname: string | null) {
     { label: home[locale], href: prefix + "/" },
     { label: products[locale], href: prefix + "/products/" },
   ];
-  return { locale, category, type, slug, model, base, items, compact: { overflowLabel: overflowLabels[locale] } };
+  return { locale, category, type, slug, model, base, items, compact: { overflowLabel: breadcrumbOverflowLabels[locale] } };
 }

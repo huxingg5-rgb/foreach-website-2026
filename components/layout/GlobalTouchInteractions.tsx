@@ -103,7 +103,8 @@ export default function GlobalTouchInteractions() {
        * 这样既不阻断按钮功能，又能让移动浏览器清除残留的 :hover。
        */
       window.setTimeout(() => {
-        if (control.isConnected) {
+        // 键盘关闭导航菜单后，保留刚回到展开按钮的焦点。
+        if (control.isConnected && !control.matches("nav summary:focus-visible")) {
           control.blur();
         }
       }, 0);

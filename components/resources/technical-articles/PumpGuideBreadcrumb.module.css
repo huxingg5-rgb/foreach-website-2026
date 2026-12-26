@@ -1,0 +1,6 @@
+/* Keep the full Russian directory name beside the menu on 320px screens. */
+@media (max-width: 360px) {
+  .directory:lang(ru) [aria-current="page"] {
+    letter-spacing: -0.04em;
+  }
+}
